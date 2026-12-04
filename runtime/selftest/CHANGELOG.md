@@ -1,5 +1,26 @@
 # Selftest changelog
 
+## 0.1.69 Runner: APIShared's data folder (Documents\SHCDE) listed, restored and checked (2026-12-04)
+
+- Gap (rig2's BugfixesAndQoL note, lead approval): APIShared and the Serp mods write `Documents\SHCDE` at every launch
+  (a new `APIShared\Inst\<id>\RestartPreparation.json.migration.json`, twelve since 2026-12-03; rewritten
+  `<mod>_Serp\settings.msgpack`), outside every folder the runner listed or restored.
+- Right before the launch: before-copies of its files up to 64 MB and its recursive listing; at exit its listing in
+  `game-exit.json`. Afterwards the attributed restore moves run-created files to `<run>\apishared-created` and puts
+  changed ones back; anything written outside the game's lifetime (the author's own sessions) is left alone; empty
+  folders stay. Runner check `APIShared data folder (Documents\SHCDE) equals its launch state`.
+- Announced as 0.1.68; renumbered after the start-signal fix took that number (never landed or installed as 0.1.68).
+- T1 memory measured: the full run run-20261204-120854 (Tweaker 2.11.13 on the rig, 908 s) peaked at 4.52 GiB resident and
+  9.55 GiB commit, inside the S1 profile T1 already uses (12 / 5.5 / 4); its basis now says measured.
+- T1 full is run again, once per Tweaker build (lead): that run finished by itself in 908 s, pools and engines included;
+  the stages and skirmish (2.11.14+) stay for targeted reruns (tools/selftest/README.md).
+- H1 live: run-20261204-124355 (Handicap 1.3.9, driver from CrusaderDEHandicap, harness 0.1.68) OVERALL PASS: 34 PASS, 0 FAIL,
+  1 SKIP (no APIShared adapter before 1.3.10), #9 PASS, configs put back, the driver's quit held once; 79 s in game,
+  peaks 3.85 GiB resident and 6.83 GiB commit, so H1's basis now says measured (S1 profile kept).
+- H1 #9 is a NOTE, not a FAIL, when the game never launched: run-20261204-123705 was a pre-launch admission abort
+  (9.42 of 9.50 GiB) whose OVERALL became FAIL only through that line; the configs were written and put back (PASS).
+- Fixtures rebuilt against this harness (#170 0.1.61, #204 0.1.15; no behaviour change).
+- Offline: GuardTests 1656, test_runner_lib 405 (+6).
 ## 0.1.68 H1/T1: the companion's start line is the start signal (2026-12-04)
 
 - Rig run-20261204-114621 (T1 -TweakerOnly engines, Tweaker 2.11.13, SE 2.15.2; rig2): FAIL "no cdt-result.txt 120 s

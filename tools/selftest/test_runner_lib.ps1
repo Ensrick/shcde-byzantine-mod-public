@@ -1216,7 +1216,7 @@ T 'H1/T1 arguments: the result file in the run folder, T1 stage flags, nothing f
     (Get-CompanionFixtureArguments 'L1' 'C:\r\run-1') -eq '')
 T 'H1/T1 timeouts: H1 1200 s; T1 speed/economy/quick 1200 s, engines/engage 2400 s (engines about 25 min), pools/skirmish/full 3690 s' ((Get-ScenarioTimeout 'H1' 0) -eq 1200 -and (Get-ScenarioTimeout 'T1' 0 $false 'economy') -eq 1200 -and (Get-ScenarioTimeout 'T1' 0 $false 'speed') -eq 1200 -and (Get-ScenarioTimeout 'T1' 0 $false 'quick') -eq 1200 -and (Get-ScenarioTimeout 'T1' 0 $false 'engines') -eq 2400 -and (Get-ScenarioTimeout 'T1' 0 $false 'engage') -eq 2400 -and (Get-ScenarioTimeout 'T1' 0 $false 'pools') -eq 3690 -and (Get-ScenarioTimeout 'T1' 0 $false 'skirmish') -eq 3690 -and (Get-ScenarioTimeout 'T1' 0) -eq 3690 -and (Get-ScenarioTimeout 'T1' 900 $false 'engines') -eq 900 -and $runnerText.Contains("Get-ScenarioTimeout `$Scenario `$TimeoutSeconds ([bool]`$S3RetainedCargo) `$(if (`$TweakerQuick) { 'quick' } else { `$TweakerOnly })"))
 $mH1 = Get-ScenarioMemoryNeed 'H1'; $mT1 = Get-ScenarioMemoryNeed 'T1'
-T 'H1/T1 memory: S1''s measured profile until measured (12 / 5.5 / 4 GiB, 9.5 GiB available)' ($mH1.JobGB -eq 12 -and $mH1.WorkingSetGB -eq 5.5 -and $mH1.ReserveGB -eq 4 -and $mH1.Basis -like 'H1 unmeasured: S1*' -and $mT1.JobGB -eq 12 -and $mT1.WorkingSetGB -eq 5.5 -and $mT1.Basis -like 'T1 unmeasured: S1*')
+T 'H1/T1 memory: S1''s measured profile until measured (12 / 5.5 / 4 GiB, 9.5 GiB available)' ($mH1.JobGB -eq 12 -and $mH1.WorkingSetGB -eq 5.5 -and $mH1.ReserveGB -eq 4 -and $mH1.Basis -like 'H1 measured 2026-12-04*run-20261204-124355*' -and $mT1.JobGB -eq 12 -and $mT1.WorkingSetGB -eq 5.5 -and $mT1.Basis -like 'T1 measured 2026-12-04*run-20261204-120854*')
 
 $hcGame = Join-Path $WorkDir 'hcgame'
 $hcDriver = Join-Path $WorkDir 'hcdriver\CrusaderDEHandicap.SelfTest.dll'
@@ -1342,7 +1342,44 @@ T 'runner: H1/T1 in the ValidateSet, switches scoped, preflight, install, config
     $runnerText.IndexOf('Save-JsonAtomic (Join-Path $beforeDir ''listing-launch.json'') $l1') -lt $runnerText.IndexOf('Write-CompanionConfigs $GamePath') -and
     $runnerText.Contains("Invoke-Step 'companion test configs: put back the author''s files'") -and
     $runnerText.Contains("'H1 #9 the Upkeep file with a syntax error is not rewritten'") -and
+    $runnerText.Contains("if (-not `$ctx.Launched) { Add-RunnerLine 'NOTE' 'H1 #9 not measured: the game never launched") -and
     $runnerText.Contains('Add-RunInput "tools/selftest/h1_handicap/$n"'))
+
+# ---- 0.1.69: APIShared's data folder (Documents\SHCDE): run-created files moved, changed ones put back, the author's own
+#      writes outside the game's lifetime never touched
+T 'shared data: Documents\SHCDE under the documents folder; none without one' ((Get-SharedDataDir 'C:\Users\x\Documents') -eq 'C:\Users\x\Documents\SHCDE' -and $null -eq (Get-SharedDataDir ''))
+$sd = Join-Path $WorkDir 'shared\SHCDE'
+New-Item -ItemType Directory -Path (Join-Path $sd 'APIShared\BugfixesAndQoL_Serp'), (Join-Path $sd 'APIShared\Inst\old') -Force | Out-Null
+$sOld = [datetime]::new(2026, 12, 1, 8, 0, 0, [DateTimeKind]::Utc)
+foreach ($f in @('APIShared\BugfixesAndQoL_Serp\settings.msgpack', 'APIShared\Inst\old\RestartPreparation.json.migration.json', 'APIShared\author.txt')) {
+    [IO.File]::WriteAllText((Join-Path $sd $f), "before $f"); (Get-Item -LiteralPath (Join-Path $sd $f)).LastWriteTimeUtc = $sOld
+}
+T 'shared data: listing is recursive; every small file gets a before-copy' ((Get-SharedListing $sd).Count -eq 3 -and @(Get-SmallListedFiles (Get-SharedListing $sd)).Count -eq 3 -and @(Get-SmallListedFiles ([ordered]@{ 'a' = '100|1'; 'b' = '999|1' }) 500).Count -eq 1 -and (Get-SharedListing (Join-Path $WorkDir 'nope')).Count -eq 0)
+$sBackup = Join-Path $WorkDir 'shared-before'
+$null = Backup-Files $sd @(Get-SmallListedFiles (Get-SharedListing $sd)) $sBackup
+$sLaunch = Get-SharedListing $sd
+$sStart = [datetime]::UtcNow.AddSeconds(-5)
+New-Item -ItemType Directory -Path (Join-Path $sd 'APIShared\Inst\new1') -Force | Out-Null
+[IO.File]::WriteAllText((Join-Path $sd 'APIShared\Inst\new1\RestartPreparation.json.migration.json'), 'run')
+[IO.File]::WriteAllText((Join-Path $sd 'APIShared\BugfixesAndQoL_Serp\settings.msgpack'), 'rewritten by the run')
+$sExit = Get-SharedListing $sd
+$sEnd = [datetime]::UtcNow.AddSeconds(5)
+[IO.File]::WriteAllText((Join-Path $sd 'APIShared\author.txt'), 'the author wrote this after the exit')   # outside the game's lifetime
+(Get-Item -LiteralPath (Join-Path $sd 'APIShared\author.txt')).LastWriteTimeUtc = $sEnd.AddMinutes(10)
+$sPlan = @(Get-RestorePlan -AtLaunch $sLaunch -AtExit $sExit -Now (Get-SharedListing $sd) -WindowStartUtc $sStart -WindowEndUtc $sEnd)
+$sActs = @(Invoke-RestorePlan -Root $sd -Plan $sPlan -BackupDir $sBackup -AfterDir (Join-Path $WorkDir 'shared-run\apishared-after') -CreatedDir (Join-Path $WorkDir 'shared-run\apishared-created'))
+T 'shared data: the run''s Inst file is moved to apishared-created, its empty folder stays' ((Test-Path -LiteralPath (Join-Path $WorkDir 'shared-run\apishared-created\APIShared\Inst\new1\RestartPreparation.json.migration.json')) -and
+    -not (Test-Path -LiteralPath (Join-Path $sd 'APIShared\Inst\new1\RestartPreparation.json.migration.json')) -and (Test-Path -LiteralPath (Join-Path $sd 'APIShared\Inst\new1') -PathType Container))
+T 'shared data: a settings file the run rewrote is put back byte for byte, the run''s version kept' ([IO.File]::ReadAllText((Join-Path $sd 'APIShared\BugfixesAndQoL_Serp\settings.msgpack')) -eq 'before APIShared\BugfixesAndQoL_Serp\settings.msgpack' -and
+    [IO.File]::ReadAllText((Join-Path $WorkDir 'shared-run\apishared-after\APIShared\BugfixesAndQoL_Serp\settings.msgpack')) -eq 'rewritten by the run')
+T 'shared data: the author''s write after the exit is outside the run and left in place' ([IO.File]::ReadAllText((Join-Path $sd 'APIShared\author.txt')) -eq 'the author wrote this after the exit' -and @($sActs | Where-Object { $_.Outside -and $_.Rel -eq 'APIShared/author.txt' }).Count -eq 1 -and @($sActs | Where-Object { -not $_.Ok }).Count -eq 0)
+T 'runner: the APIShared data folder is listed at launch and exit, restored and checked (0.1.69)' (
+    $runnerText.Contains("Save-JsonAtomic (Join-Path `$beforeDir 'shared-launch.json') `$s1") -and
+    $runnerText.Contains('shared = $(if ($ctx.SharedDataDir) { Get-SharedListing $ctx.SharedDataDir } else { $null })') -and
+    $runnerText.Contains("Invoke-Step 'APIShared data folder (Documents\SHCDE): put back what the run changed'") -and
+    $runnerText.Contains("-CreatedDir (Join-Path `$runDir 'apishared-created')") -and
+    $runnerText.Contains("'APIShared data folder (Documents\SHCDE) equals its launch state'") -and
+    $runnerText.IndexOf("Save-JsonAtomic (Join-Path `$beforeDir 'shared-launch.json')") -lt $runnerText.IndexOf('$game = [HiddenDesktopProcess]::Start('))
 
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

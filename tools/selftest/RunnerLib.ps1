@@ -528,7 +528,11 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     # Unmeasured. 2026-12-04 (lead): rig2's first T1 (run-20261204-113152) was refused at 9.98 of the 10.00 GiB the M1
     # floors (16 / 6 / 4) need, so, as for N1 and S3, they run on S1's measured profile (12 GiB commit, 5.5 GiB resident,
     # 4 GiB reserve: 9.5 GiB available) until their first completed runs record peaks. Kill floors unchanged.
+    # T1 measured (0.1.69): the full run run-20261204-120854 (Tweaker 2.11.13, rig, 908 s, pools and engines included)
+    # peaked at 4.52 GiB game working set and 9.55 GiB job commit: S1's profile holds (5.5 = 1.22 x, 12 = 1.26 x).
     if ($Scenario -in @('H1', 'T1')) { $job = 12; $ws = 5.5; $reserve = 4 }
+    # H1 measured (0.1.69): live run-20261204-124355 (Handicap 1.3.9, 79 s) peaked at 3.85 GiB resident and 6.83 GiB commit.
+    if ($Scenario -in @('H1', 'T1')) { $measured = $true }
     if ($GraphicsStartup) { $ws = 4.5; $reserve = 4; $measured = $true }
     if ($JobGB -gt 0) { $job = $JobGB }
     if ($WorkingSetGB -gt 0) { $ws = $WorkingSetGB }
@@ -538,7 +542,7 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     return [pscustomobject]@{
         JobGB = [double]$job; WorkingSetGB = [double]$ws; ReserveGB = [double]$reserve
         Profile = $(if ($GraphicsStartup) { 'G0' } elseif ($S3RetainedCargo) { 'S3-cargo' } else { $Scenario })
-        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($Scenario -eq 'S3' -and $S3RetainedCargo) { 'S3 retained cargo: unmeasured 16 / 6 GiB floors with the 4 GiB reserve (two batches, save, reload, save)' } elseif ($Scenario -eq 'S3') { 'S3 Full run-20261204-034850: resident peak 4.80 GiB, job commit 9.81 GiB; budget 5.5 = 1.15 x, commit 12 = 1.22 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'L1') { 'L1 unmeasured: N1''s measured profile (one small editor map) until an L1 run records its peaks' } elseif ($Scenario -in @('H1', 'T1')) { "$Scenario unmeasured: S1's measured profile (12 / 5.5 GiB, 4 GiB reserve; lead 2026-12-04, as for N1 and S3) until its first completed runs record peaks" } elseif ($Scenario -eq 'N1') { 'N1 measured 2026-12-04: nine runs incl. the full voyages run-20261204-051517 and -050938 peaked at 4.82 GiB resident and 10.06 GiB commit; budget 5.5 = 1.14 x, commit 12 = 1.19 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'S4' -and -not $GraphicsStartup) { 'six 2026-10-21 S4 runs: resident peak 4.63 GiB, job commit 9.63 GiB; budget 5.5 = 1.19 x that peak (1.16 x the current-cohort S1 peak 4.75 GiB); reserve = the 4 GiB kill floor' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
+        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($Scenario -eq 'S3' -and $S3RetainedCargo) { 'S3 retained cargo: unmeasured 16 / 6 GiB floors with the 4 GiB reserve (two batches, save, reload, save)' } elseif ($Scenario -eq 'S3') { 'S3 Full run-20261204-034850: resident peak 4.80 GiB, job commit 9.81 GiB; budget 5.5 = 1.15 x, commit 12 = 1.22 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'L1') { 'L1 unmeasured: N1''s measured profile (one small editor map) until an L1 run records its peaks' } elseif ($Scenario -eq 'T1') { 'T1 measured 2026-12-04: the full run run-20261204-120854 (908 s) peaked at 4.52 GiB resident and 9.55 GiB commit; S1''s profile 12 / 5.5 GiB (1.26 x, 1.22 x), 4 GiB reserve' } elseif ($Scenario -eq 'H1') { 'H1 measured 2026-12-04: live run-20261204-124355 (Handicap 1.3.9, 79 s) peaked at 3.85 GiB resident and 6.83 GiB commit; S1''s profile 12 / 5.5 GiB (1.76 x, 1.43 x), 4 GiB reserve' } elseif ($Scenario -eq 'N1') { 'N1 measured 2026-12-04: nine runs incl. the full voyages run-20261204-051517 and -050938 peaked at 4.82 GiB resident and 10.06 GiB commit; budget 5.5 = 1.14 x, commit 12 = 1.19 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'S4' -and -not $GraphicsStartup) { 'six 2026-10-21 S4 runs: resident peak 4.63 GiB, job commit 9.63 GiB; budget 5.5 = 1.19 x that peak (1.16 x the current-cohort S1 peak 4.75 GiB); reserve = the 4 GiB kill floor' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
     }
 }
 
@@ -1697,6 +1701,35 @@ function Restore-CompanionWrites([string]$GamePath, $Writes, [string]$FilesDir, 
         }
         catch { $rec.Action = "FAILED: $($_.Exception.Message)"; $rec.Ok = $false }
         $out.Add([pscustomobject]$rec)
+    }
+    return $out.ToArray()
+}
+
+# ---- 0.1.69: APIShared's data folder (Documents\SHCDE) ---------------------------------------------------------------
+# APIShared and the Serp mods keep their data outside the game and user folders: every launch creates
+# Documents\SHCDE\APIShared\Inst\<id>\RestartPreparation.json.migration.json and may rewrite <mod>_Serp\settings.msgpack
+# (rig2, 2026-12-04; twelve Inst files since 2026-12-03). The runner lists that folder right before the launch, before-copies
+# its small files, lists it again at exit, and with the attributed restore (Get-RestorePlan: only changes inside the
+# game's lifetime are the run's) moves run-created files into <run>\apishared-created and puts changed ones back. A file
+# the author's own session wrote before the launch or after the exit is never touched. Empty folders stay.
+
+function Get-SharedDataDir([string]$Documents = [Environment]::GetFolderPath('MyDocuments')) {
+    if ([string]::IsNullOrWhiteSpace($Documents)) { return $null }
+    return (Join-Path $Documents 'SHCDE')
+}
+
+function Get-SharedListing([string]$Dir) {
+    if (-not $Dir -or -not (Test-Path -LiteralPath $Dir -PathType Container)) { return [ordered]@{} }
+    return (Get-ZoneSignatures -Root $Dir -Sub @('') -Mode Listing)
+}
+
+# The relative paths of a listing ("<length>|<ticks>") whose files are at most $MaxBytes: the ones that get a before-copy.
+function Get-SmallListedFiles($Listing, [long]$MaxBytes = 64MB) {
+    $out = New-Object System.Collections.Generic.List[string]
+    if ($null -eq $Listing) { return $out.ToArray() }
+    foreach ($k in @($Listing.Keys)) {
+        $len = [long]-1
+        if ([long]::TryParse("$($Listing[$k])".Split('|')[0], [ref]$len) -and $len -ge 0 -and $len -le $MaxBytes) { $out.Add([string]$k) }
     }
     return $out.ToArray()
 }

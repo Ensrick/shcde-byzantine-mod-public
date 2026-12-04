@@ -781,6 +781,24 @@ the #204 RC plus the SDK candidate. Rally flags wait for Serpens's answer and ar
 - Memory: M1 the cargo world's unmeasured floors (16 GiB commit, 6 resident, 4 reserve), M2 S1's editor profile.
   Timeouts M1 900 s, M2 480 s.
 
+### APIShared data folder: Documents\SHCDE (0.1.69, 2026-12-04)
+
+Gap found 2026-12-04 (rig2's BugfixesAndQoL note; lead approval): APIShared and the Serp mods keep their data outside
+the game and user folders, in `Documents\SHCDE` (`APIShared\<mod>_Serp\settings.msgpack`, `APIShared\Inst\<id>\...`).
+Every launch created a new `Inst\<id>\RestartPreparation.json.migration.json` (twelve between 2026-12-03 and -04) and
+some rewrote a `settings.msgpack`; no runner check saw either, so CONVENTIONS section 10's "nothing written outside the
+run folder" did not hold there.
+
+- Right before the launch the runner before-copies every file of that folder up to 64 MB (`<run>\before\shared-data`)
+  and saves its recursive listing (`before\shared-launch.json`); `game-exit.json` carries its listing at exit (`shared`).
+- Restore step `APIShared data folder (Documents\SHCDE): put back what the run changed`: the attributed restore
+  (`Get-RestorePlan`), so only a change inside the game's lifetime is the run's. Run-created files move to
+  `<run>\apishared-created`, changed or removed ones come back from their before-copies (the run's version in
+  `<run>\apishared-after`). A file the author's own session wrote before the launch or after the exit is never touched.
+  Empty folders the run created stay (the runner deletes nothing).
+- Runner check `APIShared data folder (Documents\SHCDE) equals its launch state` (outside changes excluded); a NOTE when
+  the folder did not exist at the launch.
+
 ### H1 / T1 companion self-tests: Crusader DE Handicap and Crusader DE Tweaker (0.1.66, 2026-12-04)
 
 H1 and T1 run a companion mod's own windowless self-test through this runner, so it gets the WORK_LOG claim, the runner
@@ -827,16 +845,19 @@ their owners to retire or delegate.
 - Timeouts: H1 1200 s; T1 speed, economy and quick 1200 s; T1 engines and engage 2400 s (engines alone takes about 25
   minutes, tweaker 2026-12-04); T1 pools and skirmish 3690 s, the runner's maximum (driver deadline 3600 s). Memory: unmeasured; since 2026-12-04 (lead, after rig2's
   first T1 was refused at 9.98 of 10.00 GiB) S1's measured profile (12 GiB commit, 5.5 resident, 4 reserve: 9.5 GiB
-  available), as for N1 and S3, until their first completed runs record peaks. A runner-only change: the harness DLL and
+  available), as for N1 and S3, until their first completed runs record peaks. T1 measured (0.1.69): the full run
+  run-20261204-120854 (908 s, pools and engines included) peaked at 4.52 GiB resident and 9.55 GiB commit, H1 measured
+  on the live game: run-20261204-124355 (Handicap 1.3.9, OVERALL PASS, 79 s in game) peaked at 3.85 GiB resident and
+  6.83 GiB commit; both inside that profile. A runner-only change: the harness DLL and
   its provenance are unchanged.
-- T1 full is not run on our rigs (lead, 2026-12-04): its length is not measured (its own runner allowed 5400 s) and,
-  by the Tweaker's in-test limits, pools alone may take up to 3000 s (8500 units) as the second of its stages, so it does
-  not fit the one-hour harness guard, which is not lifted. Knight, Apothecary healing, Bedouin heal, lobby caps,
-  crossbow guard and ranges ran only in a full run (crusader-de-tweaker Tests/HeadlessSelfTest.cs:300-390); from Tweaker
-  2.11.14 its test-only stage `-TweakerOnly skirmish` (limits 900 s, Knight 600, Apothecary 600, Bedouin heal 300, lobby
-  caps 180, crossbow guard 180, ranges up to 1500) covers them. T1 stages: speed, economy, quick (1200 s), engines,
-  engage (2400 s), pools, skirmish (3690 s, driver deadline 3600 s). The preflight refuses speed before Tweaker 2.11.3
-  and skirmish before 2.11.14: the Tweaker runs its full self-test for an `-Only` value it does not know.
+- T1 full runs once per Tweaker build (lead, 2026-12-04): rig run-20261204-120854 (Tweaker 2.11.13, SE 2.15.2) finished
+  by itself in 908 s with pools, engines and economy included, far inside its 3690 s timeout (driver deadline 3600 s), so
+  the earlier worry that pools alone could use the hour (its in-test limit is 3000 s) did not hold there. Only a full run
+  or the skirmish stage covers Knight, Apothecary healing, Bedouin heal, lobby caps, crossbow guard and ranges
+  (crusader-de-tweaker Tests/HeadlessSelfTest.cs:300-390). The stages stay for targeted reruns: speed, economy, quick
+  (1200 s), engines, engage (2400 s), pools and, from Tweaker 2.11.14, skirmish (3690 s). The preflight refuses speed
+  before Tweaker 2.11.3 and skirmish before 2.11.14: the Tweaker runs its full self-test for an `-Only` value it does not
+  know.
 
 ### L1 Landscape Framework editor self-test (0.1.50, 2026-12-04, source and offline tests only)
 
