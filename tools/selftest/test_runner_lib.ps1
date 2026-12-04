@@ -983,6 +983,11 @@ New-Item -ItemType Directory -Path (Join-Path $cargoGame 'BepInEx\plugins\Landsc
 $probs = @(Get-S3CargoPreflightProblems $cargoGame $fx $harnessSha)
 T 'cargo preflight (0.1.47): an installed LandscapeAnimals is refused (wild animals can kill the fixture worker)' ($probs.Count -eq 1 -and $probs[0] -like '*LandscapeAnimals is installed*park it in the #170 profile*')
 Remove-Item -LiteralPath (Join-Path $cargoGame 'BepInEx\plugins\LandscapeAnimals') -Recurse
+T 'runner (0.1.49): -S3CargoDemolishFaded requires -S3RetainedCargo, sets its own exact-run token, rides into detach and skips the archive read' (
+    $runnerText.Contains("throw '-S3CargoDemolishFaded requires -S3RetainedCargo.'") -and
+    $runnerText.Contains("`$envOverrides['BYZ_SELFTEST_S3_CARGO_FADED_RUN'] = `$(if (`$S3CargoDemolishFaded) { `$runId } else { `$null })") -and
+    $runnerText.Contains("`$params['S3CargoDemolishFaded'] = [bool]`$S3CargoDemolishFaded") -and
+    $runnerText.Contains("S3 cargo archive rows: not read in the faded-carrier variant"))
 $pfLog = Join-Path $cargoDir 'prodfault-LogOutput.log'
 Set-Content -LiteralPath $pfLog -Encoding utf8 -Value @('[Info   : APIShared] fine', '[Error  : APIShared] Weapon production adapter failed: InvalidOperationException x')
 T 'cargo (0.1.47): an APIShared production fault line is found; a quiet log has none' (@(Get-ApiSharedProductionFaults $pfLog).Count -eq 1 -and

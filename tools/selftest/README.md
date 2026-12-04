@@ -700,6 +700,10 @@ cargo. It runs on a rig profile that carries the #170 package with ByzantineArmo
   OnUnitKilledByMelee and OnUnitKilledByProjectile hooks are filtered to its slot (`s3-cargo-worker-event`, with the
   attacker's identity and owner or the projectile id). A lost worker adds `s3-cargo-worker-loss` (last samples, the
   last hook event, every unit within 16 tiles) and the stop text names the hook event and the last samples.
+- Faded-carrier variant (0.1.49, opt-in, after the outside-carrier verdict): `-S3CargoDemolishFaded` demolishes at the
+  first phase-Cargo read while the carrier is still faded inside the workshop (AI 109) and watches the worker slot for
+  120 ticks; PASS when the worker never returns to IsAlive (the case #170 rules out of scope), FAIL when it does
+  (#170 retired the custody row too early). No saves are written.
 - The fixture (`runtime/selftest-s3cargo`, plugin byzantine.selftest.s3cargo) is the only code that references APIShared.
   It registers one Armory good, one Armourer option (base 2, 60 work ticks, 1 iron, stored output, delivery after
   workshop removal) and a BuildingRemoval observer, and implements `IS3CargoProbe` (`runtime/selftest/src/S3CargoContract.cs`).

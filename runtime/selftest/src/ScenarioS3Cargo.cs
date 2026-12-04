@@ -49,7 +49,7 @@ namespace ByzantineSelfTest
         // The control batch is one more issue and delivery.
         internal const float RequiredSeconds = SelectSeconds + 2 * (IssueSeconds + CreditSeconds) + ReceiptSeconds + 2 * QuietLimitSeconds + LoadReadySeconds + 60f;
 
-        private enum Phase { Register, Select, WaitSelected, ControlDeliver, WaitCargo, Demolish, WaitReceipt, Pause, CheckpointSave, Load, PostLoad, Credit, FinalPause, FinalSave, Done }
+        private enum Phase { Register, Select, WaitSelected, ControlDeliver, WaitCargo, Demolish, WaitReceipt, Pause, CheckpointSave, Load, PostLoad, Credit, FinalPause, FinalSave, FadedWatch, Done }
 
         private readonly SelfTestRun run;
         private readonly S3CargoTarget t;
@@ -187,7 +187,7 @@ namespace ByzantineSelfTest
         private void Step(float now)
         {
             // 0.1.48: WaitCargo polls every frame too (the carrier leaves the workshop about 11 ticks after phase Cargo).
-            if (phase != Phase.Credit && phase != Phase.ControlDeliver && phase != Phase.WaitCargo && phase != Phase.WaitReceipt && now < next) return;
+            if (phase != Phase.Credit && phase != Phase.ControlDeliver && phase != Phase.WaitCargo && phase != Phase.WaitReceipt && phase != Phase.FadedWatch && now < next) return;
             switch (phase)
             {
                 case Phase.Register: DoRegister(now); break;
@@ -204,6 +204,7 @@ namespace ByzantineSelfTest
                 case Phase.Credit: DoCredit(now); break;
                 case Phase.FinalPause: DoPause(now, Phase.FinalSave); break;
                 case Phase.FinalSave: DoFinalSave(now); break;
+                case Phase.FadedWatch: DoFadedWatch(now); break;
             }
         }
 
@@ -318,7 +319,7 @@ namespace ByzantineSelfTest
             int away = wx < 0 ? -1 : S3CargoRules.DistanceToFootprint(wx, wy, fp.X, fp.Y, fp.Width, fp.Height);
             if (armory != baseline)
             {
-                Fail(S3CargoRules.CheckIssued, $"the Armory was credited ({baseline} -> {armory}) before the harness saw the fixture worker carry the batch: the demolish window was missed; {detail}");
+                Fail(IssuedCheck, $"the Armory was credited ({baseline} -> {armory}) before the harness saw the fixture worker carry the batch: the demolish window was missed; {detail}");
                 return;
             }
             bool carrying = ok && batch.Phase == S3CargoRules.PhaseCargo && batch.FixtureOption && batch.FixtureOutput &&
@@ -330,17 +331,64 @@ namespace ByzantineSelfTest
                     "note", "phase Cargo seen; the demolish waits until the carrier is outside: AI not " + S3CargoRules.FadeAiState + " (faded in), resumed to " +
                     S3CargoRules.StoredOutputSearchAiState + " or " + S3CargoRules.DeliveryAiState + ", " + S3CargoRules.CarrierClearTiles + " tiles from the workshop footprint");
             }
-            if (carrying && S3CargoRules.CarrierOutside(ai, away))
+            if (Faded && carrying && S3CargoRules.CarrierFadedInside(ai))
+            {
+                Pass(S3CargoRules.CheckFadedIssued, $"after {Elapsed(now):0.0} s / {TicksIn} ticks: carrier faded inside at {wx},{wy} (AI {ai}), {away} tiles from the workshop footprint, {SelfTestDriver.Ticks - cargoSeenTick} ticks after phase Cargo; {detail}");
+                Go(Phase.Demolish, now);
+                return;
+            }
+            if (Faded && carrying && ai != S3CargoRules.FadeAiState)
+            {
+                Fail(S3CargoRules.CheckFadedIssued, $"the carrier had already left the fade state (AI {ai} at {wx},{wy}) when phase Cargo was read; the faded demolish window was missed; {detail}");
+                return;
+            }
+            if (!Faded && carrying && S3CargoRules.CarrierOutside(ai, away))
             {
                 Pass(S3CargoRules.CheckIssued, $"after {Elapsed(now):0.0} s / {TicksIn} ticks: carrier outside at {wx},{wy} (AI {ai}), {away} tiles from the workshop footprint, {SelfTestDriver.Ticks - cargoSeenTick} ticks after phase Cargo; worker {t.WorkerSlot}/{t.WorkerGlobal} carries the fixture batch (phase Cargo, fixture option and stored output, home {t.WorkshopSlot}/{t.WorkshopGlobal}); {detail}");
                 Go(Phase.Demolish, now);
                 return;
             }
             if (Elapsed(now) > IssueSeconds || TicksIn > IssueTicks)
-                Fail(S3CargoRules.CheckIssued, $"no fixture cargo within {IssueSeconds:0} s / {IssueTicks} ticks: read={ok}, phase={batch.Phase}, fixtureOption={batch.FixtureOption}, fixtureOutput={batch.FixtureOutput}, home={batch.HomeBuildingId}/{batch.HomeGlobalId}; {detail}");
+                Fail(IssuedCheck, $"no fixture cargo within {IssueSeconds:0} s / {IssueTicks} ticks: read={ok}, phase={batch.Phase}, fixtureOption={batch.FixtureOption}, fixtureOutput={batch.FixtureOutput}, home={batch.HomeBuildingId}/{batch.HomeGlobalId}; {detail}");
         }
 
         private int cargoSeenTick = -1;
+
+        // ---- 0.1.49: the faded-carrier variant (-S3CargoDemolishFaded)
+
+        private bool Faded => run.Decision.S3CargoDemolishFaded;
+        private string IssuedCheck => Faded ? S3CargoRules.CheckFadedIssued : S3CargoRules.CheckIssued;
+        private int fadedWatchStart = -1, fadedReturnTick = -1;
+        private string fadedReturn;
+
+        private void DoFadedWatch(float now)
+        {
+            AliveState state = AliveState.None; uint global = 0; int ai = -1, x = -1, y = -1; string chimp = "unreadable"; long link = -1; int armory = -1;
+            lock (run.EngineLock)
+            {
+                if (GameUnitManagerAPI.Instance.TryGetUnitById(t.WorkerSlot, out GameUnit* u) && u != null)
+                {
+                    state = u->r_AliveState; global = u->r_GlobalId; ai = u->r_AIState; x = u->r_CurrentTilePositionX; y = u->r_CurrentTilePositionY;
+                    chimp = u->r_UnitChimp.ToString(); link = u->r_LinkedProductionBuildingId;
+                }
+                try { armory = ReadArmory("during the faded watch"); } catch (S3CargoStop) { armory = -1; }
+            }
+            string now1 = $"slot {t.WorkerSlot}: global {global}, {chimp}, AliveState {state} ({(int)state}), AI {ai}, link {link}, at {x},{y}; Armory fixture good {armory} (baseline {baseline})";
+            if (fadedReturnTick < 0 && global == t.WorkerGlobal && state == AliveState.IsAlive)
+            {
+                fadedReturnTick = SelfTestDriver.Ticks;
+                fadedReturn = now1;
+                run.Ev.Json("type", "s3-cargo-faded-watch", "result", "returned to IsAlive", "ticksAfterReceipt", fadedReturnTick - fadedWatchStart, "detail", now1);
+            }
+            if (SelfTestDriver.Ticks - fadedWatchStart < S3CargoRules.FadedWatchTicks) return;
+            run.Ev.Json("type", "s3-cargo-faded-watch", "result", fadedReturnTick >= 0 ? "returned" : "no return", "ticks", SelfTestDriver.Ticks - fadedWatchStart, "final", now1);
+            if (fadedReturnTick >= 0)
+                Fail(S3CargoRules.CheckFadedOutcome, $"the faded carrier returned to IsAlive {fadedReturnTick - fadedWatchStart} ticks after the removal receipt ({fadedReturn}); final {now1}. #170 retires the row within 8 ticks of leaving IsAlive, so its custody ended too early (framework-stack)");
+            else
+                Pass(S3CargoRules.CheckFadedOutcome, $"no return to IsAlive within {S3CargoRules.FadedWatchTicks} ticks after the removal receipt; final {now1}; the trail is in s3-cargo-worker records");
+            ResumeIfPaused();
+            phase = Phase.Done;
+        }
 
         // 0.1.48 (lead, framework-stack): in run-20261204-084155 the worker read AliveState 4 (outside the SE enum) one
         // tick after the demolish and the stop came at once, so whether 4 is a transient stock transition was not
@@ -401,6 +449,14 @@ namespace ByzantineSelfTest
                 if (S3CargoRules.IsTerminalRemoval(r, t.WorkshopSlot, t.WorkshopGlobal, (int)eStructs.STRUCT_ARMOURERS_WORKSHOP, Owner)) { receipt = r; break; }
             }
             removalsSeen += removals.Count;
+            if (receipt.HasValue && Faded)
+            {
+                Pass(S3CargoRules.CheckRemoved, $"{S3CargoRules.Describe(receipt.Value)} after {demolishTries} demolish call(s), {TicksIn} ticks; faded variant: the world stays unpaused while the worker slot is watched for {S3CargoRules.FadedWatchTicks} ticks");
+                fadedWatchStart = SelfTestDriver.Ticks;
+                lossWatchStart = fadedWatchStart;   // samples continue whatever the slot holds
+                Go(Phase.FadedWatch, now);
+                return;
+            }
             if (receipt.HasValue && !WorkerSettledAfterRemoval()) return;
             if (receipt.HasValue)
             {
@@ -713,7 +769,7 @@ namespace ByzantineSelfTest
 
         private void Stop(string at, string status)
         {
-            foreach (string c in S3CargoRules.Checks.SkipWhile(c => c != at).Skip(1))
+            foreach (string c in S3CargoRules.ChecksFor(Faded).SkipWhile(c => c != at).Skip(1))
                 run.Ev.Skip(c, $"not reached: the stage '{at}' ended {status}");
             ResumeIfPaused();
             phase = Phase.Done;
@@ -740,11 +796,12 @@ namespace ByzantineSelfTest
                 case Phase.Register: return S3CargoRules.CheckRegistered;
                 case Phase.Select: case Phase.WaitSelected: return S3CargoRules.CheckSelected;
                 case Phase.ControlDeliver: return S3CargoRules.CheckControl;
-                case Phase.WaitCargo: return S3CargoRules.CheckIssued;
+                case Phase.WaitCargo: return IssuedCheck;
                 case Phase.Demolish: case Phase.WaitReceipt: return S3CargoRules.CheckRemoved;
                 case Phase.Pause: case Phase.CheckpointSave: return S3CargoRules.CheckCheckpointSave;
                 case Phase.Load: case Phase.PostLoad: return S3CargoRules.CheckReload;
                 case Phase.Credit: return S3CargoRules.CheckCredited;
+                case Phase.FadedWatch: return S3CargoRules.CheckFadedOutcome;
                 default: return S3CargoRules.CheckFinalSave;
             }
         }

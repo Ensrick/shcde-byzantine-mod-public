@@ -111,6 +111,23 @@ namespace ByzantineSelfTest.S3Cargo
             CheckRegistered, CheckSelected, CheckControl, CheckIssued, CheckRemoved, CheckCheckpointSave, CheckReload, CheckCredited, CheckFinalSave,
         };
 
+        // 0.1.49 (framework-stack, lead): -S3CargoDemolishFaded demolishes while the carrier is still faded inside the
+        // workshop (AI 109, phase Cargo) and watches its slot for FadedWatchTicks. #170 rules a carrier at its building
+        // out of scope only if the worker does not return to IsAlive; a return means #170 retired custody too early.
+        internal const string CheckFadedIssued = "S3 cargo faded carrier: phase Cargo while faded inside the workshop";
+        internal const string CheckFadedOutcome = "S3 cargo faded carrier: no return to IsAlive within the watch after the removal";
+        internal const int FadedWatchTicks = 120;
+
+        internal static readonly string[] FadedChecks =
+        {
+            CheckRegistered, CheckSelected, CheckControl, CheckFadedIssued, CheckRemoved, CheckFadedOutcome,
+        };
+
+        internal static string[] ChecksFor(bool faded) => faded ? FadedChecks : Checks;
+
+        /// <summary>The faded variant demolishes at phase Cargo while the carrier is still faded in (AI 109).</summary>
+        internal static bool CarrierFadedInside(int aiState) => aiState == FadeAiState;
+
         internal const int PhaseCargo = 2;
 
         // 0.1.48: rig run-20261204-084155 demolished while the carrier was still at the workshop (entrance tile, AI 109/7,

@@ -1,5 +1,24 @@
 # Selftest changelog
 
+## 0.1.49 S3 cargo: the faded-carrier variant (-S3CargoDemolishFaded) (2026-12-04)
+
+framework-stack and the lead: #170 rules a carrier still at its workshop at removal out of scope only once a run shows
+that its worker (AliveState 4 in run-20261204-084155) does not return to IsAlive; a return would mean #170 retires the
+custody row too early (it retires within 8 ticks of a worker leaving IsAlive). Opt-in, run after the outside-carrier
+run's verdict.
+
+- Runner `-S3CargoDemolishFaded` (requires `-S3RetainedCargo`) sets `BYZ_SELFTEST_S3_CARGO_FADED_RUN` to the exact run
+  id; the guard admits it only with the cargo token (Decision.S3CargoDemolishFaded).
+- The variant expects six checks (`S3CargoRules.FadedChecks`): registered, selected, control batch, "faded carrier:
+  phase Cargo while faded inside the workshop" (the demolish fires at the first phase-Cargo read with AI 109; a carrier
+  already out of the fade state is a FAIL, window missed), removed (terminal receipt), and "faded carrier: no return to
+  IsAlive within the watch after the removal": the world stays unpaused for 120 ticks while the slot is sampled every
+  frame (s3-cargo-worker, s3-cargo-faded-watch: global, chimp, AliveState and value, AI, link, tile, Armory). PASS if
+  the worker never returns to IsAlive with its global id; FAIL if it does (custody retired too early). No saves; the
+  runner notes that the archive rows are not read.
+- The #170 fixture plugin goes to 0.1.44 (rebuilt against this harness; no behaviour change).
+- Offline: GuardTests 1559 (+7), test_runner_lib 352 (+1).
+
 ## 0.1.48 S3 cargo: demolish only once the carrier has left the workshop (2026-12-04)
 
 - Rig run-20261204-084155 (0.1.47, animals parked): the control batch PASS (credited 3, not the base 2: the worker yield
