@@ -1214,7 +1214,7 @@ T 'H1/T1 arguments: the result file in the run folder, T1 stage flags, nothing f
     (Get-CompanionFixtureArguments 'T1' 'C:\r\run-1' 'economy') -eq ' -cdt-selftest "C:\r\run-1\cdt-result.txt" -cdt-selftest-only economy' -and
     (Get-CompanionFixtureArguments 'T1' 'C:\r\run-1' '' $true) -eq ' -cdt-selftest "C:\r\run-1\cdt-result.txt" -cdt-selftest-quick' -and
     (Get-CompanionFixtureArguments 'L1' 'C:\r\run-1') -eq '')
-T 'H1/T1 timeouts: H1 1200 s; T1 speed/economy/quick 1200 s, engines/engage/pools 2400 s (engines about 25 min), full 3690 s' ((Get-ScenarioTimeout 'H1' 0) -eq 1200 -and (Get-ScenarioTimeout 'T1' 0 $false 'economy') -eq 1200 -and (Get-ScenarioTimeout 'T1' 0 $false 'speed') -eq 1200 -and (Get-ScenarioTimeout 'T1' 0 $false 'quick') -eq 1200 -and (Get-ScenarioTimeout 'T1' 0 $false 'engines') -eq 2400 -and (Get-ScenarioTimeout 'T1' 0 $false 'engage') -eq 2400 -and (Get-ScenarioTimeout 'T1' 0 $false 'pools') -eq 2400 -and (Get-ScenarioTimeout 'T1' 0) -eq 3690 -and (Get-ScenarioTimeout 'T1' 900 $false 'engines') -eq 900 -and $runnerText.Contains("Get-ScenarioTimeout `$Scenario `$TimeoutSeconds ([bool]`$S3RetainedCargo) `$(if (`$TweakerQuick) { 'quick' } else { `$TweakerOnly })"))
+T 'H1/T1 timeouts: H1 1200 s; T1 speed/economy/quick 1200 s, engines/engage 2400 s (engines about 25 min), pools/skirmish/full 3690 s' ((Get-ScenarioTimeout 'H1' 0) -eq 1200 -and (Get-ScenarioTimeout 'T1' 0 $false 'economy') -eq 1200 -and (Get-ScenarioTimeout 'T1' 0 $false 'speed') -eq 1200 -and (Get-ScenarioTimeout 'T1' 0 $false 'quick') -eq 1200 -and (Get-ScenarioTimeout 'T1' 0 $false 'engines') -eq 2400 -and (Get-ScenarioTimeout 'T1' 0 $false 'engage') -eq 2400 -and (Get-ScenarioTimeout 'T1' 0 $false 'pools') -eq 3690 -and (Get-ScenarioTimeout 'T1' 0 $false 'skirmish') -eq 3690 -and (Get-ScenarioTimeout 'T1' 0) -eq 3690 -and (Get-ScenarioTimeout 'T1' 900 $false 'engines') -eq 900 -and $runnerText.Contains("Get-ScenarioTimeout `$Scenario `$TimeoutSeconds ([bool]`$S3RetainedCargo) `$(if (`$TweakerQuick) { 'quick' } else { `$TweakerOnly })"))
 $mH1 = Get-ScenarioMemoryNeed 'H1'; $mT1 = Get-ScenarioMemoryNeed 'T1'
 T 'H1/T1 memory: S1''s measured profile until measured (12 / 5.5 / 4 GiB, 9.5 GiB available)' ($mH1.JobGB -eq 12 -and $mH1.WorkingSetGB -eq 5.5 -and $mH1.ReserveGB -eq 4 -and $mH1.Basis -like 'H1 unmeasured: S1*' -and $mT1.JobGB -eq 12 -and $mT1.WorkingSetGB -eq 5.5 -and $mT1.Basis -like 'T1 unmeasured: S1*')
 
@@ -1278,6 +1278,10 @@ foreach ($f in @(@('CrusaderDETweaker_Units.toml', $cdtUnits), @('CrusaderDETwea
 $p = @(Get-TweakerProblems $cdtGame 'economy')
 T 'T1 preflight: the Tweaker with -cdt-selftest(-only) and its four files passes' ($p.Count -eq 0) ($p -join '; ')
 T 'T1 preflight: -TweakerQuick needs the -cdt-selftest-quick flag' (@(Get-TweakerProblems $cdtGame '' $true) -join ';' -like '*no -cdt-selftest-quick flag*')
+Set-Content -LiteralPath (Join-Path $cdtGame 'BepInEx\plugins\CrusaderDETweaker\info.json') -Value '{ "GUID": "CrusaderDETweaker", "Version": "2.11.13" }' -Encoding utf8
+T 'T1 preflight: -TweakerOnly skirmish needs Tweaker 2.11.14 (an older build runs its full self-test for an unknown stage)' ((@(Get-TweakerProblems $cdtGame 'skirmish') -join ';') -like '*is 2.11.13; -TweakerOnly skirmish needs 2.11.14 or later*' -and (@(Get-TweakerProblems $cdtGame 'economy') -join ';') -notlike '*needs 2.11*')
+Set-Content -LiteralPath (Join-Path $cdtGame 'BepInEx\plugins\CrusaderDETweaker\info.json') -Value '{ "GUID": "CrusaderDETweaker", "Version": "2.11.14" }' -Encoding utf8
+T 'T1 preflight: skirmish passes on 2.11.14, speed needs 2.11.3' ((@(Get-TweakerProblems $cdtGame 'skirmish') -join ';') -notlike '*needs 2.11*' -and $runnerText.Contains("[ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish')][string]`$TweakerOnly = ''"))
 $cdt = Get-TweakerTestConfigs $cdtGame
 $u = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml']; $g = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_GameplaySettings.toml']
 $m = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_GlobalMultipliers.cfg']; $s = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Structures.toml']
@@ -1295,7 +1299,7 @@ T 'T1 edits (0.1.67): Engineer Speed 8 only for -TweakerOnly speed, which needs 
 $uSpeed = (Get-TweakerTestConfigs $cdtGame 'speed')['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml']
 $uPlain = (Get-TweakerTestConfigs $cdtGame 'economy')['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml']
 T 'T1 edits (0.1.67): -TweakerOnly speed writes [CHIMP_TYPE_ENGINEER] Speed = 8, other stages leave it' ($uSpeed -match '(?ms)^\[CHIMP_TYPE_ENGINEER\]\r\nSpeed = 8\r$' -and $uPlain -match '(?ms)^\[CHIMP_TYPE_ENGINEER\]\r\nSpeed = -1\r$' -and
-    $runnerText.Contains("[ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed')][string]`$TweakerOnly = ''") -and $runnerText.Contains('Get-TweakerTestConfigs $GamePath $TweakerOnly'))
+    $runnerText.Contains("[ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish')][string]`$TweakerOnly = ''") -and $runnerText.Contains('Get-TweakerTestConfigs $GamePath $TweakerOnly'))
 [IO.File]::WriteAllText((Join-Path $cdtDir 'CrusaderDETweaker_Units.toml'), $cdtUnits.Replace("[CHIMP_TYPE_XBOWMAN]`r`nEngageRange = -1`r`n`r`n", ''), [Text.UTF8Encoding]::new($false))
 T 'T1 preflight: a Units file without a needed section is named' (@(Get-TweakerProblems $cdtGame) -join ';' -like '*Section `[CHIMP_TYPE_XBOWMAN`] not found*')
 [IO.File]::WriteAllText((Join-Path $cdtDir 'CrusaderDETweaker_Units.toml'), $cdtUnits, [Text.UTF8Encoding]::new($false))

@@ -791,7 +791,10 @@ function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0, [bool]$S3Ret
     # A full run includes engines and more; it gets the runner's maximum (3690 s, driver deadline 3600 s) and may not fit:
     # the stages run one by one cover the same checks.
     if ($Scenario -eq 'T1') {
-        switch ($TweakerStage) { 'engines' { return 2400 } 'engage' { return 2400 } 'pools' { return 2400 } '' { return 3690 } default { return 1200 } }
+        # 2026-12-04 (lead, from tweaker's in-test limits): pools may take up to 3000 s alone (8500 units), and the skirmish
+        # stage (Tweaker 2.11.14+: limits 900, Knight 600, Apothecary 600, Bedouin heal 300, lobby caps 180, crossbow guard
+        # 180, ranges up to 1500) both get the maximum 3690 s (driver deadline 3600 s).
+        switch ($TweakerStage) { 'engines' { return 2400 } 'engage' { return 2400 } 'pools' { return 3690 } 'skirmish' { return 3690 } '' { return 3690 } default { return 1200 } }
     }
     switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } 'N1' { return 900 } 'L1' { return 1200 } 'H1' { return 1200 } 'M1' { return 900 } 'S5' { return 2400 } default { return 480 } }
 }
@@ -1534,6 +1537,15 @@ function Get-TweakerProblems([string]$GamePath, [string]$Only = '', [bool]$Quick
     try { $bytes = [IO.File]::ReadAllBytes($dll) } catch { $p.Add("CrusaderDETweaker.dll is unreadable: $($_.Exception.Message)"); return $p.ToArray() }
     $flags = @('-cdt-selftest') + $(if ($Only) { @('-cdt-selftest-only') } else { @() }) + $(if ($Quick) { @('-cdt-selftest-quick') } else { @() })
     foreach ($f in $flags) { if (-not (Test-ByteSequence $bytes ([Text.Encoding]::Unicode.GetBytes($f)))) { $p.Add("the installed CrusaderDETweaker.dll has no $f flag") } }
+    # The Tweaker runs its FULL self-test for an -Only value it does not know (Tests/HeadlessSelfTest.cs compares _only with
+    # each stage name), so a stage newer than the installed build is refused by version: speed 2.11.3, skirmish 2.11.14.
+    $minimum = @{ 'speed' = '2.11.3'; 'skirmish' = '2.11.14' }
+    if ($Only -and $minimum.ContainsKey($Only)) {
+        $v = Get-InstalledPluginVersion $GamePath 'CrusaderDETweaker'
+        $parsed = $null
+        if (-not $v -or -not [version]::TryParse($v, [ref]$parsed)) { $p.Add("the installed Tweaker's info.json has no readable Version ('$v'); -TweakerOnly $Only needs $($minimum[$Only]) or later") }
+        elseif ($parsed -lt [version]$minimum[$Only]) { $p.Add("the installed Tweaker is $v; -TweakerOnly $Only needs $($minimum[$Only]) or later (an older build would run its full self-test instead)") }
+    }
     try { $null = Get-TweakerTestConfigs $GamePath $Only } catch { $p.Add($_.Exception.Message) }
     return $p.ToArray()
 }

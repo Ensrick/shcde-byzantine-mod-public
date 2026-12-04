@@ -78,7 +78,8 @@
          before the launch, -hc-selftest <run>\hc-result.txt), T1 the installed Crusader DE Tweaker's -cdt-selftest
          (its test values written right before the launch; -TweakerOnly <stage> / -TweakerQuick); the author's configs
          go back from their before-copies. Default -TimeoutSeconds: 480 s for S0/S1/S4, 900 s for S2/S3/N1/M1, 1200 s for
-         L1/H1 and T1 speed/economy/quick, 2400 s for T1 engines/engage/pools and S5, 3690 s for a full T1.
+         L1/H1 and T1 speed/economy/quick, 2400 s for T1 engines/engage and S5, 3690 s for T1 pools/skirmish (a full T1 is
+         not run on our rigs).
       7. overall.txt: OVERALL PASS / FAIL / INCOMPLETE (the driver's verdict: INCOMPLETE when a required check was
          SKIP or a memory floor ended the run), runner checks (window hits, restore steps, crash dumps, outside changes,
          hashes, load order, Unity exceptions in unity.log, AbiCheck before/after, peak job memory and working sets,
@@ -115,7 +116,7 @@ param(
     [switch]$L1AcceptedCells,        # L1 only (APIShared #203 profile): require the accepted-cell broker line, refuse an already-modified site
     [string]$HandicapDriver = '',    # 0.1.66, H1: the Handicap self-test driver DLL; default <repos>\CrusaderDEHandicap\tests\CrusaderDEHandicap.SelfTest\bin\Release\CrusaderDEHandicap.SelfTest.dll
     [switch]$HandicapApiSharedLifecycle,   # H1 only: UseApiSharedLifecycle = true in the run's Handicap settings (Handicap 1.3.10+)
-    [ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed')][string]$TweakerOnly = '',   # T1 only: -cdt-selftest-only <stage> (speed: Tweaker 2.11.3+)
+    [ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish')][string]$TweakerOnly = '',   # T1 only: -cdt-selftest-only <stage> (speed: Tweaker 2.11.3+, skirmish: 2.11.14+)
     [switch]$TweakerQuick,           # T1 only: -cdt-selftest-quick (unit limit and gameplay options stages)
     [ValidateRange(0, 7)][int]$S5Opponents = 0,   # S5 only and required there: computer opponents of the skirmish (1-7)
     [ValidateRange(0, 20000)][int]$S5MaxUnits = 0, # S5 only: run only the plan steps at or below this many military units (0: every step)

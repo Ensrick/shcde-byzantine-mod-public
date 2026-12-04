@@ -824,21 +824,19 @@ their owners to retire or delegate.
 - Quit hold: both drivers end with `Application.Quit()`, which would race the harness's END line. While H1/T1 run the
   harness answers Unity's `Application.wantsToQuit` with false for any quit it did not ask for (`CompanionQuitHold`;
   counted in the verdict detail) and lets its own Finish through.
-- Timeouts: H1 1200 s; T1 speed, economy and quick 1200 s; T1 engines, engage and pools 2400 s (engines alone takes about
-  25 minutes, tweaker 2026-12-04); a full T1 3690 s, the runner's maximum (driver deadline 3600 s). The Tweaker's own runner
-  allowed 5400 s for a full run. Memory: unmeasured; since 2026-12-04 (lead, after rig2's
+- Timeouts: H1 1200 s; T1 speed, economy and quick 1200 s; T1 engines and engage 2400 s (engines alone takes about 25
+  minutes, tweaker 2026-12-04); T1 pools and skirmish 3690 s, the runner's maximum (driver deadline 3600 s). Memory: unmeasured; since 2026-12-04 (lead, after rig2's
   first T1 was refused at 9.98 of 10.00 GiB) S1's measured profile (12 GiB commit, 5.5 resident, 4 reserve: 9.5 GiB
   available), as for N1 and S3, until their first completed runs record peaks. A runner-only change: the harness DLL and
   its provenance are unchanged.
-- T1 full (lead, 2026-12-04): Knight, Apothecary healing, Bedouin heal, lobby caps, crossbow guard and ranges run only
-  in a full Tweaker run (no stage covers them; crusader-de-tweaker Tests/HeadlessSelfTest.cs:300-390), and the full run
-  takes them first: limits and gameplay options, pools, Knight, healing, Bedouin heal, lobby caps (180 s), crossbow guard,
-  ranges, then engines (about 25 minutes) and economy. Its length is not measured (its own runner allowed 5400 s), and the
-  one-hour guard is not lifted for it. So a full T1 runs once per Tweaker build at the 3690 s cap (driver deadline 3600 s)
-  and may end on the deadline during engines or economy: then the T1 verdict is FAIL (no final result), and the evidence
-  for the six checks is the Tweaker's own `[SelfTest] PASS|FAIL|SKIP` lines for the stages it finished, read from the run's
-  LogOutput.log (its 30 s progress notes name the stage it reached). Engines and economy have their own stage runs. From
-  Tweaker 2.11.14 on, its test-only `-Only skirmish` stage (approved) with a small runner change replaces the full run.
+- T1 full is not run on our rigs (lead, 2026-12-04): its length is not measured (its own runner allowed 5400 s) and,
+  by the Tweaker's in-test limits, pools alone may take up to 3000 s (8500 units) as the second of its stages, so it does
+  not fit the one-hour harness guard, which is not lifted. Knight, Apothecary healing, Bedouin heal, lobby caps,
+  crossbow guard and ranges ran only in a full run (crusader-de-tweaker Tests/HeadlessSelfTest.cs:300-390); from Tweaker
+  2.11.14 its test-only stage `-TweakerOnly skirmish` (limits 900 s, Knight 600, Apothecary 600, Bedouin heal 300, lobby
+  caps 180, crossbow guard 180, ranges up to 1500) covers them. T1 stages: speed, economy, quick (1200 s), engines,
+  engage (2400 s), pools, skirmish (3690 s, driver deadline 3600 s). The preflight refuses speed before Tweaker 2.11.3
+  and skirmish before 2.11.14: the Tweaker runs its full self-test for an `-Only` value it does not know.
 
 ### L1 Landscape Framework editor self-test (0.1.50, 2026-12-04, source and offline tests only)
 
