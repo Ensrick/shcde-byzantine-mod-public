@@ -551,7 +551,7 @@ T 'timeout default S3 900 s' ((Get-ScenarioTimeout 'S3' 0) -eq 900)
 T 'timeout default N1 900 s' ((Get-ScenarioTimeout 'N1' 0) -eq 900)
 # ---- N1 (naval movement fixture handoff, 0.1.34)
 $mN1 = Get-ScenarioMemoryNeed 'N1'
-T 'N1 memory profile: S1''s measured profile until N1 is measured (12 GiB commit, 5.5 GiB resident, 4 GiB reserve = 9.5 GiB available)' ($mN1.JobGB -eq 12 -and $mN1.WorkingSetGB -eq 5.5 -and $mN1.ReserveGB -eq 4 -and $mN1.Profile -eq 'N1' -and $mN1.Basis -like 'S1''s measured profile*')
+T 'N1 memory profile measured (2026-12-04, full voyages): 12 GiB commit, 5.5 GiB resident, 4 GiB reserve = 9.5 GiB available' ($mN1.JobGB -eq 12 -and $mN1.WorkingSetGB -eq 5.5 -and $mN1.ReserveGB -eq 4 -and $mN1.Profile -eq 'N1' -and $mN1.Basis -like 'N1 measured 2026-12-04*')
 T 'N1 admits 9.5 GiB available physical RAM, refuses 9.4' ((Get-PhysicalMemoryAdmission ([UInt64](9.5GB)) $mN1).Ok -and -not (Get-PhysicalMemoryAdmission ([UInt64](9.4GB)) $mN1).Ok)
 $refused = $false; try { Get-SelfTestLaunchFlags $true 'N1' | Out-Null } catch { $refused = $true }
 T 'N1 graphics refused' $refused
@@ -1069,6 +1069,10 @@ T 'S3 fixture map: the committed file, the harness pin and fixture.json agree' (
 T 'runner: S3 Full copies the committed fixture map into <run>\s3-map\ as a run input' (
     $runnerText.Contains("if (`$Scenario -eq 'S3' -and `$S3Stage -eq 'Full') {") -and $runnerText.Contains("Add-RunInput 'tools/selftest/s3_fixture/S3 Free Build Fixture.map'") -and
     $runnerText.Contains("Rel = 'tools/selftest/s3_fixture/S3 Free Build Fixture.map'"))
+
+T 'runner (0.1.40): the cargo run copies the committed skirmish fixture into <run>\s3-map\ as a run input' (
+    $runnerText.Contains("if (`$Scenario -eq 'S3' -and `$S3RetainedCargo) {") -and $runnerText.Contains("Add-RunInput 'tools/selftest/s3_fixture/S3 Skirmish Fixture.map'") -and
+    $runnerText.Contains("Rel = 'tools/selftest/s3_fixture/S3 Skirmish Fixture.map'"))
 
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

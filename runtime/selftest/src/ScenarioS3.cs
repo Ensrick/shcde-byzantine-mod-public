@@ -430,10 +430,12 @@ namespace ByzantineSelfTest
                 throw new InvalidOperationException("Diagnostic reproduction requires absent native Keep; no substitute existing-Keep/Hovel call admitted.");
             if (!placeKeep)
             {
+                // 0.1.40: in the cargo skirmish the start builds the estate Keep; any Keep type is reused (recorded), size 7 kept.
                 if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(keep, out GameBuilding* b) || b == null ||
                     b->r_GlobalId == 0 || b->r_PlayerIdOwner != Owner || b->r_AliveState != AliveState.IsAlive ||
-                    b->r_BuildingType != eStructs.STRUCT_KEEP_ONE || b->r_OccupyTileGridSize != 7)
-                    throw new InvalidOperationException("Existing native Keep is not a live owned identity with the audited Keep1 main footprint; no replacement is attempted.");
+                    !(b->r_BuildingType == eStructs.STRUCT_KEEP_ONE || (run.Decision.S3RetainedCargo && b->r_BuildingType.ToString().StartsWith("STRUCT_KEEP", StringComparison.Ordinal))) ||
+                    b->r_OccupyTileGridSize != 7)
+                    throw new InvalidOperationException($"Existing native Keep is not a live owned identity with the audited 7-tile Keep main footprint (type {(b == null ? "unreadable" : b->r_BuildingType.ToString())}, size {(b == null ? 0 : (int)b->r_OccupyTileGridSize)}); no replacement is attempted.");
                 existingKeep = new Created { Slot = keep, Global = b->r_GlobalId, Type = b->r_BuildingType,
                     Footprint = new S3Footprint(b->r_TilePositionXBegin, b->r_TilePositionYBegin, (int)b->r_OccupyTileGridSize) };
                 for (int y = existingKeep.Footprint.Y; y < existingKeep.Footprint.Y + 7; y++)

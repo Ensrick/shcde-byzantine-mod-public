@@ -5,9 +5,12 @@
 // world must be a skirmish. Stock skirmish maps have relief near their estates; S3's layout search wants flat ground. This
 // run makes a flat multiplayer map with two estates, headless, the same way S3FixtureMapMaker makes the Free Build map:
 //   1. the harness editor route (InitNewScene(MapEditor), createNewMap(200, BUILD, siege_that false, multiPlayerMap true));
-//   2. two estates through the editor building route (placeBuildingInteraction(MAPPER_MP_KEEP1/2) arms action 5, then the
-//      editor mouse-press call PlaceMapperItem(CurrentSubAction, x, y, 0, ActivePlayerID, !IsMapEditorMode, false, 1) and
-//      clearMouseStateForEngine(), under threadLock): estate 1 at S3's Keep site, estate 2 about 80 tiles north;
+//   2. two estates through the editor building route: SetEditorPlayerID(n), placeBuildingInteraction(MAPPER_KEEP1) (arms
+//      action 5), then the editor mouse-press call PlaceMapperItem(CurrentSubAction, x, y, 0, ActivePlayerID,
+//      !IsMapEditorMode, false, 1) and clearMouseStateForEngine(), under threadLock, verified by player n's native Keep
+//      slot: estate 1 at S3's Keep site, estate 2 about 80 tiles north. 0.1.39's first run (run-20261204-052522) placed
+//      MAPPER_MP_KEEP1/2 the same way and nothing appeared (tiles empty, header 0 estates): those mappers are not the editor's
+//      estate tool [unverified]; in a multiplayer map an estate is the ordinary Keep of an editor player;
 //   3. the stock editor map save into <run>\s3-fixture\ only, and the stock header parser's readback: a multiplayer map
 //      (mapType 1) for 2 players with two estates (keep_locations).
 using System;
@@ -24,13 +27,9 @@ namespace ByzantineSelfTest
         internal static readonly string[] Checks = { CheckEditor, CheckEstates, CheckSaved };
         internal const string FileName = "S3 Skirmish Fixture.map";
         internal const int WorldSize = 200;
-        internal static readonly (global::Enums.eMappers Mapper, int X, int Y)[] Estates =
-        {
-            (global::Enums.eMappers.MAPPER_MP_KEEP1, 393, 393),
-            (global::Enums.eMappers.MAPPER_MP_KEEP2, 400, 320),
-        };
+        internal static readonly (int Player, int X, int Y)[] Estates = { (1, 393, 393), (2, 400, 320) };
 
-        private enum Phase { Begin, WaitEditor, Place, Pause, Save, Done }
+        private enum Phase { Begin, WaitEditor, Place, WaitKeep, Pause, Save, Done }
         private readonly SelfTestRun run;
         private Phase phase;
         private float phaseStart, next, quietSince;
@@ -90,10 +89,12 @@ namespace ByzantineSelfTest
                 {
                     if (director.Paused) throw new InvalidOperationException("the editor simulation is paused (placeBuildingInteraction returns at once)");
                     var e = Estates[placed];
-                    ed.placeBuildingInteraction(e.Mapper);
+                    if (ed.ActivePlayerID != e.Player) ed.SetEditorPlayerID(e.Player);
+                    if (ed.ActivePlayerID != e.Player) throw new InvalidOperationException($"the editor player did not switch to {e.Player} (ActivePlayerID {ed.ActivePlayerID})");
+                    ed.placeBuildingInteraction(global::Enums.eMappers.MAPPER_KEEP1);
                     var controls = global::MainControls.instance;
-                    if (controls == null || controls.CurrentAction != 5)
-                        throw new InvalidOperationException($"the editor {e.Mapper} tool did not arm as a building (action {controls?.CurrentAction}, sub {controls?.CurrentSubAction}; expected action 5)");
+                    if (controls == null || controls.CurrentAction != 5 || controls.CurrentSubAction != (int)global::Enums.eMappers.MAPPER_KEEP1)
+                        throw new InvalidOperationException($"the editor Keep tool did not arm as a building for player {e.Player} (action {controls?.CurrentAction}, sub {controls?.CurrentSubAction}; expected 5, 60)");
                     int sub = controls.CurrentSubAction;
                     bool inGame = !vm.IsMapEditorMode;
                     int tileBuilding;
@@ -105,12 +106,28 @@ namespace ByzantineSelfTest
                         int id = tiles.GetTileId(e.X, e.Y);
                         tileBuilding = tiles.IsValidTileId(id) ? tiles.GetTileBuildingId(id) : -1;
                     }
-                    run.Ev.Json("type", "s3-skirmish-estate-call", "mapper", e.Mapper.ToString(), "sub", sub, "x", e.X, "y", e.Y,
+                    run.Ev.Json("type", "s3-skirmish-estate-call", "mapper", "MAPPER_KEEP1", "player", e.Player, "sub", sub, "x", e.X, "y", e.Y,
                         "editorPlayer", ed.ActivePlayerID, "inGame", inGame, "tileBuildingAfter", tileBuilding, "tick", SelfTestDriver.Ticks,
                         "route", "placeBuildingInteraction -> action 5; PlaceMapperItem(sub, x, y, 0, ActivePlayerID, !IsMapEditorMode, constructingOnly false, mouse state 1); clearMouseStateForEngine; under threadLock");
+                    Go(Phase.WaitKeep, now, 0.25f);
+                    return;
+                }
+
+                case Phase.WaitKeep:
+                {
+                    next = now + 0.25f;
+                    var e = Estates[placed];
+                    string detail; bool ok;
+                    lock (run.EngineLock) ok = KeepReady(e.Player, out detail);
+                    if (!ok)
+                    {
+                        if (now - phaseStart > 15f) throw new InvalidOperationException($"no live Keep for editor player {e.Player} within 15 s of the call: {detail}");
+                        return;
+                    }
+                    keepDetails.Add(detail);
                     placed++;
                     if (placed < Estates.Length) { Go(Phase.Place, now, 0.5f); return; }
-                    // The estates are proven by the saved header (keep_locations), read after the save.
+                    // Both estates are in the native player records; the saved header (keep_locations) proves them in the file.
                     director.SetPausedState(true);
                     quietTicks = SelfTestDriver.Ticks; quietSince = now;
                     Go(Phase.Pause, now, 0.1f);
@@ -151,7 +168,7 @@ namespace ByzantineSelfTest
                         "missionLockType", header.missionLockType, "worldSize", header.world_size, "skirmishMap", header.skirmishMap,
                         "estates", estates, "keepLocations", locations, "fileName", header.fileName);
                     string headerText = $"headerID {header.headerID}, mapType {header.mapType}, mode {header.scnMissionSiegeOrInvasion}, lock {header.missionLockType}, world {header.world_size}, maxPlayers {header.maxPlayers}, estates {estates} ({locations})";
-                    if (estates == Estates.Length) run.Ev.Pass(CheckEstates, $"the saved header names {estates} estates: {locations}");
+                    if (estates == Estates.Length) run.Ev.Pass(CheckEstates, $"{string.Join("; ", keepDetails)}; the saved header names {estates} estates: {locations}");
                     else run.Ev.Fail(CheckEstates, $"the saved header names {estates} estates ({locations}), not {Estates.Length}");
                     estatesReported = true;
                     if (header.world_size != WorldSize || header.mapType != 1 || header.maxPlayers < Estates.Length)
@@ -163,7 +180,20 @@ namespace ByzantineSelfTest
             }
         }
 
-        private string CurrentCheck() => phase <= Phase.WaitEditor ? CheckEditor : phase == Phase.Place ? CheckEstates : CheckSaved;
+        private readonly System.Collections.Generic.List<string> keepDetails = new System.Collections.Generic.List<string>();
+
+        private static unsafe bool KeepReady(int playerId, out string detail)
+        {
+            if (!GamePlayerManagerAPI.Instance.TryGetPlayerResourcesById(playerId, out SHCDESE.Interop.GamePlayerResources* player) || player == null)
+            { detail = "player " + playerId + " resources unreadable"; return false; }
+            int slot = player->r_KeepId > int.MaxValue ? -1 : (int)player->r_KeepId;
+            if (slot <= 0) { detail = "player " + playerId + " Keep slot " + slot; return false; }
+            if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(slot, out SHCDESE.Interop.GameBuilding* b) || b == null) { detail = "Keep slot " + slot + " unreadable"; return false; }
+            detail = $"player {playerId} Keep slot {slot}, global {b->r_GlobalId}, {b->r_BuildingType}, owner {b->r_PlayerIdOwner}, state {b->r_AliveState}, footprint {b->r_TilePositionXBegin},{b->r_TilePositionYBegin} size {b->r_OccupyTileGridSize}";
+            return b->r_GlobalId != 0 && b->r_PlayerIdOwner == playerId && b->r_AliveState == SHCDESE.Interop.Enums.AliveState.IsAlive;
+        }
+
+        private string CurrentCheck() => phase <= Phase.WaitEditor ? CheckEditor : phase <= Phase.WaitKeep ? CheckEstates : CheckSaved;
 
         private void Stop(string at, string detail)
         {

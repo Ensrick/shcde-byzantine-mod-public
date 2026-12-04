@@ -110,6 +110,21 @@ namespace ByzantineSelfTest.GuardTests
             T("fixture map: the SE gate still applies", S3EconomicContract.ValidateInputs(n, m, fx, "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175", true, out _)?.Contains("Script Extender differs") == true);
             T("KeepProbe keeps Cactus Valley: the fixture's bytes are refused there", S3EconomicContract.ValidateInputs(n, m, fx, se, false, out _) != null);
             T("header: the fixture as a user map passes", S3EconomicContract.HeaderProblem(true, -2, false, true, false, false, 0, 3, 0, 200) == null);
+            // 0.1.40: the skirmish fixture for the cargo world
+            T("skirmish: an unpinned fixture refuses before any game call", S3EconomicContract.ValidateSkirmishInputs(n, m, "ab" + fx.Substring(2), se, "", out _)?.Contains("not pinned yet") == true);
+            T("skirmish: the pinned map is admitted", S3EconomicContract.ValidateSkirmishInputs(n, m, "ab" + fx.Substring(2), se, "AB" + fx.Substring(2), out _) == null);
+            T("skirmish: another map than the pin refuses", S3EconomicContract.ValidateSkirmishInputs(n, m, fx, se, "ab" + fx.Substring(2), out _)?.Contains("differs from the committed pin") == true);
+            T("skirmish: the game files and SE still gate first", S3EconomicContract.ValidateSkirmishInputs("bad", m, fx, se, fx, out _)?.Contains("native file differs") == true &&
+                S3EconomicContract.ValidateSkirmishInputs(n, m, fx, "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175", fx, out _)?.Contains("Script Extender differs") == true);
+            T("skirmish: the committed contract is not pinned yet (0.1.40)", S3EconomicContract.FixtureSkirmishMapSha256 == "");
+            T("skirmish header: a 2-player user multiplayer map of world 200 passes", S3EconomicContract.SkirmishHeaderProblem(-2, true, false, false, 1, 2, 200) == null);
+            T("skirmish header: a Free Build map, too few players, another size, a mission or builtin map refuses",
+                S3EconomicContract.SkirmishHeaderProblem(-2, true, false, false, 0, 2, 200) != null &&
+                S3EconomicContract.SkirmishHeaderProblem(-2, true, false, false, 1, 1, 200) != null &&
+                S3EconomicContract.SkirmishHeaderProblem(-2, true, false, false, 1, 2, 400) != null &&
+                S3EconomicContract.SkirmishHeaderProblem(-2, true, false, true, 1, 2, 200) != null &&
+                S3EconomicContract.SkirmishHeaderProblem(-2, false, false, false, 1, 2, 200) != null);
+            T("skirmish: one computer lord with a long peacetime", S3EconomicContract.SkirmishAiLordType == 0 && S3EconomicContract.SkirmishPeacetime == 60);
             T("header: Cactus Valley as a builtin map passes", S3EconomicContract.HeaderProblem(false, -2, true, false, false, false, 0, 3, 0, 200) == null);
             T("header: the fixture parsed as builtin is refused", S3EconomicContract.HeaderProblem(true, -2, true, false, false, false, 0, 3, 0, 200) != null);
             T("header: Cactus Valley parsed as a user map is refused", S3EconomicContract.HeaderProblem(false, -2, false, true, false, false, 0, 3, 0, 200) != null);

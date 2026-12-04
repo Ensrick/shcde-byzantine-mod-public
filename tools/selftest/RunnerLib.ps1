@@ -509,11 +509,11 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     # (S1's 5.5 is 1.16 x its 4.75), commit 12 GiB = 1.22 x. The retained-cargo stages (a control and a retained batch,
     # a save, a reload, a second save; S5's save/load cycles raise commit) stay on the unmeasured 16 / 6 floors.
     if ($Scenario -eq 'S3' -and -not $S3RetainedCargo) { $job = 12; $ws = 5.5; $measured = $true }
-    # N1 (2026-12-03, naval-broker): ByzantineNaval's movement fixture on its own editor map (seven units). Until a run
-    # records its own peaks it takes S1's measured profile (stress-harness, 2026-12-04): its workload (one editor map,
-    # seven units, a few orders) is a subset of S1's (one editor map, 69 placements), and the legacy 7 GiB reserve
-    # (12.5 GiB available) refused it on this PC, which idles at 9-11.6 GiB free. The runtime kill floors are unchanged,
-    # so an underestimate ends the run as an environment INCOMPLETE, never past the floor.
+    # N1 (2026-12-03, naval-broker): ByzantineNaval's movement fixture on its own editor map (seven units). Measured
+    # (2026-12-04): nine N1 runs peaked at 4.43-4.82 GiB game working set and 9.37-10.06 GiB job commit, including the
+    # first complete voyages run-20261204-051517 (OVERALL PASS 12/0, 4.58 / 9.52, 11748 ticks) and run-20261204-050938
+    # (full voyage, 4.57 / 9.63); 5.5 = 1.14 x the highest working set, 12 = 1.19 x the highest commit. The runtime kill
+    # floors are unchanged.
     if ($Scenario -eq 'N1') { $ws = 5.5; $reserve = 4; $measured = $true }
     if ($GraphicsStartup) { $ws = 4.5; $reserve = 4; $measured = $true }
     if ($JobGB -gt 0) { $job = $JobGB }
@@ -524,7 +524,7 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     return [pscustomobject]@{
         JobGB = [double]$job; WorkingSetGB = [double]$ws; ReserveGB = [double]$reserve
         Profile = $(if ($GraphicsStartup) { 'G0' } elseif ($S3RetainedCargo) { 'S3-cargo' } else { $Scenario })
-        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($Scenario -eq 'S3' -and $S3RetainedCargo) { 'S3 retained cargo: unmeasured 16 / 6 GiB floors with the 4 GiB reserve (two batches, save, reload, save)' } elseif ($Scenario -eq 'S3') { 'S3 Full run-20261204-034850: resident peak 4.80 GiB, job commit 9.81 GiB; budget 5.5 = 1.15 x, commit 12 = 1.22 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'N1') { 'S1''s measured profile (2026-10-22 I1 resident peak plus allowance; current-cohort S1 peak 4.75 GiB): N1 is a subset of the S1 workload, not yet measured itself' } elseif ($Scenario -eq 'S4' -and -not $GraphicsStartup) { 'six 2026-10-21 S4 runs: resident peak 4.63 GiB, job commit 9.63 GiB; budget 5.5 = 1.19 x that peak (1.16 x the current-cohort S1 peak 4.75 GiB); reserve = the 4 GiB kill floor' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
+        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($Scenario -eq 'S3' -and $S3RetainedCargo) { 'S3 retained cargo: unmeasured 16 / 6 GiB floors with the 4 GiB reserve (two batches, save, reload, save)' } elseif ($Scenario -eq 'S3') { 'S3 Full run-20261204-034850: resident peak 4.80 GiB, job commit 9.81 GiB; budget 5.5 = 1.15 x, commit 12 = 1.22 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'N1') { 'N1 measured 2026-12-04: nine runs incl. the full voyages run-20261204-051517 and -050938 peaked at 4.82 GiB resident and 10.06 GiB commit; budget 5.5 = 1.14 x, commit 12 = 1.19 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'S4' -and -not $GraphicsStartup) { 'six 2026-10-21 S4 runs: resident peak 4.63 GiB, job commit 9.63 GiB; budget 5.5 = 1.19 x that peak (1.16 x the current-cohort S1 peak 4.75 GiB); reserve = the 4 GiB kill floor' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
     }
 }
 

@@ -657,9 +657,12 @@ route as a user map; the harness pins its SHA-256 and header. KeepProbe keeps Ca
 `-S3Stage MakeSkirmishMap` (0.1.39) generates the skirmish fixture the retained-cargo stages need: custom weapon-workshop
 recipes are active only in APIShared's CustomGame (skirmish) and MapEditor modes, and S3's Free Build route is
 StandaloneMission (rig run-20261204-050606: RequestSelection Invalid, empty active catalogue). It makes a flat 200
-multiplayer editor map with estates MAPPER_MP_KEEP1 (393,393) and MAPPER_MP_KEEP2 (400,320) through the editor building
-route and saves it into `<run>\s3-fixture\S3 Skirmish Fixture.map`; the header must read back as a 2-player
-multiplayer map with two estates.
+multiplayer editor map with two estates, an ordinary Keep for editor players 1 (393,393) and 2 (400,320) through the
+editor building route (0.1.40; MAPPER_MP_KEEP1/2 placed nothing in 0.1.39's run-20261204-052522), and saves it into
+`<run>\s3-fixture\S3 Skirmish Fixture.map`; the header must read back as a 2-player multiplayer map with two estates.
+Since 0.1.40 `-S3RetainedCargo` starts that committed map as a skirmish by S5's stock RestartSkirmishGame route (human
+slot 1, one computer lord of type 0, peacetime 60, autosave 0; a lone human could hit the native game-over check
+[unverified]) and S3 reuses the estate Keep. Until the map is pinned (`FixtureSkirmishMapSha256`) the cargo run refuses.
 
 `-S3RetainedCargo` (implies Full; default timeout 2100 s) is the live acceptance of APIShared #170's retained workshop
 cargo. It runs on a rig profile that carries the #170 package with ByzantineArmorerUI parked, never on the live install:
@@ -846,7 +849,7 @@ Physical admission profiles (GiB; 1 GiB = 2^30 bytes):
 | S3 with -S3RetainedCargo | unmeasured | 6 | 4 | 10 | 16 |
 | S4 | 4.63 (six runs, 2026-10-21) | 5.5 | 4 | 9.5 | 12 |
 | S5 (G0-based entry; larger steps by in-run projection) | G0's 3.907 | 5.5 | 4 | 9.5 | 12 |
-| N1 (S1's profile until N1 is measured, 2026-12-04) | unmeasured (S1's 4.555) | 5.5 | 4 | 9.5 | 12 |
+| N1 (measured 2026-12-04: nine runs, two full voyages) | 4.82 (run-20261204-025203) | 5.5 | 4 | 9.5 | 12 |
 
 S4 (calibrated 2026-11-27, lead): its 7 GiB reserve was the H0 blanket author reserve (`-RamFloorGB 7`, 8a2d2b6dc,
 2026-10-12), kept for the then-unmeasured S4 by 8ee1ab6f8 (2026-10-26); no S4 measurement or S4 incident set it (the

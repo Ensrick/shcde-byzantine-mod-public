@@ -833,6 +833,10 @@ else { Pre 'Name-bound installed members and harness metadata (BindingCheck)' $f
 # open). A missing file fails closed (every Error/Fatal line counts; every S2 target SKIP), so it is only a NOTE.
 $runInputs = @([pscustomobject]@{ Name = 'Known-issue list'; Rel = 'tools/selftest/known_issues.json'; As = 'known-issues.json'
         Use = 'a listed Error/Fatal line is reported KNOWN <row> and does not fail the run'; Missing = 'every Byzantine Error/Fatal line fails the run' })
+if ($Scenario -eq 'S3' -and $S3RetainedCargo) {
+    $runInputs += [pscustomobject]@{ Name = 'S3 skirmish fixture map'; Rel = 'tools/selftest/s3_fixture/S3 Skirmish Fixture.map'; As = 's3-map\S3 Skirmish Fixture.map'
+        Use = 'the retained-cargo stages start it as a skirmish (APIShared CustomGame) by the stock RestartSkirmishGame route (the harness checks its pinned SHA-256)'; Missing = 'the cargo run refuses before the skirmish start' }
+}
 if ($Scenario -eq 'S3' -and $S3Stage -eq 'Full') {
     $runInputs += [pscustomobject]@{ Name = 'S3 fixture map'; Rel = 'tools/selftest/s3_fixture/S3 Free Build Fixture.map'; As = 's3-map\S3 Free Build Fixture.map'
         Use = 'S3 Full loads it as a user map by the stock Free Build route and reuses its player-1 Keep (the harness checks its pinned SHA-256)'; Missing = 'S3 Full refuses before the map load' }
@@ -1020,6 +1024,14 @@ try {
         }
     }
     Add-RunInput 'tools/selftest/known_issues.json' 'known-issues.json' 'every Byzantine Error/Fatal line counts' { Copy-KnownIssues $PSScriptRoot $run }
+    if ($Scenario -eq 'S3' -and $S3RetainedCargo) {
+        Add-RunInput 'tools/selftest/s3_fixture/S3 Skirmish Fixture.map' 's3-map\S3 Skirmish Fixture.map' 'the cargo run refuses before the skirmish start' {
+            $target = Join-Path $run 's3-map\S3 Skirmish Fixture.map'
+            New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
+            Copy-Item -LiteralPath (Join-Path $repo 'tools/selftest/s3_fixture/S3 Skirmish Fixture.map') -Destination $target
+            Get-FileSha256 $target
+        }
+    }
     if ($Scenario -eq 'S3' -and $S3Stage -eq 'Full') {
         Add-RunInput 'tools/selftest/s3_fixture/S3 Free Build Fixture.map' 's3-map\S3 Free Build Fixture.map' 'S3 Full refuses before the map load' {
             $target = Join-Path $run 's3-map\S3 Free Build Fixture.map'

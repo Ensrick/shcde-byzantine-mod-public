@@ -362,7 +362,7 @@ namespace ByzantineSelfTest
             string problem = ordinaryProblem();
             if (problem != null)
             {
-                if (Elapsed(now) > LoadReadySeconds) Fail(S3CargoRules.CheckReload, $"the loaded Free Build world was not ordinary-ready within {LoadReadySeconds:0} s: {problem}");
+                if (Elapsed(now) > LoadReadySeconds) Fail(S3CargoRules.CheckReload, $"the loaded world was not ready within {LoadReadySeconds:0} s: {problem}");
                 return;
             }
             bool worldAfter = probe.TryReadWorld(out long sessionAfter, out long generationAfter);

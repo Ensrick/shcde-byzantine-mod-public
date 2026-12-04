@@ -1,5 +1,25 @@
 # Selftest changelog
 
+## 0.1.40 S3 cargo world: a skirmish; estates as player Keeps (2026-12-04)
+
+- 0.1.39's MakeSkirmishMap (run-20261204-052522) made the multiplayer editor map (header mapType 1) but placed no
+  estate: placeBuildingInteraction(MAPPER_MP_KEEP1/2) armed action 5 (subs 240/241), and the mouse-press call left the
+  tiles empty; the saved header names 0 estates, maxPlayers 0. Reading [unverified]: those mappers are not the editor's
+  estate tool; in a multiplayer map an estate is an editor player's ordinary Keep. `S3SkirmishMapMaker` now switches the
+  editor player (SetEditorPlayerID 1, then 2) and places MAPPER_KEEP1 for each, verified by that player's native Keep
+  slot, then the saved header (two estates, maxPlayers 2).
+- `-S3RetainedCargo` now starts its world as a skirmish (APIShared CustomGame, where custom recipes are active):
+  `S3EconomicFixture.BeginSkirmish` uses S5's stock route (`FRONTMultiplayer.RestartSkirmishGame`) on the committed
+  skirmish fixture copied into `<run>\s3-map\` (a committed run input), the human in slot 1 and one computer lord
+  (lord type 0), the native setup defaults with autosave 0 and peacetime 60. A lone human is avoided because the native
+  game-over check might end a skirmish without an opponent [unverified]. Readiness is S5's (`S5Readiness.Problem`,
+  `Admission` with one opponent, the briefing resumed by its own handler), then the S3 fixture reuses the estate Keep (any
+  Keep type in the skirmish, size 7) and the cargo stages follow; the cargo reload checks the same skirmish readiness.
+- The skirmish fixture pin (`S3EconomicContract.FixtureSkirmishMapSha256`) is empty in this version, so a cargo run
+  refuses before any game call until the generated map is committed and pinned (next version). Plain S3 Full is
+  unchanged (Free Build).
+- Offline: GuardTests +8; test_runner_lib +1.
+
 ## 0.1.39 S3 cargo: selection-refusal inputs and the GoodsIntegration park (2026-12-04)
 
 First rig cargo run-20261204-050606 (SE 2.15, APIShared RC 8354e2fd): S3 setup, employment and the fixture registration

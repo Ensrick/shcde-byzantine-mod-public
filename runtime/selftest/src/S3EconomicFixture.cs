@@ -10,7 +10,7 @@ namespace ByzantineSelfTest
     {
         internal const string CheckMap = "S3 ordinary economic map initialized";
         private const float LoadSeconds = 15f;
-        private enum Phase { Begin, WaitOrdinary, Fixture, Cargo, Done }
+        private enum Phase { Begin, WaitOrdinary, WaitSkirmish, Fixture, Cargo, Done }
         private readonly SelfTestRun run;
         private Phase phase;
         private float loadStarted;
@@ -23,6 +23,9 @@ namespace ByzantineSelfTest
         private bool mapPassed;
         private string mapPath;
         private bool fixtureMap;
+        // 0.1.40: -S3RetainedCargo runs in a skirmish (S5's stock RestartSkirmishGame route) on the skirmish fixture.
+        private bool skirmish;
+        private int briefingResumes;
         internal string Progress => skirmishMaker != null ? skirmishMaker.Progress : maker != null ? maker.Progress : cargo != null ? cargo.Progress : fixture != null ? fixture.Progress : "S3 economic " + phase;
 
         internal S3EconomicFixture(SelfTestRun owner) { run = owner; }
@@ -49,9 +52,29 @@ namespace ByzantineSelfTest
                     case Phase.Begin:
                         // File-only gates precede this object's first game API,
                         // header parse, scene transition or native call.
+                        skirmish = run.Decision.S3RetainedCargo;
                         VerifyInputs();
-                        Begin(now);
+                        if (skirmish) BeginSkirmish(now); else Begin(now);
                         break;
+                    case Phase.WaitSkirmish:
+                    {
+                        if (now - loadStarted >= SkirmishStartSeconds)
+                            throw new InvalidOperationException($"the skirmish did not reach a running unpaused world with both lords within {SkirmishStartSeconds:0} s: " + SkirmishProblem(false, out string late));
+                        var shown = ViewModelReadiness.ReadLoaded();
+                        if (shown != null && shown.Show_HUD_Briefing && briefingResumes < 3)
+                        {
+                            shown.ButtonBriefingResume(null);   // the briefing panel's own Resume command handler (as S5)
+                            briefingResumes++;
+                            break;
+                        }
+                        string problem = SkirmishProblem(false, out string sdetail);
+                        if (!readyTicks.Observe(SelfTestDriver.Ticks, problem == null)) break;
+                        mapPassed = true;
+                        run.Ev.Pass(CheckMap, sdetail + $"; skirmish (APIShared CustomGame) on the fixture through the stock RestartSkirmishGame route, briefing resumed {briefingResumes} time(s); fresh simulation at two distinct ticks with both lords");
+                        fixture = new ScenarioS3(run, tokenObservationsQualified);
+                        phase = Phase.Fixture;
+                        break;
+                    }
                     case Phase.WaitOrdinary:
                         bool loaded = ReadOrdinary(out string detail);
                         // now is Unity realtime. This includes the synchronous
@@ -67,7 +90,7 @@ namespace ByzantineSelfTest
                         }
                         break;
                     case Phase.Fixture:
-                        if (!ReadOrdinary(out string changed))
+                        if (skirmish ? SkirmishProblem(false, out string changed) != null : !ReadOrdinary(out changed))
                             throw new InvalidOperationException("Ordinary/native single-player admission changed: " + changed);
                         if (!fixture.Tick(now)) break;
                         if (!run.Decision.S3RetainedCargo) { phase = Phase.Done; break; }
@@ -78,7 +101,7 @@ namespace ByzantineSelfTest
                             phase = Phase.Done;
                             break;
                         }
-                        cargo = new ScenarioS3Cargo(run, fixture.CargoTarget(), () => ReadOrdinary(out string d) ? null : d);
+                        cargo = new ScenarioS3Cargo(run, fixture.CargoTarget(), () => skirmish ? SkirmishProblem(true, out _) : ReadOrdinary(out string d) ? null : d);
                         phase = Phase.Cargo;
                         break;
                     case Phase.Cargo:
@@ -116,9 +139,12 @@ namespace ByzantineSelfTest
             string data = Path.Combine(run.GameRoot, "Stronghold Crusader Definitive Edition_Data");
             string native = Evidence.Sha256File(Path.Combine(data, "Plugins", "x86_64", "CrusaderDE.dll"));
             string managed = Evidence.Sha256File(Path.Combine(data, "Managed", "Assembly-CSharp.dll"));
-            // 0.1.38: Full (and the cargo stages) load the committed fixture map the runner copied into <run>\s3-map\.
+            // 0.1.38: Full loads the committed fixture map the runner copied into <run>\s3-map\; 0.1.40: the cargo stages the
+            // committed skirmish fixture, copied there too.
             fixtureMap = run.Decision.S3Full;
-            mapPath = fixtureMap
+            mapPath = skirmish
+                ? Path.GetFullPath(Path.Combine(run.Decision.RunDir, "s3-map", S3EconomicContract.FixtureSkirmishMapFileName))
+                : fixtureMap
                 ? Path.GetFullPath(Path.Combine(run.Decision.RunDir, "s3-map", S3EconomicContract.FixtureMapFileName))
                 : Path.GetFullPath(Path.Combine(data, "StreamingAssets", "Maps", S3EconomicContract.MapFileName));
             string map = Evidence.Sha256File(mapPath);
@@ -127,8 +153,10 @@ namespace ByzantineSelfTest
                 "native", native, "managed", managed, "map", map, "mapPath", mapPath, "se", se,
                 "diagnosticBindingsQualified", S3EconomicContract.PrefabDiagnosticBindingsQualified,
                 "stage", run.Decision.S3Full ? "full setup and employment" : "single diagnostic Keep call", "retainedCargo", run.Decision.S3RetainedCargo,
-                "fixtureMap", fixtureMap);
-            string problem = S3EconomicContract.ValidateInputs(native, managed, map, se, fixtureMap, out tokenObservationsQualified);
+                "fixtureMap", fixtureMap, "skirmish", skirmish);
+            string problem = skirmish
+                ? S3EconomicContract.ValidateSkirmishInputs(native, managed, map, se, S3EconomicContract.FixtureSkirmishMapSha256, out tokenObservationsQualified)
+                : S3EconomicContract.ValidateInputs(native, managed, map, se, fixtureMap, out tokenObservationsQualified);
             if (problem != null) throw new InvalidOperationException("S3 ordinary map refused: " + problem);
         }
 
@@ -184,6 +212,67 @@ namespace ByzantineSelfTest
             vm.HUDIngameMenu.restartSkirmishMapInfo = null;
             vm.HUDIngameMenu.restartMPInfo = null;
             global::CrusaderDE.FRONT_StandaloneMission.StartMap(info);
+        }
+
+        private const float SkirmishStartSeconds = 120f;
+
+        // S5's stock skirmish start (ScenarioS5Stress.DoStart): human slot 1, one computer lord, native setup defaults with
+        // autosave off and a long peacetime so the lord does not attack during the cargo stages. A lone human is avoided:
+        // the native game-over check might end a skirmish without an opponent [unverified].
+        private void BeginSkirmish(float now)
+        {
+            var vm = ViewModelReadiness.ReadLoaded();
+            var director = global::Director.instance;
+            if (run.EngineLock == null || vm == null || vm.HUDIngameMenu == null || vm.FRONTMultiplayer == null || director == null || global::MapFileManager.Instance == null)
+                throw new InvalidOperationException("the frontend view model, HUD_IngameMenu, FRONT_Multiplayer, Director, MapFileManager or engine lock is unavailable");
+            if (director.SimRunning || director.MultiplayerGame || GameNetworkAPI.IsMultiplayerGame())
+                throw new InvalidOperationException("the S3 skirmish needs the single-player main menu with no running simulation or network game");
+            if (run.SecondsLeft < SkirmishStartSeconds + ScenarioS3.RequiredSeconds + ScenarioS3Cargo.RequiredSeconds)
+                throw new InvalidOperationException("Insufficient deadline for the skirmish start, the S3 fixture and the cargo stages.");
+            var header = global::MapFileManager.Instance.GetFileInfoFromFileName(mapPath.ToLower().Replace('/', '\\'), mapPath, 0, false);
+            string headerProblem = header == null ? "no header" : S3EconomicContract.SkirmishHeaderProblem(header.headerID, header.userMap, header.workshopMap,
+                header.missionMap, header.mapType, header.maxPlayers, header.world_size);
+            if (headerProblem != null) throw new InvalidOperationException("The real header parser did not return the pinned skirmish fixture: " + headerProblem);
+            int humanColour = 1;
+            try { humanColour = global::ConfigSettings.Settings_PlayerColour + 1; } catch { }
+            var slots = S5Slots.Build(1, new[] { S3EconomicContract.SkirmishAiLordType }, humanColour, out string slotProblem);
+            if (slots == null) throw new InvalidOperationException("skirmish slots: " + slotProblem);
+            var setup = global::EngineInterface.initMultiplayerGame(true);   // the skirmish menu's own first call: native defaults
+            if (setup == null) throw new InvalidOperationException("EngineInterface.initMultiplayerGame(true) returned no setup data");
+            string defaults = setup.ToString();
+            setup.autosave = 0;
+            setup.peacetime = S3EconomicContract.SkirmishPeacetime;
+            var info = new global::CrusaderDE.HUD_IngameMenu.RestartSkirmishMapInfo { selectedHeader = header, MPsetupData = setup };
+            for (int i = 0; i < S5Slots.Slots; i++) { info.lordTypes.Add(slots.LordTypes[i]); info.teams.Add(slots.Teams[i]); info.colours.Add(slots.Colours[i]); }
+            run.Ev.Json("type", "s3-skirmish-start", "map", header.fileName, "path", header.filePath, "worldSize", header.world_size,
+                "maxPlayers", header.maxPlayers, "aiLordType", S3EconomicContract.SkirmishAiLordType, "peacetime", setup.peacetime,
+                "nativeDefaults", defaults, "setup", setup.ToString(),
+                "route", "MainViewModel.FRONTMultiplayer.RestartSkirmishGame(RestartSkirmishMapInfo) from the main menu (S5's stock route)");
+            readyTicks = new S3EconomicReadyTicks(SelfTestDriver.Ticks);
+            loadStarted = now;
+            phase = Phase.WaitSkirmish;
+            // Main thread, no lock: the stock route takes EngineInterface.threadLock itself.
+            vm.FRONTMultiplayer.RestartSkirmishGame(info);
+        }
+
+        /// <summary>S5's skirmish readiness (S5Readiness.Problem, pause optionally ignored for the cargo save/load) plus
+        /// both lords alive (S5Readiness.Admission with one opponent). Null when ready.</summary>
+        private string SkirmishProblem(bool ignorePause, out string detail)
+        {
+            var director = global::Director.instance;
+            var vm = ViewModelReadiness.ReadLoaded();
+            var data = global::GameData.Instance;
+            var api = GamePlayerManagerAPI.Instance;
+            int local; int[] alive;
+            lock (run.EngineLock) { local = api.GetLocalPlayerId(); alive = api.GetAlivePlayerIds(); }
+            bool paused = !ignorePause && director != null && director.Paused;
+            string p = S5Readiness.Problem(director != null && director.SimRunning, paused, vm == null || vm.IsMapEditorMode, data == null ? -1 : data.game_type,
+                director != null && director.SkirmishModeGame, GameNetworkAPI.IsMultiplayerGame(), local);
+            var kind = S5Readiness.Admission(1, x => { lock (run.EngineLock) return api.IsAIPlayer(x); }, x => System.Array.IndexOf(alive, x) >= 0,
+                x => { lock (run.EngineLock) return api.GetLordUnitId(x); }, 0, double.MaxValue, out string admission);
+            detail = $"sim={director?.SimRunning}, paused={director?.Paused}, skirmishMode={director?.SkirmishModeGame}, game_type={(data == null ? -1 : data.game_type)}, local={local}, alive {string.Join(",", alive)}; {admission}";
+            if (p != null) return p;
+            return kind == S5AdmitKind.Admit ? null : admission;
         }
 
         private bool ReadOrdinary(out string detail)
