@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Threading;
 using ByzantineHorse;
+using ByzantineSharedIdentity;
 
 namespace ByzantineUnits
 {
@@ -22,6 +23,9 @@ namespace ByzantineUnits
     /// HoplitePlacement, which follows the Expansion mod's keyed StartMapperItem/PlaceMapperItem route.
     /// </summary>
     internal sealed class UnitPlacement : IDisposable
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+        , ISelectionHudArchiveState
+#endif
     {
         // Keep the old key so HorseCoatState v1 payloads can migrate on load.
         private const string CoatSaveKey = "ByzantineUnits.CataphractHorseCoats";
@@ -48,8 +52,21 @@ namespace ByzantineUnits
         private readonly VanguardShapeState vanguardShapes = new VanguardShapeState();
         private const string ShapeSaveKey = "ByzantineUnits.VanguardShieldShapes.v1";
         internal int VanguardShieldFor(int global) => (int)vanguardShields.GetOrDefault(global) + 9 * (int)vanguardShapes.GetOrDefault(global);
+
+        /// <summary>PERF-02: the shield bank (paint + 9 x shape) a player's next Vanguard will get, or -1 when either
+        /// bag would first have to be shuffled. Reads only; never deals.</summary>
+        internal int PeekVanguardBank(int player) =>
+            vanguardShields.TryPeekNext(player, out int paint) && vanguardShapes.TryPeekNext(player, out int shape) ? paint + 9 * shape : -1;
         private UnitVariant arming, armed, placing;
+        // U-06 (APIShared #86, 0.1.77.2): this plugin's exact tags, published as APIShared unit identities when the
+        // installed APIShared has them. Null on APIShared 0.73.4, where none of the code below runs.
+        private SharedIdentityPublisher sharedIdentities;
+        private Action<int> sharedTick;
         private int placementDepth, revision;
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+        private SelectionHudMapLifetime archiveLifetime;
+        private long identityArchiveSerial, cataphractArchiveSerial, shieldArchiveSerial, shapeArchiveSerial;
+#endif
 
         internal UnitPlacement(ManualLogSource log)
         {
@@ -77,6 +94,92 @@ namespace ByzantineUnits
                     MainControls.instance.CurrentAction == 7 && MainControls.instance.CurrentSubAction == current.Mapper
                     ? current : null;
             }
+        }
+
+        // 0.1.77.8: TryReadTag is bound by name by ByzantineCataphractTest (and VanguardBalance), so its body is unchanged.
+        // 0.1.77.9: the paint and refresh paths call it through TryReadTagTimed, which takes EngineInterface.threadLock
+        // without waiting; while the engine holds it, this unit's last tag read (at most EngineRead.MaxStaleFrames frames
+        // old) is used instead, and without one the call waits as before. The *Cached reads below do the same.
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Global, UnitVariant Variant, int AiState, int Facing)> tagReads =
+            new ByzantineStartupArt.EngineReadCache<(bool, int, UnitVariant, int, int)>();
+        private readonly ByzantineStartupArt.EngineReadCache<(int Band, bool Living)> aimBandReads =
+            new ByzantineStartupArt.EngineReadCache<(int, bool)>();
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Delay, int Standard)> vanguardIntentReads =
+            new ByzantineStartupArt.EngineReadCache<(bool, int, int)>();
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Speed, int AimBand)> fireMotionReads =
+            new ByzantineStartupArt.EngineReadCache<(bool, int, int)>();
+        private readonly ByzantineStartupArt.EngineReadCache<int> meleeVariantReads = new ByzantineStartupArt.EngineReadCache<int>();
+
+        internal bool TryReadTagTimed(int unitId, out int global, out UnitVariant variant, out int aiState, out int facing)
+        {
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tagReads, unitId, out var cached, out long asked, out long got))
+            {
+                global = cached.Global; variant = cached.Variant; aiState = cached.AiState; facing = cached.Facing;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadTag(unitId, out global, out variant, out aiState, out facing);
+                tagReads.Put(unitId, (read, global, variant, aiState, facing));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        internal int SentinelAimBandCached(int unitId, int global, out bool livingTarget)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, global);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, aimBandReads, key, out var cached, out long asked, out long got))
+            { livingTarget = cached.Living; return cached.Band; }
+            try
+            {
+                int band = SentinelAimBand(unitId, global, out livingTarget);
+                aimBandReads.Put(key, (band, livingTarget));
+                return band;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        internal bool TryReadVanguardIntentCached(int unitId, int global, out int delay, out int standardDelay)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, global);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, vanguardIntentReads, key, out var cached, out long asked, out long got))
+            { delay = cached.Delay; standardDelay = cached.Standard; return cached.Ok; }
+            try
+            {
+                bool read = TryReadVanguardIntent(unitId, global, out delay, out standardDelay);
+                vanguardIntentReads.Put(key, (read, delay, standardDelay));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        internal bool TryReadFireMotionCached(int unitId, int global, out int speed, out int aimBand)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, global);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, fireMotionReads, key, out var cached, out long asked, out long got))
+            { speed = cached.Speed; aimBand = cached.AimBand; return cached.Ok; }
+            try
+            {
+                bool read = TryReadFireMotion(unitId, global, out speed, out aimBand);
+                fireMotionReads.Put(key, (read, speed, aimBand));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        internal int VanguardMeleeVariantCached(int unitId, int global)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, global);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, meleeVariantReads, key, out int cached, out long asked, out long got))
+                return cached;
+            try
+            {
+                int variant = VanguardMeleeVariant(unitId, global);
+                meleeVariantReads.Put(key, variant);
+                return variant;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
         }
 
         /// <summary>
@@ -112,7 +215,7 @@ namespace ByzantineUnits
         {
             global = 0; facing = 0;
             if (unitId <= 0 || expectedGlobal < 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 GameMap map = GameMap.instance;
                 if (map == null || !NativeStockCheerSequence.IsSupportedRotation((int)map.CurrentRotation()) ||
@@ -133,7 +236,7 @@ namespace ByzantineUnits
         internal unsafe bool IsLiveFireSiphoner(int unitId, int global, out int state)
         {
             state = -1;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)global || unit->r_AliveState != AliveState.IsAlive ||
@@ -148,7 +251,7 @@ namespace ByzantineUnits
         internal unsafe int SentinelAimBand(int unitId, int global, out bool livingTarget)
         {
             livingTarget = false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)global || unit->r_AliveState != AliveState.IsAlive || !identities.TryGet(global, out UnitVariant variant) ||
@@ -171,7 +274,7 @@ namespace ByzantineUnits
         {
             delay = standardDelay = -1;
             if (unitId <= 0 || global <= 0 || !saveRegistered) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (GameNetworkAPI.IsMultiplayerGame() ||
                     !GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
@@ -194,7 +297,7 @@ namespace ByzantineUnits
         internal unsafe bool TryReadFireMotion(int unitId, int global, out int speed, out int aimBand)
         {
             speed = 2; aimBand = 0;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)global || !identities.TryGet(global, out UnitVariant variant) ||
@@ -219,7 +322,7 @@ namespace ByzantineUnits
         internal unsafe UnitVariant LiveLocalVariant(int unitId)
         {
             if (unitId <= 0) return null;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue ||
@@ -234,7 +337,7 @@ namespace ByzantineUnits
         internal unsafe bool IsLocalVoiceRecruitmentIdentity(int unitId, int globalId, string key, bool paid)
         {
             if (unitId <= 0 || globalId <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId != (uint)globalId ||
@@ -254,7 +357,7 @@ namespace ByzantineUnits
         {
             into.Clear();
             if (IconBearer == null || identities.Count == 0) return;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 Span<GameUnit> units = GameUnitManagerAPI.Instance.GetUnitsAsSpan();
                 for (int i = 0; i < units.Length; i++)
@@ -293,7 +396,7 @@ namespace ByzantineUnits
             global = count = tileX = tileY = 0;
             key = null;
             if (anchorId <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 int local = GamePlayerManagerAPI.Instance.GetLocalPlayerId();
                 Span<GameUnit> units = GameUnitManagerAPI.Instance.GetUnitsAsSpan();
@@ -345,7 +448,7 @@ namespace ByzantineUnits
                 unitId <= 0 || globalId <= 0 || ownerPlayerId < 1 || ownerPlayerId > 8 ||
                 garrisonId <= 0 || garrisonGlobalId <= 0 || GameNetworkAPI.IsMultiplayerGame()) return false;
             bool added;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(garrisonId, out GameBuilding* building) ||
                     building == null || building->r_GlobalId != (uint)garrisonGlobalId ||
@@ -367,10 +470,13 @@ namespace ByzantineUnits
                 }
                 if (added)
                 {
+                    sharedIdentities?.MarkNew(SharedVariantId(variant), unitId, (uint)globalId);
                     if (variant.Key == "byzantine:cataphract") cataphractVariants.Assign(globalId, ownerPlayerId);
                     if (variant.Key == "byzantine:vanguard")
                     { vanguardShields.Assign(globalId, ownerPlayerId); vanguardShapes.Assign(globalId, ownerPlayerId); }
                     Interlocked.Increment(ref revision);
+                    UnitSprites.PrefetchTagged(variant, globalId,
+                        variant.Key == "byzantine:vanguard" ? PeekVanguardBank(ownerPlayerId) : -1);
                 }
             }
             if (added)
@@ -397,15 +503,20 @@ namespace ByzantineUnits
                 context => identities.Save(),
                 (bytes, context) =>
                 {
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+                    ArchiveDelivered(SelectionHudArchiveStore.Identities);
+#endif
                     try
                     {
                         identities.Load(bytes);
                         log.LogInfo($"Loaded {identities.Count} Byzantine unit identities: {identities.Summary()}.");
+                        sharedIdentities?.RequestMigration();
                     }
                     catch (Exception ex)
                     {
                         // Fail closed: unreadable data must not leave the previous map's tags live.
-                        lock (engineLock) identities.Clear();
+                        using (ByzantineStartupArt.EngineScope.Enter(engineLock)) identities.Clear();
+                        sharedIdentities?.CancelMigration();
                         log.LogError("Byzantine unit identities in this file were rejected; every unit keeps stock art. " + ex.Message);
                     }
                     Interlocked.Increment(ref revision);
@@ -413,7 +524,8 @@ namespace ByzantineUnits
                 },
                 () =>
                 {
-                    lock (engineLock) { identities.Clear(); deleting.Clear(); placementDepth = 0; placing = null; }
+                    using (ByzantineStartupArt.EngineScope.Enter(engineLock)) { identities.Clear(); deleting.Clear(); placementDepth = 0; placing = null; }
+                    sharedIdentities?.CancelMigration();
                     SentinelVoices.ClearPendingRecruitment();
                     VanguardVoices.ClearPendingRecruitment();
                     IconBearerVoices.ClearPendingRecruitment();
@@ -431,6 +543,9 @@ namespace ByzantineUnits
                 context => cataphractVariants.Save(),
                 (bytes, context) =>
                 {
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+                    ArchiveDelivered(SelectionHudArchiveStore.Cataphract);
+#endif
                     try { cataphractVariants.Load(bytes); }
                     catch (Exception ex)
                     {
@@ -447,23 +562,87 @@ namespace ByzantineUnits
             coatSaveRegistered = true;
             if (!ModSaveDataAPI.Instance.RegisterModDataHandler(ShieldSaveKey,
                 context => vanguardShields.Save(),
-                (bytes, context) => { try { vanguardShields.Load(bytes); }
+                (bytes, context) => {
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+                    ArchiveDelivered(SelectionHudArchiveStore.VanguardShields);
+#endif
+                    try { vanguardShields.Load(bytes); }
                     catch (Exception ex) { vanguardShields.Clear(); log.LogWarning("Vanguard shield data rejected; default art retained. " + ex.Message); }
-                    Interlocked.Increment(ref revision); },
+                    Interlocked.Increment(ref revision);
+                },
                 () => { vanguardShields.Clear(); Interlocked.Increment(ref revision); }))
             { Dispose(); throw new InvalidOperationException("Vanguard shield save handler unavailable."); }
             shieldSaveRegistered = true;
             if (!ModSaveDataAPI.Instance.RegisterModDataHandler(ShapeSaveKey,
                 context => vanguardShapes.Save(),
-                (bytes, context) => { try { vanguardShapes.Load(bytes); }
+                (bytes, context) => {
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+                    ArchiveDelivered(SelectionHudArchiveStore.VanguardShapes);
+#endif
+                    try { vanguardShapes.Load(bytes); }
                     catch (Exception ex) { vanguardShapes.Clear(); log.LogWarning("Vanguard shape data rejected; native shape retained. " + ex.Message); }
-                    Interlocked.Increment(ref revision); },
+                    Interlocked.Increment(ref revision);
+                },
                 () => { vanguardShapes.Clear(); Interlocked.Increment(ref revision); }))
             { Dispose(); throw new InvalidOperationException("Vanguard shape save handler unavailable."); }
             shapeSaveRegistered = true;
-            try { InstallHooks(); }
+            try
+            {
+                InstallHooks();
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+                archiveLifetime = new SelectionHudMapLifetime(log, this);
+#endif
+            }
             catch { Dispose(); throw; }
         }
+
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+        object ISelectionHudArchiveState.SyncRoot => engineLock;
+
+        SelectionHudArchiveSerials ISelectionHudArchiveState.ReadArchiveSerials()
+        {
+            if (!Monitor.IsEntered(engineLock)) throw new InvalidOperationException("Archive serial read requires the engine monitor.");
+            return new SelectionHudArchiveSerials(identityArchiveSerial, cataphractArchiveSerial, shieldArchiveSerial, shapeArchiveSerial);
+        }
+
+        private void ArchiveDelivered(SelectionHudArchiveStore store)
+        {
+            // These mark real registered load callback entry, including rejected payloads
+            // whose existing catch cleared that store. A missing record invokes none.
+            lock (engineLock)
+            {
+                switch (store)
+                {
+                    case SelectionHudArchiveStore.Identities: identityArchiveSerial = NextArchiveSerial(identityArchiveSerial); break;
+                    case SelectionHudArchiveStore.Cataphract: cataphractArchiveSerial = NextArchiveSerial(cataphractArchiveSerial); break;
+                    case SelectionHudArchiveStore.VanguardShields: shieldArchiveSerial = NextArchiveSerial(shieldArchiveSerial); break;
+                    case SelectionHudArchiveStore.VanguardShapes: shapeArchiveSerial = NextArchiveSerial(shapeArchiveSerial); break;
+                    default: throw new ArgumentOutOfRangeException(nameof(store));
+                }
+            }
+        }
+        // Exhaustion permanently refuses future cleanup instead of wrapping into
+        // a false missing-record comparison. Existing payload handling is retained.
+        private static long NextArchiveSerial(long value) => value < 0 || value == long.MaxValue ? -1 : value + 1;
+
+        void ISelectionHudArchiveState.ClearMissingArchives(SelectionHudArchiveStore stores)
+        {
+            if (!Monitor.IsEntered(engineLock) || (stores & ~SelectionHudArchiveStore.All) != 0)
+                throw new InvalidOperationException("Missing-record cleanup requires a validated store set and the engine monitor.");
+            if ((stores & SelectionHudArchiveStore.Identities) != 0)
+            {
+                identities.Clear(); deleting.Clear(); placementDepth = 0; placing = null; armed = null;
+                SentinelVoices.ClearPendingRecruitment(); VanguardVoices.ClearPendingRecruitment();
+                IconBearerVoices.ClearPendingRecruitment(); VarangianVoices.ClearPendingRecruitment();
+                FireSiphonerVoices.ClearPendingRecruitment(); CataphractVoices.ClearPendingRecruitment();
+                SentinelRangedAnimation.ResetSession();
+            }
+            if ((stores & SelectionHudArchiveStore.Cataphract) != 0) cataphractVariants.Clear();
+            if ((stores & SelectionHudArchiveStore.VanguardShields) != 0) vanguardShields.Clear();
+            if ((stores & SelectionHudArchiveStore.VanguardShapes) != 0) vanguardShapes.Clear();
+            if (stores != SelectionHudArchiveStore.None) Interlocked.Increment(ref revision);
+        }
+#endif
 
         private unsafe void InstallHooks()
         {
@@ -473,7 +652,7 @@ namespace ByzantineUnits
                 int id = (int)args.ReturnValue;
                 int global;
                 UnitVariant variant;
-                lock (engineLock)
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     variant = placing;
                     if (placementDepth <= 0 || variant == null || (int)args.UnitType != variant.Chimp ||
@@ -485,6 +664,7 @@ namespace ByzantineUnits
                     {
                         if (identities.Add(global, variant))
                         {
+                            sharedIdentities?.MarkNew(SharedVariantId(variant), id, (uint)global);
                             if (variant.Key == "byzantine:vanguard")
                             {
                                 int shieldOwner = Math.Max(1, Math.Min(8, (int)unit->r_ControllableForPlayerId));
@@ -497,6 +677,8 @@ namespace ByzantineUnits
                                 cataphractVariants.Assign(global, owner >= 1 && owner <= 8 ? owner : 1);
                             }
                             Interlocked.Increment(ref revision);
+                            UnitSprites.PrefetchTagged(variant, global, variant.Key == "byzantine:vanguard"
+                                ? PeekVanguardBank(Math.Max(1, Math.Min(8, (int)unit->r_ControllableForPlayerId))) : -1);
                         }
                     }
                     catch (InvalidOperationException ex)
@@ -510,7 +692,7 @@ namespace ByzantineUnits
             subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
             {
                 int id = (int)args.UnitId;
-                lock (engineLock)
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     if (args.Phase == EventHookPhase.Pre)
                     {
@@ -547,8 +729,64 @@ namespace ByzantineUnits
             log.LogInfo("Editor identity route ready; units placed with the stock tiles stay stock.");
         }
 
+        /// <summary>APIShared variant ID of a catalog variant: its key, plus "/loadout" for the Varangian loadouts.</summary>
+        internal static string SharedVariantId(UnitVariant variant) =>
+            variant.Loadout == null ? variant.Key : variant.Key + "/" + variant.Loadout;
+
+        /// <summary>
+        /// 0.1.77.2, U-06: publish exact tags as APIShared identities when the loaded APIShared has them
+        /// (ModApiClient.UnitIdentities, develop d2c9e9f / 0.76.0). On 0.73.4 the binding refuses, one log line says
+        /// so, and nothing else changes: no tick handler, no marks. Private tags and saves stay authoritative.
+        /// </summary>
+        internal void AttachSharedIdentities()
+        {
+            if (sharedIdentities != null) return;
+            var variants = new List<KeyValuePair<string, int>>();
+            foreach (UnitVariant v in UnitCatalog.Variants) variants.Add(new KeyValuePair<string, int>(SharedVariantId(v), v.Chimp));
+            ApiSharedUnitIdentities route = ApiSharedUnitIdentities.TryBind(ApiSharedUnitIdentities.FindLoaded(), UnitsPlugin.Guid,
+                variants, message => log.LogInfo("Byzantine units: " + message), out string reason);
+            if (route == null)
+            {
+                log.LogInfo("Byzantine units: APIShared exact unit identities unavailable (" + reason + "); private exact tags only.");
+                return;
+            }
+            SharedIdentityPublisher publisher = SharedIdentityPublisher.For(route, "Byzantine units", engineLock, SharedCandidate,
+                () => GameUnitManagerAPI.Instance.GetUnitsAsSpan().Length, () => GameNetworkAPI.IsMultiplayerGame(),
+                message => log.LogInfo(message));
+            sharedTick = ignored =>
+            {
+                try { publisher.Tick(); }
+                catch (Exception ex)
+                {
+                    publisher.CancelMigration();
+                    log.LogWarning("Byzantine units: APIShared identity migration stopped; private tags unchanged. " + ex.Message);
+                }
+            };
+            GameTimeManagerAPI.Instance.OnTick += sharedTick;
+            sharedIdentities = publisher;
+            route.Start();
+        }
+
+        // Engine monitor held (SharedIdentityPublisher): one of our exact tags on a live carrier or pending recruit.
+        private unsafe bool SharedCandidate(int unitId, out string variantId, out uint globalId)
+        {
+            variantId = null; globalId = 0;
+            if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue ||
+                !identities.TryGet((int)unit->r_GlobalId, out UnitVariant variant) ||
+                ((int)unit->r_UnitChimp != variant.Chimp && (int)unit->r_TransformIntoUnitOfType != variant.Chimp)) return false;
+            variantId = SharedVariantId(variant);
+            globalId = unit->r_GlobalId;
+            return true;
+        }
+
         public void Dispose()
         {
+            if (sharedTick != null) { try { GameTimeManagerAPI.Instance.OnTick -= sharedTick; } catch { } sharedTick = null; }
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+            archiveLifetime?.Dispose();
+            archiveLifetime = null;
+#endif
             movementIntent.Dispose();
             Disarm();
             SentinelRangedAnimation.ResetSession();
@@ -599,6 +837,8 @@ namespace ByzantineUnits
             arming = variant ?? throw new ArgumentNullException(nameof(variant));
             try { nativeArm(); }
             finally { arming = null; }
+            // PERF-02: the armed tool's first-use pages are read and verified while the player aims.
+            if (ReferenceEquals(armed, variant)) UnitSprites.PrefetchArmed(variant);
         }
 
         /// <summary>Cancel our session when the editor leaves the troop tabs or switches tools.</summary>
@@ -636,15 +876,20 @@ namespace ByzantineUnits
             }
             // EditorDirector calls PlaceMapperItem once per unit, including the Shift/Ctrl/Alt loops.
             // The native spawn is synchronous, so OnUnitCreate(Post) can tag only this call's unit.
-            lock (engineLock) { placementDepth++; placing = variant; }
+            // PERF-02c: rows for a placement call of 2 ms or more and for its native part (spawn and our tag callbacks).
+            long call = ByzantineStartupArt.FramePhases.Start();
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock)) { placementDepth++; placing = variant; }
+            long native = ByzantineStartupArt.FramePhases.Start();
             try { placeOriginal(item, x, y, size, player, inGameNotEditor, constructingOnly, mouseState); }
             finally
             {
-                lock (engineLock)
+                ByzantineStartupArt.FramePhases.End("place-native", native, "item=" + item);
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     placementDepth--;
                     if (placementDepth <= 0) { placementDepth = 0; placing = null; }
                 }
+                ByzantineStartupArt.FramePhases.End("place-call", call, "item=" + item);
             }
         }
         /// <summary>Read the stock A/B/B melee counter only for a live exact-tagged Vanguard.</summary>
@@ -652,7 +897,7 @@ namespace ByzantineUnits
         {
             if (System.Runtime.InteropServices.Marshal.OffsetOf(typeof(GameUnit),
                 nameof(GameUnit.r_TicksSinceRestPulse)).ToInt32() != 0x37C) return -1;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)global || unit->r_AliveState != AliveState.IsAlive ||

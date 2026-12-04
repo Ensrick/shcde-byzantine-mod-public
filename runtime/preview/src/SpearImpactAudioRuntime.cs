@@ -76,7 +76,7 @@ namespace ByzantinePreview
                 GameNetworkAPI.IsMultiplayerGame()) return;
             try
             {
-                lock (engineLock)
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     if (args.Phase == EventHookPhase.Post)
                     {
@@ -172,7 +172,7 @@ namespace ByzantinePreview
                 {
                     if (Camera.main == null || GameMap.instance == null || MyAudioManager.Instance == null) continue;
                     bool live;
-                    lock (engineLock)
+                    using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                         live = GameUnitManagerAPI.Instance.TryGetUnitById(hit.UnitId, out GameUnit* unit) &&
                             unit != null && unit->r_GlobalId == hit.Global;
                     if (!live || !GameUnitManagerAPI.Instance.IsRendered(hit.UnitId)) continue;

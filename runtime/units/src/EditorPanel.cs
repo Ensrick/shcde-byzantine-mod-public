@@ -59,6 +59,21 @@ namespace ByzantineUnits
 
         private static MainViewModel ViewModel() => viewModelField?.GetValue(null) as MainViewModel;
 
+        private bool editorWasOpen;
+
+        // Group icons use the same installed menu assets and Noesis decoder as the editor tiles.
+        internal static Func<string, ImageSource> TryGetTroopHudIconLoader(string unitsDirectory)
+        {
+            MainViewModel vm = ViewModel();
+            HUD_Main panel = vm?.HUDmain;
+            if (panel == null || panel.IsDisposed || !panel.CheckAccess()) return null;
+            string assets = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(unitsDirectory), "assets");
+            return artKey => ReadMenuImage(vm, System.IO.Path.Combine(assets, "menu_" + artKey + ".png"));
+        }
+
+        private static ImageSource ReadMenuImage(MainViewModel vm, string path) =>
+            vm == null || !File.Exists(path) ? null : vm.LoadImageFile(File.ReadAllBytes(path));
+
         internal void Update()
         {
             if (failed) return;
@@ -75,10 +90,15 @@ namespace ByzantineUnits
                 if (!ReferenceEquals(hud, vm.HUDmain)) Attach(vm.HUDmain);
                 if (menu == null || byzantineTab == null) return;
                 bool editor = vm.IsMapEditorMode && vm.Show_HUD_Main && vm.MEMode == 1;
+                // 0.1.77.8: map-editor mode just opened; read the ghost page files in the background before the tab opens.
+                if (editor && !editorWasOpen) UnitSprites.WarmEditorGhostFiles();
+                editorWasOpen = editor;
                 byzantineTab.Visibility = editor && bedouinTab.Visibility == Visibility.Visible
                     ? Visibility.Visible : Visibility.Hidden;
                 bool active = editor && byzantineTab.IsChecked == true &&
                     vm.SubMode == 51 && vm.buildScreenID == 20;
+                // PERF-02d: the tab just opened; realize the ghost pages before the first button is pressed.
+                if (active && !ByzantineEditorMenuApi.IsActive) UnitSprites.PrepareEditorGhosts();
                 ByzantineEditorMenuApi.SetActive(active);
                 SyncStockButtons(active);
                 placement.Sync(active);
@@ -224,16 +244,32 @@ namespace ByzantineUnits
             owned.Add(element);
         }
 
+        // PERF-02 (Units 0.1.77.7): S1 run-20261127-172740 frame 5627 took 243.1 ms when this handler ran, with only 8.9 ms
+        // of logged Byzantine rows. tab-click times the whole handler, tab-native the game's own calls inside it (sub-mode,
+        // tab report and build-screen setup), so the difference is ours; rows only at 2 ms or more (FramePhases).
         private void OnByzantineClick(object sender, RoutedEventArgs args)
+        {
+            long phase = ByzantineStartupArt.FramePhases.Start();
+            try { ByzantineClick(); }
+            finally { ByzantineStartupArt.FramePhases.End("tab-click", phase, "tab=byzantine"); }
+        }
+
+        private void ByzantineClick()
         {
             MainViewModel vm = ViewModel();
             if (vm == null || !vm.IsMapEditorMode || vm.MEMode != 1) return;
             bool wasActive = ByzantineEditorMenuApi.IsActive;
             foreach (RadioButton stockTab in stockTabs) stockTab.IsChecked = false;
             byzantineTab.IsChecked = true;
-            vm.SubMode = 51; // Native eight-slot Bedouin screen; our buttons own the troop panel.
-            EditorDirector.instance?.reportSubModeTabChange(51);
-            bool screenChanged = hud.SetupNewBuildScreen(20);
+            bool screenChanged;
+            long native = ByzantineStartupArt.FramePhases.Start();
+            try
+            {
+                vm.SubMode = 51; // Native eight-slot Bedouin screen; our buttons own the troop panel.
+                EditorDirector.instance?.reportSubModeTabChange(51);
+                screenChanged = hud.SetupNewBuildScreen(20);
+            }
+            finally { ByzantineStartupArt.FramePhases.End("tab-native", native, "tab=byzantine"); }
             // Native troop tabs start this transition after changing screens. Switching from
             // Bedouin also changes our panel contents while retaining native screen 20.
             // Sound quarantine (recipe ff3cefd2 "quiet-ui"): the native page animation without its sound.
@@ -247,11 +283,18 @@ namespace ByzantineUnits
 
         private void OnStockTabClick(object sender, RoutedEventArgs args)
         {
-            if (byzantineTab != null) byzantineTab.IsChecked = false;
-            ByzantineEditorMenuApi.SetActive(false);
-            placement.Sync(false);
-            // Let the next Unity update observe the page chosen by the native Click handler.
-            // It will release only the attached visibility property we own.
+            // PERF-02 (Units 0.1.77.7): our share of a stock troop tab click; the game's own handler for that tab is not ours
+            // to time, so the S1 stock-tab baseline is the frame time itself.
+            long phase = ByzantineStartupArt.FramePhases.Start();
+            try
+            {
+                if (byzantineTab != null) byzantineTab.IsChecked = false;
+                ByzantineEditorMenuApi.SetActive(false);
+                placement.Sync(false);
+                // Let the next Unity update observe the page chosen by the native Click handler.
+                // It will release only the attached visibility property we own.
+            }
+            finally { ByzantineStartupArt.FramePhases.End("tab-click", phase, "tab=stock"); }
         }
 
         private void OnTile(Tile tile)
@@ -333,7 +376,7 @@ namespace ByzantineUnits
         {
             string path = System.IO.Path.Combine(assetsDirectory, name);
             if (!File.Exists(path)) { LogOnce("asset:" + name, "Editor menu asset missing: " + path); return null; }
-            try { return ViewModel()?.LoadImageFile(File.ReadAllBytes(path)); }
+            try { return ReadMenuImage(ViewModel(), path); }
             catch (Exception ex) { LogOnce("asset:" + name, "Editor menu asset failed: " + ex.Message); return null; }
         }
 

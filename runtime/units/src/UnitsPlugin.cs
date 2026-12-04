@@ -1,4 +1,5 @@
 using BepInEx;
+using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using SHCDESE.API.LowLevel;
@@ -6,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Reflection;
 using UnityEngine;
 using ExtenderChimps = SHCDESE.Interop.eChimps;
 using ExtenderGM = SHCDESE.Interop.GM;
@@ -21,6 +23,10 @@ namespace ByzantineUnits
     /// </summary>
     [BepInPlugin(Guid, Name, Version)]
     [BepInDependency(ScriptExtenderGuid)]
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+    [BepInDependency("APIShared_Serp", "0.84.0")]
+    [BepInDependency("byzantine.sdk", "1.0.0")]
+#endif
     // Load after these when present so the order of the chained editor and sprite hooks is fixed.
     [BepInDependency("ByzantinePreview", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("RangerPrototype", BepInDependency.DependencyFlags.SoftDependency)]
@@ -28,7 +34,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.79";
+        public const string Version = "0.1.77.11";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -46,11 +52,15 @@ namespace ByzantineUnits
         private static FireSiphonerFlames siphonFlames;
         private static FireSiphonerCombat siphonCombat;
         private static bool flamePreview;
+        private static bool firstUseArtBudget = true;
         private static bool auraEnabled, auraBurns, auraCircle, scoopPitch;
         private static EditorPanel panel;
         private static GarrisonReceiptBridge garrisonReceipts;
 #if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
-        private static SelectionBar selectionBar;
+        private static SelectionHudRuntime selectionBar;
+#else
+        private static bool distinctTroopGroups;
+        private static SharedTroopHudStartup sharedHudStartup;
 #endif
         private static int garrisonRetryTicks;
         private static bool subscribed;
@@ -58,6 +68,7 @@ namespace ByzantineUnits
         private void Awake()
         {
             log = Logger;
+            ByzantineSharedIdentity.ApiSharedUnitIdentities.CaptureUnityThread(); // 0.1.77.2: Unity thread for APIShared registration
             ByzantineTroopDds.ArtScopeGuard.BootstrapOwner(this, false);
             unitsDirectory = Path.Combine(Path.GetDirectoryName(Info.Location), "units");
             ConfigEntry<bool> master = Config.Bind("General", "Enabled", true,
@@ -83,6 +94,10 @@ namespace ByzantineUnits
                 "Vanguards scoop up enemy pitch on the tile they stand on or walk onto, as the Demolisher does, then the next " +
                 "ditch tile ahead. Singleplayer only. false = they walk over it; a Vanguard a save left mid-scoop still goes " +
                 "back to idle. Takes effect at the next game start.").Value;
+            firstUseArtBudget = Config.Bind("Performance", "FirstUseArtBudget", true,
+                "PERF-02b: a unit or editor cursor that has not shown Byzantine art yet keeps its stock frame for the few frames " +
+                "its art page needs (read in the background, uploaded one texture per frame) instead of stalling the game. " +
+                "false = load the whole page inside the first draw, as before 0.1.77.3. Takes effect at the next game start.").Value;
             flamePreview = Config.Bind("FireSiphoner", "FlamePreview", true,
                 "Separate native 2D flame stream, line damage, ground ignition and fire resistance on exact-tagged Fire Siphoners. " +
                 "Singleplayer only; if native guards fail, the carrier's normal attack remains. " +
@@ -94,12 +109,22 @@ namespace ByzantineUnits
             }
             if (subscribed) return;
             subscribed = true;
+#if !BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+            distinctTroopGroups = Config.Bind("Hud", "DistinctTroopGroups", false,
+                "Use APIShared to show each authored Byzantine unit group separately in single-player. Takes effect at next game start.").Value;
+#endif
             CrusaderLibrary.Instance.LibraryLoaded += context => Start(log, context.ModuleHandle, context.Memory);
             log.LogInfo($"{Name} {Version} waiting for the Script Extender; units switched on: {string.Join(", ", enabledUnits)}.");
         }
 
         private static void Start(ManualLogSource logSource, IntPtr libraryHandle, ReadOnlySpan<byte> originalImage)
         {
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+            // Retire selectors before replacing their placement/art context on a repeated start.
+            try { selectionBar?.Dispose(); }
+            catch (Exception ex) { logSource.LogWarning("Previous troop selection HUD retirement failed; replacement remains independently guarded. " + ex); }
+            finally { selectionBar = null; }
+#endif
             try
             {
                 Shader shader = Shader.Find("Unlit/TeamColour");
@@ -208,6 +233,9 @@ namespace ByzantineUnits
                     logSource.LogError("Byzantine editor identity route unavailable; every unit keeps stock art. " + ex);
                     return;
                 }
+                // 0.1.77.2 U-06: additive APIShared identities; any failure leaves the private tags as the only route.
+                try { placement.AttachSharedIdentities(); }
+                catch (Exception ex) { logSource.LogWarning("Byzantine units: APIShared identity route unavailable; private exact tags only. " + ex.Message); }
                 VariantArt[] vanguardPatterns = null;
                 VariantArt vanguardBase = loaded.Find(a => a.Variant.Key == "byzantine:vanguard");
                 if (vanguardBase != null)
@@ -233,6 +261,7 @@ namespace ByzantineUnits
                     }
                     catch (Exception ex) { logSource.LogError("Vanguard shield bank rejected; base art retained. " + ex.Message); }
                 }
+                ByzantineStartupArt.DeferredArt.FirstUseEnabled = firstUseArtBudget; // PERF-02b
                 UnitSprites.Install(logSource, loaded, placement, cataphractCoats, cataphractGoldCoats, vanguardPatterns);
                 bool sentinelLoaded = false;
                 foreach (VariantArt art in loaded) if (art.Variant.Key == "byzantine:sentinel") sentinelLoaded = true;
@@ -318,6 +347,10 @@ namespace ByzantineUnits
                 StopAura();
                 pitchScoop?.Dispose();
                 pitchScoop = null;
+#if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+                selectionBar?.Dispose();
+                selectionBar = null;
+#endif
                 placement?.Dispose();
                 placement = null;
                 logSource.LogError("Byzantine units start-up failed; every unit keeps its stock sprites. " + ex);
@@ -326,20 +359,45 @@ namespace ByzantineUnits
 #if BYZANTINE_EXPERIMENTAL_SELECTION_BAR
             // #64: each Byzantine kind gets its own group on the troop selection bar. A failure here
             // keeps native grouping and must not stop the rest of the plugin.
-            try { selectionBar = new SelectionBar(logSource, placement, unitsDirectory); }
+            try { selectionBar = new SelectionHudRuntime(logSource, placement, unitsDirectory); }
             catch (Exception ex)
             {
                 selectionBar = null;
                 logSource.LogWarning("Troop selection bar split unavailable; Byzantine units stay in their carrier's group. " + ex);
             }
+#else
+            if (distinctTroopGroups && !Application.isBatchMode)
+            {
+                sharedHudStartup = new SharedTroopHudStartup(Guid,
+                    (global, variant) => placement != null && placement.IsTagged(global, variant) &&
+                        UnitSprites.Covers(variant), ReadPreviewTroopHudMatchers);
+            }
 #endif
             try
             {
                 panel = new EditorPanel(logSource, placement, unitsDirectory);
+                ByzantineStartupArt.FramePhases.Install(logSource, "ByzantineUnits", observeGc: true); // PERF-02c
+                ByzantineTroopDds.DdsTexture.ReadDelayMs = ByzantineStartupArt.FramePhases.ConfigureReadDelay(logSource, "ByzantineUnits"); // 0.1.77.9
                 UnitsDriver.Run(() =>
                 {
+#if !BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+                    if (sharedHudStartup != null && sharedHudStartup.CompleteOnUnityThread(
+                        ReadSharedTroopHudProvider, ReadSharedTroopHudIcons, Stopwatch.GetTimestamp(), out string reason))
+                    {
+                        sharedHudStartup = null;
+                        if (reason == null) logSource.LogInfo("Shared Byzantine troop groups registered.");
+                        else logSource.LogWarning("Shared troop groups unavailable: " + reason);
+                    }
+#endif
+                    // PERF-02c: a row for each driver phase that takes 2 ms or more, plus GC counts between frames.
+                    ByzantineStartupArt.FramePhases.FrameBegin();
+                    long phase = ByzantineStartupArt.FramePhases.Start();
                     panel?.Update();
+                    ByzantineStartupArt.FramePhases.End("driver-panel", phase);
+                    phase = ByzantineStartupArt.FramePhases.Start();
                     UnitSprites.Refresh();
+                    ByzantineStartupArt.FramePhases.End("driver-refresh", phase);
+                    phase = ByzantineStartupArt.FramePhases.Start();
                     armorOrders?.Tick();
                     SentinelVoices.Tick();
                     VanguardVoices.Tick();
@@ -354,7 +412,13 @@ namespace ByzantineUnits
                         garrisonRetryTicks = 0;
                         TryAttachGarrisonReceipts();
                     }
-                }, () => { auraRing?.LateTick(); siphonFlames?.LateTick(); });
+                    ByzantineStartupArt.FramePhases.End("driver-ticks", phase);
+                }, () =>
+                {
+                    long late = ByzantineStartupArt.FramePhases.Start();
+                    auraRing?.LateTick(); siphonFlames?.LateTick();
+                    ByzantineStartupArt.FramePhases.End("driver-late", late);
+                });
             }
             catch (Exception ex)
             {
@@ -363,6 +427,32 @@ namespace ByzantineUnits
                 logSource.LogError("Byzantine editor buttons could not start; tagged units keep their art. " + ex);
             }
         }
+
+#if !BYZANTINE_EXPERIMENTAL_SELECTION_BAR
+        private static Assembly ReadSharedTroopHudProvider()
+        {
+            // UnitsDriver.Update runs after the Chainloader has assigned every loaded plugin instance.
+            if (!Chainloader.PluginInfos.TryGetValue(SharedTroopHudStartup.ProviderGuid, out PluginInfo provider))
+                return null;
+            // The game can destroy the BepInEx manager during startup. The retained CLR
+            // instance still identifies the loaded assembly without accessing its Unity object.
+            return provider.Instance?.GetType().Assembly;
+        }
+
+        private static Func<string, Func<uint, bool>> ReadPreviewTroopHudMatchers()
+        {
+            if (!Chainloader.PluginInfos.TryGetValue("ByzantinePreview", out PluginInfo preview)) return null;
+            Type pluginType = preview.Instance?.GetType();
+            MethodInfo getMatcher = pluginType?.GetMethod("GetTroopSelectionMatcher",
+                BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string) }, null);
+            if (getMatcher?.ReturnType != typeof(Func<uint, bool>)) return null;
+            return (Func<string, Func<uint, bool>>)Delegate.CreateDelegate(
+                typeof(Func<string, Func<uint, bool>>), getMatcher);
+        }
+
+        private static Func<string, Noesis.ImageSource> ReadSharedTroopHudIcons() =>
+            EditorPanel.TryGetTroopHudIconLoader(unitsDirectory);
+#endif
 
         /// <summary>
         /// The default of AuraLowersBurns: the aura's own native hook in the fire routine

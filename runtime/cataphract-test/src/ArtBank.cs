@@ -82,7 +82,9 @@ namespace ByzantineCataphractTest
   }
   private static int I(string s)=>int.Parse(s,CultureInfo.InvariantCulture);
   private static float F(string s){float v=float.Parse(s,CultureInfo.InvariantCulture);if(float.IsNaN(v)||float.IsInfinity(v))throw new InvalidDataException("Nonfinite frame.");return v;}
-  internal Track Get(string name,int slot)
+  internal Track Get(string name,int slot)=>GetCore(name,slot,false);
+  internal bool TryGet(string name,int slot,out Track track){track=GetCore(name,slot,true);return track!=null;}
+  private Track GetCore(string name,int slot,bool deferred)
   {
 #if CAT_DDS
    dds?.AssertOwner();
@@ -98,7 +100,7 @@ namespace ByzantineCataphractTest
     {
      Texture2D c,m;long pageBytes;
 #if CAT_DDS
-     if(dds!=null){t.Objects.Capacity=Math.Max(t.Objects.Capacity,t.Objects.Count+9);var pair=dds.LoadPair(name,page);c=pair.Colour;m=pair.Mask;pageBytes=pair.Bytes;}
+     if(dds!=null){t.Objects.Capacity=Math.Max(t.Objects.Capacity,t.Objects.Count+9);CatDdsBank.Pair pair;if(deferred){if(!dds.TryLoadPair(name,page,Time.frameCount,out pair))return null;}else pair=dds.LoadPair(name,page);c=pair.Colour;m=pair.Mask;pageBytes=pair.Bytes;}
      else
      {
 #endif
@@ -120,7 +122,11 @@ namespace ByzantineCataphractTest
     }
     return t;
    }
-   catch{t.Drop();throw;}
+   catch{
+#if CAT_DDS
+    dds?.DropPending(name);
+#endif
+    t.Drop();throw;}
   }
   private static Texture2D Texture(string path)
   {
@@ -137,22 +143,47 @@ namespace ByzantineCataphractTest
    // Cleanup must not replace the read/decode exception that refused this page.
    try{if(!ReferenceEquals(texture,null))UnityEngine.Object.Destroy(texture);}catch{}
   }
-  internal void Trim(HashSet<string> active)
+  private const long ResidentBudgetBytes = 384L * 1024 * 1024;
+
+  // Build an active-action snapshot only when a resident track can be evicted.
+  internal void TrimIfOverBudget(Func<HashSet<string>> getActive)
+  {
+   long bytes = ResidentBytesForTrim();
+   if (bytes > ResidentBudgetBytes) TrimInactive(getActive(), bytes);
+  }
+
+  private long ResidentBytesForTrim()
   {
 #if CAT_DDS
    dds?.AssertOwner();
 #endif
-   long bytes=0;checked{foreach(Track t in tracks.Values)bytes+=t.Bytes;}
-   // Keep the captured filter and sorting work out of the warm budget check.
-   // A null set still reaches the original filter, including its lazy refusal.
-   if(bytes<=384L*1024*1024&&active!=null)return;
-   TrimInactive(active,bytes);
-  }
-  private void TrimInactive(HashSet<string> active,long bytes)
-  {
-   foreach(var t in tracks.Values.Where(t=>t.Bytes>0&&!active.Contains(t.Name)).OrderBy(t=>t.Used)){if(bytes<=384L*1024*1024)break;bytes-=t.Bytes;
+   // Plain loops: LINQ Sum boxes the dictionary enumerator, which the warm-trim check counts as an allocation per frame.
+   long bytes=0;checked{foreach(Track t in tracks.Values)bytes+=t.Bytes;
 #if CAT_DDS
-    dds?.RecordTrim(t.Bytes);
+   if(dds!=null)bytes+=dds.PendingBytes(null);
+#endif
+   }
+   return bytes;
+  }
+
+  internal void Trim(HashSet<string> active)
+  {
+   long bytes = ResidentBytesForTrim();
+   if (bytes <= ResidentBudgetBytes && active != null) return;
+   TrimInactive(active, bytes);
+  }
+
+  // 0.1.1.11 (Codex 737bf99a7, ported onto 0.1.1.8's deferred pages): the same eviction as 0.1.1.8, now reached only when
+  // the resident and pending bytes exceed the budget, so a warm frame builds no active-action snapshot.
+  private void TrimInactive(HashSet<string> active, long bytes)
+  {
+   foreach(var t in tracks.Values.Where(t=>(t.Bytes>0
+#if CAT_DDS
+    ||(dds?.PendingBytes(t.Name)??0)>0
+#endif
+    )&&!active.Contains(t.Name)).OrderBy(t=>t.Used)){if(bytes<=ResidentBudgetBytes)break;bytes-=t.Bytes;
+#if CAT_DDS
+    if(dds!=null){bytes-=dds.PendingBytes(t.Name);dds.DropPending(t.Name);dds.RecordTrim(t.Bytes);}
 #endif
     t.Drop();}
   }
@@ -160,7 +191,11 @@ namespace ByzantineCataphractTest
 #if CAT_DDS
    dds?.AssertOwner();
 #endif
-   foreach(var t in tracks.Values)t.Drop();}
+   foreach(var t in tracks.Values)t.Drop();
+#if CAT_DDS
+   dds?.DropPending(null);
+#endif
+  }
 #if CAT_DDS
   internal bool IsDds{get{return dds!=null;}}
   internal string DdsCounters(){return dds==null?"format=PNG":dds.Counters()+" residentPayloadBytes="+tracks.Values.Sum(t=>t.Bytes)+" residentTracks="+tracks.Values.Count(t=>t.Bytes>0);}

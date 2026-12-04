@@ -5,6 +5,7 @@ using SHCDESE.API.LowLevel;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using ByzantineSharedIdentity;
 using UnityEngine;
 using ExtenderGM = SHCDESE.Interop.GM;
 
@@ -21,11 +22,13 @@ namespace ByzantinePreview
     // initialize first; the Hoplite guard then leaves its voice hooks untouched.
     [BepInDependency("RangerPrototype", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("StrongholdStaticPreview", BepInDependency.DependencyFlags.SoftDependency)]
-    public sealed class PreviewPlugin : BaseUnityPlugin
+    // 0.1.18.1: APIShared's unit-voice broker owns the native speech entries when present; register after it.
+    [BepInDependency("APIShared_Serp", BepInDependency.DependencyFlags.SoftDependency)]
+    public sealed partial class PreviewPlugin : BaseUnityPlugin
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.19";
+        public const string Version = "0.1.18.12";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,
@@ -45,6 +48,9 @@ namespace ByzantinePreview
         private static LordAppearanceRoute lordRoute;
         private static LordOptionsSelector lordOptions;
         private static ConfigEntry<bool> lordPrivateEnabled;
+        private static ConfigEntry<bool> firstUseArtBudget;
+        private static bool editorMenuWasActive;
+        private static bool editorWasOpen; // 0.1.18.8
         private static ConfigEntry<bool> playerLordChoice;
         private static ConfigEntry<bool> hopliteMovementTraceEnabled;
         private static ConfigEntry<string> hopliteLadderMode;
@@ -54,10 +60,15 @@ namespace ByzantinePreview
         private void Awake()
         {
             log = Logger;
+            ApiSharedUnitIdentities.CaptureUnityThread(); // 0.1.18.3: Unity thread for APIShared registration
             ByzantineTroopDds.ArtScopeGuard.BootstrapOwner(this, false);
             unitsDirectory = Path.Combine(Path.GetDirectoryName(Info.Location), "units");
             ConfigEntry<bool> master = Config.Bind("General", "Enabled", true,
                 "Master switch. false = every unit keeps its stock sprites. Takes effect at the next game start.");
+            firstUseArtBudget = Config.Bind("Performance", "FirstUseArtBudget", true,
+                "PERF-02b: a Hoplite, Border Rider, Lord or editor cursor that has not shown preview art yet keeps its stock frame for the few " +
+                "frames its art page needs (read in the background, uploaded one texture per frame) instead of stalling the game. false = load " +
+                "the whole page inside the first draw, as before 0.1.18.4. Takes effect at the next game start.");
             lordPrivateEnabled = Config.Bind("Lord", "PrivateAppearance", true,
                 "Use a complete private Byzantine Lord atlas for exact tagged Lords only. Takes effect at the next game start.");
             playerLordChoice = Config.Bind("Lord", "PlayerByzantineAppearance", false,
@@ -365,6 +376,7 @@ namespace ByzantinePreview
                         logSource.LogError("Hoplite appearance package unavailable; default art retained. " + ex);
                     }
                 }
+                ByzantineStartupArt.DeferredArt.FirstUseEnabled = firstUseArtBudget?.Value ?? true; // PERF-02b
                 SpriteSwap.Install(logSource, loaded, hoplites, alert, rest, dig, ladder, ladderRoute, lordRoute, lordArt,
                     borderRiders, borderHorseCoats, hopliteAppearances);
                 if (hoplites != null && hopliteAppearances?.Default.Combat != null)
@@ -381,6 +393,28 @@ namespace ByzantinePreview
                         combatRoute?.Dispose(); combatRoute = null; SpriteSwap.CombatRoute = null;
                         logSource.LogError("Hoplite combat R6 unavailable; prior attack route retained. " + ex);
                     }
+                }
+                // 0.1.18.3 U-06: additive APIShared identities for the exact Hoplite and Border Rider tags; on APIShared
+                // 0.73.4 the binding refuses and both placements keep their private tags only.
+                if (hoplites != null || borderRiders != null)
+                {
+                    try
+                    {
+                        var shared = new List<KeyValuePair<string, int>>();
+                        if (hoplites != null) shared.Add(new KeyValuePair<string, int>(HoplitePlacement.SharedVariantId, (int)SHCDESE.Interop.eChimps.CHIMP_TYPE_PIKEMAN));
+                        if (borderRiders != null) shared.Add(new KeyValuePair<string, int>(BorderRiderPlacement.SharedVariantId, (int)SHCDESE.Interop.eChimps.CHIMP_TYPE_ARAB_HORSEMAN));
+                        ApiSharedUnitIdentities identityRoute = ApiSharedUnitIdentities.TryBind(ApiSharedUnitIdentities.FindLoaded(), Guid,
+                            shared, message => logSource.LogInfo("Preview: " + message), out string identityReason);
+                        if (identityRoute == null)
+                            logSource.LogInfo("Preview: APIShared exact unit identities unavailable (" + identityReason + "); private exact tags only.");
+                        else
+                        {
+                            hoplites?.AttachSharedIdentities(identityRoute);
+                            borderRiders?.AttachSharedIdentities(identityRoute);
+                            identityRoute.Start();
+                        }
+                    }
+                    catch (Exception ex) { logSource.LogWarning("Preview: APIShared identity route unavailable; private exact tags only. " + ex.Message); }
                 }
                 logSource.LogInfo("Preview ready: SetBodySprite hook installed after the stock drawing code.");
                 if (ladderRoute != null)
@@ -518,23 +552,40 @@ namespace ByzantinePreview
                 bool broadCheer = broadEditorCheerEnabled?.Value == true;
                 EditorButtons buttons = new EditorButtons(logSource, entries, hoplites);
                 var menu = new EditorMenuBridge(logSource, hoplites, borderRiders, unitsDirectory, broadCheer);
+                ByzantineStartupArt.FramePhases.Install(logSource, "ByzantinePreview", observeGc: false); // PERF-02c (Units observes GC)
+                ByzantineTroopDds.DdsTexture.ReadDelayMs = ByzantineStartupArt.FramePhases.ConfigureReadDelay(logSource, "ByzantinePreview"); // 0.1.18.10
                 PreviewDriver.Run(() =>
                 {
+                    // PERF-02c: a row for each driver phase that takes 2 ms or more.
+                    ByzantineStartupArt.FramePhases.FrameBegin();
+                    long phase = ByzantineStartupArt.FramePhases.Start();
                     menu.TryRegister();
+                    // 0.1.18.8: map-editor mode just opened; read the Hoplite and Border Rider ghost page files in the background.
+                    bool editorOpen = EditorMenuBridge.EditorOpen;
+                    if (editorOpen && !editorWasOpen) SpriteSwap.WarmEditorFiles();
+                    editorWasOpen = editorOpen;
                     bool unifiedMenuAvailable = menu.Registered && menu.IsAvailable;
                     buttons.Update(unifiedMenuAvailable);
                     if (unifiedMenuAvailable)
                     {
                         bool active = menu.IsActive;
+                        // Warm the cursor pages when the unified editor menu opens.
+                        if (active && !editorMenuWasActive) { SpriteSwap.PrefetchHopliteGhost(); SpriteSwap.PrefetchBorderRider(0); }
+                        editorMenuWasActive = active;
                         hoplites?.Sync(active);
                         borderRiders?.Sync(active);
                     }
                     else borderRiders?.Sync(false);
                     lordOptions?.Update();
                     lordRoute?.Tick();
+                    ByzantineStartupArt.FramePhases.End("driver-menu", phase);
+                    phase = ByzantineStartupArt.FramePhases.Start();
                     SpriteSwap.Refresh();
+                    ByzantineStartupArt.FramePhases.End("driver-refresh", phase);
+                    phase = ByzantineStartupArt.FramePhases.Start();
                     voices?.Tick();
                     spearAudio?.Tick();
+                    ByzantineStartupArt.FramePhases.End("driver-ticks", phase);
                 });
                 if (entries.Count == 0) return;
                 logSource.LogInfo($"Map Editor buttons prepared for {string.Join(", ", entries.ConvertAll(e => e.Label))}; " +

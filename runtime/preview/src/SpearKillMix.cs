@@ -22,6 +22,18 @@ namespace ByzantinePreview
             }
         }
 
+        // PRV-05. In the native melee routine 0x199110 the fatal special-victim switch (0x1992E2) plays
+        // its cue at the ATTACKER's tile through the 0x2960 wrapper (CALL 0x199314) and skips the
+        // victim-tile cue; for attacker types 25 and 78 (Pikeman carrier, so every Hoplite) that cue is
+        // 186, for types 3, 55 and 84 it is 242. Every other eligible kill cue (240, 241, the victim-cry
+        // 186) arrives at the victim's tile (kill switch 0x199652, CALL 0x199952). 0.1.18.7 accepted
+        // only 242 at the attacker's tile, so a Hoplite's special-victim kill always kept the stock cue.
+        // CrusaderDE.dll FBCB9319..., read-only disassembly: shcde-framework-plan/handoffs/PRV_KILL_SOUND_2026-10-14.md.
+        internal static bool AcceptsCueTile(int soundId, int tileX, int tileY,
+            int victimX, int victimY, int attackerX, int attackerY) =>
+            (tileX == victimX && tileY == victimY) ||
+            ((soundId == 186 || soundId == 242) && tileX == attackerX && tileY == attackerY);
+
         internal int Next(int nativeSound)
         {
             int spear = SpearEquivalent(nativeSound);

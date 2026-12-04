@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Threading;
+using ByzantineSharedIdentity;
 
 namespace ByzantinePreview
 {
@@ -31,6 +32,11 @@ namespace ByzantinePreview
         private readonly Dictionary<int, int> deleting = new Dictionary<int, int>();
         private readonly List<IDisposable> subscriptions = new List<IDisposable>();
         private readonly object engineLock;
+        // U-06 (APIShared #86, 0.1.18.3): exact tags published as APIShared unit identities when the installed
+        // APIShared has them. Null on APIShared 0.73.4, where none of the code using it runs.
+        internal const string SharedVariantId = "byzantine:hoplite";
+        private SharedIdentityPublisher sharedIdentities;
+        private Action<int> sharedTick;
         private Hook startHook, placeHook;
         private StartMapper startOriginal;
         private PlaceMapper placeOriginal;
@@ -65,7 +71,7 @@ namespace ByzantinePreview
             if (!saveRegistered || unitId <= 0 || globalId <= 0 || ownerPlayerId < 1 || ownerPlayerId > 8 ||
                 garrisonId <= 0 || garrisonGlobalId <= 0 || GameNetworkAPI.IsMultiplayerGame()) return false;
             bool added;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(garrisonId, out GameBuilding* building) ||
                     building == null || building->r_GlobalId != (uint)garrisonGlobalId ||
@@ -79,6 +85,7 @@ namespace ByzantinePreview
                     unit->r_TransformIntoUnitOfType != eChimps.CHIMP_TYPE_PIKEMAN) return false;
                 added = identities.Add(globalId);
                 if (added) Interlocked.Increment(ref revision);
+                if (added) sharedIdentities?.MarkNew(SharedVariantId, unitId, (uint)globalId);
             }
             if (added)
             {
@@ -93,7 +100,7 @@ namespace ByzantinePreview
         internal unsafe bool IsTaggedLocalReservation(int unitId, int expectedGlobal)
         {
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 return GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) &&
                     unit != null && unit->r_GlobalId == (uint)expectedGlobal &&
@@ -108,13 +115,172 @@ namespace ByzantinePreview
         internal bool IsArmed => armed && MainControls.instance != null &&
             MainControls.instance.CurrentAction == 7 && MainControls.instance.CurrentSubAction == Mapper;
 
+        // 0.1.18.10 (warm S1 run-20261203-165549: Preview waited 1,345 ms in 546 frames for EngineInterface.threadLock): the
+        // paint and refresh paths read through these *Cached wrappers, which take the lock without waiting; while the engine
+        // holds it, this unit's last value of the same read (at most EngineRead.MaxStaleFrames frames old) is used instead,
+        // and without one the read waits as before. The original methods are unchanged and still serve every other caller.
+
+        private readonly ByzantineStartupArt.EngineReadCache<(int Global, bool Tagged)> readIdentityReads = new ByzantineStartupArt.EngineReadCache<(int, bool)>();
+
+        internal void ReadIdentityCached(int unitId, out int global, out bool tagged)
+        {
+            long key = unitId;
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, readIdentityReads, key, out var cached, out long asked, out long got))
+            {
+                global = cached.Global; tagged = cached.Tagged;
+                return;
+            }
+            try
+            {
+                ReadIdentity(unitId, out global, out tagged);
+                readIdentityReads.Put(key, (global, tagged));
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Facing)> tryReadStockCheerFacingReads = new ByzantineStartupArt.EngineReadCache<(bool, int)>();
+
+        internal bool TryReadStockCheerFacingCached(int unitId, int expectedGlobal, out int facing)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tryReadStockCheerFacingReads, key, out var cached, out long asked, out long got))
+            {
+                facing = cached.Facing;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadStockCheerFacing(unitId, expectedGlobal, out facing);
+                tryReadStockCheerFacingReads.Put(key, (read, facing));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Facing, bool Selected)> tryReadIdlePreviewFacingReads = new ByzantineStartupArt.EngineReadCache<(bool, int, bool)>();
+
+        internal bool TryReadIdlePreviewFacingCached(int unitId, int expectedGlobal, out int facing, out bool selected)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tryReadIdlePreviewFacingReads, key, out var cached, out long asked, out long got))
+            {
+                facing = cached.Facing; selected = cached.Selected;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadIdlePreviewFacing(unitId, expectedGlobal, out facing, out selected);
+                tryReadIdlePreviewFacingReads.Put(key, (read, facing, selected));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Facing)> tryReadRestPreviewFacingReads = new ByzantineStartupArt.EngineReadCache<(bool, int)>();
+
+        internal bool TryReadRestPreviewFacingCached(int unitId, int expectedGlobal, out int facing)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tryReadRestPreviewFacingReads, key, out var cached, out long asked, out long got))
+            {
+                facing = cached.Facing;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadRestPreviewFacing(unitId, expectedGlobal, out facing);
+                tryReadRestPreviewFacingReads.Put(key, (read, facing));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, HopliteTravelSample Sample)> tryReadTravelReads = new ByzantineStartupArt.EngineReadCache<(bool, HopliteTravelSample)>();
+
+        internal bool TryReadTravelCached(int unitId, int expectedGlobal, out HopliteTravelSample sample)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tryReadTravelReads, key, out var cached, out long asked, out long got))
+            {
+                sample = cached.Sample;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadTravel(unitId, expectedGlobal, out sample);
+                tryReadTravelReads.Put(key, (read, sample));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Variant, int Counter)> tryReadMeleeReads = new ByzantineStartupArt.EngineReadCache<(bool, int, int)>();
+
+        internal bool TryReadMeleeCached(int unitId, int expectedGlobal, out int variant, out int counter)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tryReadMeleeReads, key, out var cached, out long asked, out long got))
+            {
+                variant = cached.Variant; counter = cached.Counter;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadMelee(unitId, expectedGlobal, out variant, out counter);
+                tryReadMeleeReads.Put(key, (read, variant, counter));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int State, int Variant, int Counter, int Substep)> tryReadAttackReads = new ByzantineStartupArt.EngineReadCache<(bool, int, int, int, int)>();
+
+        internal bool TryReadAttackCached(int unitId, int expectedGlobal, out int state, out int variant, out int counter, out int substep)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tryReadAttackReads, key, out var cached, out long asked, out long got))
+            {
+                state = cached.State; variant = cached.Variant; counter = cached.Counter; substep = cached.Substep;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadAttack(unitId, expectedGlobal, out state, out variant, out counter, out substep);
+                tryReadAttackReads.Put(key, (read, state, variant, counter, substep));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int State, int Variant, int Counter, int Substep)> tryReadDigReads = new ByzantineStartupArt.EngineReadCache<(bool, int, int, int, int)>();
+
+        internal bool TryReadDigCached(int unitId, int expectedGlobal, out int state, out int variant, out int counter, out int substep)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(unitId, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, tryReadDigReads, key, out var cached, out long asked, out long got))
+            {
+                state = cached.State; variant = cached.Variant; counter = cached.Counter; substep = cached.Substep;
+                return cached.Ok;
+            }
+            try
+            {
+                bool read = TryReadDig(unitId, expectedGlobal, out state, out variant, out counter, out substep);
+                tryReadDigReads.Put(key, (read, state, variant, counter, substep));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        // The shared HUD already validates the live native slot and carrier (Codex 0a035b217).
+        internal bool HasSelectionTag(int globalId) => saveRegistered && identities.Contains(globalId);
+
         /// <summary>Read the live slot, native type and global ID as one engine-locked snapshot.</summary>
         internal unsafe void ReadIdentity(int unitId, out int global, out bool tagged)
         {
             global = 0;
             tagged = false;
             if (unitId <= 0) return;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
                     unit == null || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue) return;
@@ -128,7 +294,7 @@ namespace ByzantinePreview
         {
             facing = 0;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 GameMap map = GameMap.instance;
                 if (map == null) return false;
@@ -157,7 +323,7 @@ namespace ByzantinePreview
             facing = 0;
             selected = false;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)expectedGlobal ||
@@ -181,7 +347,7 @@ namespace ByzantinePreview
         {
             facing = 0;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
                     unit == null || unit->r_GlobalId != (uint)expectedGlobal ||
@@ -198,7 +364,7 @@ namespace ByzantinePreview
         {
             sample = default;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
                     unit == null || unit->r_GlobalId != (uint)expectedGlobal ||
@@ -219,7 +385,7 @@ namespace ByzantinePreview
         {
             variant = counter = -1;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)expectedGlobal || unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
@@ -236,7 +402,7 @@ namespace ByzantinePreview
         {
             state = variant = counter = substep = -1;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)expectedGlobal || unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
@@ -263,7 +429,7 @@ namespace ByzantinePreview
         {
             state = variant = counter = substep = -1;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_GlobalId != (uint)expectedGlobal || unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
@@ -298,10 +464,12 @@ namespace ByzantinePreview
                     identities.Load(bytes);
                     Interlocked.Increment(ref revision);
                     log.LogInfo($"Loaded {identities.Count} Hoplite identities.");
+                    sharedIdentities?.RequestMigration();
                 },
                 () =>
                 {
-                    lock (engineLock) { identities.Clear(); deleting.Clear(); placementDepth = 0; }
+                    using (ByzantineStartupArt.EngineScope.Enter(engineLock)) { identities.Clear(); deleting.Clear(); placementDepth = 0; }
+                    sharedIdentities?.CancelMigration();
                     Interlocked.Increment(ref revision);
                     Disarm();
                 })) throw new InvalidOperationException("Hoplite save handler identifier is already registered.");
@@ -319,14 +487,19 @@ namespace ByzantinePreview
                     args.ReturnValue > int.MaxValue) return;
                 int id = (int)args.ReturnValue;
                 int global;
-                lock (engineLock)
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     if (placementDepth <= 0 ||
                         !GameUnitManagerAPI.Instance.TryGetUnitById(id, out GameUnit* unit) || unit == null ||
                         unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
                         unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue) return;
                     global = (int)unit->r_GlobalId;
-                    if (identities.Add(global)) Interlocked.Increment(ref revision);
+                    if (identities.Add(global))
+                    {
+                        sharedIdentities?.MarkNew(SharedVariantId, id, (uint)global);
+                        Interlocked.Increment(ref revision);
+                        SpriteSwap.PrefetchHoplite(global); // PERF-02: queue its first-use pages before the first draw
+                    }
                 }
                 log.LogInfo($"Hoplite editor unit placed id={id} global={global} tile={args.WorldTileX},{args.WorldTileY}.");
                 try { HoplitePlaced?.Invoke(id); }
@@ -335,7 +508,7 @@ namespace ByzantinePreview
             subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
             {
                 int id = (int)args.UnitId;
-                lock (engineLock)
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     if (args.Phase == EventHookPhase.Pre)
                     {
@@ -366,8 +539,46 @@ namespace ByzantinePreview
             log.LogInfo("Hoplite editor identity route ready; ordinary Pikemen retain stock art.");
         }
 
+        /// <summary>
+        /// 0.1.18.3, U-06: publish exact Hoplite tags as APIShared identities when the loaded APIShared has them
+        /// (PreviewPlugin binds the route; null on APIShared 0.73.4, where none of this runs). Private tags and
+        /// saves stay authoritative.
+        /// </summary>
+        internal void AttachSharedIdentities(ApiSharedUnitIdentities route)
+        {
+            if (route == null || sharedIdentities != null) return;
+            SharedIdentityPublisher publisher = SharedIdentityPublisher.For(route, "Hoplite", engineLock, SharedCandidate,
+                () => GameUnitManagerAPI.Instance.GetUnitsAsSpan().Length, () => GameNetworkAPI.IsMultiplayerGame(),
+                message => log.LogInfo(message));
+            sharedTick = ignored =>
+            {
+                try { publisher.Tick(); }
+                catch (Exception ex)
+                {
+                    publisher.CancelMigration();
+                    log.LogWarning("Hoplite: APIShared identity migration stopped; private tags unchanged. " + ex.Message);
+                }
+            };
+            GameTimeManagerAPI.Instance.OnTick += sharedTick;
+            sharedIdentities = publisher;
+        }
+
+        // Engine monitor held (SharedIdentityPublisher): one of our exact tags on a live carrier or pending recruit.
+        private unsafe bool SharedCandidate(int unitId, out string variantId, out uint globalId)
+        {
+            variantId = null; globalId = 0;
+            if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue ||
+                !identities.Contains((int)unit->r_GlobalId) ||
+                (unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN && unit->r_TransformIntoUnitOfType != eChimps.CHIMP_TYPE_PIKEMAN)) return false;
+            variantId = SharedVariantId;
+            globalId = unit->r_GlobalId;
+            return true;
+        }
+
         public void Dispose()
         {
+            if (sharedTick != null) { try { GameTimeManagerAPI.Instance.OnTick -= sharedTick; } catch { } sharedTick = null; }
             Disarm();
             try { placeHook?.Dispose(); placeHook = null; placeOriginal = null; }
             catch (Exception ex) { log.LogWarning("Hoplite place hook could not unwind: " + ex.Message); }
@@ -398,6 +609,7 @@ namespace ByzantinePreview
             arming = true;
             try { nativeArm(); }
             finally { arming = false; }
+            if (IsArmed) SpriteSwap.PrefetchHoplite(0); // PERF-02: read and verify while the player aims
         }
 
         /// <summary>Cancel the typed session when the editor leaves its troop tab.</summary>
@@ -431,9 +643,17 @@ namespace ByzantinePreview
             }
             // EditorDirector invokes PlaceMapperItem once per unit, including modifier-key loops.
             // The native spawn is synchronous; OnUnitCreate(Post) can tag only this invocation.
-            lock (engineLock) placementDepth++;
+            // PERF-02c: rows for a placement call of 2 ms or more and for its native part.
+            long call = ByzantineStartupArt.FramePhases.Start();
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock)) placementDepth++;
+            long native = ByzantineStartupArt.FramePhases.Start();
             try { placeOriginal(item, x, y, size, player, inGameNotEditor, constructingOnly, mouseState); }
-            finally { lock (engineLock) placementDepth--; }
+            finally
+            {
+                ByzantineStartupArt.FramePhases.End("place-native", native, "item=hoplite");
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock)) placementDepth--;
+                ByzantineStartupArt.FramePhases.End("place-call", call, "item=hoplite");
+            }
         }
     }
 }

@@ -47,6 +47,19 @@ namespace ByzantineUnits
             }
         }
 
+        // PERF-02 prefetch (0.1.77.1): the next card this player's existing deck would deal, without dealing a card
+        // or creating a deck, so identities, randomness and saved bags are unchanged.
+        internal bool TryPeekNext(int player, out int card)
+        {
+            lock (gate)
+            {
+                if (decks.TryGetValue(player, out Deck deck) && deck.Next >= 0 && deck.Next < deck.Order.Length)
+                { card = deck.Order[deck.Next]; return true; }
+                card = -1;
+                return false;
+            }
+        }
+
         internal bool Remove(int global) { lock (gate) return coats.Remove(global); }
         internal void Clear() { lock (gate) { coats.Clear(); decks.Clear(); } }
 

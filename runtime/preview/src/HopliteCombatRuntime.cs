@@ -67,7 +67,7 @@ namespace ByzantinePreview
                 callback = OnUpdate;
                 hook = new X64ManagedFunctionDetour<UpdateDelegate>(unchecked((ulong)module.ToInt64()) + UpdateRva, callback, true);
                 if (!hook.IsHooked() || hook.Trampoline == null) throw new InvalidOperationException("Combat update trampoline unavailable.");
-                subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(_ => { lock (engineLock) { tails.Clear(); lastOverhead.Clear(); } }));
+                subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(_ => { using (ByzantineStartupArt.EngineScope.Enter(engineLock)) { tails.Clear(); lastOverhead.Clear(); } }));
                 enabled = true;
                 log.LogInfo("Hoplite combat R6 ready: double pokes / overhead; 400-ms recovery; 148-update cycle; exact tags only. Native hit amounts retained; building attacks unchanged.");
             }
@@ -90,7 +90,7 @@ namespace ByzantinePreview
             bool called = false;
             try
             {
-                lock (engineLock)
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                 {
                     int id = Marshal.ReadInt32(activeUnit);
                     if (!enabled || GameNetworkAPI.IsMultiplayerGame() || !Exact(id, out GameUnit* unit))
@@ -152,11 +152,30 @@ namespace ByzantinePreview
             }
         }
 
+        // 0.1.18.11: the Hoplite combat paint reads its playback slot through TryPlaybackCached, which takes the lock
+        // without waiting and, while the engine holds it, uses this unit's last slot (at most EngineRead.MaxStaleFrames
+        // frames old); without one it waits as before. TryPlayback is unchanged.
+        private readonly ByzantineStartupArt.EngineReadCache<(bool Ok, int Slot)> playbackReads = new ByzantineStartupArt.EngineReadCache<(bool, int)>();
+
+        internal bool TryPlaybackCached(int id, int expectedGlobal, out int slot)
+        {
+            long key = ByzantineStartupArt.EngineRead.Key(id, expectedGlobal);
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, playbackReads, key, out var cached, out long asked, out long got))
+            { slot = cached.Slot; return cached.Ok; }
+            try
+            {
+                bool read = TryPlayback(id, expectedGlobal, out slot);
+                playbackReads.Put(key, (read, slot));
+                return read;
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
         internal bool TryPlayback(int id, int expectedGlobal, out int slot)
         {
             slot = -1;
             if (!enabled || GameNetworkAPI.IsMultiplayerGame()) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!Exact(id, out GameUnit* unit) || unit->r_GlobalId != (uint)expectedGlobal || unit->r_AIState != 106)
                     return false;
@@ -177,7 +196,7 @@ namespace ByzantinePreview
         {
             enabled = false;
             foreach (IDisposable subscription in subscriptions) subscription.Dispose(); subscriptions.Clear();
-            lock (engineLock) { tails.Clear(); lastOverhead.Clear(); }
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock)) { tails.Clear(); lastOverhead.Clear(); }
             try { hook?.Dispose(); hook = null; callback = null; }
             catch (Exception ex)
             { log.LogWarning("Combat detour release failed: " + ex.Message); lock (FailedReleaseRoots) FailedReleaseRoots.Add(this); }

@@ -21,7 +21,7 @@
   <Compile Include="UnitsBridge.cs" />
   <Compile Include="Plugin.cs" />
   <Compile Include="../src/ArtBank.cs" />
-  <Compile Include="../src/CatDdsBank.cs" />
+  <Compile Include="../src/CatDdsBank.cs" /><Compile Include="../src/DdsReadyHandOff.cs" /><Compile Include="../../startup-art-20261012/FirstUseBudget.cs" Link="qualified/FirstUseBudget.cs" />
   <Compile Include="../src/ActionClock.cs" />
   <Compile Include="../src/DiagnosticHistory.cs" />
    <Compile Include="../src/ClockRetention.cs" />

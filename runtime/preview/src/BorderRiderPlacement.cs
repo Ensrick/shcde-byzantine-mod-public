@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Threading;
 using ByzantineHorse;
+using ByzantineSharedIdentity;
 
 namespace ByzantinePreview
 {
@@ -34,6 +35,11 @@ namespace ByzantinePreview
         private readonly Dictionary<int, int> deleting = new Dictionary<int, int>();
         private readonly List<IDisposable> subscriptions = new List<IDisposable>();
         private readonly object engineLock;
+        // U-06 (APIShared #86, 0.1.18.3): exact tags published as APIShared unit identities when the installed
+        // APIShared has them. Null on APIShared 0.73.4, where none of the code using it runs.
+        internal const string SharedVariantId = "byzantine:border_rider";
+        private SharedIdentityPublisher sharedIdentities;
+        private Action<int> sharedTick;
         private Hook startHook, placeHook;
         private StartMapper startOriginal;
         private PlaceMapper placeOriginal;
@@ -62,6 +68,7 @@ namespace ByzantinePreview
             arming = true;
             try { nativeArm(); }
             finally { arming = false; }
+            if (IsArmed) SpriteSwap.PrefetchBorderRider(0); // PERF-02: read and verify while the player aims
         }
 
         internal void Sync(bool troopTabVisible)
@@ -81,7 +88,7 @@ namespace ByzantinePreview
             if (!saveRegistered || unitId <= 0 || globalId <= 0 || ownerPlayerId < 1 || ownerPlayerId > 8 ||
                 garrisonId <= 0 || garrisonGlobalId <= 0 || GameNetworkAPI.IsMultiplayerGame()) return false;
             bool added;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(garrisonId, out GameBuilding* building) ||
                     building == null || building->r_GlobalId != (uint)garrisonGlobalId ||
@@ -96,8 +103,10 @@ namespace ByzantinePreview
                 added = identities.Add(globalId);
                 if (added)
                 {
+                    sharedIdentities?.MarkNew(SharedVariantId, unitId, (uint)globalId);
                     coats.Assign(globalId, ownerPlayerId);
                     Interlocked.Increment(ref revision);
+                    SpriteSwap.PrefetchBorderRider(globalId); // PERF-02
                 }
             }
             if (added)
@@ -110,7 +119,7 @@ namespace ByzantinePreview
         internal unsafe bool IsLocalVoiceIdentity(int unitId, int expectedGlobal, bool paid)
         {
             if (!saveRegistered || unitId <= 0 || GameNetworkAPI.IsMultiplayerGame()) return false;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue ||
@@ -122,12 +131,38 @@ namespace ByzantinePreview
             }
         }
 
+        // 0.1.18.10 (warm S1 run-20261203-165549: Preview waited 1,345 ms in 546 frames for EngineInterface.threadLock): the
+        // paint and refresh paths read through these *Cached wrappers, which take the lock without waiting; while the engine
+        // holds it, this unit's last value of the same read (at most EngineRead.MaxStaleFrames frames old) is used instead,
+        // and without one the read waits as before. The original methods are unchanged and still serve every other caller.
+
+        private readonly ByzantineStartupArt.EngineReadCache<(int Global, bool Tagged)> readIdentityReads = new ByzantineStartupArt.EngineReadCache<(int, bool)>();
+
+        internal void ReadIdentityCached(int unitId, out int global, out bool tagged)
+        {
+            long key = unitId;
+            if (!ByzantineStartupArt.EngineRead.Enter(engineLock, readIdentityReads, key, out var cached, out long asked, out long got))
+            {
+                global = cached.Global; tagged = cached.Tagged;
+                return;
+            }
+            try
+            {
+                ReadIdentity(unitId, out global, out tagged);
+                readIdentityReads.Put(key, (global, tagged));
+            }
+            finally { ByzantineStartupArt.EngineRead.Exit(engineLock, asked, got); }
+        }
+
+        // The shared HUD already validates the live native slot and carrier (Codex 0a035b217).
+        internal bool HasSelectionTag(int globalId) => saveRegistered && identities.Contains(globalId);
+
         internal unsafe void ReadIdentity(int unitId, out int global, out bool tagged)
         {
             global = 0;
             tagged = false;
             if (unitId <= 0) return;
-            lock (engineLock)
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock))
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
                     unit == null || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue) return;
@@ -146,10 +181,12 @@ namespace ByzantinePreview
                     identities.Load(bytes);
                     Interlocked.Increment(ref revision);
                     log.LogInfo($"Loaded {identities.Count} Border Rider identities.");
+                    sharedIdentities?.RequestMigration();
                 },
                 () =>
                 {
-                    lock (engineLock) { identities.Clear(); deleting.Clear(); placementDepth = 0; }
+                    using (ByzantineStartupArt.EngineScope.Enter(engineLock)) { identities.Clear(); deleting.Clear(); placementDepth = 0; }
+                    sharedIdentities?.CancelMigration();
                     BorderRiderVoices.ClearPendingRecruitment();
                     Interlocked.Increment(ref revision);
                     Disarm();
@@ -182,7 +219,7 @@ namespace ByzantinePreview
                         args.ReturnValue > int.MaxValue) return;
                     int id = (int)args.ReturnValue;
                     int global;
-                    lock (engineLock)
+                    using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                     {
                         if (placementDepth <= 0 ||
                             !GameUnitManagerAPI.Instance.TryGetUnitById(id, out GameUnit* unit) || unit == null ||
@@ -191,9 +228,11 @@ namespace ByzantinePreview
                         global = (int)unit->r_GlobalId;
                         if (identities.Add(global))
                         {
+                            sharedIdentities?.MarkNew(SharedVariantId, id, (uint)global);
                             int owner = (byte)unit->r_ControllableForPlayerId;
                             coats.Assign(global, owner >= 1 && owner <= 8 ? owner : 1);
                             Interlocked.Increment(ref revision);
+                            SpriteSwap.PrefetchBorderRider(global); // PERF-02
                         }
                     }
                     log.LogInfo($"Border Rider editor unit placed id={id} global={global} tile={args.WorldTileX},{args.WorldTileY}.");
@@ -201,7 +240,7 @@ namespace ByzantinePreview
                 subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
                 {
                     int id = (int)args.UnitId;
-                    lock (engineLock)
+                    using (ByzantineStartupArt.EngineScope.Enter(engineLock))
                     {
                         if (args.Phase == EventHookPhase.Pre)
                         {
@@ -236,8 +275,46 @@ namespace ByzantinePreview
             catch { Dispose(); throw; }
         }
 
+        /// <summary>
+        /// 0.1.18.3, U-06: publish exact Border Rider tags as APIShared identities when the loaded APIShared has them
+        /// (PreviewPlugin binds the route; null on APIShared 0.73.4, where none of this runs). Private tags and
+        /// saves stay authoritative.
+        /// </summary>
+        internal void AttachSharedIdentities(ApiSharedUnitIdentities route)
+        {
+            if (route == null || sharedIdentities != null) return;
+            SharedIdentityPublisher publisher = SharedIdentityPublisher.For(route, "Border Rider", engineLock, SharedCandidate,
+                () => GameUnitManagerAPI.Instance.GetUnitsAsSpan().Length, () => GameNetworkAPI.IsMultiplayerGame(),
+                message => log.LogInfo(message));
+            sharedTick = ignored =>
+            {
+                try { publisher.Tick(); }
+                catch (Exception ex)
+                {
+                    publisher.CancelMigration();
+                    log.LogWarning("Border Rider: APIShared identity migration stopped; private tags unchanged. " + ex.Message);
+                }
+            };
+            GameTimeManagerAPI.Instance.OnTick += sharedTick;
+            sharedIdentities = publisher;
+        }
+
+        // Engine monitor held (SharedIdentityPublisher): one of our exact tags on a live carrier or pending recruit.
+        private unsafe bool SharedCandidate(int unitId, out string variantId, out uint globalId)
+        {
+            variantId = null; globalId = 0;
+            if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue ||
+                !identities.Contains((int)unit->r_GlobalId) ||
+                (unit->r_UnitChimp != eChimps.CHIMP_TYPE_ARAB_HORSEMAN && unit->r_TransformIntoUnitOfType != eChimps.CHIMP_TYPE_ARAB_HORSEMAN)) return false;
+            variantId = SharedVariantId;
+            globalId = unit->r_GlobalId;
+            return true;
+        }
+
         public void Dispose()
         {
+            if (sharedTick != null) { try { GameTimeManagerAPI.Instance.OnTick -= sharedTick; } catch { } sharedTick = null; }
             if (ReferenceEquals(Active, this)) { BorderRiderVoices.ClearPendingRecruitment(); Active = null; }
             Disarm();
             try { placeHook?.Dispose(); placeHook = null; placeOriginal = null; }
@@ -285,9 +362,17 @@ namespace ByzantinePreview
                 placeOriginal(item, x, y, size, player, inGameNotEditor, constructingOnly, mouseState);
                 return;
             }
-            lock (engineLock) placementDepth++;
+            // PERF-02c: rows for a placement call of 2 ms or more and for its native part.
+            long call = ByzantineStartupArt.FramePhases.Start();
+            using (ByzantineStartupArt.EngineScope.Enter(engineLock)) placementDepth++;
+            long native = ByzantineStartupArt.FramePhases.Start();
             try { placeOriginal(item, x, y, size, player, inGameNotEditor, constructingOnly, mouseState); }
-            finally { lock (engineLock) placementDepth--; }
+            finally
+            {
+                ByzantineStartupArt.FramePhases.End("place-native", native, "item=border");
+                using (ByzantineStartupArt.EngineScope.Enter(engineLock)) placementDepth--;
+                ByzantineStartupArt.FramePhases.End("place-call", call, "item=border");
+            }
         }
     }
 }

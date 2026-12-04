@@ -67,6 +67,88 @@ namespace ByzantinePreview
         private static float celebratePreviewStarted;
 
         /// <summary>True when preview art for one of the unit's files is installed in the hook.</summary>
+        // PERF-02 (0.1.18.2): page 0 of the banks an exact Hoplite (body, alert, rest of its appearance) or Border Rider
+        // (its horse coat and the shared top layer) draws first once armed or placed (first-use pages in S1
+        // run-20261127-130606), read and verified in the background before that draw. Realization is unchanged.
+        private static readonly int[] firstUsePages = { 0 };
+        // Loader directory of each bank, filled once in Install (Unity thread) and only read afterwards.
+        private static readonly Dictionary<FileArt, string> artContexts = new Dictionary<FileArt, string>();
+        private static int prefetchFaults;
+
+        private static void IndexContext(FileArt art)
+        {
+            if (art == null || artContexts.ContainsKey(art)) return;
+            FrameArt first = Array.Find(art.Normal, f => f != null) ?? Array.Find(art.Alternate, f => f != null);
+            string context = first == null ? null : DeferredArt.ContextOf(first);
+            if (context != null) artContexts.Add(art, context);
+        }
+
+        private static void Prefetch(FileArt art)
+        {
+            if (art != null && artContexts.TryGetValue(art, out string context)) DeferredArt.Prefetch(context, firstUsePages);
+        }
+
+        private static void PrefetchFault(Exception error)
+        {
+            if (System.Threading.Interlocked.Increment(ref prefetchFaults) <= 3)
+                log?.LogWarning("Art prefetch skipped; pages still load on first use: " + error.Message);
+        }
+
+        private static int Warm(FileArt art) =>
+            art != null && artContexts.TryGetValue(art, out string context) ? DeferredArt.WarmFiles(context, firstUsePages) : 0;
+
+        /// <summary>
+        /// 0.1.18.8, Unity thread: map-editor mode just opened. The default Hoplite's and the Bay Border Rider's first-use
+        /// page files (the ghost and the first placements) are read once on a low-priority background thread, so the
+        /// editor menu, opened later, finds them in the file cache. Nothing is realized here.
+        /// </summary>
+        internal static void WarmEditorFiles()
+        {
+            try
+            {
+                int files = 0;
+                HopliteAppearanceTracks tracks = hopliteAppearances?.Default;
+                if (tracks != null) files += Warm(tracks.Main) + Warm(tracks.Alert) + Warm(tracks.Rest);
+                if (borderHorseCoats != null) files += Warm(borderHorseCoats[(int)HorseCoat.Bay]);
+                files += Warm(artByFile[194]);
+                if (files > 0) log?.LogInfo($"Byzantine preview: {files} editor page files queued for a background file read when map-editor mode opened.");
+            }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
+        // The editor cursor draws the default Main frame. Animation tracks
+        // still prefetch when an actual Hoplite is armed or tagged.
+        internal static void PrefetchHopliteGhost()
+        {
+            try { Prefetch(hopliteAppearances?.Default?.Main); }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
+        /// <summary>Any thread: a Hoplite's first-use pages; 0 means the default appearance (arming, the ghost).</summary>
+        internal static void PrefetchHoplite(int global)
+        {
+            try
+            {
+                HopliteAppearanceTracks tracks = hopliteAppearances == null ? null
+                    : global > 0 ? hopliteAppearances.ForGlobal(global) : hopliteAppearances.Default;
+                if (tracks == null) return;
+                Prefetch(tracks.Main); Prefetch(tracks.Alert); Prefetch(tracks.Rest);
+            }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
+        /// <summary>Any thread: a Border Rider's first-use pages; 0 means the Bay coat (arming, the ghost).</summary>
+        internal static void PrefetchBorderRider(int global)
+        {
+            try
+            {
+                HorseCoat coat = global > 0 && borderRiders != null ? borderRiders.CoatFor(global) : HorseCoat.Bay;
+                if (borderHorseCoats != null) Prefetch(borderHorseCoats[(int)coat]);
+                Prefetch(artByFile[194]);
+            }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
         internal static bool Covers(PreviewUnit unit)
         {
             foreach (CarrierFile file in unit.Files)
@@ -110,6 +192,11 @@ namespace ByzantinePreview
                     throw new InvalidOperationException("Lord art cannot be installed as a carrier-wide GM replacement.");
                 artByFile[art.File.Gm] = art;
             }
+            foreach (FileArt art in artByFile) IndexContext(art);
+            if (borderHorseCoats != null) foreach (FileArt art in borderHorseCoats) IndexContext(art);
+            if (hopliteAppearances != null)
+                foreach (HopliteAppearanceTracks tracks in hopliteAppearances.All)
+                    if (tracks != null) { IndexContext(tracks.Main); IndexContext(tracks.Alert); IndexContext(tracks.Rest); }
             MethodInfo method = typeof(SpriteMapping).GetMethod(nameof(SpriteMapping.SetBodySprite),
                 BindingFlags.Public | BindingFlags.Static, null,
                 new[] { typeof(SpriteRenderer), typeof(int), typeof(int), typeof(int), typeof(bool), typeof(int), typeof(int) }, null)
@@ -136,7 +223,7 @@ namespace ByzantinePreview
                             binding.Chimp = chimp;
                             if (chimp.file1 == 40 && hoplites != null)
                             {
-                                hoplites.ReadIdentity(binding.UnitId, out int global, out bool tagged);
+                                hoplites.ReadIdentityCached(binding.UnitId, out int global, out bool tagged);
                                 bool ladder = tagged && hopliteLadderArt != null && hopliteLadderRoute != null &&
                                     hopliteLadderRoute.TryPrivateSlot(binding.UnitId, global, chimp.image1, out _);
                                 if (binding.Global != global || binding.WasHoplite != tagged || !binding.HasFrame ||
@@ -146,7 +233,7 @@ namespace ByzantinePreview
                             }
                             else if (LordAppearanceData.IsLordGM(chimp.file1) && lords != null)
                             {
-                                bool tagged = lords.TryRead(binding.UnitId, out uint global, out byte owner);
+                                bool tagged = lords.TryReadCached(binding.UnitId, out uint global, out byte owner);
                                 if (binding.LordGlobal != global || binding.LordOwner != owner ||
                                     binding.WasLord != tagged || !binding.HasFrame)
                                     SpriteMapping.SetBodySprite(chimp.sprRenderer, chimp.file1, chimp.image1, chimp.colour1,
@@ -211,7 +298,7 @@ namespace ByzantinePreview
         private static void RefreshBorderLayer(SpriteRenderer renderer, Binding binding, int file, int image,
             int colour, bool alternate, int chopFeet, int transparency)
         {
-            borderRiders.ReadIdentity(binding.UnitId, out int global, out bool tagged);
+            borderRiders.ReadIdentityCached(binding.UnitId, out int global, out bool tagged);
             HorseCoat coat = tagged ? borderRiders.CoatFor(global) : HorseCoat.Bay;
             if (binding.BorderGlobal != global || binding.WasBorder != tagged ||
                 (file == 199 && borderHorseCoats != null && binding.BorderCoat != coat) || !binding.HasFrame)
@@ -268,7 +355,7 @@ namespace ByzantinePreview
             slot = -1;
             if (!exact || alternate || hoplites == null || binding == null ||
                 nativeSlot < 482 || nativeSlot > 601) return false;
-            if (!hoplites.TryReadDig(binding.UnitId, binding.Global,
+            if (!hoplites.TryReadDigCached(binding.UnitId, binding.Global,
                 out int state, out _, out _, out int substep)) return false;
             return HopliteDigSequence.DenseSlot(nativeSlot, state, substep, exact, alternate, out slot);
         }
@@ -299,6 +386,10 @@ namespace ByzantinePreview
 
         internal static void Refresh()
         {
+            // PERF-02b: one first-use texture upload per frame, then repaint renderers whose page is now realized.
+            try { DeferredArt.Pump(); }
+            catch (Exception ex) { if (loggedOnce.Add("error:first-use-art")) log?.LogError("Preview first-use art step failed: " + ex); }
+            RepaintFirstUse();
             RefreshDigTrack();
             RefreshLords();
             RefreshBorderRiders();
@@ -323,7 +414,7 @@ namespace ByzantinePreview
                     Binding binding = pair.Value;
                     if (renderer == null) { staleBindings.Add(renderer); continue; }
                     if (!binding.HasFrame || binding.File != 40) continue;
-                    hoplites.ReadIdentity(binding.UnitId, out int global, out bool tagged);
+                    hoplites.ReadIdentityCached(binding.UnitId, out int global, out bool tagged);
                     if (binding.Global == global && binding.WasHoplite == tagged) continue;
                     pendingRefresh.Add(new RefreshRequest(renderer, binding));
                 }
@@ -359,7 +450,7 @@ namespace ByzantinePreview
                     Binding binding = pair.Value;
                     if (renderer == null) { staleBindings.Add(renderer); continue; }
                     if (!binding.HasFrame || (binding.File != 199 && binding.File != 194)) continue;
-                    borderRiders.ReadIdentity(binding.UnitId, out int global, out bool tagged);
+                    borderRiders.ReadIdentityCached(binding.UnitId, out int global, out bool tagged);
                     HorseCoat coat = tagged ? borderRiders.CoatFor(global) : HorseCoat.Bay;
                     if (binding.BorderGlobal != global || binding.WasBorder != tagged ||
                         (binding.File == 199 && borderHorseCoats != null && binding.BorderCoat != coat))
@@ -404,7 +495,7 @@ namespace ByzantinePreview
                     Binding binding = pair.Value;
                     if (renderer == null) { staleBindings.Add(renderer); continue; }
                     if (!binding.HasFrame || !LordAppearanceData.IsLordGM(binding.File)) continue;
-                    bool tagged = lords.TryRead(binding.UnitId, out uint global, out byte owner);
+                    bool tagged = lords.TryReadCached(binding.UnitId, out uint global, out byte owner);
                     if (binding.LordGlobal != global || binding.LordOwner != owner || binding.WasLord != tagged)
                         pendingRefresh.Add(new RefreshRequest(renderer, binding));
                 }
@@ -455,7 +546,7 @@ namespace ByzantinePreview
                 !IsStockPikemanCheerIdle(nativeSlot) ||
                 (binding.StockCheerGlobal != 0 && binding.StockCheerGlobal != binding.Global)) return false;
             int currentGlobal = binding.Global;
-            if (!hoplites.TryReadStockCheerFacing(binding.UnitId, currentGlobal, out int facing) ||
+            if (!hoplites.TryReadStockCheerFacingCached(binding.UnitId, currentGlobal, out int facing) ||
                 !HopliteCelebrateSequence.TrySlot(update, facing, out slot)) return false;
             global = currentGlobal;
             return true;
@@ -498,7 +589,7 @@ namespace ByzantinePreview
                 bool idle = IsStockPikemanCheerIdle(binding.Image - 1);
                 bool selected = false;
                 bool taggedEligible = celebratePreviewActive && idle && binding.WasHoplite &&
-                    hoplites.TryReadIdlePreviewFacing(binding.UnitId, binding.Global, out _, out selected);
+                    hoplites.TryReadIdlePreviewFacingCached(binding.UnitId, binding.Global, out _, out selected);
                 bool stockEligible = celebratePreviewActive &&
                     TryStockPikemanCheerSlot(renderer, binding, binding.Image - 1, update, out _, out _);
                 bool eligible = taggedEligible || stockEligible;
@@ -550,7 +641,7 @@ namespace ByzantinePreview
                 bool idle = HopliteAlertSequence.IsNativeIdleSlot(nativeSlot);
                 int facing = 0;
                 bool eligible = idle && binding.WasHoplite &&
-                    hoplites.TryReadIdlePreviewFacing(binding.UnitId, binding.Global, out facing, out _);
+                    hoplites.TryReadIdlePreviewFacingCached(binding.UnitId, binding.Global, out facing, out _);
                 if (!eligible)
                 {
                     if (binding.PreviewingAlert) pendingRefresh.Add(new RefreshRequest(renderer, binding));
@@ -610,7 +701,7 @@ namespace ByzantinePreview
                 int facing = 0;
                 int slot = -1;
                 bool eligible = binding.WasHoplite && !binding.PreviewingCelebrate &&
-                    hoplites.TryReadRestPreviewFacing(binding.UnitId, binding.Global, out facing) &&
+                    hoplites.TryReadRestPreviewFacingCached(binding.UnitId, binding.Global, out facing) &&
                     HopliteRestSequence.TrySlot(binding.Image - 1, facing, true, false, out slot);
                 if (!eligible)
                 {
@@ -636,14 +727,14 @@ namespace ByzantinePreview
             int native = binding.Image - 1;
             HopliteTravelSample sample = default;
             bool travel = native >= 0 && native <= 127 &&
-                hoplites.TryReadTravel(binding.UnitId, binding.Global, out sample);
+                hoplites.TryReadTravelCached(binding.UnitId, binding.Global, out sample);
             if (binding.Travel.TrySlot(native, travel, sample, out slot, out bool run))
             { kind = run ? 1 : 0; return true; }
             if (hopliteAppearances?.ForGlobal(binding.Global).Combat != null &&
-                CombatRoute != null && CombatRoute.TryPlayback(binding.UnitId, binding.Global, out slot))
+                CombatRoute != null && CombatRoute.TryPlaybackCached(binding.UnitId, binding.Global, out slot))
             { kind = 4; return true; }
             if (hopliteAppearances?.ForGlobal(binding.Global).Attack != null &&
-                hoplites.TryReadAttack(binding.UnitId, binding.Global, out int state, out int attackVariant,
+                hoplites.TryReadAttackCached(binding.UnitId, binding.Global, out int state, out int attackVariant,
                     out int attackCounter, out int substep) &&
                 HopliteAttackSequence.TrySlot(native, state, attackVariant, attackCounter, substep, out slot))
             {
@@ -654,7 +745,7 @@ namespace ByzantinePreview
                         (style == 0 ? "underarm" : style == 1 ? "higher" : "overhand") + "; native clock drives intermediate poses.");
                 return true;
             }
-            if (hoplites.TryReadMelee(binding.UnitId, binding.Global, out int variant, out int counter) &&
+            if (hoplites.TryReadMeleeCached(binding.UnitId, binding.Global, out int variant, out int counter) &&
                 HopliteMeleeSequence.TrySlot(native, variant, counter, out slot))
             { kind = 2; return true; }
             return false;
@@ -793,6 +884,7 @@ namespace ByzantinePreview
             if (ReferenceEquals(ghostRenderer, renderer)) ForgetHopliteGhost();
             if (!ReferenceEquals(renderer, null)) borderGhosts.Remove(renderer);
             if (art == null || renderer == null) return;
+            long coveredStart = FramePhases.Stamp(); // PERF-02c: this paint's share of the frame's covered-hook time
             try
             {
                 bool ghost = false;
@@ -800,7 +892,7 @@ namespace ByzantinePreview
                 if (privateLord)
                 {
                     if (!bindings.TryGetValue(renderer, out Binding binding)) return;
-                    binding.WasLord = lords.TryRead(binding.UnitId,
+                    binding.WasLord = lords.TryReadCached(binding.UnitId,
                         out binding.LordGlobal, out binding.LordOwner);
                     if (!binding.WasLord) return;
                 }
@@ -821,7 +913,7 @@ namespace ByzantinePreview
                         if (!bindings.TryGetValue(renderer, out Binding binding) || hoplites == null) return;
                         int priorGlobal = binding.Global;
                         bool priorTag = binding.WasHoplite;
-                        hoplites.ReadIdentity(binding.UnitId, out binding.Global, out binding.WasHoplite);
+                        hoplites.ReadIdentityCached(binding.UnitId, out binding.Global, out binding.WasHoplite);
                         if (binding.Global != priorGlobal || binding.WasHoplite != priorTag)
                         { binding.AlertStarted = false; binding.PreviewingAlert = false;
                             binding.Travel.Reset(); binding.PlaybackActive = binding.PreviewingRun = false; }
@@ -846,7 +938,7 @@ namespace ByzantinePreview
                     else
                     {
                         if (!bindings.TryGetValue(renderer, out Binding binding) || borderRiders == null) return;
-                        borderRiders.ReadIdentity(binding.UnitId, out binding.BorderGlobal, out binding.WasBorder);
+                        borderRiders.ReadIdentityCached(binding.UnitId, out binding.BorderGlobal, out binding.WasBorder);
                         if (!binding.WasBorder) return;
                     }
                     if (file == 199 && borderHorseCoats != null)
@@ -883,7 +975,7 @@ namespace ByzantinePreview
                 if (!ghost && art.Unit.Name == "Hoplite" && celebratePreviewActive &&
                     slots.ArtSlot >= 192 && slots.ArtSlot <= 253 &&
                     bindings.TryGetValue(renderer, out Binding candidate) && candidate.WasHoplite &&
-                    hoplites.TryReadIdlePreviewFacing(candidate.UnitId, candidate.Global, out int facing,
+                    hoplites.TryReadIdlePreviewFacingCached(candidate.UnitId, candidate.Global, out int facing,
                         out selected) &&
                     (!candidate.HasPreviewSelection || candidate.PreviewSelection == selected))
                 {
@@ -903,7 +995,7 @@ namespace ByzantinePreview
                     if (previewCelebrate || !HopliteAlertSequence.IsNativeIdleSlot(slots.ArtSlot))
                     { alertBinding.PreviewingAlert = false; alertBinding.AlertStarted = false; }
                     else if (hopliteAlertArt != null && alertBinding.WasHoplite &&
-                             hoplites.TryReadIdlePreviewFacing(alertBinding.UnitId, alertBinding.Global,
+                             hoplites.TryReadIdlePreviewFacingCached(alertBinding.UnitId, alertBinding.Global,
                                  out int alertFacing, out _))
                     {
                         float now = Time.realtimeSinceStartup;
@@ -923,7 +1015,7 @@ namespace ByzantinePreview
                 if (!ghost && art.Unit.Name == "Hoplite" && hopliteRestArt != null &&
                     bindings.TryGetValue(renderer, out Binding restBinding) &&
                     restBinding.WasHoplite &&
-                    hoplites.TryReadRestPreviewFacing(restBinding.UnitId, restBinding.Global,
+                    hoplites.TryReadRestPreviewFacingCached(restBinding.UnitId, restBinding.Global,
                         out int restFacing) &&
                     HopliteRestSequence.TrySlot(slots.NativeSlot, restFacing,
                         true, previewCelebrate, out int restSlot))
@@ -989,6 +1081,17 @@ namespace ByzantinePreview
                 }
                 // Deferred art (0fcff847): an undecodable page keeps the native frame.
                 if (!DeferredArt.IsUsable(frame)) return;
+                // PERF-02b: a unit or cursor that has not shown preview art yet keeps its native frame for the few frames its
+                // page needs (background read, one upload per frame); units already drawn stay synchronous.
+                bindings.TryGetValue(renderer, out Binding shownBinding);
+                // PERF-02d: the editor cursor never waits; its pages are realized when the editor menu opens and otherwise
+                // synchronously here as before PERF-02b.
+                if (!ghost && shownBinding != null && !shownBinding.ArtShown && !DeferredArt.TryReady(frame))
+                {
+                    firstUseWaiting[renderer] = new FirstUsePaint(renderer, file, image, colour, alternateFrame, chopFeet, transparency);
+                    return;
+                }
+                if (shownBinding != null) shownBinding.ArtShown = true;
                 if (ghost)
                 {
                     if (art.Unit.Name == "BorderRider")
@@ -1037,10 +1140,57 @@ namespace ByzantinePreview
                 if (loggedOnce.Add($"error:{file}:{ex.GetType().Name}"))
                     log.LogError($"{art.Unit.Name}: preview frame failed, stock frame kept: {ex}");
             }
+            finally { FramePhases.AddCovered(coveredStart); }
+        }
+
+        // PERF-02b (Preview 0.1.18.4): renderers that kept their native frame while a first-use page realized; repainted from
+        // the per-frame driver (their latest recorded native request) until they draw. Unity thread only.
+        private readonly struct FirstUsePaint
+        {
+            internal readonly SpriteRenderer Renderer;
+            internal readonly int File, Image, Colour, ChopFeet, Transparency;
+            internal readonly bool Alternate;
+            internal FirstUsePaint(SpriteRenderer renderer, int file, int image, int colour, bool alternate, int chopFeet, int transparency)
+            { Renderer = renderer; File = file; Image = image; Colour = colour; Alternate = alternate; ChopFeet = chopFeet; Transparency = transparency; }
+        }
+        private static readonly Dictionary<SpriteRenderer, FirstUsePaint> firstUseWaiting =
+            new Dictionary<SpriteRenderer, FirstUsePaint>(RendererReferenceComparer.Instance);
+        private static readonly List<FirstUsePaint> firstUseRepaint = new List<FirstUsePaint>();
+
+        private static void RepaintFirstUse()
+        {
+            if (firstUseWaiting.Count == 0) return;
+            firstUseRepaint.Clear();
+            foreach (KeyValuePair<SpriteRenderer, FirstUsePaint> pair in firstUseWaiting)
+            {
+                FirstUsePaint paint = pair.Value;
+                // A tracked unit replays its latest native request; the cursor its recorded one.
+                if (bindings.TryGetValue(pair.Key, out Binding binding) && binding.HasFrame)
+                    paint = new FirstUsePaint(pair.Key, binding.File, binding.Image, binding.Colour, binding.Alternate,
+                        binding.ChopFeet, binding.Transparency);
+                // An untracked renderer is replayed only while it is still an editor cursor (never a pooled renderer the
+                // game has since given to another unit).
+                else if (pair.Key == null || !IsEditorCursor(pair.Key)) continue;
+                firstUseRepaint.Add(paint);
+            }
+            firstUseWaiting.Clear();
+            foreach (FirstUsePaint paint in firstUseRepaint)
+            {
+                if (paint.Renderer == null) continue;
+                try
+                {
+                    SpriteMapping.SetBodySprite(paint.Renderer, paint.File, paint.Image, paint.Colour, paint.Alternate,
+                        paint.ChopFeet, paint.Transparency);
+                }
+                catch (Exception ex) { LogFailure("first-use repaint", ex); }
+            }
+            firstUseRepaint.Clear();
         }
 
         private sealed class Binding
         {
+            // PERF-02b: this renderer has shown preview art at least once (later first-use pages realize synchronously).
+            internal bool ArtShown;
             internal readonly HopliteTravelSequence Travel = new HopliteTravelSequence();
             internal bool PlaybackActive;
             internal int PlaybackKind;

@@ -10,6 +10,18 @@ gameplay, sound and first-test fallback. Full export, guarded upgrade, actual
 native launch and author acceptance are required before this becomes a release.
 
 
+## 0.1.1.12 (2026-12-03, main reconciled with the installed line; Sol's main-only fixes, source candidate on main, not built)
+
+- Main now holds the installed lineage: 0.1.1.11 (`d86ac3c2`) plus the six CataphractTest commits that existed only on
+  main: fa54d4a5a (PNG pair cleanup on a failed read, page capacity), 8ce25c614 (action literals without per-call
+  strings), ec26a1fe0 (capped camera-diagnostic formatting), 0b51fc99c (clock retention without repeated allocation; its
+  warm-trim part is covered by 0.1.1.11's port), 6671c9a3d (bounded diagnostic history) and 2d892bddc (typed camera
+  sample keys). Codex's deferred-page draw path, pending-action trim and HasArt skip are kept.
+- Shared sources: DdsTexture is the Units/Preview line's (0.1.77.10 / 0.1.18.12), its two classes made `partial`;
+  Codex's ready-only hand-off (`TryTakePrefetched`, `TryTakeReady`) moved into this plugin's `src/DdsReadyHandOff.cs`
+  (CAT_DDS only), so the other DDS owners compile their installed loader code. FirstUseBudget is the line's newest (this plugin uses only its constants,
+  `TryConsume`, `Consume` and `MaxWaitFrames`). Record: `runtime/units/recipes/0.1.77.11-main-reconcile/README.md`.
+
 ## 0.1.1.11 (2026-12-03, Codex trim-snapshot fold and Units 0.1.77.10 binding, STAGED, not installed)
 
 - Built from `claude/cataphract-011111-codex-fold-20261203` (`d86ac3c2`, DLL `32B94A2F`) on 0.1.1.10 (`44bdd559`).
@@ -35,6 +47,25 @@ that commit) for ByzantineUnits 0.1.77.8 (`cd98444f`), built on side branch
 `claude/cataphract-01119-units-binding-20261203` (c61935e5 on ffd5f61c); main's source is unchanged. `UnitsBridge`
 accepts, under the unchanged 0.1.77 file pin, exactly 0.1.77.1 to 0.1.77.8; nothing else changes. Evidence:
 `units-binding-0.1.77.1/checks-output-0.1.1.9*.txt` (26/26 each) and `lifecycle-regression-0.1.1.9.txt`.
+
+## 0.1.1.8 (2026-11-30, CAT-PERF-01 candidate; not installed)
+
+Read and verify first-use DDS pages on the bounded background workers; reuse
+logical-length page buffers and share the Units/Preview upload-frame budget.
+Publish a colour/mask pair atomically, retaining the previous Cataphract frame
+while its next page waits. Owner/team palette, transparency and foot cutoff
+continue to follow the current native request during that wait. Pending live
+units and editor ghosts retry through the existing driver. More than45frames of
+budget starvation permits one ready Cataphract texture upload; no synchronous
+read/hash or second Cataphract upload is introduced in that frame.
+
+The accepted17-action first-test bank, DDS/metadata hashes, team masks, source
+motion, saved identities/weapons and exact Units0.1.77–0.1.77.7 binding remain.
+This is loader work, separate from the held full-cosmetic export. Managed bank
+and real Runtime boundary regressions plus a genuine installed-dependency
+production compile are required; actual silent S1 performance/ABI/coexistence,
+installation/rollback and author visual acceptance remain pending. No frame-time
+improvement or complete cosmetic bank is claimed by source qualification.
 
 ## 0.1.1.7 (2026-11-27, Units 0.1.77.7 dependency binding, installed, receipt 20261127-174318)
 

@@ -6,13 +6,13 @@
     <TargetFramework>net481</TargetFramework>
     <LangVersion>preview</LangVersion>
     <DefineConstants>$(DefineConstants);UNIT_LOADER</DefineConstants>
-    <!-- #64 remains source-only by default; shipping DDS builds do not install selection UI hooks. -->
+    <!-- The optional shared HUD route owns no hooks. Keep the private experiment out of normal builds. -->
     <EnableExperimentalSelectionBar Condition="'$(EnableExperimentalSelectionBar)' == ''">false</EnableExperimentalSelectionBar>
     <DefineConstants Condition="'$(EnableExperimentalSelectionBar)' == 'true'">$(DefineConstants);BYZANTINE_EXPERIMENTAL_SELECTION_BAR</DefineConstants>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>ByzantineUnits</AssemblyName>
     <RootNamespace>ByzantineUnits</RootNamespace>
-    <Version>0.1.79</Version>
+    <Version>0.1.77.11</Version>
     <Deterministic>true</Deterministic>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <WarningLevel>4</WarningLevel>
@@ -28,12 +28,22 @@
     <ExtenderDir Condition="'$(ExtenderDir)' == ''">$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>
     <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(EnableExperimentalSelectionBar)' == 'true'">
+    <APISharedReferencePath Condition="'$(APISharedReferencePath)' == ''">$(GameDir)\BepInEx\plugins\APIShared_Serp\APIShared.dll</APISharedReferencePath>
+    <SDKReferencePath Condition="'$(SDKReferencePath)' == ''">$(GameDir)\BepInEx\plugins\ByzantineSdk\ByzantineSdk.dll</SDKReferencePath>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(EnableExperimentalSelectionBar)' == 'true'">
+    <Reference Include="APIShared"><HintPath>$(APISharedReferencePath)</HintPath><Private>false</Private></Reference>
+    <Reference Include="ByzantineSdk"><HintPath>$(SDKReferencePath)</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
   <ItemGroup>
-    <Compile Include="src\*.cs" Exclude="src\SelectionBar.cs;src\SelectionBarPolicy.cs" />
-    <Compile Include="src\SelectionBar.cs;src\SelectionBarPolicy.cs" Condition="'$(EnableExperimentalSelectionBar)' == 'true'" />
+    <Compile Include="src\*.cs" Exclude="src\SelectionBar.cs;src\SelectionBarPolicy.cs;src\SelectionHudCategories.cs;src\SelectionHudNativeIdentity.cs;src\SelectionHudRuntime.cs;src\SelectionHudArchiveObserver.cs;src\SelectionHudMapLifetime.cs" />
+    <Compile Include="src\SelectionBarPolicy.cs;src\SelectionHudCategories.cs;src\SelectionHudNativeIdentity.cs;src\SelectionHudRuntime.cs;src\SelectionHudArchiveObserver.cs;src\SelectionHudMapLifetime.cs" Condition="'$(EnableExperimentalSelectionBar)' == 'true'" />
     <Compile Include="$(DdsRuntimeSourceRoot)\fire-siphoner-flame\FlamePlan.cs" Link="FlamePlan.cs" />
     <EmbeddedResource Include="assets\fire_siphoner_sockets.tsv" LogicalName="ByzantineUnits.FireSockets" />
     <Compile Include="$(DdsRuntimeSourceRoot)\startup-art-20261012\DeferredArt.cs" Link="DeferredArt.cs" />
+    <Compile Include="$(DdsRuntimeSourceRoot)\startup-art-20261012\FirstUseBudget.cs" Link="FirstUseBudget.cs" />
+    <Compile Include="$(DdsRuntimeSourceRoot)\startup-art-20261012\FramePhases.cs" Link="FramePhases.cs" />
     <Compile Include="$(DdsRuntimeSourceRoot)\startup-art-20261012\UnitsLoader.cs" Link="UnitsLoader.cs" />
     <!-- Windows BCrypt SHA-256 for the atlas checks (a5a35016); falls back to the managed one. -->
     <Compile Include="$(DdsRuntimeSourceRoot)\startup-hash-20261012\FastHash.cs" Link="FastHash.cs" />
@@ -45,6 +55,7 @@
     <Compile Include="$(DdsArtTimeCapabilitySource)" Link="ArtTimeCapability.cs" />
     <Compile Include="$(DdsArtScopeGuardSource)" Link="DdsArtScopeGuard.cs" />
     <Compile Include="$(DdsRuntimeSourceRoot)\shared\HorseCoatState.cs" Link="HorseCoatState.cs" />
+    <Compile Include="$(DdsRuntimeSourceRoot)\shared\ApiSharedUnitIdentities.cs" Link="shared\ApiSharedUnitIdentities.cs" />
     <Compile Include="$(DdsRuntimeSourceRoot)\shared\CataphractVariantState.cs" Link="CataphractVariantState.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -72,6 +83,8 @@
     <Reference Include="ByzantineTeamHeraldry"><HintPath>$(HeraldryReferencePath)</HintPath><Private>false</Private></Reference>
   </ItemGroup>
   <Target Name="CheckGameReferences" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(EnableExperimentalSelectionBar)' == 'true' and !Exists('$(APISharedReferencePath)')" Text="Opt-in issue #64 requires APISharedReferencePath to the reviewed APIShared 0.84.0 or newer reference." />
+    <Error Condition="'$(EnableExperimentalSelectionBar)' == 'true' and !Exists('$(SDKReferencePath)')" Text="Opt-in issue #64 requires SDKReferencePath to the reviewed ByzantineSdk 1.0.0 or newer reference." />
     <Error Condition="!Exists('$(ExtenderDir)\SHCDESE.dll')" Text="Script Extender not found: $(ExtenderDir)\SHCDESE.dll" />
     <Error Condition="!Exists('$(ManagedDir)\Assembly-CSharp.dll')" Text="Game assemblies not found: $(ManagedDir)" />
   </Target>

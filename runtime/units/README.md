@@ -51,6 +51,27 @@ after ByzantinePreview and RangerPrototype (soft dependencies), so the hook orde
 Expansion mod (RangerPrototype, currently in `BepInEx\disabled-plugins`) uses `RangerPrototype*`
 keys; the offline checks scan its sources and ByzantinePreview's for any overlap.
 
+## Optional selected-troop groups
+
+Set **Hud → DistinctTroopGroups** in ByzantineUnits.cfg before starting the
+game to use APIShared's selected-troop categories in single-player. The setting
+defaults off. On the first Unity update after BepInEx loads its plugins, the
+opt-in driver checks for APIShared. It waits up to two minutes for shared
+readiness and the native HUD before reading the installed menu icons once. It
+classifies the eight Units-owned variants by their exact saved tag and
+live carrier. The three Varangian loadouts have independent category IDs.
+A compatible ByzantinePreview build also supplies its saved-tag matchers
+for live Hoplites and Border Riders when their art and identity routes are
+ready. Without that companion route or its menu icon, the kind keeps its
+native group. The shared owner activates only in a confirmed local ready
+session and returns to native grouping on loading, exit, or multiplayer.
+
+Hoplite and Border Rider are owned by ByzantinePreview. Their categories and
+the Knight Champion require separate identity and presentation integration.
+Keep the private experimental selection hooks disabled when testing the
+shared route. Author review is required for visuals, mixed selection and
+group commands after recruitment, editor placement and save/load.
+
 ## Units
 
 Numbers checked against the installed Script Extender 2.10.4 and the game's Assembly-CSharp
@@ -518,6 +539,33 @@ dotnet runtime/units/checks/bin/Release/net9.0/UnitsChecks.dll --vanguard-route-
 ```
 
 This early mode runs 18 managed checks against the actual BCL `VanguardRouteLogState` helper. It covers native-slot/action and art-slot/gait categories, full signed owner identity, independent flags, equal-hash distinct keys, the unchanged 64-record cap and labels for the 64th record. Warmed duplicate and capped loops each reject 100,000 observations with zero allocated bytes. A separate allocation control must report a bounded positive value; its byte size is not fixed by the oracle. The machine-readable summary is `units-vanguard-route-log-checks/1`. This mode does not call `VanguardGait.Observe`, the real logger, Unity or native/render code, and does not establish game performance or installation.
+
+## Experimental shared selection HUD (issue #64)
+
+`EnableExperimentalSelectionBar` defaults to `false`, preserving the existing
+selection behavior and dependency set. Setting it to `true` compiles
+`SelectionBarPolicy` and the three `SelectionHud*` files. The opt-in uses the
+APIShared categories and UI command broker as the selection hook owner.
+
+The opt-in requires a qualified APIShared 0.84 cohort with complete selection
+classification and corrected group-click deselection. The reviewed provider
+includes those changes at `79bcb4e6ee16db6d2112bc8e34921fa47a8ceb93`. BepInEx
+requires `APIShared_Serp` 0.84.0 and `byzantine.sdk` 1.0.0. Select the reviewed
+assemblies with `APISharedReferencePath` and `SDKReferencePath`. These optional
+references use `Private=false`. The staged SDK 1.0.0 passed static linking.
+
+Cached icon sources and category registrations have process lifetime. The
+runtime matches current unit ownership and exact GlobalId. Stock, ambiguous,
+and multiplayer selections retain native grouping. Preview identity is
+optional and guarded by its existing contract. Failed startup and repeated
+Start retire the active consumer before replacing placement. A Knight
+Champion category requires its own identity owner.
+
+The normal default and opt-in builds, consumer boundary checks, bidirectional
+saved-identity codec replay, and static dependency linking passed. Native
+save restoration, Noesis lifecycle, mixed selection commands, and visual
+review remain open in issue #64. Installation requires a separately versioned
+committed build and the normal dependency, rollback, and launch checks.
 
 ## Focused identity codec checks
 

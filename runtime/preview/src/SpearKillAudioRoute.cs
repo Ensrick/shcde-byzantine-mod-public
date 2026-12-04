@@ -122,8 +122,9 @@ namespace ByzantinePreview
                         attacker->r_AttackingUnitId == context.Victim &&
                         victim->r_GlobalId == context.VictimGlobal && victim->r_CurrentHealth == 0 &&
                         *(int*)((byte*)attacker + 0x3C) == context.Clock &&
-                        ((tileX == victim->r_CurrentTilePositionX && tileY == victim->r_CurrentTilePositionY) ||
-                         (soundId == 242 && tileX == attacker->r_CurrentTilePositionX && tileY == attacker->r_CurrentTilePositionY)))
+                        SpearKillMix.AcceptsCueTile(soundId, tileX, tileY,
+                            victim->r_CurrentTilePositionX, victim->r_CurrentTilePositionY,
+                            attacker->r_CurrentTilePositionX, attacker->r_CurrentTilePositionY))
                     {
                         hoplites.ReadIdentity(context.Attacker, out int global, out bool exact);
                         if (exact && (uint)global == context.Global && !GameNetworkAPI.IsMultiplayerGame())

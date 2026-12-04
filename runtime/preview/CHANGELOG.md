@@ -9,7 +9,7 @@ never-staged cold build `28869000`); 0.1.18.9 names both the installed cold buil
 `e3f374f4`; 0.1.18.10 names both the installed engine-reads build `7c3cde96` and Codex's never-installed
 `codex/preview-prv05-hoplite-performance-20261202` `3f512cacc`. 0.1.18.11 (`693de15f`) was installed after all (17:36,
 receipt 20261203-173531); 0.1.18.12 is the Codex fold. Every later Preview takes a new number (0.1.18.12 or higher).
-## 0.1.19 clock/frame interval diagnostics (2026-10-22, source candidate)
+## 0.1.19 clock/frame interval diagnostics (2026-10-22, source candidate; SUPERSEDED: its only code change, the shared ArtEvidence clock fields, is in 0.1.18.12 via Codex 817459f3b; main reconciled with the installed line 2026-12-03, runtime/units/recipes/0.1.77.11-main-reconcile/README.md)
 
 - Add the shared art-operation raw clock and thread endpoints without changing page loading, appearance, hash integrity or elapsed-time boundaries.
 - Private linked-source qualification: ArtEvidence98 PASS;908 unchanged Guard
@@ -50,6 +50,16 @@ receipt 20261203-173531); 0.1.18.12 is the Codex fold. Every later Preview takes
 - Built from `claude/preview-01189-cold-20261203` (1f75953b on 0.1.18.8 PRV-05 d6115c35). Record:
   `recipes/0.1.18.9-cold/README.md`. 0.1.19 must carry 0.1.18.1 to 0.1.18.9. The first cold build (28869000), also
   numbered 0.1.18.8, is superseded (that number is PRV-05's).
+
+## 0.1.18.8 PRV-05 Hoplite special-victim kill cue (2026-11-28, staged from a side branch, not installed)
+
+- Built on 0.1.18.7 (49c65051). The Hoplite kill-sound route also accepts the native special-victim cue 186 at the
+  attacker's tile (melee routine 0x199110 plays it there for Pikeman carriers; 0.1.18.7 accepted only 242, which a
+  Pikeman never produces), so that kill joins the existing 2:1 spear/native mix (186 -> 187). The tile test is now the
+  pure `SpearKillMix.AcceptsCueTile`, covered by spear-audio-checks. No other change.
+- Inactive in the current install: the sound quarantine (runtime/combat-audio/quarantine/README.md) archives
+  `SpearAudio/SpearImpacts.dat`, so the route never installs ("Optional spear impacts unavailable"). This does not
+  reopen it; the fix takes effect only if the author reopens spear sounds.
 
 ## 0.1.18.7 PERF-02e page buffers reused by size class; newest prefetches first (2026-11-27, installed 17:25, receipt 20261127-172508)
 

@@ -39,6 +39,128 @@ namespace ByzantineUnits
         private static VariantArt[] cataphractCoats;
         private static VariantArt[] cataphractGoldCoats;
         private static VariantArt[] vanguardShields;
+        // PERF-02 (0.1.77.1): page numbers each variant draws first once armed or placed, read and verified in the
+        // background ahead of that first draw (first-use pages in S1 run-20261127-130606). A page not listed is still
+        // realized on first use exactly as before; listing one only moves its read and SHA-256 earlier and off this thread.
+        private static readonly Dictionary<string, int[]> firstUsePages = new Dictionary<string, int[]>(StringComparer.Ordinal)
+        {
+            // 0.1.77.10: page 1 (alert idle) too. A placed Vanguard reaches it while already drawn, and its synchronous read
+            // was four of the five Unity-thread page reads of cold S1 run-20261203-155841 and both reads of read-delay #38.
+            ["byzantine:vanguard"] = new[] { 0, 1 },
+            ["byzantine:sentinel"] = new[] { 2, 21, 20 },
+            ["byzantine:fire_siphoner"] = new[] { 1, 0 },
+            ["byzantine:cataphract"] = new[] { 0, 2, 1 },
+            ["byzantine:icon_bearer"] = new[] { 0 },
+            ["byzantine:varangian"] = new[] { 0 },
+        };
+        // Loader directory of each bank, filled once in Install (Unity thread) and only read afterwards.
+        private static readonly Dictionary<VariantArt, string> artContexts = new Dictionary<VariantArt, string>();
+        private static int prefetchFaults;
+
+        private static void IndexContexts(IEnumerable<VariantArt> banks)
+        {
+            if (banks == null) return;
+            foreach (VariantArt bank in banks)
+            {
+                if (bank == null || artContexts.ContainsKey(bank)) continue;
+                FrameArt first = Array.Find(bank.Normal, f => f != null) ?? Array.Find(bank.Alternate, f => f != null);
+                string context = first == null ? null : DeferredArt.ContextOf(first);
+                if (context != null) artContexts.Add(bank, context);
+            }
+        }
+
+        private static void Prefetch(VariantArt bank)
+        {
+            if (bank != null && firstUsePages.TryGetValue(bank.Variant.Key, out int[] numbers) &&
+                artContexts.TryGetValue(bank, out string context))
+                DeferredArt.Prefetch(context, numbers);
+        }
+
+        private static void PrefetchFault(Exception error)
+        {
+            if (Interlocked.Increment(ref prefetchFaults) <= 3)
+                log?.LogWarning("Art prefetch skipped; pages still load on first use: " + error.Message);
+        }
+
+        /// <summary>Unity thread, after an editor button armed a variant: the base bank its ghost and a default
+        /// appearance draw.</summary>
+        /// <summary>
+        /// PERF-02d, Unity thread: the Byzantine editor tab just opened. Queue every variant's editor ghost page (the frame
+        /// the cursor and the placement preview draw first) for realization over the next frames, in catalog order.
+        /// </summary>
+        internal static void PrepareEditorGhosts()
+        {
+            try
+            {
+                int queued = 0;
+                foreach (UnitVariant variant in UnitCatalog.Variants)
+                {
+                    VariantArt art = ArtFor(variant, new CataphractAppearance(HorseCoat.Bay, CataphractWeapon.Native, CataphractLamellar.Steel));
+                    if (art == null) continue;
+                    int slot = EditorGhostFrame.IdleSlot(variant, art.HasFrameAt);
+                    if (slot < 0 || slot >= art.Normal.Length || art.Normal[slot] == null) continue;
+                    if (DeferredArt.PrefetchFrame(art.Normal[slot])) queued++;
+                }
+                if (queued > 0 && loggedOnce.Add("editor-ghosts-queued"))
+                {
+                    DeferredArt.WarmStatistics(out long warmed, out long warmedBytes, out long warmFailures, out double warmMs);
+                    log?.LogInfo($"Byzantine units: {queued} editor ghost pages queued for realization when the Byzantine tab opened (one upload per frame); " +
+                        $"background file warm so far: {warmed} files, {warmedBytes >> 20} MiB, {warmFailures} failures, {warmMs:0} ms.");
+                }
+            }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
+        /// <summary>
+        /// Units 0.1.77.8, Unity thread: map-editor mode just opened. Every variant's editor ghost page files are read once on
+        /// a low-priority background thread (DeferredArt.WarmFrameFiles), so the Byzantine tab, opened later, finds them in
+        /// the file cache. Nothing is realized here; PrepareEditorGhosts still queues the pages when the tab opens.
+        /// </summary>
+        internal static void WarmEditorGhostFiles()
+        {
+            try
+            {
+                int pages = 0;
+                foreach (UnitVariant variant in UnitCatalog.Variants)
+                {
+                    VariantArt art = ArtFor(variant, new CataphractAppearance(HorseCoat.Bay, CataphractWeapon.Native, CataphractLamellar.Steel));
+                    if (art == null) continue;
+                    int slot = EditorGhostFrame.IdleSlot(variant, art.HasFrameAt);
+                    if (slot < 0 || slot >= art.Normal.Length || art.Normal[slot] == null) continue;
+                    if (DeferredArt.WarmFrameFiles(art.Normal[slot])) pages++;
+                }
+                if (pages > 0 && loggedOnce.Add("editor-ghost-warm"))
+                    log?.LogInfo($"Byzantine units: {pages} editor ghost pages queued for a background file read when map-editor mode opened.");
+            }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
+        internal static void PrefetchArmed(UnitVariant variant)
+        {
+            try { if (variant != null) Prefetch(artByVariant[variant.Index]); }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
+        /// <summary>Any thread, right after a unit is tagged: the bank it will draw, and for a Vanguard also the bank its
+        /// owner's bags deal next (-1 when not yet shuffled). Only queues background reads.</summary>
+        internal static void PrefetchTagged(UnitVariant variant, int global, int nextVanguardBank)
+        {
+            try
+            {
+                if (variant == null || placement == null) return;
+                CataphractAppearance appearance = variant.Key == "byzantine:cataphract"
+                    ? placement.CataphractAppearanceFor(global)
+                    : new CataphractAppearance(HorseCoat.Bay, CataphractWeapon.Native, CataphractLamellar.Steel);
+                VariantArt bank = ArtFor(variant, appearance);
+                if (variant.Key == "byzantine:vanguard") bank = VanguardArt(bank, global);
+                Prefetch(bank);
+                if (variant.Key == "byzantine:vanguard" && vanguardShields != null &&
+                    nextVanguardBank >= 0 && nextVanguardBank < vanguardShields.Length)
+                    Prefetch(vanguardShields[nextVanguardBank]);
+            }
+            catch (Exception error) { PrefetchFault(error); }
+        }
+
         private static VariantArt VanguardArt(VariantArt fallback, int global) => vanguardShields == null || global <= 0 ? fallback : vanguardShields[placement.VanguardShieldFor(global)];
         private static readonly bool[] coveredFile = new bool[1024];
         private static readonly SpriteLogState spriteLogs =
@@ -151,6 +273,10 @@ namespace ByzantineUnits
                         log.LogInfo(RelaxedIdle.Describe(entry.Variant.DisplayName, entry.Variant.IdleClips,
                             entry.IdleClipLengths, entry.HasFrameAt));
                 }
+                IndexContexts(artByVariant);
+                IndexContexts(cataphractCoats);
+                IndexContexts(cataphractGoldCoats);
+                IndexContexts(vanguardShields);
                 MethodInfo method = typeof(SpriteMapping).GetMethod(nameof(SpriteMapping.SetBodySprite),
                     BindingFlags.Public | BindingFlags.Static, null,
                     new[] { typeof(SpriteRenderer), typeof(int), typeof(int), typeof(int), typeof(bool), typeof(int), typeof(int) }, null)
@@ -251,6 +377,9 @@ namespace ByzantineUnits
         /// </summary>
         internal static void Refresh()
         {
+            // PERF-02b: one first-use texture upload per frame, then repaint renderers whose page is now realized.
+            try { DeferredArt.Pump(); } catch (Exception ex) { LogFailure("first-use art", ex); }
+            RepaintFirstUse();
             UnitPlacement route = placement;
             if (route == null) return;
             // Every way a session can end (another tool, leaving the tab, a map unload) lands here.
@@ -271,12 +400,12 @@ namespace ByzantineUnits
                     Binding binding = pair.Value;
                     if (renderer == null) { staleBindings.Add(renderer); continue; }
                     if (!binding.HasFrame || (uint)binding.File >= (uint)coveredFile.Length || !coveredFile[binding.File]) continue;
-                    route.TryReadTag(binding.UnitId, out _, out UnitVariant variant, out _, out _);
+                    route.TryReadTagTimed(binding.UnitId, out _, out UnitVariant variant, out _, out _);
                     bool shouldDraw = variant != null && variant.File.Gm == binding.File && artByVariant[variant.Index] != null;
                     CataphractAppearance appearance = new CataphractAppearance(
                         HorseCoat.Bay, CataphractWeapon.Native, CataphractLamellar.Steel);
                     if (shouldDraw && variant.Key == "byzantine:cataphract" &&
-                        route.TryReadTag(binding.UnitId, out int coatGlobal, out _, out _, out _))
+                        route.TryReadTagTimed(binding.UnitId, out int coatGlobal, out _, out _, out _))
                         appearance = route.CataphractAppearanceFor(coatGlobal);
                     if (binding.Drawn == shouldDraw && ReferenceEquals(binding.DrawnVariant, shouldDraw ? variant : null) &&
                         (!shouldDraw || variant.Key != "byzantine:cataphract" ||
@@ -485,7 +614,7 @@ namespace ByzantineUnits
             if (drawn?.Key == "byzantine:vanguard") art = VanguardArt(art, binding.DrawnGlobal);
             if (route == null || art == null) return false;
             CataphractAppearance liveAppearance;
-            if (!route.TryReadTag(binding.UnitId, out int global, out UnitVariant live, out int aiState, out int facing) ||
+            if (!route.TryReadTagTimed(binding.UnitId, out int global, out UnitVariant live, out int aiState, out int facing) ||
                 !ReferenceEquals(live, drawn))
                 return true;
             if (live.Key == "byzantine:cataphract")
@@ -499,7 +628,7 @@ namespace ByzantineUnits
             int artSlot = SlotRemap.ArtSlot(binding.File, binding.Image - 1, owner, facing, art.HasFrameAt);
             if (live.Key == "byzantine:sentinel")
             {
-                int sentinelAimBand = route.SentinelAimBand(binding.UnitId, global, out bool sentinelHasTarget);
+                int sentinelAimBand = route.SentinelAimBandCached(binding.UnitId, global, out bool sentinelHasTarget);
                 artSlot = SentinelSlots.ArtSlot(binding.Image - 1, artSlot, owner,
                     sentinelAimBand, global, false, art.HasFrameAt);
                 artSlot = SentinelMeleeAnimation.ArtSlot(ref binding.SentinelMelee,
@@ -511,7 +640,7 @@ namespace ByzantineUnits
             }
             if (live.Key == "byzantine:fire_siphoner")
             {
-                route.TryReadFireMotion(binding.UnitId, global, out int speed, out int aimBand);
+                route.TryReadFireMotionCached(binding.UnitId, global, out int speed, out int aimBand);
                 artSlot = FireSiphonerAnimation.ArtSlot(ref binding.FireAnimation,
                     Interlocked.Read(ref simulationTick), global, owner, binding.Image - 1,
                     facing, speed, aimBand, -1, art.HasFrameAt);
@@ -519,8 +648,8 @@ namespace ByzantineUnits
             if (live.Key == "byzantine:vanguard")
             {
                 artSlot = VanguardAnimation.ArtSlot(binding.Image - 1, artSlot, owner, facing,
-                    route.VanguardMeleeVariant(binding.UnitId, global), -1, art.HasFrameAt, Interlocked.Read(ref simulationTick));
-                bool exactMotion = route.TryReadVanguardIntent(binding.UnitId, global, out int delay, out int standardDelay);
+                    route.VanguardMeleeVariantCached(binding.UnitId, global), -1, art.HasFrameAt, Interlocked.Read(ref simulationTick));
+                bool exactMotion = route.TryReadVanguardIntentCached(binding.UnitId, global, out int delay, out int standardDelay);
                 artSlot = VanguardGait.Select(binding.Image - 1, artSlot, owner, facing,
                     delay, standardDelay, exactMotion, art.HasFrameAt);
             }
@@ -562,6 +691,8 @@ namespace ByzantineUnits
             if ((uint)file >= (uint)coveredFile.Length || renderer == null ||
                 (!coveredFile[file] && !(cheerActive && EditorCheerSequence.HasVictoryArt(file)))) return;
             UnitVariant variant = null;
+            long coveredStart = FramePhases.Stamp(); // PERF-02c: this paint's share of the frame's covered-hook time
+            long selected = 0, readied = 0, drawnAt = 0, standing = 0; // 0.1.77.8: phases of a paint of 50 ms or more
             try
             {
                 UnitPlacement route = placement;
@@ -582,7 +713,7 @@ namespace ByzantineUnits
                 else
                 {
                     if (binding == null) return;
-                    if (!route.TryReadTag(binding.UnitId, out global, out variant, out aiState, out facing) ||
+                    if (!route.TryReadTagTimed(binding.UnitId, out global, out variant, out aiState, out facing) ||
                         variant.File.Gm != file)
                     {
                         // An ordinary Archer, Swordsman or Knight can join the temporary
@@ -618,7 +749,7 @@ namespace ByzantineUnits
                 {
                     bool sentinelHasTarget = false;
                     int sentinelAimBand = ghost || binding == null ? 0 :
-                        route.SentinelAimBand(binding.UnitId, global, out sentinelHasTarget);
+                        route.SentinelAimBandCached(binding.UnitId, global, out sentinelHasTarget);
                     artSlot = SentinelSlots.ArtSlot(slot, artSlot, aiState,
                         sentinelAimBand, global, ghost, art.HasFrameAt);
                     if (!ghost && binding != null)
@@ -634,7 +765,7 @@ namespace ByzantineUnits
                 }
                 if (!ghost && binding != null && variant.Key == "byzantine:fire_siphoner")
                 {
-                    route.TryReadFireMotion(binding.UnitId, global, out int speed, out int aimBand);
+                    route.TryReadFireMotionCached(binding.UnitId, global, out int speed, out int aimBand);
                     int fireCheer = cheerActive && FireSiphonerAnimation.CanCheer(slot, aiState) ? CheerUpdate() : -1;
                     artSlot = FireSiphonerAnimation.ArtSlot(ref binding.FireAnimation,
                         Interlocked.Read(ref simulationTick), global, aiState, slot, facing, speed,
@@ -646,7 +777,7 @@ namespace ByzantineUnits
                 {
                     int vanguardCheer = cheerActive && VanguardAnimation.CanCheer(slot, aiState) ? CheerUpdate() : -1;
                     artSlot = VanguardAnimation.ArtSlot(slot, artSlot, aiState, facing,
-                        route.VanguardMeleeVariant(binding.UnitId, global), vanguardCheer, art.HasFrameAt, Interlocked.Read(ref simulationTick));
+                        route.VanguardMeleeVariantCached(binding.UnitId, global), vanguardCheer, art.HasFrameAt, Interlocked.Read(ref simulationTick));
                     cheer = vanguardCheer >= 0 && artSlot >= VanguardAnimation.CheerFirst &&
                         artSlot <= VanguardAnimation.MaxSlot;
                 }
@@ -654,7 +785,7 @@ namespace ByzantineUnits
                 bool vanguardMotionRead = false;
                 if (!ghost && binding != null && variant.Key == "byzantine:vanguard")
                 {
-                    vanguardMotionRead = route.TryReadVanguardIntent(binding.UnitId, global,
+                    vanguardMotionRead = route.TryReadVanguardIntentCached(binding.UnitId, global,
                         out vanguardDelay, out vanguardStandardDelay);
                     artSlot = VanguardGait.Select(slot, artSlot, aiState, facing,
                         vanguardDelay, vanguardStandardDelay, vanguardMotionRead, art.HasFrameAt);
@@ -674,6 +805,7 @@ namespace ByzantineUnits
                 if (!ghost && variant.Key == "byzantine:cataphract")
                     artSlot = CataphractWeaponSlots.ArtSlot(artSlot, appearance.Weapon, art.HasFrameAt);
                 if (artSlot < 0 || artSlot >= art.Normal.Length) return;
+                selected = FramePhases.Stamp();
                 // The editor's preview is one still pose, even if the stock cursor requests
                 // alternate walk frames. A live tagged unit retains its normal alternate frames.
                 FrameArt frame = (!ghost && !cheer && alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot];
@@ -709,27 +841,42 @@ namespace ByzantineUnits
                 }
                 // Deferred art (0fcff847): an undecodable page keeps the native frame.
                 if (!DeferredArt.IsUsable(frame)) return;
+                // PERF-02b: a placed unit that has not shown Byzantine art yet keeps its native frame for the few frames its
+                // page needs (background read, one upload per frame); units already drawn stay synchronous. PERF-02d: the
+                // editor cursor and the placement-preview pixie never wait (S1 run-20261127-153351 #2): their pages are
+                // realized when the Byzantine tab opens, and otherwise synchronously here as before PERF-02b.
+                if (!ghost && binding != null && !binding.ArtShown && !DeferredArt.TryReady(frame))
+                {
+                    firstUseWaiting[renderer] = new FirstUsePaint(renderer, file, image, colour, alternateFrame, chopFeet, transparency);
+                    return;
+                }
+                readied = FramePhases.Stamp();
                 if (ghost)
                 {
                     ghostRenderer = renderer;
                     ghostNativeSprite = renderer.sprite;
                     ghostNativeMaterial = renderer.sharedMaterial;
                 }
-                Sprite drawn = frame.Sprite;
-                renderer.sprite = SpriteArtwork.Resolve(renderer.color, drawn);
+                // 0.1.77.10 (Codex #63 diagnostic): compare the Vanguard route against the sprite actually assigned (a
+                // yellow frame resolves to its companion sprite first); the standing preview may still replace it after.
+                Sprite drawn = SpriteArtwork.Resolve(renderer.color, frame.Sprite);
+                renderer.sprite = drawn;
                 renderer.sharedMaterial = frame.ChopMaterials[chopFeet > 0 ? Math.Min(6, chopFeet / 4) : 0];
+                drawnAt = FramePhases.Stamp();
                 SentinelDeathDiagnostics.Observe(renderer, image, chopFeet, transparency);
                 StandingPreview.Apply(renderer);
+                standing = FramePhases.Stamp();
                 if (!ghost && binding != null && variant.Key == "byzantine:vanguard")
                 {
                     VariantArt baseArt = ArtFor(variant, appearance);
                     FrameArt baseFrame = (!cheer && alternateFrame ? baseArt.Alternate[artSlot] : null) ?? baseArt.Normal[artSlot];
                     VanguardGait.Observe(log, global, slot, artSlot, aiState, facing, alternateFrame,
                         vanguardDelay, vanguardStandardDelay, vanguardMotionRead,
-                        ReferenceEquals(frame, baseFrame), ReferenceEquals(renderer.sprite, frame.Sprite));
+                        ReferenceEquals(frame, baseFrame), ReferenceEquals(renderer.sprite, drawn));
                 }
                 if (binding != null)
                 {
+                    binding.ArtShown = true;
                     binding.Drawn = true; binding.DrawnVariant = variant; binding.DrawnGlobal = global;
                     binding.DrawnArtSlot = artSlot; binding.CheerDrawn = cheer;
                     binding.DrawnCoat = appearance.Coat;
@@ -741,7 +888,7 @@ namespace ByzantineUnits
                     string diagnosticKey = SentinelRangedAnimation.DiagnosticKey(artSlot, nativeState, binding.SentinelRanged.Ready, slot);
                     if (diagnosticKey != null && loggedOnce.Add(diagnosticKey))
                     {
-                        route.SentinelAimBand(binding.UnitId, global, out bool sentinelTargetForDiagnostic);
+                        route.SentinelAimBandCached(binding.UnitId, global, out bool sentinelTargetForDiagnostic);
                         log.LogInfo($"{diagnosticKey}: first managed frame assigned (global {global}, nativeAI {nativeState}, effectiveAI {aiState}, native {slot}, art {artSlot}, direction {facing}, targetAlive {sentinelTargetForDiagnostic}); native cadence unchanged. Author game acceptance pending.");
                     }
                 }
@@ -753,6 +900,11 @@ namespace ByzantineUnits
             {
                 if (loggedOnce.Add($"error:{file}:{ex.GetType().Name}"))
                     log.LogError($"{variant?.DisplayName ?? "Byzantine unit"}: frame failed, stock frame kept: {ex}");
+            }
+            finally
+            {
+                FramePhases.AddCovered(coveredStart);
+                FramePhases.SlowPaint(coveredStart, selected, readied, drawnAt, standing, variant?.Key);
             }
         }
 
@@ -796,6 +948,8 @@ namespace ByzantineUnits
             internal int UnitId, File, Image, Colour, ChopFeet, Transparency, DrawnArtSlot, LastState;
             internal int StockCheerGlobal;
             internal bool Alternate, HasFrame, Drawn, CheerDrawn, StockCheerDrawn;
+            // PERF-02b: this unit has shown Byzantine art at least once (later first-use pages realize synchronously).
+            internal bool ArtShown;
             internal HorseCoat DrawnCoat;
             internal int DrawnGlobal;
             internal CataphractWeapon DrawnWeapon;
@@ -807,6 +961,50 @@ namespace ByzantineUnits
             internal FireSiphonerAnimation.State FireAnimation;
             internal SentinelMeleeAnimation.State SentinelMelee;
             internal SentinelRangedAnimation.State SentinelRanged;
+        }
+
+        // PERF-02b (0.1.77.3): renderers that kept their native frame while a first-use page realized; repainted from
+        // the per-frame driver (their latest recorded native request) until they draw. Unity thread only.
+        private readonly struct FirstUsePaint
+        {
+            internal readonly SpriteRenderer Renderer;
+            internal readonly int File, Image, Colour, ChopFeet, Transparency;
+            internal readonly bool Alternate;
+            internal FirstUsePaint(SpriteRenderer renderer, int file, int image, int colour, bool alternate, int chopFeet, int transparency)
+            { Renderer = renderer; File = file; Image = image; Colour = colour; Alternate = alternate; ChopFeet = chopFeet; Transparency = transparency; }
+        }
+        private static readonly Dictionary<SpriteRenderer, FirstUsePaint> firstUseWaiting =
+            new Dictionary<SpriteRenderer, FirstUsePaint>(RendererReferenceComparer.Instance);
+        private static readonly List<FirstUsePaint> firstUseRepaint = new List<FirstUsePaint>();
+
+        private static void RepaintFirstUse()
+        {
+            if (firstUseWaiting.Count == 0) return;
+            firstUseRepaint.Clear();
+            foreach (KeyValuePair<SpriteRenderer, FirstUsePaint> pair in firstUseWaiting)
+            {
+                FirstUsePaint paint = pair.Value;
+                // A tracked unit replays its latest native request; the cursor its recorded one.
+                if (bindings.TryGetValue(pair.Key, out Binding binding) && binding.HasFrame)
+                    paint = new FirstUsePaint(pair.Key, binding.File, binding.Image, binding.Colour, binding.Alternate,
+                        binding.ChopFeet, binding.Transparency);
+                // An untracked renderer is replayed only while it is still the armed editor cursor (never a pooled
+                // renderer the game has since given to another unit).
+                else if (pair.Key == null || placement?.ArmedVariant == null || !IsEditorCursor(pair.Key)) continue;
+                firstUseRepaint.Add(paint);
+            }
+            firstUseWaiting.Clear();
+            foreach (FirstUsePaint paint in firstUseRepaint)
+            {
+                if (paint.Renderer == null) continue;
+                try
+                {
+                    SpriteMapping.SetBodySprite(paint.Renderer, paint.File, paint.Image, paint.Colour, paint.Alternate,
+                        paint.ChopFeet, paint.Transparency);
+                }
+                catch (Exception ex) { LogFailure("first-use repaint", ex); }
+            }
+            firstUseRepaint.Clear();
         }
 
         private readonly struct RefreshRequest

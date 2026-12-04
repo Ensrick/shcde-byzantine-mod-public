@@ -1,5 +1,145 @@
 # Changelog: Byzantine units (runtime/units)
-## 0.1.79 clock/frame interval diagnostics (2026-10-22, source candidate)
+## 0.1.77.11 main reconciled with the installed line; 0.1.78 Vanguard route context (2026-12-03, source candidate on main, not built)
+
+- Main now holds the installed lineage: this source is 0.1.77.10 (`a647ec09`, the Codex fold) plus the one change unique to
+  main's 0.1.78/0.1.79 candidates, Sol's 704b442ed (0.1.78 below: Vanguard route rows distinguish global ID, native kit,
+  desired/crossbow delay, intent read and assignment; diagnostic only). Merge recorded in
+  `runtime/units/recipes/0.1.77.11-main-reconcile/README.md`.
+- 0.1.79 below is superseded: its only code change (art-row clock endpoints in the shared `ArtEvidence.cs`) reached the
+  line byte-identical through Codex's 817459f3b in 0.1.77.10; its plugin edits were version numbers.
+
+## 0.1.77.10 Codex fold: optional shared troop HUD (default off), #63 diagnostic, Vanguard page 1 prefetch, ghost pump (2026-12-03, staged from a side branch, not installed)
+
+- Built on 0.1.77.9 (289770db); carries 0.1.77.1-0.1.77.9. The 0.1.78/0.1.79 candidates must carry all ten.
+- Codex's #64 work, reviewed and folded in, both default off: `Hud.DistinctTroopGroups` (b7d6fe321 + 0a035b217: APIShared
+  selected-troop groups, a config entry that starts nothing while false) and the compile-time
+  `EnableExperimentalSelectionBar` route (fb39feac4 + 492e31245: SelectionHud* files, excluded from the default build).
+- Codex's #63 diagnostic: the Vanguard route record compares the sprite actually assigned (a yellow frame resolves to its
+  companion sprite first).
+- Vanguard page 1 (alert idle) is now prefetched with page 0 when a Vanguard is armed or placed.
+- Carries main's c112a6c13 (builds #68, Astra's Units part of 4bdd3e2cd, landed without a version bump for this build):
+  the identity history is bounded by one 8 MiB serialized budget across Add, Save and Load instead of refusing more than
+  100,000 rows on load; a new row over the budget is refused before mutation.
+- The editor-ghost pump change (Codex editor-ghost-pump-source-1): a ghost page queued when the Byzantine tab opens is not
+  uploaded on that same frame.
+- Shared FramePhases (`max_wait_site`) and ArtEvidence (raw clock and thread endpoints, from 817459f3b) as in Preview
+  0.1.18.12. Record: `runtime/units/recipes/0.1.77.10-codex-fold/README.md`.
+
+## 0.1.77.9 non-blocking unit reads in the paint path; S1 read-delay hook (2026-12-03, staged from a side branch, not installed)
+
+- Built on 0.1.77.8 (d0a52a55); carries 0.1.77.1-0.1.77.8. The 0.1.78/0.1.79 candidates must carry all nine.
+- Warm S1 run-20261203-165549 with the 0.1.77.8 rows: the Unity thread waited 2,155 ms in 858 frames for
+  EngineInterface.threadLock (Units 810.5 ms in 312 frames, Preview 1,344.9 in 546) and held it 103 ms in 20: the
+  engine holds the lock and our paint waits.
+- The paint and refresh reads (tag, Sentinel aim band, Vanguard intent and melee variant, Fire Siphoner motion) take
+  the lock without waiting. While the engine holds it, this unit's last value of the same read, at most 30 frames old,
+  is used (`engine-cached` rows count them); without one the read waits as before. Other threads always wait.
+  TryReadTag's body is unchanged (bound by name by CataphractTest and VanguardBalance).
+- `hook-covered` rows carry `outside_ms` (paint time while none of our timed phases was open), so a sum of our rows
+  need not count the same paint twice.
+- S1 read-delay hook (agreed with stress-harness): only in a maintained self-test launch, `BYZ_SELFTEST_READ_DELAY_MS`
+  (1-2000) makes every page-file open sleep that long first; one `event=read-delay` acknowledgement row at start.
+
+## 0.1.77.8 cold-session diagnostics; no Unity-thread page read while a background read is pending (2026-12-03, staged from a side branch, not installed)
+
+- Built on 0.1.77.7 (b423a36e); carries 0.1.77.1-0.1.77.7. The 0.1.78/0.1.79 candidates must carry all eight.
+- Cold S1 run-20261203-155841 (first editor session after days): five window frames of 245-519 ms each spent in one
+  SetBodySprite paint with no art row (no read, wait or upload), beside simulation-tick gaps of the same length. Our
+  route reads in that paint take `EngineInterface.threadLock`, the game engine thread's lock.
+- Every `lock (engineLock)` in UnitPlacement except TryReadTag is now `using (EngineScope.Enter(engineLock))` (the same
+  enter and exit, timed): `engine-wait` and `engine-hold` frame-phase rows give, per frame, how long the Unity thread
+  waited for that lock and held it. TryReadTag is bound by name by ByzantineCataphractTest, so its body stays as it
+  was; the hook and refresh call it through TryReadTagTimed, which counts the whole call as an engine-lock wait. A paint of 50 ms or more writes `hook-slow` with its phases (select, ready, draw, standing, rest).
+- A Unity-thread take that waits for a background read already under way is a `prefetch-wait` art row (it was
+  invisible). The first-use fallback no longer reads on the Unity thread while a page's files are queued or being
+  read: they move to the front of the read queue after 45 frames, a read file then uploads without waiting for the
+  shared per-frame upload, and the synchronous read remains only after 600 frames (a stalled disk).
+- When map-editor mode opens, every editor ghost page file is read once on a low-priority background thread (bytes
+  discarded, nothing realized), so the Byzantine tab finds them in the file cache.
+
+## 0.1.77.7 PERF-02 editor tab click rows (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.77.6 (531e14a9); carries 0.1.77.1-0.1.77.6. The 0.1.78/0.1.79 candidates must carry all seven.
+- S1 run-20261127-172740 frame 5627 took 243.1 ms when the S1 harness clicked the Byzantine editor tab, with 8.9 ms
+  of logged Byzantine rows. The tab handler now writes `tab-click` (the whole handler, `tab=byzantine`) and
+  `tab-native` (the game's sub-mode, tab report and build-screen setup inside it) frame-phase rows; the stock tab
+  handler writes `tab-click` with `tab=stock`. Rows at 2 ms or more only. No behaviour change.
+
+## 0.1.77.6 PERF-02e page buffers reused by size class; newest prefetches first (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.77.5 (cafbb68e); carries 0.1.77.1-0.1.77.5. The 0.1.78/0.1.79 candidates must carry all six.
+- S1 run-20261127-163333: one window left, #42 Sentinel 146.1 ms: the just-placed Sentinel needed page 21 (alert) while
+  already showing art, so both textures uploaded in that paint (29 ms), and a full GC (heap 1,018 MiB) ran inside the
+  same hook call; the frame before had grown the heap by 32.8 MB (the two page-21 buffers). 21 of 39 Byzantine windows
+  held a GC (26 in 0.1.77.4); 25 of the 34 frames with 8 MiB+ heap growth sat on a 16 MiB page read.
+- The 0.1.77.5 pool reused only exact lengths, and that run read 20 different page sizes: 6-13% reuse on a replay. A page
+  file now takes the smallest free buffer at least its length (82-92% on the same replay, fresh page allocation 143-246
+  MiB instead of 1,333 MiB per S1); the buffer remembers the file's length, and the hash, header check and upload use
+  that length only. Up to six buffers are kept (the largest).
+- Pages prefetched for a unit just armed or tagged now go to the front of the realization queue, ahead of older pages
+  (ghost pages stay behind), so a new unit's next pages are realized before it needs them.
+- One `collector-mode` frame-phase row at install: Unity's GarbageCollector mode, whether the incremental collector is on
+  and its time slice (the game's boot.config has gc-max-time-slice=3), so each GC row reads as blocking or sliced.
+
+## 0.1.77.5 PERF-02d editor preview never stock; page buffers reused (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.77.4 (2b266fc9); carries 0.1.77.1-0.1.77.4. The 0.1.78/0.1.79 candidates must carry all five.
+- S1 run-20261127-153351 failed "editor placement preview (#2)": the Vanguard placement preview showed the stock
+  Skirmisher frame in 4 of 9 samples, because PERF-02b deferred the editor cursor and pixie too. The cursor and the
+  placement-preview pixie now never defer: when the Byzantine tab opens, every variant's ghost page is queued for
+  realization over the next frames (one upload per frame), and a ghost page that is still not ready is realized
+  synchronously in its first paint, as before 0.1.77.3. Placed units keep the PERF-02b path.
+- The two remaining over-limit frames (#50 Cataphract 132.6 ms, #67 Hoplite 111.4 ms) each held a full GC (heap 0.93 to
+  0.99 GB, about 85 ms). GCs came every 0.5 to 1.3 s while units were placed against 2.3 to 5 s otherwise, with 2 to 7
+  freshly allocated 16 MiB page buffers between them. The shared troop-dds loader now reuses up to four page buffers
+  (DdsBufferPool); a buffer returns only after Unity copied it, a failed read or hash, or an expired prefetch.
+- Frame-phase rows now carry `alloc_bytes` (managed heap growth in the phase), and an `alloc-frame` row marks frames whose
+  heap grew 8 MiB or more without a collection, to find what else fills the heap between the full collections.
+
+## 0.1.77.4 PERF-02c frame-phase rows (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.77.3 (PERF-02b, a42568ad); carries 0.1.77.1-0.1.77.3. The 0.1.78/0.1.79 candidates must carry all four.
+- Diagnostics only: up to 82 ms of the failing S1 frames fell before the first art-phase row. New `event=frame-phase`
+  rows (runtime/startup-art-20261012/FramePhases.cs) for each driver phase (panel, refresh, ticks, late), the frame's
+  covered SetBodySprite time, the editor placement call and its native part, each written only at 2 ms or more, and
+  GC collection counts whenever they move. No behaviour change.
+
+## 0.1.77.3 PERF-02b first-use pages over frames (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.77.2 (APIShared identities, 01775edf) plus this change; carries 0.1.77.1 (prefetch) too. The 0.1.78/0.1.79
+  candidates must carry all three.
+- S1 run-20261127-141859 still failed PERF-02 (worst 182 ms) with the prefetch working: the stalling frames realized one to
+  four 16 MiB pages on the Unity thread, each upload 6 to 45 ms, and when the first draw came within a frame of the arm or
+  placement, the colour file was still read and hashed there (26 to 72 ms).
+- A unit or editor cursor that has not shown Byzantine art yet now keeps its stock frame while its page realizes: the files
+  are read on the prefetch workers, and at most one texture is uploaded per Unity frame, shared with ByzantinePreview
+  (runtime/startup-art-20261012/FirstUseBudget.cs); the driver repaints it when the page is ready. Prefetched first-use pages
+  are realized the same way before their first draw. Units already showing Byzantine art keep the synchronous path, so
+  there are no held or stock frames mid-animation. After 45 frames a waiting page is realized synchronously as before.
+- `[Performance] FirstUseArtBudget = false` restores the 0.1.77.2 behaviour. Visible change to review: the first draw of a
+  page can show the carrier's stock frame for a few frames (offline estimate in the recipe).
+
+## 0.1.77.2 APIShared exact troop identities (U-06, APIShared #86) (2026-11-27, staged from a side branch, not installed)
+
+- Built on 0.1.77.1 (PERF-02 prefetch, bcd53564) plus this change only; the 0.1.78/0.1.79 candidates must carry both.
+- When the loaded APIShared has `ModApiClient.UnitIdentities` (develop d2c9e9f, 0.76.0), the eight catalog variants are
+  registered as `ByzantineUnits` identities (variant ID = key, plus `/loadout` for the three Varangians; carrier = the
+  catalog chimp). Each new exact tag (paid Garrison reservation, editor placement) is marked under the engine lock it
+  already holds; after each successful load the restored tags are marked at the next native ticks once APIShared
+  reports the world ready, up to 16 marks or 0.5 ms per tick. Real multiplayer never marks. A refused or conflicting mark changes nothing.
+- The private tags, their save record and every art, voice and stat path are unchanged and stay authoritative.
+- APIShared 0.73.4 (installed): the binding refuses, one log line says so, no tick handler is added and nothing else
+  runs. Registration is posted to the Unity thread captured in Awake (APIShared requires it). No new hook; SetBodySprite stays on the private hook (the APIShared broker measured slower, FW-26).
+
+## 0.1.77.1 PERF-02 first-use page prefetch (2026-11-27, staged from a side branch, not installed)
+
+- Built from the installed 0.1.77 source (b9413082) plus this change only; the 0.1.78/0.1.79 candidates are not included and must carry it.
+- S1 run-20261127-130606 failed PERF-02 with seven placements over 100 ms: each first use of a page read 16 MiB, checked its SHA-256 and uploaded it, colour and mask, on the Unity thread.
+- A bounded background store (two below-normal threads, at most six files, untaken results expire after 30 s) now reads and verifies a page's files ahead of use with the same DdsTexture code; ReadVerified takes those bytes, so the upload still receives exactly the bytes that were hashed. A miss reads as before; on a miss the mask is verified in the background while the colour loads.
+- Prefetch triggers: an editor button arming a variant (its base bank) and a unit being tagged (its own bank; a Vanguard also queues the shield bank its owner's bags deal next, peeked without dealing). First-use pages from S1: Sentinel 2/21/20, Fire Siphoner 1/0, Cataphract 0/2/1, Vanguard, Icon Bearer and Varangian 0.
+- Art, pixels, identities, bags, saves, stats and every integrity refusal unchanged. New evidence: `prefetch-take` art-phase rows for pages whose bytes came from the store.
+
+## 0.1.79 clock/frame interval diagnostics (2026-10-22, source candidate; SUPERSEDED, content in 0.1.77.10)
 
 - Add raw art-operation clock endpoints, frequency and managed thread IDs for future synchronous frame-interval joins. Preserve live elapsed reads, first-Stop timing and the committed Vanguard assignment diagnostic correction.
 - Private linked-source qualification: ArtEvidence98 PASS;908 unchanged Guard
@@ -11,7 +151,7 @@
   installation and installed S1 measurement remain pending. Diagnostic overhead,
   actual Unity callback ordering and a cause of slow frames are not established.
 
-## 0.1.78 Vanguard assignment diagnostic context (2026-10-22)
+## 0.1.78 Vanguard assignment diagnostic context (2026-10-22, source candidate; carried into 0.1.77.11)
 
 - Preserve default gait, speed, artwork and sound behavior. Route diagnostics now
   distinguish the existing global identity, native kit, configured intent and

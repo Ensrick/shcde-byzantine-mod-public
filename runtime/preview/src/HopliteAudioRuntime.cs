@@ -6,6 +6,7 @@ using SHCDESE.Interop;
 using SHCDESE.Interop.Enums;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -23,6 +24,9 @@ namespace ByzantinePreview
     /// Pikeman the Hoplite voice. Native hooks fail closed if another mod owns an entry point.
     /// These hooks are the only native speech owner: a line that is not an exact Hoplite's may be
     /// answered by a ByzantineUnits voice family (<see cref="ByzantineVoiceBridge"/>), else stays native.
+    /// 0.1.18.1: when APIShared's unit-voice broker is present (<see cref="ApiSharedVoiceRoute"/>), APIShared
+    /// owns the dispatcher and output entries and Preview answers its Troop.Dispatcher Pre rule with the same
+    /// decisions; Preview then hooks only the selection entry (to name the clicked unit) and the clip loader.
     /// </summary>
     internal sealed unsafe class HopliteAudioRuntime : IDisposable
     {
@@ -61,6 +65,10 @@ namespace ByzantinePreview
         private LoadClipDelegate loadClipCallback, originalLoadClip;
         private DateTime lastRecruit = DateTime.MinValue;
         private bool disposed;
+        private ApiSharedVoiceRoute apiSharedRoute;
+        private readonly object clickGate = new object();
+        private int lastClickUnit;
+        private long lastClickTicks;
 
         internal HopliteAudioRuntime(ManualLogSource log, HoplitePlacement placement, string datPath)
         {
@@ -74,6 +82,14 @@ namespace ByzantinePreview
         internal void Install(IntPtr libraryHandle, ReadOnlySpan<byte> originalImage)
         {
             if (disposed) throw new ObjectDisposedException(nameof(HopliteAudioRuntime));
+            Assembly apiShared = ApiSharedVoiceRoute.FindLoaded();
+            if (apiShared != null)
+            {
+                apiSharedRoute = ApiSharedVoiceRoute.TryCreate(apiShared, RouteApiShared, PlayRouted,
+                    message => log.LogWarning(message), out string reason);
+                if (apiSharedRoute != null) { InstallApiShared(libraryHandle, originalImage); return; }
+                log.LogInfo("APIShared unit voice route not used (" + reason + "); Preview keeps its native speech route.");
+            }
             // Same game build audited for Ranger's native voice route. The mapped-image hashes
             // identify the implementation; live prologues detect conflicting native detours.
             Guard(libraryHandle, originalImage, 0x3BC0,
@@ -116,8 +132,38 @@ namespace ByzantinePreview
             catch { Dispose(); throw; }
         }
 
+        // APIShared route only: the selection entry stays Preview's (APIShared does not hook it) so a selection
+        // line can still be given to the clicked unit, as the native route does inside this call.
+        private void InstallApiShared(IntPtr libraryHandle, ReadOnlySpan<byte> originalImage)
+        {
+            try
+            {
+                Guard(libraryHandle, originalImage, 0x1918A0,
+                    "6ec891ad1af9a3c223782e12db0e7108821028b004511d542fba0c03c96527ab",
+                    "48895c240848896c2410488974241848");
+                MethodInfo load = typeof(MyAudioManager).GetMethod("LoadClip", BindingFlags.NonPublic | BindingFlags.Instance,
+                    null, new[] { typeof(string) }, null) ?? throw new MissingMethodException("MyAudioManager.LoadClip");
+                loadClipCallback = LoadClip;
+                loadClipHook = new Hook(load, loadClipCallback);
+                originalLoadClip = loadClipHook.GenerateTrampoline<LoadClipDelegate>();
+                selectCallback = SelectUnit;
+                selectHook = new X64ManagedFunctionDetour<SelectUnitDelegate>(
+                    unchecked((ulong)libraryHandle.ToInt64()) + 0x1918A0, selectCallback, true);
+                if (selectHook.Trampoline == null || !selectHook.IsHooked())
+                    throw new InvalidOperationException("Hoplite selection trampoline unavailable.");
+                placement.HoplitePaidReserved += QueuePaidReservationBark;
+                log.LogInfo("Hoplite voice ready through APIShared " + apiSharedRoute.Version + " UnitVoiceEvents (" +
+                    ApiSharedVoiceRoute.SourceKey + ", " + apiSharedRoute.Diagnostic + "): 26 one-to-one speech clips plus " +
+                    "recruitment, exact tags only; Pikemen keep native voice. No Preview speech dispatcher/output detour; " +
+                    "ByzantineUnits families, Border Rider and Hospitaller compose through this route as before.");
+            }
+            catch { Dispose(); throw; }
+        }
+
         private void SelectUnit(IntPtr manager, int player, int unit, int group)
         {
+            if (apiSharedRoute != null && unit > 0)
+                lock (clickGate) { lastClickUnit = unit; lastClickTicks = Stopwatch.GetTimestamp(); }
             int previous = selectedUnit.Value;
             selectedUnit.Value = unit;
             try { selectHook.Trampoline(manager, player, unit, group); }
@@ -239,6 +285,56 @@ namespace ByzantinePreview
             }
         }
 
+        // The clicked unit of the latest native selection, for a selection line only, at most half a second old,
+        // and taken once. The native route had it on the thread while the selection generated its speech.
+        private int TakeClick(int requestedUnitType, bool selectionLine)
+        {
+            int unit; long at;
+            lock (clickGate)
+            {
+                unit = lastClickUnit; at = lastClickTicks;
+                if (!selectionLine) return 0;
+                lastClickUnit = 0;
+            }
+            if (unit <= 0 || Stopwatch.GetTimestamp() - at > Stopwatch.Frequency / 2) return 0;
+            Span<GameUnit> units = GameUnitManagerAPI.Instance.GetUnitsAsSpan();
+            return unit <= units.Length && (int)units[unit - 1].r_UnitChimp == requestedUnitType ? unit : 0;
+        }
+
+        /// <summary>APIShared Pre rule (Unity thread): the native route's GenerateSpeech + QueueSpeech decisions.</summary>
+        private string RouteApiShared(ApiSharedVoiceRoute.Request request)
+        {
+            if (disposed || GameNetworkAPI.IsMultiplayerGame()) return null;
+            int clicked = TakeClick(request.RequestedUnitType, request.Situation == ApiSharedVoiceRoute.SelectionSituation);
+            int previous = selectedUnit.Value;
+            selectedUnit.Value = clicked;
+            try
+            {
+                bool exact;
+                try { exact = request.RequestedUnitType == (int)eChimps.CHIMP_TYPE_PIKEMAN && ResolveSpeaker() > 0; }
+                catch (Exception ex) { log.LogWarning("Hoplite speaker identity unavailable: " + ex.Message); return null; }
+                if (exact)
+                {
+                    if (!HopliteVoiceNames.TryMapNative(request.OriginalPath, out string name) || !pack.Contains(name)) return null;
+                    log.LogDebug("Hoplite voice queued: " + name);
+                    return pack.MarkerFor(name);
+                }
+                string token = sharedVoices.Resolve(request.OriginalPath, request.RequestedUnitType, clicked);
+                if (token == null) return null;
+                log.LogDebug("Byzantine voice queued: " + token);
+                return ByzantineVoiceBridge.PathPrefix + token;
+            }
+            finally { selectedUnit.Value = previous; }
+        }
+
+        /// <summary>Plays a routed line exactly as the native route's PlaySpeech hook played its markers.</summary>
+        private void PlayRouted(ApiSharedVoiceRoute.Request request, string path)
+        {
+            if (!disposed && !silent)
+                MyAudioManager.Instance.PlaySpeech(request.Channel, "*", path, true, true,
+                    request.IgnoreSpeechMuting, request.IgnorePauseState);
+        }
+
         private void QueuePaidReservationBark(int unitId, int globalId)
         {
             if (!placement.IsTaggedLocalReservation(unitId, globalId)) return;
@@ -298,6 +394,7 @@ namespace ByzantinePreview
             if (disposed) return;
             disposed = true;
             placement.HoplitePaidReserved -= QueuePaidReservationBark;
+            apiSharedRoute?.Disable();
             selectHook?.Dispose();
             speechHook?.Dispose();
             queueHook?.Dispose();

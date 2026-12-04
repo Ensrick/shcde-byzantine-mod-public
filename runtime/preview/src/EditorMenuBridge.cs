@@ -112,6 +112,9 @@ namespace ByzantinePreview
 
         private bool BorderReady() => borderRiders != null && borderUnit != null && SpriteSwap.Covers(borderUnit);
 
+        /// <summary>0.1.18.8: map-editor mode is open (the same test the arm handlers use).</summary>
+        internal static bool EditorOpen => InEditor();
+
         private static bool InEditor()
         {
             MainViewModel vm = viewModelField?.GetValue(null) as MainViewModel;
