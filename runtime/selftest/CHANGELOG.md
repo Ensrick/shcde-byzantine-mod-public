@@ -1,5 +1,21 @@
 # Selftest changelog
 
+## 0.1.50 Scenario L1: Landscape Framework's editor self-test through the runner (2026-12-04)
+
+framework-stack's request, lead approval (written as the local 0.1.42, then 0.1.44 and 0.1.46, none landed or installed; renumbered after 0.1.49): LF's own launcher (lf tools/verify_editor_ingame.ps1) does not meet
+CONVENTIONS section 10 (no claim, no runner lock, no commit headroom or job cap; ISSUES SELFTEST-OWNLAUNCH-01).
+
+- New scenario L1 (guard: batch only, like N1). The runner adds `--landscape-verify-editor <run>\lf-out`; the driver
+  runs the S0 census, then `ScenarioL1Landscape` reads `lf-outesult.json` (schema 1) and `result.txt` and maps them
+  to `L1 Landscape Framework editor self-test verdict` (`L1Report`: PASS only for success with passes > 0 and failures
+  0). It waits up to 3 s for the screenshots result.json names. No lf-out after 120 s or no result after LF's 900 s cap
+  is FAIL. Needs LF 0.3.10+, which leaves the exit to the harness under -byz-selftest (framework-stack staged it, commit
+  aa7e9e1); preflight accepts its `LF_TEST stage=refused reason=` line (UTF-16) or a file version of 0.3.10.0 or later.
+- Runner: ValidateSet L1, timeout 1200 s, memory as N1 until measured; post-run LogOutput.log checks (no LF refusal,
+  scheduled with exit=runner) and, with `-L1AcceptedCells` for the #203 profile, the APIShared TerrainCellEditBroker
+  line and no already-modified accepted-cell site (`Get-LandscapeLogFindings`).
+- Offline: GuardTests 1577 (+18 L1ReportTests); test_runner_lib 361 (+9).
+
 ## 0.1.49 S3 cargo: the faded-carrier variant (-S3CargoDemolishFaded) (2026-12-04)
 
 framework-stack and the lead: #170 rules a carrier still at its workshop at removal out of scope only once a run shows

@@ -486,7 +486,7 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
             throw 'Scenario commitment and physical budgets must be finite and nonnegative (0 selects the profile).'
         }
     }
-    if ($Scenario -notin @('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1')) { throw "Unknown memory scenario '$Scenario'." }
+    if ($Scenario -notin @('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1')) { throw "Unknown memory scenario '$Scenario'." }
     if ($GraphicsStartup -and $Scenario -ne 'S0') { throw 'Graphics startup memory profile requires scenario S0.' }
     if ($S3RetainedCargo -and $Scenario -ne 'S3') { throw 'The retained-cargo memory profile requires scenario S3.' }
     $job = 12; $ws = 4; $reserve = 7; $measured = $false
@@ -515,6 +515,9 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     # (full voyage, 4.57 / 9.63); 5.5 = 1.14 x the highest working set, 12 = 1.19 x the highest commit. The runtime kill
     # floors are unchanged.
     if ($Scenario -eq 'N1') { $ws = 5.5; $reserve = 4; $measured = $true }
+    # L1 (2026-12-04): Landscape Framework's editor self-test on its own 160 editor map. Unmeasured: N1's measured profile
+    # (also one small editor map, painted instead of sailed) until an L1 run records its peaks. Kill floors unchanged.
+    if ($Scenario -eq 'L1') { $ws = 5.5; $reserve = 4 }
     if ($GraphicsStartup) { $ws = 4.5; $reserve = 4; $measured = $true }
     if ($JobGB -gt 0) { $job = $JobGB }
     if ($WorkingSetGB -gt 0) { $ws = $WorkingSetGB }
@@ -524,7 +527,7 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     return [pscustomobject]@{
         JobGB = [double]$job; WorkingSetGB = [double]$ws; ReserveGB = [double]$reserve
         Profile = $(if ($GraphicsStartup) { 'G0' } elseif ($S3RetainedCargo) { 'S3-cargo' } else { $Scenario })
-        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($Scenario -eq 'S3' -and $S3RetainedCargo) { 'S3 retained cargo: unmeasured 16 / 6 GiB floors with the 4 GiB reserve (two batches, save, reload, save)' } elseif ($Scenario -eq 'S3') { 'S3 Full run-20261204-034850: resident peak 4.80 GiB, job commit 9.81 GiB; budget 5.5 = 1.15 x, commit 12 = 1.22 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'N1') { 'N1 measured 2026-12-04: nine runs incl. the full voyages run-20261204-051517 and -050938 peaked at 4.82 GiB resident and 10.06 GiB commit; budget 5.5 = 1.14 x, commit 12 = 1.19 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'S4' -and -not $GraphicsStartup) { 'six 2026-10-21 S4 runs: resident peak 4.63 GiB, job commit 9.63 GiB; budget 5.5 = 1.19 x that peak (1.16 x the current-cohort S1 peak 4.75 GiB); reserve = the 4 GiB kill floor' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
+        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($Scenario -eq 'S3' -and $S3RetainedCargo) { 'S3 retained cargo: unmeasured 16 / 6 GiB floors with the 4 GiB reserve (two batches, save, reload, save)' } elseif ($Scenario -eq 'S3') { 'S3 Full run-20261204-034850: resident peak 4.80 GiB, job commit 9.81 GiB; budget 5.5 = 1.15 x, commit 12 = 1.22 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'L1') { 'L1 unmeasured: N1''s measured profile (one small editor map) until an L1 run records its peaks' } elseif ($Scenario -eq 'N1') { 'N1 measured 2026-12-04: nine runs incl. the full voyages run-20261204-051517 and -050938 peaked at 4.82 GiB resident and 10.06 GiB commit; budget 5.5 = 1.14 x, commit 12 = 1.19 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'S4' -and -not $GraphicsStartup) { 'six 2026-10-21 S4 runs: resident peak 4.63 GiB, job commit 9.63 GiB; budget 5.5 = 1.19 x that peak (1.16 x the current-cohort S1 peak 4.75 GiB); reserve = the 4 GiB kill floor' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
     }
 }
 
@@ -767,7 +770,8 @@ function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0, [bool]$S3Ret
     # 0.1.35: S3's setup and employment (about 170 s with the map) plus the bounded cargo stages (at most 1220 s,
     # ScenarioS3Cargo.RequiredSeconds, including the control batch), plus the 90 s driver margin.
     if ($Scenario -eq 'S3' -and $S3RetainedCargo) { return 2100 }
-    switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } 'N1' { return 900 } 'S5' { return 2400 } default { return 480 } }
+    # L1: Landscape Framework caps its own editor self-test at 900 s; plus boot, census and the restore margin.
+    switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } 'N1' { return 900 } 'L1' { return 1200 } 'S5' { return 2400 } default { return 480 } }
 }
 
 <#
@@ -1060,6 +1064,43 @@ function Get-NavalCensusVerdict([string]$LogPath) {
     $okChanged = $kv.ContainsKey('outside_changed') -and [long]::TryParse($kv['outside_changed'], [ref]$changed)
     $pass = $okOutside -and $okChanged -and $outside -gt 0 -and $changed -eq 0 -and $kv['control_seen'] -eq '3/3'
     return [pscustomobject]@{ Pass = $pass; Detail = "last of $count summary line(s): $last; control: $(if ($control) { $control } else { 'none' }); route: $(if ($route) { $route } else { 'none' })" }
+}
+
+# L1 (2026-12-04): Landscape Framework's own editor self-test, armed with an absolute, not yet existing output folder in
+# the run folder (LF creates it and refuses a non-empty one). LF 0.3.10+ leaves the exit to the harness under -byz-selftest.
+function Get-LandscapeFixtureArguments([string]$Scenario, [string]$RunDir) {
+    if ($Scenario -ne 'L1') { return '' }
+    if ([string]::IsNullOrWhiteSpace($RunDir)) { throw 'L1 needs the run folder.' }
+    return " --landscape-verify-editor `"$(Join-Path $RunDir 'lf-out')`""
+}
+
+# L1 preflight by capability: LF 0.3.10 added "LF_TEST stage=refused reason=" (UTF-16 user string) with the no-quit
+# switch; 0.3.9 has the bare "LF_TEST" marker but quits by itself, which would race the harness (framework-stack).
+function Get-LandscapeFixtureProblem([string]$GamePath, [string]$Marker = 'LF_TEST stage=refused reason=') {
+    $dll = Join-Path $GamePath 'BepInEx\plugins\LandscapeFramework\LandscapeFramework.Game.dll'
+    if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) { return "Landscape Framework is not installed ($dll missing)" }
+    try { $bytes = [IO.File]::ReadAllBytes($dll) } catch { return "LandscapeFramework.Game.dll is unreadable: $($_.Exception.Message)" }
+    if (Test-ByteSequence $bytes ([Text.Encoding]::Unicode.GetBytes($Marker))) { return $null }
+    # The lead's second accepted marker: a file version of 0.3.10.0 or later.
+    $fv = $null
+    try { $fv = [Diagnostics.FileVersionInfo]::GetVersionInfo($dll).FileVersion } catch { }
+    $parsed = $null
+    if ($fv -and [version]::TryParse(($fv -split '[ +]')[0], [ref]$parsed) -and $parsed -ge [version]'0.3.10.0') { return $null }
+    return "the installed LandscapeFramework.Game.dll has no 0.3.10 editor self-test exit switch (no '$Marker' line; 0.3.9 and earlier quit the game themselves and race the harness)"
+}
+
+# After an L1 run: the LF self-test lines in the run's LogOutput.log. A refusal is a FAIL reason; with -L1AcceptedCells
+# (the #203 profile) the APIShared accepted-cell broker line is required and an already-modified site is a FAIL.
+function Get-LandscapeLogFindings([string]$LogPath) {
+    $r = [ordered]@{ Scheduled = $null; Refused = @(); BrokerReady = $false; SiteModified = @() }
+    if (-not $LogPath -or -not (Test-Path -LiteralPath $LogPath -PathType Leaf)) { return [pscustomobject]$r }
+    foreach ($line in [IO.File]::ReadLines($LogPath)) {
+        if ($line -match 'LF_TEST stage=scheduled (.*)$') { $r.Scheduled = $Matches[1].Trim() }
+        elseif ($line -match 'LF_TEST stage=refused reason=(.*)$') { $r.Refused += $Matches[1].Trim() }
+        if ($line.Contains('Landscape accepted-cell observation ready through APIShared TerrainCellEditBroker; no private patch.')) { $r.BrokerReady = $true }
+        if ($line.Contains('Accepted-cell site is already modified') -and $r.SiteModified.Count -lt 5) { $r.SiteModified += $line.Trim() }
+    }
+    return [pscustomobject]$r
 }
 
 function Get-NavalFixtureArguments([string]$Scenario, [string]$RunDir) {

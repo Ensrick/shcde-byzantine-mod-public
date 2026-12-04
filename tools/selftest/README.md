@@ -721,6 +721,27 @@ cargo. It runs on a rig profile that carries the #170 package with ByzantineArmo
   production-bonus base/fixed/fear rules) and fractional credits stay with the worker (APIShared docs/WEAPON_PRODUCTION.md
   lines 33-39), so 2 is not guaranteed. A control N other than 2 is a NOTE; the retained batch is held to N.
 
+### L1 Landscape Framework editor self-test (0.1.50, 2026-12-04, source and offline tests only)
+
+L1 runs Landscape Framework's own windowless editor self-test (LandscapeFramework.Game EditorSelfTest) through this
+runner, replacing LF's own launcher `tools/verify_editor_ingame.ps1`, which has no WORK_LOG claim, ignores the runner
+lock and has no commit headroom or job cap (ISSUES SELFTEST-OWNLAUNCH-01).
+
+    pwsh -NoProfile -File tools\selftestun_headless.ps1 -Scenario L1 -GamePath <game> [-L1AcceptedCells] -WorkLogClaim "<claim>" -Detach
+
+- Requires LF 0.3.10+: under `-byz-selftest` it leaves the exit to the harness (0.3.9 and earlier quit the game
+  themselves and race the driver's END line). Preflight checks the installed LandscapeFramework.Game.dll for the
+  0.3.10 line `LF_TEST stage=refused reason=` or, failing that, a file version of 0.3.10.0 or later.
+- The runner adds `--landscape-verify-editor <run>\lf-out`. The driver runs the S0 census at the main menu, then
+  `ScenarioL1Landscape`, which creates nothing; LF makes its own 160 editor map and writes `lf-outesult.txt` and
+  `result.json`. Check `L1 Landscape Framework editor self-test verdict`: PASS only for LF's success with passes > 0 and
+  failures 0 (0.3.8 reported 35/35). No `lf-out` 120 s after L1 started, or no result within LF's 900 s cap, is FAIL.
+- After the game, the runner reads LF's lines in the run's LogOutput.log: `LF_TEST stage=refused` is a FAIL reason and
+  `LF_TEST stage=scheduled ... exit=runner` must be present. With `-L1AcceptedCells` (the APIShared #203 profile) it also
+  requires "Landscape accepted-cell observation ready through APIShared TerrainCellEditBroker; no private patch." and no
+  "Accepted-cell site is already modified".
+- Default timeout 1200 s. Memory: N1's measured profile (12 GiB commit, 5.5 resident, 4 reserve) until L1 is measured.
+
 ### N1 naval movement fixture handoff (2026-12-03, source and offline tests only)
 
 N1 is the compliant launch path for ByzantineNaval's own native movement fixture. It is the acceptance check for

@@ -1129,5 +1129,34 @@ $skSha = if (Test-Path -LiteralPath $skMap) { Get-FileSha256 $skMap } else { $nu
 $skManifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 's3_fixture\skirmish-fixture.json') -Raw | ConvertFrom-Json
 T 'S3 skirmish fixture: the committed file, the harness pin and skirmish-fixture.json agree' ($skSha -and $contract.Contains("FixtureSkirmishMapSha256 = `"$skSha`"") -and $skManifest.sha256 -ceq $skSha -and $skManifest.bytes -eq (Get-Item -LiteralPath $skMap).Length -and $skManifest.generated_by.run -eq 'run-20261204-061013' -and $skManifest.header.maxPlayers -eq 2) "$skSha"
 
+# ---- 0.1.42: scenario L1 (Landscape Framework's editor self-test through the runner)
+T 'L1 arguments: --landscape-verify-editor <run>\lf-out, only for L1' ((Get-LandscapeFixtureArguments 'L1' 'C:\r\run-1') -eq ' --landscape-verify-editor "C:\r\run-1\lf-out"' -and (Get-LandscapeFixtureArguments 'N1' 'C:\r\run-1') -eq '')
+T 'L1 timeout default 1200 s (LF caps its own run at 900 s)' ((Get-ScenarioTimeout 'L1' 0) -eq 1200)
+$mL1 = Get-ScenarioMemoryNeed 'L1'
+T 'L1 memory: N1''s measured profile until L1 is measured (12 / 5.5 / 4 GiB)' ($mL1.JobGB -eq 12 -and $mL1.WorkingSetGB -eq 5.5 -and $mL1.ReserveGB -eq 4 -and $mL1.Basis -like 'L1 unmeasured*')
+$lfGame = Join-Path $WorkDir 'lfgame'
+New-Item -ItemType Directory -Path (Join-Path $lfGame 'BepInEx\plugins\LandscapeFramework') -Force | Out-Null
+$lfDll = Join-Path $lfGame 'BepInEx\plugins\LandscapeFramework\LandscapeFramework.Game.dll'
+T 'L1 preflight: Landscape Framework missing is named' ((Get-LandscapeFixtureProblem $lfGame) -like '*not installed*')
+[IO.File]::WriteAllBytes($lfDll, ([byte[]](1, 2) + [Text.Encoding]::Unicode.GetBytes('LF_TEST stage=scheduled output=') + [byte[]](3)))
+T 'L1 preflight: a 0.3.9-style DLL (bare LF_TEST, no refusal line) is refused' ((Get-LandscapeFixtureProblem $lfGame) -like '*no 0.3.10 editor self-test exit switch*')
+[IO.File]::WriteAllBytes($lfDll, ([byte[]](1, 2) + [Text.Encoding]::Unicode.GetBytes('LF_TEST stage=refused reason=') + [byte[]](3)))
+T 'L1 preflight: the 0.3.10 refusal line passes' ($null -eq (Get-LandscapeFixtureProblem $lfGame))
+$lfLog = Join-Path $WorkDir 'lf-LogOutput.log'
+Set-Content -LiteralPath $lfLog -Encoding utf8 -Value @(
+    '[Info   :Landscape Framework] LF_TEST stage=scheduled output=C:\r\run-1\lf-out exit=runner',
+    '[Info   :Landscape Framework] Landscape accepted-cell observation ready through APIShared TerrainCellEditBroker; no private patch.',
+    '[Info   :Landscape Framework] LF_TEST stage=finished success=True passes=35 failures=0')
+$f = Get-LandscapeLogFindings $lfLog
+T 'L1 log: scheduled with exit=runner, broker ready, no refusal, no modified site' ($f.Scheduled -like '*exit=runner*' -and $f.BrokerReady -and $f.Refused.Count -eq 0 -and $f.SiteModified.Count -eq 0)
+Set-Content -LiteralPath $lfLog -Encoding utf8 -Value @('[Error  :Landscape Framework] LF_TEST stage=refused reason=output folder is not empty', '[Warning:Landscape Framework] Accepted-cell site is already modified at 0x7082E')
+$f = Get-LandscapeLogFindings $lfLog
+T 'L1 log: a refusal and an already-modified site are read' ($f.Refused.Count -eq 1 -and $f.Refused[0] -eq 'output folder is not empty' -and $f.SiteModified.Count -eq 1 -and -not $f.BrokerReady -and $null -eq $f.Scheduled)
+T 'runner: L1 in the ValidateSet, armed in the launch line, preflight and post-run log checks wired, -L1AcceptedCells L1-only' (
+    $runnerText -match "\[ValidateSet\('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1'\)\]" -and
+    $runnerText.Contains("`$(Get-LandscapeFixtureArguments `$Scenario `$run) -byz-deadline") -and
+    (& $named 'Get-LandscapeFixtureProblem').Count -eq 1 -and (& $named 'Get-LandscapeLogFindings').Count -eq 1 -and
+    $runnerText.Contains("throw '-L1AcceptedCells permits only -Scenario L1.'"))
+
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

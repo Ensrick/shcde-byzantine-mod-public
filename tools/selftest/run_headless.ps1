@@ -105,7 +105,8 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1')][string]$Scenario = 'S0',
+    [ValidateSet('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1')][string]$Scenario = 'S0',
+    [switch]$L1AcceptedCells,        # L1 only (APIShared #203 profile): require the accepted-cell broker line, refuse an already-modified site
     [ValidateRange(0, 7)][int]$S5Opponents = 0,   # S5 only and required there: computer opponents of the skirmish (1-7)
     [ValidateRange(0, 20000)][int]$S5MaxUnits = 0, # S5 only: run only the plan steps at or below this many military units (0: every step)
     [switch]$S5ExtremeTroops,      # default off; batch S5 only: stock setup option, with native readback before staging
@@ -176,6 +177,8 @@ if (($S3Stage -ne 'KeepProbe' -or $S3RetainedCargo -or $S3CargoFixture) -and ($R
 if ($S3CargoFixture -and -not $S3RetainedCargo) { throw '-S3CargoFixture requires -S3RetainedCargo.' }
 if ($S3CargoDemolishFaded -and -not $S3RetainedCargo) { throw '-S3CargoDemolishFaded requires -S3RetainedCargo.' }
 if ($S3Stage -in @('MakeMap', 'MakeSkirmishMap') -and $S3RetainedCargo) { throw "-S3Stage $S3Stage excludes -S3RetainedCargo." }
+if ($L1AcceptedCells -and ($Recover -or $Scenario -ne 'L1')) { throw '-L1AcceptedCells permits only -Scenario L1.' }
+if ($Scenario -eq 'L1' -and $GraphicsStartup) { throw '-Scenario L1 is batch only (Landscape Framework''s self-test requires -batchmode).' }
 if ($S2CadenceObserver -and ($Recover -or $Scenario -ne 'S2' -or $GraphicsStartup)) {
     throw '-S2CadenceObserver permits only batch scenario S2 without -GraphicsStartup or -Recover.'
 }
@@ -507,6 +510,17 @@ function Write-Verdict {
         $census = Get-NavalCensusVerdict (Join-Path $runDir 'LogOutput.log')
         if ($census.Pass) { Add-RunnerLine 'PASS' 'S5 Naval reachability census: last REACHABILITY-CENSUS has outside > 0, outside_changed 0, control_seen 3/3' $census.Detail }
         else { Add-RunnerLine 'NOTE' "S5 Naval reachability census INFO (criterion outside > 0, outside_changed 0, control_seen 3/3 not met): $($census.Detail)" }
+    }
+    # L1: Landscape Framework's own log lines (a refusal is a FAIL reason; -L1AcceptedCells adds the #203 broker checks).
+    if ($ctx.Scenario -eq 'L1') {
+        $lf = Get-LandscapeLogFindings (Join-Path $runDir 'LogOutput.log')
+        if ($lf.Refused.Count) { Add-RunnerLine 'FAIL' 'L1 Landscape Framework self-test not refused' ($lf.Refused -join ' | ') }
+        elseif ($lf.Scheduled) { Add-RunnerLine $(if ($lf.Scheduled -match 'exit=runner') { 'PASS' } else { 'FAIL' }) 'L1 Landscape Framework self-test scheduled with the exit left to the runner' "LF_TEST stage=scheduled $($lf.Scheduled)" }
+        else { Add-RunnerLine 'FAIL' 'L1 Landscape Framework self-test scheduled with the exit left to the runner' 'no LF_TEST stage=scheduled line in the run''s LogOutput.log' }
+        if ($ctx.Contains('L1AcceptedCells') -and $ctx.L1AcceptedCells) {
+            Add-RunnerLine $(if ($lf.BrokerReady) { 'PASS' } else { 'FAIL' }) 'L1 accepted-cell observation ready through APIShared TerrainCellEditBroker' $(if ($lf.BrokerReady) { 'LogOutput.log has the broker line' } else { 'no "Landscape accepted-cell observation ready through APIShared TerrainCellEditBroker; no private patch." line' })
+            Add-RunnerLine $(if ($lf.SiteModified.Count -eq 0) { 'PASS' } else { 'FAIL' }) 'L1 no accepted-cell site already modified' $(if ($lf.SiteModified.Count -eq 0) { 'none in LogOutput.log' } else { $lf.SiteModified -join ' | ' })
+        }
     }
     # The Script Extender's mod compatibility check: an unmet dependency is a FAIL reason (lead, 2026-12-04, N1 run A).
     $unmet = @(Get-SeUnmetDependencies (Join-Path $runDir 'LogOutput.log'))
@@ -884,6 +898,10 @@ if ($S3RetainedCargo) {
         else { Pre 'S3 cargo fixture built from committed source' $false ($cargoProv.Detail + ' (AGENTS.md rule 3)') }
     }
 }
+if ($Scenario -eq 'L1') {
+    $lfProblem = Get-LandscapeFixtureProblem $GamePath
+    Pre 'L1: Landscape Framework 0.3.10+ editor self-test installed (leaves the exit to the runner)' (-not $lfProblem) $(if ($lfProblem) { $lfProblem } else { 'BepInEx\plugins\LandscapeFramework\LandscapeFramework.Game.dll carries the LF_TEST refusal line added with the no-quit switch' })
+}
 if ($Scenario -eq 'N1') {
     $navalProblem = Get-NavalFixtureProblem $GamePath
     Pre 'N1: ByzantineNaval with the 0.2.9.4 movement fixture installed' (-not $navalProblem) $(if ($navalProblem) { $navalProblem } else { 'BepInEx\plugins\ByzantineNaval\ByzantineNaval.dll carries the SPEECH-SHIP-ORDER verdict line' })
@@ -929,7 +947,7 @@ $plan = @(
     $(if ($Scenario -eq 'S5') { "Run folder input: tools\selftest\s5_stress_plan.json -> <run>\s5-stress-plan.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there); S5 writes its saves into <run>\s5-saves\ (never the game's Saves folder, which the runner still compares) and <run>\s5-result.json; their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" }
       elseif ($Scenario -eq 'S2') { "Run folder input: tools\selftest\s2_speed_targets.json -> <run>\s2-speed-targets.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there; nothing else is written); their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" } else { "Run folder input: tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads it there; nothing else is written); its commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and the copy's sha256 and state is a NOTE in overall.txt" }),
     "Right before the launch: before-copies (config/**, cache/**, diagnostics/**, small text files of plugins/**, game-root and BepInEx top-level files <= 8 MB, LogOutput.log, abi-guard.txt, the web view's <data>/Plugins/x86_64/VuplexWebViewChromium/**/*.log <= 64 MB); hard links of every crash dump; user-folder top-level copies; Saves listing; launch listings",
-    "Launch on a private desktop (job: kill on close, no WER dialog, memory cap $([Math]::Round($cap / $gib, 1)) GB, native memory watchdog every 100 ms (available RAM < $RamKillFloorGB GB or commit headroom < $CommitKillFloorGB GB ends the job), below-normal priority; graphics startup $([bool]$GraphicsStartup)): `"$exe`" $launchFlags -byz-selftest `"$runPlan`" -byz-run <run id> -byz-scenario $Scenario$scenarioArgsText$(Get-NavalFixtureArguments $Scenario $runPlan) -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$runPlan\unity.log`"",
+    "Launch on a private desktop (job: kill on close, no WER dialog, memory cap $([Math]::Round($cap / $gib, 1)) GB, native memory watchdog every 100 ms (available RAM < $RamKillFloorGB GB or commit headroom < $CommitKillFloorGB GB ends the job), below-normal priority; graphics startup $([bool]$GraphicsStartup)): `"$exe`" $launchFlags -byz-selftest `"$runPlan`" -byz-run <run id> -byz-scenario $Scenario$scenarioArgsText$(Get-NavalFixtureArguments $Scenario $runPlan)$(Get-LandscapeFixtureArguments $Scenario $runPlan) -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$runPlan\unity.log`"",
     "Child environment only: SteamAppId=3024040 SteamGameId=3024040 BYZ_SELFTEST_RUN=<run id>",
     "S2 cadence observer: $([bool]$S2CadenceObserver); child BYZ_SELFTEST_S2_CADENCE_RUN $(if ($S2CadenceObserver) { '= exact generated run id (batch S2 only)' } else { 'explicitly removed, including any inherited value' }); the parent environment is unchanged",
     "S1 DDS body preflight: $([bool]$S1DdsBodyPreflight); child BYZ_SELFTEST_S1_DDS_BODY_RUN $(if ($S1DdsBodyPreflight) { '= exact generated run id (batch S1 only)' } else { 'explicitly removed, including any inherited value' }); metadata only, no Hook construction/application or target invocation",
@@ -975,6 +993,7 @@ if ($Detach) {
     $params['S3Stage'] = $S3Stage
     $params['S3RetainedCargo'] = [bool]$S3RetainedCargo
     $params['S3CargoDemolishFaded'] = [bool]$S3CargoDemolishFaded
+    $params['L1AcceptedCells'] = [bool]$L1AcceptedCells
     $params['S5ExtremeTroops'] = [bool]$S5ExtremeTroops
     $params['NavalReachabilityCensus'] = [bool]$NavalReachabilityCensus
     $argsFile = Join-Path $runDir 'detach-args.json'
@@ -1012,6 +1031,7 @@ $ctx.PluginSha = $pluginSha; $ctx.AbiBefore = $abiBefore.Line; $ctx.Cap = $cap
 $ctx.S3Stage = $(if ($Scenario -eq 'S3') { $S3Stage } else { $null }); $ctx.S3RetainedCargo = [bool]$S3RetainedCargo; $ctx.S3CargoFixtureSha = $s3CargoSha
 $ctx.NavalReachabilityCensus = [bool]$NavalReachabilityCensus
 $ctx.S3CargoDemolishFaded = [bool]$S3CargoDemolishFaded
+$ctx.L1AcceptedCells = [bool]$L1AcceptedCells
 $script:windowEndUtc = $null
 Say "Run $runId, scenario $Scenario, folder $run, runner PID $PID"
 Save-State 'starting'
@@ -1147,7 +1167,7 @@ try {
     Say "Before-state: $($h0.Count) hashed files, $($l0.Count) listed files, $copied before-copies ($resynced re-copied), $($userTop.Count) user files, $($kept.Count) crash dumps kept ($(@($kept.Values | ForEach-Object { $_.How }) | Group-Object | ForEach-Object { "$($_.Count) $($_.Name)" }))"
 
     # ---- launch on a private desktop
-    $arguments = "$launchFlags -byz-selftest `"$run`" -byz-run $runId -byz-scenario $Scenario$scenarioArgsText$(Get-NavalFixtureArguments $Scenario $run) -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$(Join-Path $run 'unity.log')`""
+    $arguments = "$launchFlags -byz-selftest `"$run`" -byz-run $runId -byz-scenario $Scenario$scenarioArgsText$(Get-NavalFixtureArguments $Scenario $run)$(Get-LandscapeFixtureArguments $Scenario $run) -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$(Join-Path $run 'unity.log')`""
     $envOverrides = @{ SteamAppId = '3024040'; SteamGameId = '3024040'; BYZ_SELFTEST_RUN = $runId }
     # A null override removes an inherited token from the copied child environment block.
     $envOverrides['BYZ_SELFTEST_S2_CADENCE_RUN'] = $(if ($S2CadenceObserver) { $runId } else { $null })
