@@ -564,6 +564,9 @@ T 'N1 preflight: a fixture without the 0.2.9.4 verdict line is the stale one (0.
 T 'N1 preflight: the marker must be a UTF-16 user string, not stray UTF-8 bytes' ((Get-NavalFixtureProblem $navalGame) -like '*has no 0.2.9.4 movement fixture*')
 [IO.File]::WriteAllBytes($navalDll, [byte[]](@(0x4D, 0x5A, 0x31) + [Text.Encoding]::Unicode.GetBytes('SPEECH-SHIP-ORDER type=') + @(0, 0)))
 T 'N1 preflight: the 0.2.9.4 fixture accepted (odd offset too)' ($null -eq (Get-NavalFixtureProblem $navalGame))
+T 'byte search: match at the very end, at the start, absent, needle longer than haystack' (
+    (Test-ByteSequence ([byte[]](1, 2, 3, 4)) ([byte[]](3, 4))) -and (Test-ByteSequence ([byte[]](3, 4, 1)) ([byte[]](3, 4))) -and
+    -not (Test-ByteSequence ([byte[]](3, 1, 4, 3)) ([byte[]](3, 4))) -and -not (Test-ByteSequence ([byte[]](3)) ([byte[]](3, 4))))
 $refused = $false; try { Get-SelfTestLaunchFlags $true 'S3' | Out-Null } catch { $refused = $true }
 T 'S3 graphics refused' $refused
 T 'explicit timeout wins' ((Get-ScenarioTimeout 'S2' 1200) -eq 1200 -and (Get-ScenarioTimeout 'S0' 150) -eq 150)

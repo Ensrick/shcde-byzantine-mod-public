@@ -1025,11 +1025,23 @@ function Get-NavalFixtureProblem([string]$GamePath, [string]$Marker = 'SPEECH-SH
     if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) { return "ByzantineNaval is not installed ($dll missing)" }
     try { $bytes = [IO.File]::ReadAllBytes($dll) } catch { return "ByzantineNaval.dll is unreadable: $($_.Exception.Message)" }
     $needle = [Text.Encoding]::Unicode.GetBytes($Marker)
-    $haystack = [BitConverter]::ToString($bytes)
-    if ($haystack.IndexOf([BitConverter]::ToString($needle), [StringComparison]::Ordinal) -lt 0) {
-        return "the installed ByzantineNaval.dll has no 0.2.9.4 movement fixture (no '$Marker' verdict line; 0.2.9.4 or a later build containing it is required)"
+    if (Test-ByteSequence $bytes $needle) { return $null }
+    return "the installed ByzantineNaval.dll has no 0.2.9.4 movement fixture (no '$Marker' verdict line; 0.2.9.4 or a later build containing it is required)"
+}
+
+# Plain byte search (Windows PowerShell 5.1 and pwsh 7): candidate positions of the first byte, then the rest compared.
+function Test-ByteSequence([byte[]]$Bytes, [byte[]]$Needle) {
+    if (-not $Needle.Length -or $Bytes.Length -lt $Needle.Length) { return $false }
+    $last = $Bytes.Length - $Needle.Length
+    $i = [Array]::IndexOf($Bytes, $Needle[0], 0)
+    while ($i -ge 0 -and $i -le $last) {
+        $j = 1
+        while ($j -lt $Needle.Length -and $Bytes[$i + $j] -eq $Needle[$j]) { $j++ }
+        if ($j -eq $Needle.Length) { return $true }
+        if ($i -ge $last) { break }
+        $i = [Array]::IndexOf($Bytes, $Needle[0], $i + 1)
     }
-    return $null
+    return $false
 }
 
 function Get-ScenarioArguments([string]$Scenario, [int]$S5Opponents = 0, [int]$S5MaxUnits = 0, [bool]$S5ExtremeTroops = $false) {

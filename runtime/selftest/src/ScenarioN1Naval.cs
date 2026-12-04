@@ -43,9 +43,21 @@ namespace ByzantineSelfTest
             _started = UnityEngine.Time.realtimeSinceStartup;
             string[] args = Environment.GetCommandLineArgs();
             int at = Array.IndexOf(args, "-naval-test-result");
-            if (!args.Contains("-naval-movement-test") || at < 0 || at + 1 >= args.Length ||
-                !string.Equals(Path.GetFullPath(args[at + 1]), Path.GetFullPath(_result), StringComparison.OrdinalIgnoreCase))
+            if (!args.Contains("-naval-movement-test") || at < 0 || at + 1 >= args.Length)
                 _armProblem = "the runner did not arm the fixture with -naval-movement-test -naval-test-result " + _result;
+            else
+            {
+                // A malformed value fails CheckFixture with its reason instead of throwing out of the Census stage.
+                try
+                {
+                    if (!string.Equals(Path.GetFullPath(args[at + 1]), Path.GetFullPath(_result), StringComparison.OrdinalIgnoreCase))
+                        _armProblem = "-naval-test-result names " + args[at + 1] + ", not the run folder's " + _result;
+                }
+                catch (Exception ex) when (ex is ArgumentException || ex is NotSupportedException || ex is PathTooLongException || ex is System.Security.SecurityException)
+                {
+                    _armProblem = "-naval-test-result value is not a usable path (" + ex.GetType().Name + "): " + args[at + 1];
+                }
+            }
             string naval = Chainloader.PluginInfos.TryGetValue("ByzantineNaval", out var info) ? info.Metadata.Version.ToString() : "not loaded";
             run.Ev.Note($"N1: ByzantineNaval {naval}; fixture result {_result}");
             run.Ev.Bz("registry", false, "topic", "n1-naval", "writer", "ByzantineNaval movement fixture", "harness_writes", "none",

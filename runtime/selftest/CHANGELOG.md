@@ -15,6 +15,10 @@
   (`NavalFixtureReport`). Unobservable speech or an unreached 0x195F4B is SKIP (INCOMPLETE), never PASS. A fixture
   that never starts is FAIL after 90 s.
 - Guard: `N1` accepted (batch only; S5 and graphics options refused).
+- Review (stress-harness): the preflight searches the DLL bytes directly (`Test-ByteSequence`, no 3x hex string); a
+  malformed `-naval-test-result` value fails `N1 naval movement fixture verdict` with its reason instead of throwing
+  out of the Census stage. First-run check to make: the fixture's save stays in the run folder (the runner FAILs any
+  change to the game's Saves folder).
 - Offline: GuardTests 1443 PASS (+6 guard cases, +24 NavalFixtureReport cases); test_runner_lib 286 PASS (+12 N1 cases).
   No game run yet.
 
