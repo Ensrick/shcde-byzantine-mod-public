@@ -978,6 +978,15 @@ New-Item -ItemType Directory -Path (Join-Path $cargoGame 'BepInEx\plugins\Byzant
 $probs = @(Get-S3CargoPreflightProblems $cargoGame $fx $harnessSha)
 T 'cargo preflight (0.1.39): an installed ByzantineGoodsIntegration is refused (it depends on ArmorerUI)' ($probs.Count -eq 1 -and $probs[0] -like '*ByzantineGoodsIntegration is installed*depends on ByzantineArmorerUI*park it too*')
 Remove-Item -LiteralPath (Join-Path $cargoGame 'BepInEx\plugins\ByzantineGoodsIntegration') -Recurse
+New-Item -ItemType Directory -Path (Join-Path $cargoGame 'BepInEx\plugins\LandscapeAnimals') -Force | Out-Null
+[IO.File]::WriteAllBytes((Join-Path $cargoGame 'BepInEx\plugins\LandscapeAnimals\LandscapeAnimals.dll'), [byte[]](1, 2, 3))
+$probs = @(Get-S3CargoPreflightProblems $cargoGame $fx $harnessSha)
+T 'cargo preflight (0.1.47): an installed LandscapeAnimals is refused (wild animals can kill the fixture worker)' ($probs.Count -eq 1 -and $probs[0] -like '*LandscapeAnimals is installed*park it in the #170 profile*')
+Remove-Item -LiteralPath (Join-Path $cargoGame 'BepInEx\plugins\LandscapeAnimals') -Recurse
+$pfLog = Join-Path $cargoDir 'prodfault-LogOutput.log'
+Set-Content -LiteralPath $pfLog -Encoding utf8 -Value @('[Info   : APIShared] fine', '[Error  : APIShared] Weapon production adapter failed: InvalidOperationException x')
+T 'cargo (0.1.47): an APIShared production fault line is found; a quiet log has none' (@(Get-ApiSharedProductionFaults $pfLog).Count -eq 1 -and
+    @(Get-ApiSharedProductionFaults (Join-Path $cargoDir 'none.log')).Count -eq 0 -and $runnerText.Contains("'S3 cargo: APIShared weapon/worker production logged no fault'"))
 T 'cargo preflight: unknown harness hash is a problem' (@(Get-S3CargoPreflightProblems $cargoGame $fx $null | Where-Object { $_ -like '*harness DLL hash is unknown*' }).Count -eq 1)
 # Archive verdict: the reader's exit code and JSON status must agree; a fake reader stands in for s3cargo_archive.py.
 $fakeReader = Join-Path $cargoDir 'fake_reader.py'

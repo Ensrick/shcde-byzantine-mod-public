@@ -1161,6 +1161,23 @@ function Find-InstalledArmorerUi([string]$GamePath) { Find-InstalledPluginFile $
 # 0.1.39: ByzantineGoodsIntegration (plugin ByzantineMediumGoods) hard-depends on ByzantineArmorerUI, so parking only
 # ArmorerUI makes BepInEx refuse it (rig run-20261204-050606: two runner FAILs); the #170 profile parks both.
 function Find-InstalledGoodsIntegration([string]$GamePath) { Find-InstalledPluginFile $GamePath 'ByzantineGoodsIntegration.dll' }
+# 0.1.47 (lead): LandscapeAnimals spawns wild animals; rig run-20261204-074455 lost the fixture worker as a bear spawned,
+# so the #170 profile parks it too.
+function Find-InstalledLandscapeAnimals([string]$GamePath) { Find-InstalledPluginFile $GamePath 'LandscapeAnimals.dll' }
+
+# 0.1.47 (framework-stack): an APIShared weapon/worker production fault ("Weapon production adapter failed", the
+# WorkerProductionWorldSafety fault) in a #170 cargo run. Returns up to 5 matching LogOutput lines.
+function Get-ApiSharedProductionFaults([string]$LogPath) {
+    if (-not $LogPath -or -not (Test-Path -LiteralPath $LogPath -PathType Leaf)) { return @() }
+    $hits = @()
+    foreach ($line in [IO.File]::ReadLines($LogPath)) {
+        if ($line.Contains('Weapon production adapter failed') -or $line.Contains('WorkerProductionWorldSafety')) {
+            $hits += $line.Trim()
+            if ($hits.Count -ge 5) { break }
+        }
+    }
+    return $hits
+}
 function Find-InstalledPluginFile([string]$GamePath, [string]$FileName) {
     $root = Join-Path $GamePath 'BepInEx\plugins'
     if (-not (Test-Path -LiteralPath $root -PathType Container)) { return @() }
@@ -1203,6 +1220,8 @@ function Get-S3CargoPreflightProblems([string]$GamePath, [string]$FixtureDll, [s
     elseif ($refs.Harness -cne $HarnessSha) { $problems += "the fixture was built against harness sha256 $($refs.Harness), not this harness ($HarnessSha): rebuild the fixture after the harness" }
     $ui = @(Find-InstalledArmorerUi $GamePath)
     if ($ui.Count) { $problems += "ByzantineArmorerUI is installed ($($ui -join ', ')): its Armourer producer overlaps the #170 native owners; park it in this rig profile" }
+    $animals = @(Find-InstalledLandscapeAnimals $GamePath)
+    if ($animals.Count) { $problems += "LandscapeAnimals is installed ($($animals -join ', ')): it spawns wild animals that can kill the fixture worker (a bear spawned when rig run-20261204-074455 lost it); park it in the #170 profile" }
     $goods = @(Find-InstalledGoodsIntegration $GamePath)
     if ($goods.Count) { $problems += "ByzantineGoodsIntegration is installed ($($goods -join ', ')): it depends on ByzantineArmorerUI, so BepInEx refuses it once ArmorerUI is parked; park it too in this rig profile" }
     return $problems

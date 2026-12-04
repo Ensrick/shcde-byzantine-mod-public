@@ -23,7 +23,10 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using ByzantineSelfTest.S3Cargo;
+using R3;
 using SHCDESE.API;
+using SHCDESE.EventAPI;
+using SHCDESE.EventAPI.Units;
 using SHCDESE.Interop;
 using SHCDESE.Interop.Enums;
 
@@ -71,14 +74,106 @@ namespace ByzantineSelfTest
         internal ScenarioS3Cargo(SelfTestRun owner, S3CargoTarget target, Func<string> ordinaryReadyProblem)
         {
             run = owner; t = target; ordinaryProblem = ordinaryReadyProblem;
+            HookWorker();
         }
 
         internal bool Tick(float now)
         {
-            if (phase == Phase.Done) return true;
-            try { Step(now); }
+            if (phase == Phase.Done) { Unhook(); return true; }
+            try { SampleWorkerEveryFrame(); Step(now); }
             catch (Exception ex) { Refuse(ex.GetType().Name + ": " + ex.Message); }
+            if (phase == Phase.Done) Unhook();
             return phase == Phase.Done;
+        }
+
+        // ---- 0.1.47: what removes the fixture worker (rig run-20261204-074455 lost it during the control batch)
+
+        private readonly List<IDisposable> hooks = new List<IDisposable>();
+        private readonly object workerEventSync = new object();
+        private string workerEvent;
+        private int workerEvents;
+
+        /// <summary>The SE's unit delete / killed-by-melee / killed-by-projectile hooks (as ByzantineNaval uses them),
+        /// filtered to the fixture worker's slot: each event goes to result.jsonl (s3-cargo-worker-event) with the
+        /// attacker's identity where the event names one, and the latest is added to a worker-loss stop.</summary>
+        private void HookWorker()
+        {
+            try
+            {
+                hooks.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(a =>
+                {
+                    try { if (a != null && (int)a.UnitId == t.WorkerSlot) WorkerEvent("delete", a.Phase.ToString(), -1, -1); } catch (Exception) { }
+                }));
+                hooks.Add(UnitR3EventHooks.OnUnitKilledByMelee.Observable.Subscribe(a =>
+                {
+                    try { if (a != null && a.AttackedUnitId == t.WorkerSlot) WorkerEvent("killed-by-melee", a.Phase.ToString(), a.AttackingUnitId, -1); } catch (Exception) { }
+                }));
+                hooks.Add(UnitR3EventHooks.OnUnitKilledByProjectile.Observable.Subscribe(a =>
+                {
+                    try { if (a != null && a.AttackedUnitId == t.WorkerSlot) WorkerEvent("killed-by-projectile", a.Phase.ToString(), -1, a.ProjectileId); } catch (Exception) { }
+                }));
+                run.Ev.Note("S3 cargo: fixture worker watch armed (UnitR3EventHooks OnUnitDelete, OnUnitKilledByMelee, OnUnitKilledByProjectile; per-frame state samples)");
+            }
+            catch (Exception ex) { run.Ev.Note("S3 cargo: the worker kill/delete hooks could not be subscribed (" + ex.GetType().Name + ": " + ex.Message + "); samples only"); }
+        }
+
+        private void WorkerEvent(string kind, string hookPhase, int attacker, long projectile)
+        {
+            string who = "none";
+            uint attackerGlobal = 0;
+            if (attacker > 0 && GameUnitManagerAPI.Instance.TryGetUnitById(attacker, out GameUnit* a) && a != null)
+            {
+                attackerGlobal = a->r_GlobalId;
+                who = $"{attacker}/{a->r_GlobalId} {a->r_UnitChimp} owner p{a->r_ControllableForPlayerId} at {a->r_CurrentTilePositionX},{a->r_CurrentTilePositionY}";
+            }
+            else if (attacker > 0) who = attacker + " (unreadable)";
+            int hp = -1; uint global = 0;
+            if (GameUnitManagerAPI.Instance.TryGetUnitById(t.WorkerSlot, out GameUnit* w) && w != null) { hp = (int)w->r_CurrentHealth; global = w->r_GlobalId; }
+            string text = $"{kind} ({hookPhase}) at tick {SelfTestDriver.Ticks} in {phase}: worker slot {t.WorkerSlot} global {global} hp {hp}; attacker {who}" +
+                (projectile >= 0 ? $"; projectile {projectile}" : "");
+            lock (workerEventSync)
+            {
+                if (global != 0 && global != t.WorkerGlobal) return;   // the slot already holds another unit
+                workerEvent = text;
+                if (workerEvents++ >= 40) return;
+            }
+            run.Ev.Json("type", "s3-cargo-worker-event", "kind", kind, "hookPhase", hookPhase, "tick", SelfTestDriver.Ticks, "stage", phase.ToString(),
+                "workerSlot", t.WorkerSlot, "workerGlobal", (long)global, "hp", hp, "attacker", attacker, "attackerGlobal", (long)attackerGlobal,
+                "attackerDetail", who, "projectile", projectile);
+        }
+
+        private void Unhook()
+        {
+            foreach (var h in hooks) { try { h.Dispose(); } catch (Exception) { } }
+            hooks.Clear();
+        }
+
+        /// <summary>Every frame from the selection on: sample the worker (the stages themselves poll at 0.25 s).</summary>
+        private void SampleWorkerEveryFrame()
+        {
+            if (phase < Phase.WaitSelected || run.EngineLock == null) return;
+            lock (run.EngineLock)
+            {
+                if (GameUnitManagerAPI.Instance.TryGetUnitById(t.WorkerSlot, out GameUnit* u) && u != null && u->r_GlobalId == t.WorkerGlobal)
+                {
+                    // framework-stack: the public #170 reads (WeaponProduction.TryGetWorkerBatch / TryGetSelection through the
+                    // fixture probe) give the batch phase and the selection at the moment of a loss.
+                    sampleBatch = "batch unread";
+                    if (probe != null)
+                    {
+                        try
+                        {
+                            sampleBatch = probe.TryReadWorkerBatch(t.WorkerSlot, t.WorkerGlobal, out S3CargoBatch b, out string bd)
+                                ? $"batch phase {b.Phase} ({(b.Phase == 0 ? "Manufacturing" : b.Phase == 1 ? "LocalProduct" : b.Phase == 2 ? "Cargo" : "?")}) fixtureOption {b.FixtureOption}"
+                                : "no batch";
+                            sampleBatch += probe.TryReadSelection(t.WorkshopSlot, t.WorkshopGlobal, out bool nx, out bool cur, out string sd)
+                                ? $", selection next {nx} current {cur}" : ", selection unread";
+                        }
+                        catch (Exception ex) { sampleBatch = "batch read threw " + ex.GetType().Name; }
+                    }
+                    SampleWorker(u);
+                }
+            }
         }
 
         private void Go(Phase p, float now, float delay = 0f)
@@ -125,6 +220,12 @@ namespace ByzantineSelfTest
             if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(ArmorerUiGuid))
             {
                 Fail(S3CargoRules.CheckRegistered, "ByzantineArmorerUI is loaded: its Armourer producer overlaps the #170 native owners; park it on the rig profile (the runner refuses it too)");
+                return;
+            }
+            if (BepInEx.Bootstrap.Chainloader.PluginInfos.Values.Any(p => p.Location != null &&
+                    Path.GetFileName(p.Location).Equals("LandscapeAnimals.dll", StringComparison.OrdinalIgnoreCase)))
+            {
+                Fail(S3CargoRules.CheckRegistered, "LandscapeAnimals is loaded: it spawns wild animals (a bear spawned when rig run-20261204-074455 lost the worker); park it in the #170 rig profile (the runner refuses it too)");
                 return;
             }
             if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(MediumGoodsGuid))
@@ -438,12 +539,64 @@ namespace ByzantineSelfTest
 
         // ---- reads (callers hold the engine monitor)
 
+        // 0.1.47: rig run-20261204-074455 (0.1.45) lost the worker during the control batch (MarkedForDeletion) with no
+        // trace of why. Every read of the worker now samples its state; a change of alive state, AI state, health or
+        // 4-tile cell goes to result.jsonl (s3-cargo-worker, at most 300), the last 8 stay in memory, and a lost worker
+        // adds them plus every unit within 16 tiles of its last cell (s3-cargo-worker-loss) to the stop.
+        private readonly Queue<string> workerTrail = new Queue<string>();
+        private string lastWorkerKey, sampleBatch = "batch unread";
+        private int workerRecords, lastWorkerX = -1, lastWorkerY = -1;
+
+        private void SampleWorker(GameUnit* u)
+        {
+            int x = u->r_CurrentTilePositionX, y = u->r_CurrentTilePositionY;
+            if (u->r_AliveState == AliveState.IsAlive) { lastWorkerX = x; lastWorkerY = y; }
+            string key = $"{u->r_AliveState}|{u->r_AIState}|{u->r_CurrentHealth}|{u->r_IsKilledByProjectile}|{x / 4}|{y / 4}|{sampleBatch}";
+            if (key == lastWorkerKey) return;
+            lastWorkerKey = key;
+            workerTrail.Enqueue($"t{SelfTestDriver.Ticks} {phase} {u->r_AliveState} AI {u->r_AIState} hp {u->r_CurrentHealth}/{u->r_MaxHealth} at {x},{y} to {u->r_TargetTilePositionX},{u->r_TargetTilePositionY} deathTicker {u->r_TimeSinceDeathTicker} killedByProjectile {u->r_IsKilledByProjectile} attacking {u->r_AttackingUnitId}; {sampleBatch}");
+            while (workerTrail.Count > 8) workerTrail.Dequeue();
+            if (workerRecords >= 300) return;
+            workerRecords++;
+            run.Ev.Json("type", "s3-cargo-worker", "tick", SelfTestDriver.Ticks, "stage", phase.ToString(), "alive", u->r_AliveState.ToString(),
+                "ai", (int)u->r_AIState, "resumeAi", (int)u->r_ResumeAIState, "hp", (long)u->r_CurrentHealth, "maxHp", (long)u->r_MaxHealth,
+                "x", x, "y", y, "targetX", (int)u->r_TargetTilePositionX, "targetY", (int)u->r_TargetTilePositionY,
+                "deathTicker", (int)u->r_TimeSinceDeathTicker, "killedByProjectile", (int)u->r_IsKilledByProjectile, "attacking", (int)u->r_AttackingUnitId, "chimp", u->r_UnitChimp.ToString(),
+                "link", (long)u->r_LinkedProductionBuildingId, "batch", sampleBatch);
+        }
+
+        /// <summary>Every live or dying unit within 16 tiles of the worker's last live cell (at most 24), for a lost worker.</summary>
+        private string WorkerLoss(string what)
+        {
+            var near = new List<string>();
+            int total = 0;
+            if (lastWorkerX >= 0)
+            {
+                var api = GameUnitManagerAPI.Instance;
+                int span = api.GetUnitArray().Length;
+                for (int id = 1; id <= span; id++)
+                {
+                    if (!api.TryGetUnitById(id, out GameUnit* n) || n == null || (int)n->r_AliveState == 0) continue;
+                    if (Math.Abs(n->r_CurrentTilePositionX - lastWorkerX) > 16 || Math.Abs(n->r_CurrentTilePositionY - lastWorkerY) > 16) continue;
+                    total++;
+                    if (near.Count < 24)
+                        near.Add($"{id}/{n->r_GlobalId} {n->r_UnitChimp} p{n->r_ControllableForPlayerId} {n->r_AliveState} hp {n->r_CurrentHealth}/{n->r_MaxHealth} AI {n->r_AIState} at {n->r_CurrentTilePositionX},{n->r_CurrentTilePositionY} attacking {n->r_AttackingUnitId}");
+                }
+            }
+            string ev;
+            lock (workerEventSync) ev = workerEvent;
+            run.Ev.Json("type", "s3-cargo-worker-loss", "what", what, "lastX", lastWorkerX, "lastY", lastWorkerY, "nearbyUnits", total,
+                "nearby", string.Join(" | ", near), "trail", string.Join(" | ", workerTrail), "lastHookEvent", ev);
+            return $"; hook event: {ev ?? "none (no delete or kill hook fired for the worker slot)"}; last worker samples: {string.Join(" | ", workerTrail.Skip(Math.Max(0, workerTrail.Count - 4)))}; {total} unit(s) within 16 tiles of {lastWorkerX},{lastWorkerY} (s3-cargo-worker-loss)";
+        }
+
         private string RequireWorker(string when, out string home)
         {
             if (!GameUnitManagerAPI.Instance.TryGetUnitById(t.WorkerSlot, out GameUnit* u) || u == null)
-                throw new S3CargoStop($"the worker slot {t.WorkerSlot} is unreadable {when}");
-            if (u->r_GlobalId != t.WorkerGlobal) throw new S3CargoStop($"the worker {t.WorkerSlot}/{t.WorkerGlobal} is gone {when}: the slot now holds global {u->r_GlobalId}");
-            if (u->r_AliveState != AliveState.IsAlive) throw new S3CargoStop($"the worker {t.WorkerSlot}/{t.WorkerGlobal} is not alive {when} (state {u->r_AliveState})");
+                throw new S3CargoStop($"the worker slot {t.WorkerSlot} is unreadable {when}" + WorkerLoss("unreadable"));
+            if (u->r_GlobalId != t.WorkerGlobal) throw new S3CargoStop($"the worker {t.WorkerSlot}/{t.WorkerGlobal} is gone {when}: the slot now holds global {u->r_GlobalId}" + WorkerLoss("gone"));
+            SampleWorker(u);
+            if (u->r_AliveState != AliveState.IsAlive) throw new S3CargoStop($"the worker {t.WorkerSlot}/{t.WorkerGlobal} is not alive {when} (state {u->r_AliveState})" + WorkerLoss("not alive"));
             if (u->r_ControllableForPlayerId != Owner) throw new S3CargoStop($"the worker {t.WorkerSlot}/{t.WorkerGlobal} changed owner {when} ({u->r_ControllableForPlayerId})");
             int linkId = (int)u->r_LinkedProductionBuildingId; uint linkGlobal = (uint)u->r_LinkedProductionBuildingGlobalId;
             var cls = S3CargoRules.ClassifyHome(linkId, linkGlobal, t.WorkshopSlot, t.WorkshopGlobal);

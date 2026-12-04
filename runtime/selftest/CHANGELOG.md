@@ -1,5 +1,37 @@
 # Selftest changelog
 
+## 0.1.47 S3 cargo: worker watch (samples, kill/delete hooks, loss census); LandscapeAnimals parked (2026-12-04)
+
+0.1.46 is scenario L1 (branch l1-wip, not landed); it takes the next free number when it lands.
+
+- Rig run-20261204-074455 (0.1.45): the cargo world worked through setup, natural Armourer employment (worker 1/981),
+  #170 registration and selection (RequestSelection Submitted, next=True after 0.3 s), then the control batch stopped:
+  "the worker 1/981 is not alive during the control batch (state MarkedForDeletion)" about 31 s after the selection.
+  The log names no cause (SE AliveState has no separate dying state; a killed and a deleted unit look alike).
+- Every read of the worker now samples it. A change of alive state, AI state, health or 4-tile cell is recorded as
+  `s3-cargo-worker` (tick, stage, AI and resume-AI state, health, tile, target tile, death ticker, attack target, chimp,
+  home link; at most 300). A lost worker (unreadable, gone, not alive) adds `s3-cargo-worker-loss`: the last 8 samples
+  and every unit within 16 tiles of its last live tile (owner, chimp, state, health, AI state, attack target; at most
+  24), and the stop text carries the last 4 samples. So the next run shows whether it was killed (health falling, an
+  attacker or animal near) or deleted at full health.
+- From the selection on the worker is sampled every frame (the stages poll at 0.25 s), including r_IsKilledByProjectile.
+  The SE's UnitR3EventHooks OnUnitDelete, OnUnitKilledByMelee and OnUnitKilledByProjectile (as ByzantineNaval uses
+  them) are filtered to the worker's slot: `s3-cargo-worker-event` with phase, tick, stage, health and the attacker's
+  slot, global, chimp, owner and tile (melee) or the projectile id; the latest event is in the loss record and the stop
+  text. Subscriptions end with the cargo stages. (framework-stack and the lead: tells an outside kill from a #170
+  completion-site effect; framework-stack's source read finds no #170 write to a unit's AliveState, link or home.)
+- Each sample also carries the public #170 reads through the fixture probe (WeaponProduction.TryGetWorkerBatch: batch
+  phase Manufacturing/LocalProduct/Cargo and fixture option; TryGetSelection: next/current), so a loss shows the batch
+  phase at that moment. The carried good at APIShared's internal NativeStorageDeliveryEngine.CargoOffset is not read
+  (another plugin's private member, AGENTS rule 4).
+- Runner: in a cargo run an APIShared "Weapon production adapter failed" or WorkerProductionWorldSafety line in
+  LogOutput.log is a FAIL reason (`Get-ApiSharedProductionFaults`), else a PASS line.
+- LandscapeAnimals is parked in the #170 profile (lead): the runner's cargo preflight refuses an installed
+  LandscapeAnimals.dll and the harness fails registration if it is loaded (a bear spawned at 07:46:50, just before
+  the worker loss in run-20261204-074455; unverified as the cause).
+- The #170 fixture plugin goes to 0.1.42 (rebuilt against this harness; no behaviour change).
+- Offline: GuardTests 1546, test_runner_lib 351 (+2: LandscapeAnimals refusal, production fault scan).
+
 ## 0.1.45 S3 setup: world size of the cargo map (2026-12-04)
 
 0.1.44 is scenario L1 (branch l1-wip, not landed yet); this fix lands first.

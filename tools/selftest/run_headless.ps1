@@ -511,6 +511,10 @@ function Write-Verdict {
     if ($unmet.Count) { Add-RunnerLine 'FAIL' 'Script Extender mod compatibility check: no unmet dependency' ("$($unmet.Count) unmet: " + ($unmet -join ' | ')) }
     # 0.1.35 S3 retained cargo: the two run-folder saves' Workshop rows (tools/selftest/s3cargo_archive.py). The check
     # can only be skipped while the driver's own final-save check did not pass; a PASSed final save must be readable.
+    if ($ctx.Contains('S3RetainedCargo') -and $ctx.S3RetainedCargo) {
+        $prodFaults = @(Get-ApiSharedProductionFaults (Join-Path $runDir 'LogOutput.log'))
+        Add-RunnerLine $(if ($prodFaults.Count) { 'FAIL' } else { 'PASS' }) 'S3 cargo: APIShared weapon/worker production logged no fault' $(if ($prodFaults.Count) { $prodFaults -join ' | ' } else { 'no "Weapon production adapter failed" or WorkerProductionWorldSafety line in LogOutput.log' })
+    }
     if ($ctx.Contains('S3RetainedCargo') -and $ctx.S3RetainedCargo -and $driverDone -and -not $ctx.MemoryFloor) {
         $cargoArchive = Get-S3CargoArchiveVerdict $runDir (Join-Path $PSScriptRoot 's3cargo_archive.py')
         $finalSaved = @($resultSnapshot.Lines | Where-Object { "$_".StartsWith('PASS S3 cargo final save written', [StringComparison]::Ordinal) }).Count -eq 1

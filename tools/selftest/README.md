@@ -683,7 +683,8 @@ result.jsonl, at most 40). A latched stock game over (`GameData.scenario.gameOve
 `Director.WasSkirmishModeGame`) fails at once and names the state, so a self-ending skirmish is no longer waited out.
 
 `-S3RetainedCargo` (implies Full; default timeout 2100 s) is the live acceptance of APIShared #170's retained workshop
-cargo. It runs on a rig profile that carries the #170 package with ByzantineArmorerUI parked, never on the live install:
+cargo. It runs on a rig profile that carries the #170 package with ByzantineArmorerUI, ByzantineGoodsIntegration and
+(since 0.1.47) LandscapeAnimals parked, never on the live install:
 
     dotnet build runtime\selftest\ByzantineSelfTest.csproj -c Release
     dotnet build runtime\selftest-s3cargo\ByzantineSelfTest.S3Cargo.csproj -c Release -p:ApiSharedDll=<the rig's APIShared.dll> -p:GameDir=<rig game>
@@ -691,7 +692,14 @@ cargo. It runs on a rig profile that carries the #170 package with ByzantineArmo
 
 - Preflight: the fixture DLL embeds the SHA-256 of the APIShared.dll and harness DLL it compiled against; both must equal
   the rig's `BepInEx\plugins\APIShared_Serp\APIShared.dll` and the harness being installed. ByzantineArmorerUI must be
-  absent from `BepInEx\plugins` (an archived copy is fine), and the fixture must be built from committed source.
+  absent from `BepInEx\plugins` (an archived copy is fine), and so must ByzantineGoodsIntegration (it depends on ArmorerUI)
+  and LandscapeAnimals (its wild animals can kill the fixture worker: a bear spawned when rig run-20261204-074455 lost
+  it); the fixture must be built from committed source. The harness fails registration too if LandscapeAnimals loads.
+- Worker watch (0.1.47): from the selection on, the fixture worker is sampled every frame (`s3-cargo-worker` on each
+  change of alive state, AI state, health, killed-by-projectile flag or 4-tile cell) and the SE's OnUnitDelete,
+  OnUnitKilledByMelee and OnUnitKilledByProjectile hooks are filtered to its slot (`s3-cargo-worker-event`, with the
+  attacker's identity and owner or the projectile id). A lost worker adds `s3-cargo-worker-loss` (last samples, the
+  last hook event, every unit within 16 tiles) and the stop text names the hook event and the last samples.
 - The fixture (`runtime/selftest-s3cargo`, plugin byzantine.selftest.s3cargo) is the only code that references APIShared.
   It registers one Armory good, one Armourer option (base 2, 60 work ticks, 1 iron, stored output, delivery after
   workshop removal) and a BuildingRemoval observer, and implements `IS3CargoProbe` (`runtime/selftest/src/S3CargoContract.cs`).
