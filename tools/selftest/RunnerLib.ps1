@@ -1533,7 +1533,7 @@ function Get-HandicapTestConfigs([string]$Dir, [bool]$ApiSharedLifecycle = $fals
   flag as a UTF-16 user string; for -Only / -Quick their flags too) and the four config files its test values go into
   (the Tweaker writes them at its first start); every section the edits need must exist (Get-TweakerTestConfigs).
 #>
-function Get-TweakerProblems([string]$GamePath, [string]$Only = '', [bool]$Quick = $false) {
+function Get-TweakerProblems([string]$GamePath, [string]$Only = '', [bool]$Quick = $false, [string]$GameActionHook = '') {
     # (0.1.67: -Only speed also needs a [CHIMP_TYPE_ENGINEER] section; the edits are tried with the selected stage.)
     $p = New-Object System.Collections.Generic.List[string]
     $dll = Join-Path $GamePath 'BepInEx\plugins\CrusaderDETweaker\CrusaderDETweaker.dll'
@@ -1543,14 +1543,15 @@ function Get-TweakerProblems([string]$GamePath, [string]$Only = '', [bool]$Quick
     foreach ($f in $flags) { if (-not (Test-ByteSequence $bytes ([Text.Encoding]::Unicode.GetBytes($f)))) { $p.Add("the installed CrusaderDETweaker.dll has no $f flag") } }
     # The Tweaker runs its FULL self-test for an -Only value it does not know (Tests/HeadlessSelfTest.cs compares _only with
     # each stage name), so a stage newer than the installed build is refused by version: speed 2.11.3, skirmish 2.11.14.
-    $minimum = @{ 'speed' = '2.11.3'; 'skirmish' = '2.11.14' }
+    # recruit: 2.11.12 has the stage, 2.11.13 fixes its APIShared detection (tweaker).
+    $minimum = @{ 'speed' = '2.11.3'; 'skirmish' = '2.11.14'; 'recruit' = '2.11.13' }
     if ($Only -and $minimum.ContainsKey($Only)) {
         $v = Get-InstalledPluginVersion $GamePath 'CrusaderDETweaker'
         $parsed = $null
         if (-not $v -or -not [version]::TryParse($v, [ref]$parsed)) { $p.Add("the installed Tweaker's info.json has no readable Version ('$v'); -TweakerOnly $Only needs $($minimum[$Only]) or later") }
         elseif ($parsed -lt [version]$minimum[$Only]) { $p.Add("the installed Tweaker is $v; -TweakerOnly $Only needs $($minimum[$Only]) or later (an older build would run its full self-test instead)") }
     }
-    try { $null = Get-TweakerTestConfigs $GamePath $Only } catch { $p.Add($_.Exception.Message) }
+    try { $null = Get-TweakerTestConfigs $GamePath $Only $GameActionHook } catch { $p.Add($_.Exception.Message) }
     return $p.ToArray()
 }
 
@@ -1578,7 +1579,7 @@ function Add-CdtTomlSection([string]$text, [string]$header) {
   Tests/HeadlessSelfTest*.cs; c5886d1, plus v2.11.3's -Only speed: Engineer Speed 8 in that stage only, 98fc9fe).
   $Texts: Units, Globals, Multipliers, Structures. Returns the same keys, edited.
 #>
-function Get-TweakerTestEdits($Texts, [string]$Only = '') {
+function Get-TweakerTestEdits($Texts, [string]$Only = '', [string]$GameActionHook = '') {
     $unitSpeeds = [ordered]@{ 'CHIMP_TYPE_CATAPULT' = 8; 'CHIMP_TYPE_SIEGE_TOWER' = 1; 'CHIMP_TYPE_ARCHER' = 8 }
     if ($Only -eq 'speed') { $unitSpeeds['CHIMP_TYPE_ENGINEER'] = 8 }   # HeadlessSelfTest.EngineerSpeed (the engines stage crews its engines with Engineers)
     $teamColors = [ordered]@{ 'Red' = '[0, 255, 0]'; 'Blue' = '"#FF00FF"' }
@@ -1599,12 +1600,20 @@ function Get-TweakerTestEdits($Texts, [string]$Only = '') {
     $units = Set-CdtTomlKey $units '[CHIMP_TYPE_XBOWMAN]' 'EngageRange' '80'
     $units = Set-CdtTomlKey $units '[CHIMP_TYPE_MACEMAN]' 'MaxCount' $macemanMaxCount
     foreach ($k in $goodYield.Keys) { $units = Set-CdtTomlKey $units "[$k]" 'GoodYieldMultiplier' $goodYield[$k] }
+    # recruit (crusader-de-tweaker 98e22e1, HeadlessSelfTest.Recruit RecruitKnightCap): the Knight cap the gate is tested at.
+    if ($Only -eq 'recruit') { $units = Set-CdtTomlKey $units '[CHIMP_TYPE_KNIGHT]' 'MaxCount' '5' }
     $globals = [string]$Texts['Globals']
     if ($globals -notmatch '(?m)^\["Team Colors"\]') { $globals = $globals.TrimEnd() + "`r`n`r`n[`"Team Colors`"]`r`n" }
     foreach ($k in $teamColors.Keys) { $globals = Set-CdtTomlKey $globals '["Team Colors"]' $k $teamColors[$k] }
     if ($globals -notmatch '(?m)^\["Apothecary Healing"\]') { $globals = $globals.TrimEnd() + "`r`n`r`n[`"Apothecary Healing`"]`r`n" }
     foreach ($k in $apothecaryHealing.Keys) { $globals = Set-CdtTomlKey $globals '["Apothecary Healing"]' $k $apothecaryHealing[$k] }
     $multipliers = Set-CdtTomlKey ([string]$Texts['Multipliers']) '[Multipliers]' 'BedouinHealMultiplier' $bedouinHealMultiplier
+    # recruit: the launch's [Compatibility] GameActionHook (Auto, then Own in the second launch; the section is added when
+    # missing), which HeadlessSelfTest.Recruit reads back from the bound CFG.
+    if ($Only -eq 'recruit') {
+        if ($GameActionHook -notin @('Auto', 'Own')) { throw "-TweakerOnly recruit needs GameActionHook Auto or Own (tools/selftest/run_t1_recruit.ps1 runs both)" }
+        $multipliers = Set-CdtTomlKey (Add-CdtTomlSection $multipliers '[Compatibility]') '[Compatibility]' 'GameActionHook' $GameActionHook
+    }
     $globals = Add-CdtTomlSection $globals '["Skirmish Starting Troops".Normal]'
     foreach ($k in $startTroops.Keys) { $globals = Set-CdtTomlKey $globals '["Skirmish Starting Troops".Normal]' $k ([string]$startTroops[$k]) }
     if ($globals -notmatch '(?m)^\["Army Size"\]') { $globals = $globals.TrimEnd() + "`r`n`r`n[`"Army Size`"]`r`n" }
@@ -1618,7 +1627,7 @@ function Get-TweakerTestEdits($Texts, [string]$Only = '') {
 }
 
 # The Tweaker's four config files as they are now, with the test values applied, keyed by their path under the game folder.
-function Get-TweakerTestConfigs([string]$GamePath, [string]$Only = '') {
+function Get-TweakerTestConfigs([string]$GamePath, [string]$Only = '', [string]$GameActionHook = '') {
     $files = [ordered]@{ Units = 'CrusaderDETweaker_Units.toml'; Globals = 'CrusaderDETweaker_GameplaySettings.toml'; Multipliers = 'CrusaderDETweaker_GlobalMultipliers.cfg'; Structures = 'CrusaderDETweaker_Structures.toml' }
     $texts = [ordered]@{}
     foreach ($k in $files.Keys) {
@@ -1626,7 +1635,7 @@ function Get-TweakerTestConfigs([string]$GamePath, [string]$Only = '') {
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "BepInEx\config\CrusaderDETweaker\$($files[$k]) is missing (the Tweaker writes it at its first start)" }
         $texts[$k] = [IO.File]::ReadAllText($path)
     }
-    $edited = Get-TweakerTestEdits $texts $Only
+    $edited = Get-TweakerTestEdits $texts $Only $GameActionHook
     $out = [ordered]@{}
     foreach ($k in $files.Keys) { $out["BepInEx/config/CrusaderDETweaker/$($files[$k])"] = $edited[$k] }
     return $out
@@ -1732,4 +1741,39 @@ function Get-SmallListedFiles($Listing, [long]$MaxBytes = 64MB) {
         if ([long]::TryParse("$($Listing[$k])".Split('|')[0], [ref]$len) -and $len -ge 0 -and $len -le $MaxBytes) { $out.Add([string]$k) }
     }
     return $out.ToArray()
+}
+
+# ---- T1 recruit (tools/selftest/run_t1_recruit.ps1): two launches, GameActionHook Auto then Own ---------------------------
+
+# The run folder of a detached run_headless.ps1 ("DETACHED: ... Run folder <path>"); $null when it did not detach.
+function Get-DetachedRunFolder($Output) {
+    foreach ($line in @($Output)) { if ("$line" -match '^DETACHED: .*Run folder (.+?)\s*$') { return $Matches[1] } }
+    return $null
+}
+
+# The Tweaker's OUTCOME lines of a result file (HeadlessSelfTest.Recruit: "OUTCOME <part>; <part>; ...").
+function Get-RecruitOutcomes([string]$Text) {
+    if (-not $Text) { return @() }
+    return @($Text.Replace("`r`n", "`n").Split("`n") | Where-Object { $_.StartsWith('OUTCOME ') } | ForEach-Object { $_.Trim() })
+}
+
+<#
+  Verdict over the two recruit launches ({ Hook; Run; Overall; Outcomes; Detail } each, $null when not run):
+  REFUSED when a launch was refused, never started, or ended in an environment abort (retry later); PASS when both are
+  OVERALL PASS with identical, non-empty OUTCOME lines; FAIL otherwise (crusader-de-tweaker's own runner rule).
+#>
+function Get-RecruitVerdict($Auto, $Own) {
+    foreach ($r in @($Auto, $Own)) {
+        if ($null -eq $r) { return [pscustomobject]@{ Status = 'REFUSED'; Detail = 'a launch was not run (the one before it was refused or aborted)' } }
+        if ($r.Overall -eq 'REFUSED' -or $r.Overall -eq 'OVERALL REFUSED' -or "$($r.Detail)" -match 'environment abort') {
+            return [pscustomobject]@{ Status = 'REFUSED'; Detail = "launch $($r.Hook) refused or aborted by the environment: $($r.Detail)" }
+        }
+    }
+    $a = (@($Auto.Outcomes) -join ' | '); $o = (@($Own.Outcomes) -join ' | ')
+    $both = $Auto.Overall -eq 'OVERALL PASS' -and $Own.Overall -eq 'OVERALL PASS'
+    $same = $a -and $a -ceq $o
+    $why = @()
+    if (-not $both) { $why += "Auto $($Auto.Overall), Own $($Own.Overall)" }
+    if (-not $a) { $why += 'no OUTCOME line from Auto' } elseif (-not $o) { $why += 'no OUTCOME line from Own' } elseif (-not $same) { $why += 'the OUTCOME lines differ' }
+    return [pscustomobject]@{ Status = $(if ($both -and $same) { 'PASS' } else { 'FAIL' }); Detail = "$(if ($why.Count) { ($why -join '; ') + '; ' })Auto '$a'; Own '$o'" }
 }

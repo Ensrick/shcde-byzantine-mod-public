@@ -116,7 +116,8 @@ param(
     [switch]$L1AcceptedCells,        # L1 only (APIShared #203 profile): require the accepted-cell broker line, refuse an already-modified site
     [string]$HandicapDriver = '',    # 0.1.66, H1: the Handicap self-test driver DLL; default <repos>\CrusaderDEHandicap\tests\CrusaderDEHandicap.SelfTest\bin\Release\CrusaderDEHandicap.SelfTest.dll
     [switch]$HandicapApiSharedLifecycle,   # H1 only: UseApiSharedLifecycle = true in the run's Handicap settings (Handicap 1.3.10+)
-    [ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish')][string]$TweakerOnly = '',   # T1 only: -cdt-selftest-only <stage> (speed: Tweaker 2.11.3+, skirmish: 2.11.14+)
+    [ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish', 'recruit')][string]$TweakerOnly = '',   # T1 only: -cdt-selftest-only <stage> (speed: Tweaker 2.11.3+, skirmish: 2.11.14+, recruit: 2.11.13+)
+    [ValidateSet('', 'Auto', 'Own')][string]$TweakerGameActionHook = '',   # T1 recruit only: this launch's [Compatibility] GameActionHook (tools\selftest\run_t1_recruit.ps1 runs Auto, then Own)
     [switch]$TweakerQuick,           # T1 only: -cdt-selftest-quick (unit limit and gameplay options stages)
     [ValidateRange(0, 7)][int]$S5Opponents = 0,   # S5 only and required there: computer opponents of the skirmish (1-7)
     [ValidateRange(0, 20000)][int]$S5MaxUnits = 0, # S5 only: run only the plan steps at or below this many military units (0: every step)
@@ -198,8 +199,10 @@ if ($Scenario -eq 'L1' -and $GraphicsStartup) { throw '-Scenario L1 is batch onl
 if ($Scenario -in @('M1', 'M2') -and $GraphicsStartup) { throw '-Scenario M1/M2 are batch only.' }
 if ($MapperFixture -and ($Recover -or $Scenario -notin @('M1', 'M2'))) { throw '-MapperFixture permits only -Scenario M1 or M2.' }
 if (($HandicapDriver -or $HandicapApiSharedLifecycle) -and ($Recover -or $Scenario -ne 'H1')) { throw '-HandicapDriver and -HandicapApiSharedLifecycle permit only -Scenario H1.' }
-if (($TweakerOnly -or $TweakerQuick) -and ($Recover -or $Scenario -ne 'T1')) { throw '-TweakerOnly and -TweakerQuick permit only -Scenario T1.' }
+if (($TweakerOnly -or $TweakerQuick -or $TweakerGameActionHook) -and ($Recover -or $Scenario -ne 'T1')) { throw '-TweakerOnly, -TweakerQuick and -TweakerGameActionHook permit only -Scenario T1.' }
 if ($TweakerOnly -and $TweakerQuick) { throw '-TweakerOnly and -TweakerQuick are mutually exclusive.' }
+if ($TweakerOnly -eq 'recruit' -and -not $TweakerGameActionHook -and -not $Recover) { throw '-TweakerOnly recruit is a two-launch run (GameActionHook Auto, then Own, OUTCOME lines compared): run tools\selftest\run_t1_recruit.ps1, which passes -TweakerGameActionHook to each launch.' }
+if ($TweakerGameActionHook -and $TweakerOnly -ne 'recruit') { throw '-TweakerGameActionHook permits only -Scenario T1 -TweakerOnly recruit.' }
 if ($Scenario -in @('H1', 'T1') -and $GraphicsStartup) { throw '-Scenario H1/T1 are batch only (both companion self-tests require -batchmode).' }
 if ($S2CadenceObserver -and ($Recover -or $Scenario -ne 'S2' -or $GraphicsStartup)) {
     throw '-S2CadenceObserver permits only batch scenario S2 without -GraphicsStartup or -Recover.'
@@ -1039,8 +1042,8 @@ if ($Scenario -eq 'H1') {
     }
 }
 if ($Scenario -eq 'T1') {
-    $cdtProblems = @(Get-TweakerProblems $GamePath $TweakerOnly ([bool]$TweakerQuick))
-    Pre 'T1: Crusader DE Tweaker installed with its -cdt-selftest and its four config files' ($cdtProblems.Count -eq 0) $(if ($cdtProblems.Count) { $cdtProblems -join '; ' } else { "Tweaker $(Get-InstalledPluginVersion $GamePath 'CrusaderDETweaker'); $(if ($TweakerOnly) { "-cdt-selftest-only $TweakerOnly" } elseif ($TweakerQuick) { '-cdt-selftest-quick' } else { 'full run' }); test values from crusader-de-tweaker v2.11.3 scripts/test_headless.ps1" })
+    $cdtProblems = @(Get-TweakerProblems $GamePath $TweakerOnly ([bool]$TweakerQuick) $TweakerGameActionHook)
+    Pre 'T1: Crusader DE Tweaker installed with its -cdt-selftest and its four config files' ($cdtProblems.Count -eq 0) $(if ($cdtProblems.Count) { $cdtProblems -join '; ' } else { "Tweaker $(Get-InstalledPluginVersion $GamePath 'CrusaderDETweaker'); $(if ($TweakerOnly) { "-cdt-selftest-only $TweakerOnly$(if ($TweakerGameActionHook) { ", [Compatibility] GameActionHook = $TweakerGameActionHook, Knight MaxCount 5" })" } elseif ($TweakerQuick) { '-cdt-selftest-quick' } else { 'full run' }); test values from crusader-de-tweaker v2.11.3 scripts/test_headless.ps1" })
 }
 if ($paidSpecRel) {
     $st = Test-InputCommitted $repo $paidSpecRel
@@ -1176,7 +1179,7 @@ $ctx.S3CargoDemolishFaded = [bool]$S3CargoDemolishFaded
 $ctx.S3CargoNoReload = [bool]$S3CargoNoReload
 $ctx.L1AcceptedCells = [bool]$L1AcceptedCells
 $ctx.HandicapDriverSha = $handicapDriverSha; $ctx.HandicapApiSharedLifecycle = [bool]$HandicapApiSharedLifecycle
-$ctx.TweakerOnly = $TweakerOnly; $ctx.TweakerQuick = [bool]$TweakerQuick
+$ctx.TweakerOnly = $TweakerOnly; $ctx.TweakerQuick = [bool]$TweakerQuick; $ctx.TweakerGameActionHook = $TweakerGameActionHook
 $ctx.CompanionWrites = @(); $ctx.CompanionRestore = @()
 $script:windowEndUtc = $null
 Say "Run $runId, scenario $Scenario, folder $run, runner PID $PID"
@@ -1348,7 +1351,7 @@ try {
     # 0.1.66 H1/T1: the companion's test configs are written after the before-copies and the launch listings (before the
     # foreign and memory rechecks, which must stay last), so the author's versions are what Restore-CompanionWrites puts back (also when the launch itself fails).
     if ($Scenario -in @('H1', 'T1')) {
-        $companionTexts = if ($Scenario -eq 'H1') { Get-HandicapTestConfigs (Join-Path $run 'h1-configs') ([bool]$HandicapApiSharedLifecycle) } else { Get-TweakerTestConfigs $GamePath $TweakerOnly }
+        $companionTexts = if ($Scenario -eq 'H1') { Get-HandicapTestConfigs (Join-Path $run 'h1-configs') ([bool]$HandicapApiSharedLifecycle) } else { Get-TweakerTestConfigs $GamePath $TweakerOnly $TweakerGameActionHook }
         $ctx.CompanionWrites = @(Get-CompanionWritePlan $GamePath $companionTexts $filesDir)
         Save-State 'companion-configs'
         Write-CompanionConfigs $GamePath $companionTexts (Join-Path $run 'companion-written')

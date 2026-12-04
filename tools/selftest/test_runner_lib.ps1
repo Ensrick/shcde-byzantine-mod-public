@@ -1281,7 +1281,7 @@ T 'T1 preflight: -TweakerQuick needs the -cdt-selftest-quick flag' (@(Get-Tweake
 Set-Content -LiteralPath (Join-Path $cdtGame 'BepInEx\plugins\CrusaderDETweaker\info.json') -Value '{ "GUID": "CrusaderDETweaker", "Version": "2.11.13" }' -Encoding utf8
 T 'T1 preflight: -TweakerOnly skirmish needs Tweaker 2.11.14 (an older build runs its full self-test for an unknown stage)' ((@(Get-TweakerProblems $cdtGame 'skirmish') -join ';') -like '*is 2.11.13; -TweakerOnly skirmish needs 2.11.14 or later*' -and (@(Get-TweakerProblems $cdtGame 'economy') -join ';') -notlike '*needs 2.11*')
 Set-Content -LiteralPath (Join-Path $cdtGame 'BepInEx\plugins\CrusaderDETweaker\info.json') -Value '{ "GUID": "CrusaderDETweaker", "Version": "2.11.14" }' -Encoding utf8
-T 'T1 preflight: skirmish passes on 2.11.14, speed needs 2.11.3' ((@(Get-TweakerProblems $cdtGame 'skirmish') -join ';') -notlike '*needs 2.11*' -and $runnerText.Contains("[ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish')][string]`$TweakerOnly = ''"))
+T 'T1 preflight: skirmish passes on 2.11.14, speed needs 2.11.3' ((@(Get-TweakerProblems $cdtGame 'skirmish') -join ';') -notlike '*needs 2.11*' -and $runnerText.Contains("[ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish', 'recruit')][string]`$TweakerOnly = ''"))
 $cdt = Get-TweakerTestConfigs $cdtGame
 $u = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml']; $g = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_GameplaySettings.toml']
 $m = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_GlobalMultipliers.cfg']; $s = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Structures.toml']
@@ -1299,7 +1299,7 @@ T 'T1 edits (0.1.67): Engineer Speed 8 only for -TweakerOnly speed, which needs 
 $uSpeed = (Get-TweakerTestConfigs $cdtGame 'speed')['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml']
 $uPlain = (Get-TweakerTestConfigs $cdtGame 'economy')['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml']
 T 'T1 edits (0.1.67): -TweakerOnly speed writes [CHIMP_TYPE_ENGINEER] Speed = 8, other stages leave it' ($uSpeed -match '(?ms)^\[CHIMP_TYPE_ENGINEER\]\r\nSpeed = 8\r$' -and $uPlain -match '(?ms)^\[CHIMP_TYPE_ENGINEER\]\r\nSpeed = -1\r$' -and
-    $runnerText.Contains("[ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish')][string]`$TweakerOnly = ''") -and $runnerText.Contains('Get-TweakerTestConfigs $GamePath $TweakerOnly'))
+    $runnerText.Contains("[ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish', 'recruit')][string]`$TweakerOnly = ''") -and $runnerText.Contains('Get-TweakerTestConfigs $GamePath $TweakerOnly'))
 [IO.File]::WriteAllText((Join-Path $cdtDir 'CrusaderDETweaker_Units.toml'), $cdtUnits.Replace("[CHIMP_TYPE_XBOWMAN]`r`nEngageRange = -1`r`n`r`n", ''), [Text.UTF8Encoding]::new($false))
 T 'T1 preflight: a Units file without a needed section is named' (@(Get-TweakerProblems $cdtGame) -join ';' -like '*Section `[CHIMP_TYPE_XBOWMAN`] not found*')
 [IO.File]::WriteAllText((Join-Path $cdtDir 'CrusaderDETweaker_Units.toml'), $cdtUnits, [Text.UTF8Encoding]::new($false))
@@ -1331,7 +1331,7 @@ T 'companion restore: a missing before-copy is a failed action, never a delete' 
 T 'runner: H1/T1 in the ValidateSet, switches scoped, preflight, install, config writes, launch arguments, restore and #9 wired' (
     $runnerText.Contains("[ValidateSet('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1', 'M1', 'M2', 'H1', 'T1')][string]`$Scenario = 'S0'") -and
     $runnerText.Contains("throw '-HandicapDriver and -HandicapApiSharedLifecycle permit only -Scenario H1.'") -and
-    $runnerText.Contains("throw '-TweakerOnly and -TweakerQuick permit only -Scenario T1.'") -and
+    $runnerText.Contains("throw '-TweakerOnly, -TweakerQuick and -TweakerGameActionHook permit only -Scenario T1.'") -and
     $runnerText.Contains("Pre 'H1: Crusader DE Handicap 1.3.6+ installed, its self-test driver present, the Crusader DE Tweaker absent'") -and
     $runnerText.Contains("Pre 'H1: the Handicap driver links against the installed SE and game (AbiCheck --plugin)'") -and
     $runnerText.Contains("Pre 'T1: Crusader DE Tweaker installed with its -cdt-selftest and its four config files'") -and
@@ -1380,6 +1380,40 @@ T 'runner: the APIShared data folder is listed at launch and exit, restored and 
     $runnerText.Contains("-CreatedDir (Join-Path `$runDir 'apishared-created')") -and
     $runnerText.Contains("'APIShared data folder (Documents\SHCDE) equals its launch state'") -and
     $runnerText.IndexOf("Save-JsonAtomic (Join-Path `$beforeDir 'shared-launch.json')") -lt $runnerText.IndexOf('$game = [HiddenDesktopProcess]::Start('))
+
+# ---- T1 recruit (two launches, GameActionHook Auto then Own; tools/selftest/run_t1_recruit.ps1)
+$rcTexts = [ordered]@{ Units = $cdtUnits + "`r`n[CHIMP_TYPE_KNIGHT]`r`nMaxCount = -1`r`n"; Globals = $cdtGlobals; Multipliers = $cdtMult; Structures = $cdtStruct }
+$rcAuto = Get-TweakerTestEdits $rcTexts 'recruit' 'Auto'
+$rcOwn = Get-TweakerTestEdits ([ordered]@{ Units = $rcTexts.Units; Globals = $cdtGlobals; Multipliers = "[Multipliers]`r`nBedouinHealMultiplier = 1`r`n`r`n[Compatibility]`r`nGameActionHook = Auto`r`n"; Structures = $cdtStruct }) 'recruit' 'Own'
+$rcPlain = Get-TweakerTestEdits $rcTexts 'economy'
+T 'T1 recruit edits: Knight MaxCount 5, [Compatibility] GameActionHook added when missing, replaced when present; other stages leave both' (
+    $rcAuto.Units -match '(?ms)^\[CHIMP_TYPE_KNIGHT\]\r\nMaxCount = 5\r$' -and $rcAuto.Multipliers.Contains("[Compatibility]`r`nGameActionHook = Auto") -and
+    $rcOwn.Multipliers.Contains("[Compatibility]`r`nGameActionHook = Own") -and ([regex]::Matches($rcOwn.Multipliers, 'GameActionHook')).Count -eq 1 -and
+    $rcPlain.Units -match '(?ms)^\[CHIMP_TYPE_KNIGHT\]\r\nMaxCount = -1\r$' -and -not $rcPlain.Multipliers.Contains('[Compatibility]'))
+$threw = $false; try { $null = Get-TweakerTestEdits $rcTexts 'recruit' '' } catch { $threw = $_.Exception.Message -like '*needs GameActionHook Auto or Own*' }
+T 'T1 recruit edits: no hook is refused (one launch of the pair needs its mode)' $threw
+T 'T1 recruit: the detached run folder is read from the runner output' ((Get-DetachedRunFolder @('Preflight', 'DETACHED: launcher PID 42 (conhost --headless: no window; the runner records its own PID in run-state.json). Run folder C:\w\run-20261204-130000')) -eq 'C:\w\run-20261204-130000' -and $null -eq (Get-DetachedRunFolder @('REFUSE x')))
+T 'T1 recruit: OUTCOME lines are read from a result file' (@(Get-RecruitOutcomes "PASS`nSTART t`nOUTCOME knight refused; ctrl trimmed 2`r`nPASS x: y`nEND PASS (0 failure(s))`n").Count -eq 1 -and @(Get-RecruitOutcomes "PASS`nOUTCOME a`n")[0] -eq 'OUTCOME a')
+$rA = [pscustomobject]@{ Hook = 'Auto'; Run = 'r1'; Overall = 'OVERALL PASS'; Outcomes = @('OUTCOME a; b'); Detail = '' }
+$rO = [pscustomobject]@{ Hook = 'Own'; Run = 'r2'; Overall = 'OVERALL PASS'; Outcomes = @('OUTCOME a; b'); Detail = '' }
+$rOd = [pscustomobject]@{ Hook = 'Own'; Run = 'r2'; Overall = 'OVERALL PASS'; Outcomes = @('OUTCOME a; c'); Detail = '' }
+$rOf = [pscustomobject]@{ Hook = 'Own'; Run = 'r2'; Overall = 'OVERALL FAIL'; Outcomes = @('OUTCOME a; b'); Detail = 'FAIL x' }
+$rOe = [pscustomobject]@{ Hook = 'Own'; Run = 'r2'; Overall = 'OVERALL INCOMPLETE'; Outcomes = @(); Detail = 'NOTE [runner] environment abort: memory floor' }
+$rAr = [pscustomobject]@{ Hook = 'Auto'; Run = $null; Overall = 'REFUSED'; Outcomes = @(); Detail = 'REFUSE ram' }
+T 'T1 recruit verdict: both PASS with identical OUTCOME lines is PASS' ((Get-RecruitVerdict $rA $rO).Status -eq 'PASS')
+T 'T1 recruit verdict: different OUTCOME lines or a FAIL run is FAIL' ((Get-RecruitVerdict $rA $rOd).Status -eq 'FAIL' -and (Get-RecruitVerdict $rA $rOd).Detail -like '*differ*' -and (Get-RecruitVerdict $rA $rOf).Status -eq 'FAIL')
+T 'T1 recruit verdict: a refused, missing or environment-aborted launch is REFUSED (retry), never FAIL' ((Get-RecruitVerdict $rAr $null).Status -eq 'REFUSED' -and (Get-RecruitVerdict $rA $null).Status -eq 'REFUSED' -and (Get-RecruitVerdict $rA $rOe).Status -eq 'REFUSED')
+T 'T1 recruit: no OUTCOME line at all is FAIL even with two PASS runs' ((Get-RecruitVerdict ([pscustomobject]@{ Hook = 'Auto'; Overall = 'OVERALL PASS'; Outcomes = @(); Detail = '' }) ([pscustomobject]@{ Hook = 'Own'; Overall = 'OVERALL PASS'; Outcomes = @(); Detail = '' })).Status -eq 'FAIL')
+Set-Content -LiteralPath (Join-Path $cdtGame 'BepInEx\plugins\CrusaderDETweaker\info.json') -Value '{ "GUID": "CrusaderDETweaker", "Version": "2.11.12" }' -Encoding utf8
+T 'T1 recruit preflight: needs Tweaker 2.11.13 (2.11.12 has the stage but not its APIShared detection fix)' ((@(Get-TweakerProblems $cdtGame 'recruit' $false 'Auto') -join ';') -like '*is 2.11.12; -TweakerOnly recruit needs 2.11.13 or later*')
+Set-Content -LiteralPath (Join-Path $cdtGame 'BepInEx\plugins\CrusaderDETweaker\info.json') -Value '{ "GUID": "CrusaderDETweaker", "Version": "2.11.14" }' -Encoding utf8
+$recruitScript = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'run_t1_recruit.ps1'))
+$e = $null; [void][Management.Automation.Language.Parser]::ParseInput($recruitScript, [ref]$null, [ref]$e)
+T 'T1 recruit: run_headless requires the hook for recruit and points to run_t1_recruit.ps1, which runs Auto then Own detached and keeps every launch an ordinary T1 run' (
+    @($e).Count -eq 0 -and $recruitScript.Contains("foreach (`$hook in @('Auto', 'Own'))") -and $recruitScript.Contains("'-TweakerOnly', 'recruit', '-TweakerGameActionHook', `$hook") -and
+    $recruitScript.Contains("`$a += '-Detach'") -and -not ($recruitScript -match 'HiddenDesktopProcess|Start-Process') -and
+    $runnerText.Contains("throw '-TweakerOnly recruit is a two-launch run") -and $runnerText.Contains("[ValidateSet('', 'Auto', 'Own')][string]`$TweakerGameActionHook = ''") -and
+    $runnerText.Contains('Get-TweakerTestConfigs $GamePath $TweakerOnly $TweakerGameActionHook'))
 
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

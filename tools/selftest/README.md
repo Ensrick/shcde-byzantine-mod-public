@@ -858,6 +858,14 @@ their owners to retire or delegate.
   (1200 s), engines, engage (2400 s), pools and, from Tweaker 2.11.14, skirmish (3690 s). The preflight refuses speed
   before Tweaker 2.11.3 and skirmish before 2.11.14: the Tweaker runs its full self-test for an `-Only` value it does not
   know.
+- T1 recruit (lead, 2026-12-04; Tweaker 2.11.13+, its APIShared GameAction recruit gate, GitLab #17): a two-launch run,
+  `pwsh -NoProfile -File tools\selftest\run_t1_recruit.ps1 -GamePath <game> -WorkLogClaim "<claim>"`. It starts
+  `run_headless.ps1 -Scenario T1 -TweakerOnly recruit -TweakerGameActionHook Auto`, then the same with `Own`, each an
+  ordinary detached T1 run (the runner writes the Tweaker's values plus `[CHIMP_TYPE_KNIGHT] MaxCount = 5` and the
+  launch's `[Compatibility] GameActionHook`, adding the section when missing; crusader-de-tweaker 98e22e1), waits for
+  each, and writes `recruit-<stamp>.txt` next to the run folders: PASS when both runs are OVERALL PASS with identical,
+  non-empty `OUTCOME` lines, FAIL otherwise, REFUSED (exit 3, retry later) when a launch was refused or aborted by the
+  environment. `run_headless.ps1 -TweakerOnly recruit` without `-TweakerGameActionHook` refuses with a pointer to it.
 
 ### L1 Landscape Framework editor self-test (0.1.50, 2026-12-04, source and offline tests only)
 
