@@ -9,6 +9,15 @@ never-staged cold build `28869000`); 0.1.18.9 names both the installed cold buil
 `e3f374f4`; 0.1.18.10 names both the installed engine-reads build `7c3cde96` and Codex's never-installed
 `codex/preview-prv05-hoplite-performance-20261202` `3f512cacc`. 0.1.18.11 (`693de15f`) was installed after all (17:36,
 receipt 20261203-173531); 0.1.18.12 is the Codex fold. Every later Preview takes a new number (0.1.18.12 or higher).
+## 0.1.18.13 Codex FrameSpec reuse (2026-12-03, STAGED from main, not installed)
+
+- Built from main: 0.1.18.12 (installed 18:07) plus Codex's 9ff2755 + 99172531, imported by preserve-codex
+  (shcde-framework-plan/evidence/CODEX_PRESERVATION_2026-12-03.md, ref
+  `refs/preserve/codex/a20261130/preview-frame-spec-private-135/heads/codex/preview-frame-spec-reuse-20261203`):
+  atlas registration reuses one FrameSpec per file inside 817459f3b's `RegisterFrames` (`DeferredArt.Create` copies
+  every field and keeps no reference), and the project no longer globs default None/EmbeddedResource items (the DLL is
+  unaffected). Reviewed and tested 2026-12-03 as picks 21078f68 + 7a5f5841. 0.1.19 must carry 0.1.18.1 to 0.1.18.13.
+
 ## 0.1.19 clock/frame interval diagnostics (2026-10-22, source candidate; SUPERSEDED: its only code change, the shared ArtEvidence clock fields, is in 0.1.18.12 via Codex 817459f3b; main reconciled with the installed line 2026-12-03, runtime/units/recipes/0.1.77.11-main-reconcile/README.md)
 
 - Add the shared art-operation raw clock and thread endpoints without changing page loading, appearance, hash integrity or elapsed-time boundaries.
