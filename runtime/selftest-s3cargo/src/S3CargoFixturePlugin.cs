@@ -29,7 +29,7 @@ namespace ByzantineSelfTest.S3CargoFixture
     {
         public const string Guid = "byzantine.selftest.s3cargo";
         public const string Name = "Byzantine self-test S3 cargo fixture (never shipped)";
-        public const string Version = "0.1.35";
+        public const string Version = "0.1.39";
         internal const string GoodId = "s3-cargo-armour";
         internal const string OptionId = "s3-cargo-armour";
         internal const int BaseAmount = 2, WorkTicks = 60, IngredientAmount = 1;
@@ -122,7 +122,12 @@ namespace ByzantineSelfTest.S3CargoFixture
             {
                 var result = WeaponProduction.RequestSelection(buildingId, globalId, registration.Option.Id);
                 detail = $"RequestSelection({buildingId}, {globalId}, {registration.Option.Id.OwnerGuid}/{registration.Option.Id.OptionId}) -> {result?.Status} {result?.Reason}";
-                return result != null && result.Submitted;
+                bool ok = result != null && result.Submitted;
+                // 0.1.39 (rig run-20261204-050606 was refused Invalid): every input of the selection rule a public API exposes,
+                // so a refusal names the condition (WeaponProductionRuntime.Selection.cs at d331c2f: controlled player > 0 and
+                // equal to the viewed player, live building owned by that player, the option in the active catalogue, the type).
+                if (!ok) detail += "; inputs: " + SelectionInputs();
+                return ok;
             }
 
             public bool TryReadSelection(int buildingId, uint globalId, out bool nextIsFixture, out bool currentIsFixture, out string detail)
@@ -137,6 +142,30 @@ namespace ByzantineSelfTest.S3CargoFixture
             }
 
             private static string Describe(WeaponProductionOption o) => o == null ? "none" : $"{o.Id.OwnerGuid}/{o.Id.OptionId}";
+
+            private string SelectionInputs()
+            {
+                var parts = new List<string>();
+                void Add(string name, Func<object> read)
+                {
+                    try { parts.Add(name + "=" + (read() ?? "null")); }
+                    catch (Exception ex) { parts.Add(name + " threw " + ex.GetType().Name); }
+                }
+                Add("controlledPlayer", () => PlayerPerspectiveAPI.GetControlledPlayerId());
+                Add("viewedPlayer", () => PlayerPerspectiveAPI.GetViewedPlayerId());
+                Add("rawNativeViewPlayer", () => PlayerPerspectiveAPI.GetRawNativeViewPlayerId());
+                Add("editorActivePlayer", () => global::EditorDirector.instance?.ActivePlayerID);
+                Add("lastGameState", () => global::GameData.Instance?.lastGameState != null);
+                Add("optionInActiveCatalogue", () =>
+                {
+                    var options = WeaponProduction.GetOptions(eStructs.STRUCT_ARMOURERS_WORKSHOP);
+                    int n = 0; bool found = false;
+                    foreach (var o in options) { n++; if (o != null && o.Id.Equals(registration.Option.Id)) found = true; }
+                    return found + " of " + n;
+                });
+                Add("registrationStatus", () => registration?.Status);
+                return string.Join(", ", parts);
+            }
 
             public bool TryReadWorkerBatch(int unitId, uint globalId, out S3CargoBatch batch, out string detail)
             {

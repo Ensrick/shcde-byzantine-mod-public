@@ -70,6 +70,7 @@ namespace ByzantineSelfTest
         public bool S3Full;            // 0.1.35: complete S3 setup + employment instead of the single diagnostic Keep call
         public bool S3RetainedCargo;   // 0.1.35: APIShared #170 retained-cargo stages after employment (requires S3Full)
         public bool S3MakeMap;         // 0.1.36: generate S3's fixture map in the editor instead (excludes S3Full)
+        public bool S3MakeSkirmishMap; // 0.1.39: generate S3's skirmish fixture map (two estates) instead
         public string DesktopName;
         public int DeadlineSeconds;
         public int StallMs;
@@ -79,7 +80,7 @@ namespace ByzantineSelfTest
         public string S5PaidRecruitmentSha;   // explicit owned-run spec
 
         public override string ToString() =>
-            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, s2CadenceObserver={S2CadenceObserver}, s3PrepareOnly={S3PrepareOnly}, s3Full={S3Full}, s3RetainedCargo={S3RetainedCargo}, s3MakeMap={S3MakeMap}, s5Opponents={S5Opponents}, s5MaxUnits={S5MaxUnits}, s5ExtremeTroops={S5ExtremeTroops}, desktop={DesktopName ?? "-"})";
+            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, s2CadenceObserver={S2CadenceObserver}, s3PrepareOnly={S3PrepareOnly}, s3Full={S3Full}, s3RetainedCargo={S3RetainedCargo}, s3MakeMap={S3MakeMap}, s3MakeSkirmishMap={S3MakeSkirmishMap}, s5Opponents={S5Opponents}, s5MaxUnits={S5MaxUnits}, s5ExtremeTroops={S5ExtremeTroops}, desktop={DesktopName ?? "-"})";
     }
 
     internal static class SelfTestGuard
@@ -109,6 +110,7 @@ namespace ByzantineSelfTest
         public const string EnvS3FullRun = "BYZ_SELFTEST_S3_FULL_RUN";
         public const string EnvS3CargoRun = "BYZ_SELFTEST_S3_CARGO_RUN";
         public const string EnvS3MakeMapRun = "BYZ_SELFTEST_S3_MAKE_MAP_RUN";
+        public const string EnvS3MakeSkirmishMapRun = "BYZ_SELFTEST_S3_MAKE_SKIRMISH_MAP_RUN";
         public static readonly string[] Scenarios = { "S0", "S1", "S2", "S3", "S4", "S5", "N1" };
 
         private static readonly Regex RunIdPattern = new Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$", RegexOptions.CultureInvariant);
@@ -322,13 +324,14 @@ namespace ByzantineSelfTest
             else if (!string.IsNullOrEmpty(cohortSha)) return Refuse("S3 prepare cohort without explicit prepared diagnostic opt-in");
 
             // 0.1.35: default off; S3 without the token keeps its single diagnostic Keep call.
-            string s3FullRun, s3CargoRun, s3MakeMapRun;
-            try { s3FullRun = getEnvironment?.Invoke(EnvS3FullRun); s3CargoRun = getEnvironment?.Invoke(EnvS3CargoRun); s3MakeMapRun = getEnvironment?.Invoke(EnvS3MakeMapRun); }
+            string s3FullRun, s3CargoRun, s3MakeMapRun, s3MakeSkirmishRun;
+            try { s3FullRun = getEnvironment?.Invoke(EnvS3FullRun); s3CargoRun = getEnvironment?.Invoke(EnvS3CargoRun); s3MakeMapRun = getEnvironment?.Invoke(EnvS3MakeMapRun); s3MakeSkirmishRun = getEnvironment?.Invoke(EnvS3MakeSkirmishMapRun); }
             catch (Exception) { return Refuse("S3 full/cargo/make-map authorization cannot be read"); }
             bool s3Full = !string.IsNullOrEmpty(s3FullRun);
             bool s3Cargo = !string.IsNullOrEmpty(s3CargoRun);
             bool s3MakeMap = !string.IsNullOrEmpty(s3MakeMapRun);
-            foreach (var (on, value, token) in new[] { (s3Full, s3FullRun, EnvS3FullRun), (s3Cargo, s3CargoRun, EnvS3CargoRun), (s3MakeMap, s3MakeMapRun, EnvS3MakeMapRun) })
+            bool s3MakeSkirmish = !string.IsNullOrEmpty(s3MakeSkirmishRun);
+            foreach (var (on, value, token) in new[] { (s3Full, s3FullRun, EnvS3FullRun), (s3Cargo, s3CargoRun, EnvS3CargoRun), (s3MakeMap, s3MakeMapRun, EnvS3MakeMapRun), (s3MakeSkirmish, s3MakeSkirmishRun, EnvS3MakeSkirmishMapRun) })
             {
                 if (!on) continue;
                 if (!isBatchMode || graphicsStartup || scenario != "S3")
@@ -338,6 +341,7 @@ namespace ByzantineSelfTest
             }
             if (s3Cargo && !s3Full) return Refuse(EnvS3CargoRun + " requires " + EnvS3FullRun + " (the cargo stages need the complete S3 setup)");
             if (s3MakeMap && s3Full) return Refuse(EnvS3MakeMapRun + " and " + EnvS3FullRun + " are mutually exclusive (the map generator does not run the Free Build route)");
+            if (s3MakeSkirmish && (s3Full || s3MakeMap)) return Refuse(EnvS3MakeSkirmishMapRun + " excludes " + EnvS3FullRun + " and " + EnvS3MakeMapRun);
 
             return new GuardDecision
             {
@@ -359,6 +363,7 @@ namespace ByzantineSelfTest
                 S3Full = s3Full,
                 S3RetainedCargo = s3Cargo,
                 S3MakeMap = s3MakeMap,
+                S3MakeSkirmishMap = s3MakeSkirmish,
                 DesktopName = verifiedDesktop,
                 DeadlineSeconds = deadline,
                 StallMs = stallMs,

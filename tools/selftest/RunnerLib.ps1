@@ -1126,10 +1126,14 @@ function Get-S3CargoFixtureReferences([string]$Dll) {
 }
 
 # Installed ByzantineArmorerUI anywhere under BepInEx\plugins (plugins_archive is a sibling, not scanned).
-function Find-InstalledArmorerUi([string]$GamePath) {
+function Find-InstalledArmorerUi([string]$GamePath) { Find-InstalledPluginFile $GamePath 'ByzantineArmorerUI.dll' }
+# 0.1.39: ByzantineGoodsIntegration (plugin ByzantineMediumGoods) hard-depends on ByzantineArmorerUI, so parking only
+# ArmorerUI makes BepInEx refuse it (rig run-20261204-050606: two runner FAILs); the #170 profile parks both.
+function Find-InstalledGoodsIntegration([string]$GamePath) { Find-InstalledPluginFile $GamePath 'ByzantineGoodsIntegration.dll' }
+function Find-InstalledPluginFile([string]$GamePath, [string]$FileName) {
     $root = Join-Path $GamePath 'BepInEx\plugins'
     if (-not (Test-Path -LiteralPath $root -PathType Container)) { return @() }
-    return @(Get-ChildItem -LiteralPath $root -Recurse -File -Filter 'ByzantineArmorerUI.dll' -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+    return @(Get-ChildItem -LiteralPath $root -Recurse -File -Filter $FileName -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
 }
 
 <#
@@ -1151,6 +1155,8 @@ function Get-S3CargoPreflightProblems([string]$GamePath, [string]$FixtureDll, [s
     elseif ($refs.Harness -cne $HarnessSha) { $problems += "the fixture was built against harness sha256 $($refs.Harness), not this harness ($HarnessSha): rebuild the fixture after the harness" }
     $ui = @(Find-InstalledArmorerUi $GamePath)
     if ($ui.Count) { $problems += "ByzantineArmorerUI is installed ($($ui -join ', ')): its Armourer producer overlaps the #170 native owners; park it in this rig profile" }
+    $goods = @(Find-InstalledGoodsIntegration $GamePath)
+    if ($goods.Count) { $problems += "ByzantineGoodsIntegration is installed ($($goods -join ', ')): it depends on ByzantineArmorerUI, so BepInEx refuses it once ArmorerUI is parked; park it too in this rig profile" }
     return $problems
 }
 

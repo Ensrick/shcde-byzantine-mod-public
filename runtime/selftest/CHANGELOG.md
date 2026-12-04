@@ -1,5 +1,29 @@
 # Selftest changelog
 
+## 0.1.39 S3 cargo: selection-refusal inputs and the GoodsIntegration park (2026-12-04)
+
+First rig cargo run-20261204-050606 (SE 2.15, APIShared RC 8354e2fd): S3 setup, employment and the fixture registration
+PASSed; `WeaponProduction.RequestSelection(13, 13, byzantine.selftest.s3cargo/s3-cargo-armour)` returned Invalid "The
+workshop or recipe is not selectable by this player"; the seven later stages SKIP. Also two runner FAILs: with only
+ByzantineArmorerUI parked, BepInEx refused ByzantineGoodsIntegration (ByzantineMediumGoods 0.1.3 depends on it).
+
+- Fixture (ByzantineSelfTest.S3Cargo 0.1.39): an Invalid selection now lists every input of the selection rule a public
+  API exposes (PlayerPerspectiveAPI controlled / viewed / raw native view player, EditorDirector.ActivePlayerID,
+  lastGameState, whether WeaponProduction.GetOptions(ARMOURERS) holds the option, the registration status), so the
+  next refusal names its condition. Selection behaviour is unchanged. The harness has no code change; it is rebuilt as 0.1.39 because this entry
+  changes runtime/selftest (build provenance), and the fixture is rebuilt against that DLL.
+- Runner: the cargo preflight also refuses an installed ByzantineGoodsIntegration ("park it too").
+- Cause of the refusal (framework-stack from #170 d331c2f, confirmed in the logs): custom weapon-workshop recipes are
+  active only when APIShared's mission mode is CustomGame (a skirmish) or MapEditor (WorkerProductionRuntime.cs:427);
+  S3's Free Build route logs "mode":"StandaloneMission" (run 050606), S5's skirmish "mode":"CustomGame" (run 043553). The
+  retained-cargo world therefore becomes a skirmish (next version). This version adds its map generator:
+  `-S3Stage MakeSkirmishMap` (child token `BYZ_SELFTEST_S3_MAKE_SKIRMISH_MAP_RUN`, excludes Full, MakeMap and the cargo
+  flag): `S3SkirmishMapMaker` makes a new flat 200 multiplayer editor map (createNewMap(200, BUILD, false, multiPlayerMap
+  true)), places estates MAPPER_MP_KEEP1 at 393,393 and MAPPER_MP_KEEP2 at 400,320 through the editor building route,
+  pauses, saves with the stock editor map save into `<run>\s3-fixture\S3 Skirmish Fixture.map` and requires the stock
+  header readback to be a 2-player multiplayer map of world 200 with two estates. Plain S3 Full stays on Free Build.
+- Offline: GuardTests +5 (make-skirmish-map guard); test_runner_lib +1.
+
 ## 0.1.38 S3 Full loads the committed fixture map (2026-12-04)
 
 - `tools/selftest/s3_fixture/S3 Free Build Fixture.map` (3440462 bytes, sha256 155f9709...a799), generated headless by

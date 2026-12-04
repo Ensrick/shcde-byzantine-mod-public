@@ -654,6 +654,13 @@ Since 0.1.38 `-S3Stage Full` (and `-S3RetainedCargo`) loads that committed map,
 0.1.37, sha256 155f9709...a799), copied into `<run>\s3-map\` as a committed run input and loaded by the stock Free Build
 route as a user map; the harness pins its SHA-256 and header. KeepProbe keeps Cactus Valley.
 
+`-S3Stage MakeSkirmishMap` (0.1.39) generates the skirmish fixture the retained-cargo stages need: custom weapon-workshop
+recipes are active only in APIShared's CustomGame (skirmish) and MapEditor modes, and S3's Free Build route is
+StandaloneMission (rig run-20261204-050606: RequestSelection Invalid, empty active catalogue). It makes a flat 200
+multiplayer editor map with estates MAPPER_MP_KEEP1 (393,393) and MAPPER_MP_KEEP2 (400,320) through the editor building
+route and saves it into `<run>\s3-fixture\S3 Skirmish Fixture.map`; the header must read back as a 2-player
+multiplayer map with two estates.
+
 `-S3RetainedCargo` (implies Full; default timeout 2100 s) is the live acceptance of APIShared #170's retained workshop
 cargo. It runs on a rig profile that carries the #170 package with ByzantineArmorerUI parked, never on the live install:
 

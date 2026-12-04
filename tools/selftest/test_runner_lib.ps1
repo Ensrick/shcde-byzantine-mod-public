@@ -973,6 +973,11 @@ Remove-Item -LiteralPath (Join-Path $cargoGame 'BepInEx\plugins\ByzantineArmorer
 New-Item -ItemType Directory -Path (Join-Path $cargoGame 'BepInEx\plugins_archive\ByzantineArmorerUI') -Force | Out-Null
 [IO.File]::WriteAllBytes((Join-Path $cargoGame 'BepInEx\plugins_archive\ByzantineArmorerUI\ByzantineArmorerUI.dll'), [byte[]](1, 2, 3))
 T 'cargo preflight: an archived (parked) ByzantineArmorerUI is not installed' (@(Get-S3CargoPreflightProblems $cargoGame $fx $harnessSha).Count -eq 0)
+New-Item -ItemType Directory -Path (Join-Path $cargoGame 'BepInEx\plugins\ByzantineGoodsIntegration') -Force | Out-Null
+[IO.File]::WriteAllBytes((Join-Path $cargoGame 'BepInEx\plugins\ByzantineGoodsIntegration\ByzantineGoodsIntegration.dll'), [byte[]](1, 2, 3))
+$probs = @(Get-S3CargoPreflightProblems $cargoGame $fx $harnessSha)
+T 'cargo preflight (0.1.39): an installed ByzantineGoodsIntegration is refused (it depends on ArmorerUI)' ($probs.Count -eq 1 -and $probs[0] -like '*ByzantineGoodsIntegration is installed*depends on ByzantineArmorerUI*park it too*')
+Remove-Item -LiteralPath (Join-Path $cargoGame 'BepInEx\plugins\ByzantineGoodsIntegration') -Recurse
 T 'cargo preflight: unknown harness hash is a problem' (@(Get-S3CargoPreflightProblems $cargoGame $fx $null | Where-Object { $_ -like '*harness DLL hash is unknown*' }).Count -eq 1)
 # Archive verdict: the reader's exit code and JSON status must agree; a fake reader stands in for s3cargo_archive.py.
 $fakeReader = Join-Path $cargoDir 'fake_reader.py'
@@ -995,7 +1000,7 @@ $v = Get-S3CargoArchiveVerdict $fakeRun (Join-Path $cargoDir 'missing.py')
 T 'cargo archive verdict: a missing reader is FAIL' ($v.Status -eq 'FAIL' -and $v.Detail -like '*reader missing*')
 # Wiring: flags, environment tokens, install and post-run check exist in the maintained runner.
 $cargoText = $runnerText
-T 'runner: -S3Stage KeepProbe is the default and -S3RetainedCargo implies Full' ($cargoText -match "\[ValidateSet\('KeepProbe', 'Full', 'MakeMap'\)\]\[string\]\`$S3Stage = 'KeepProbe'" -and $cargoText -match "if \(\`$S3RetainedCargo\) \{ \`$S3Stage = 'Full' \}")
+T 'runner: -S3Stage KeepProbe is the default and -S3RetainedCargo implies Full' ($cargoText -match "\[ValidateSet\('KeepProbe', 'Full', 'MakeMap', 'MakeSkirmishMap'\)\]\[string\]\`$S3Stage = 'KeepProbe'" -and $cargoText -match "if \(\`$S3RetainedCargo\) \{ \`$S3Stage = 'Full' \}")
 T 'runner: both S3 child tokens are set only for their flags and removed otherwise' ($cargoText -match "BYZ_SELFTEST_S3_FULL_RUN'\] = \`$\(if \(\`$Scenario -eq 'S3' -and \`$S3Stage -eq 'Full'\) \{ \`$runId \} else \{ \`$null \}\)" -and $cargoText -match "BYZ_SELFTEST_S3_CARGO_RUN'\] = \`$\(if \(\`$S3RetainedCargo\) \{ \`$runId \} else \{ \`$null \}\)")
 T 'runner: the cargo preflight, the fixture install check and the post-run archive check are wired' ((& $named 'Get-S3CargoPreflightProblems').Count -eq 1 -and (& $named 'Get-S3CargoArchiveVerdict').Count -eq 1 -and $cargoText -like '*Installed S3 cargo fixture differs from the preflight-qualified DLL*')
 T 'runner: the detached run preserves the S3 stage and the cargo flag' ($cargoText.Contains("`$params['S3Stage'] = `$S3Stage") -and $cargoText.Contains("`$params['S3RetainedCargo'] = [bool]`$S3RetainedCargo"))
@@ -1034,9 +1039,10 @@ T 'runner: the watch loop fails fast on a modal dialog (20 s, its text into moda
 
 # ---- 0.1.36: -S3Stage MakeMap (headless fixture-map generator)
 T 'runner: -S3Stage accepts MakeMap, which sets only its own child token and excludes the cargo flag' (
-    $runnerText -match "\[ValidateSet\('KeepProbe', 'Full', 'MakeMap'\)\]" -and
+    $runnerText -match "\[ValidateSet\('KeepProbe', 'Full', 'MakeMap', 'MakeSkirmishMap'\)\]" -and
+    $runnerText.Contains("`$envOverrides['BYZ_SELFTEST_S3_MAKE_SKIRMISH_MAP_RUN'] = `$(if (`$Scenario -eq 'S3' -and `$S3Stage -eq 'MakeSkirmishMap') { `$runId } else { `$null })") -and
     $runnerText.Contains("`$envOverrides['BYZ_SELFTEST_S3_MAKE_MAP_RUN'] = `$(if (`$Scenario -eq 'S3' -and `$S3Stage -eq 'MakeMap') { `$runId } else { `$null })") -and
-    $runnerText.Contains("throw '-S3Stage MakeMap excludes -S3RetainedCargo.'") -and
+    $runnerText.Contains('throw "-S3Stage $S3Stage excludes -S3RetainedCargo."') -and
     $runnerText.Contains("`$envOverrides['BYZ_SELFTEST_S3_FULL_RUN'] = `$(if (`$Scenario -eq 'S3' -and `$S3Stage -eq 'Full') { `$runId } else { `$null })"))
 
 # ---- 0.1.36: the user Maps folder is listed before the launch and compared after (lead)
