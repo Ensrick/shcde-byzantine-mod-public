@@ -110,20 +110,29 @@ namespace ByzantineSelfTest.GuardTests
             T("fixture map: the SE gate still applies", S3EconomicContract.ValidateInputs(n, m, fx, "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175", true, out _)?.Contains("Script Extender differs") == true);
             T("KeepProbe keeps Cactus Valley: the fixture's bytes are refused there", S3EconomicContract.ValidateInputs(n, m, fx, se, false, out _) != null);
             T("header: the fixture as a user map passes", S3EconomicContract.HeaderProblem(true, -2, false, true, false, false, 0, 3, 0, 200) == null);
-            // 0.1.40: the skirmish fixture for the cargo world
-            T("skirmish: an unpinned fixture refuses before any game call", S3EconomicContract.ValidateSkirmishInputs(n, m, "ab" + fx.Substring(2), se, "", out _)?.Contains("not pinned yet") == true);
-            T("skirmish: the pinned map is admitted", S3EconomicContract.ValidateSkirmishInputs(n, m, "ab" + fx.Substring(2), se, "AB" + fx.Substring(2), out _) == null);
-            T("skirmish: another map than the pin refuses", S3EconomicContract.ValidateSkirmishInputs(n, m, fx, se, "ab" + fx.Substring(2), out _)?.Contains("differs from the committed pin") == true);
-            T("skirmish: the game files and SE still gate first", S3EconomicContract.ValidateSkirmishInputs("bad", m, fx, se, fx, out _)?.Contains("native file differs") == true &&
-                S3EconomicContract.ValidateSkirmishInputs(n, m, fx, "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175", fx, out _)?.Contains("Script Extender differs") == true);
-            T("skirmish: the committed contract pins the generated map (0.1.41)", S3EconomicContract.FixtureSkirmishMapSha256 == "627f56a37ca68d38a8edede220f3e7ae8e9117b824f238af4bd7e847f5954acb");
-            T("skirmish header: a 2-player user multiplayer map of world 200 passes", S3EconomicContract.SkirmishHeaderProblem(-2, true, false, false, 1, 2, 200) == null);
-            T("skirmish header: a Free Build map, too few players, another size, a mission or builtin map refuses",
-                S3EconomicContract.SkirmishHeaderProblem(-2, true, false, false, 0, 2, 200) != null &&
-                S3EconomicContract.SkirmishHeaderProblem(-2, true, false, false, 1, 1, 200) != null &&
-                S3EconomicContract.SkirmishHeaderProblem(-2, true, false, false, 1, 2, 400) != null &&
-                S3EconomicContract.SkirmishHeaderProblem(-2, true, false, true, 1, 2, 200) != null &&
-                S3EconomicContract.SkirmishHeaderProblem(-2, false, false, false, 1, 2, 200) != null);
+            // 0.1.43: the cargo world is the pinned stock map The Killing Plains (the generated skirmish fixture started without lords)
+            string kp = S3EconomicContract.CargoSkirmishMapSha256;
+            T("skirmish: an unpinned cargo map refuses before any game call", S3EconomicContract.ValidateSkirmishInputs(n, m, kp, se, "", out _)?.Contains("not pinned") == true);
+            T("skirmish: the pinned map is admitted (case-insensitive)", S3EconomicContract.ValidateSkirmishInputs(n, m, kp, se, kp.ToUpperInvariant(), out _) == null);
+            T("skirmish: another map than the pin refuses", S3EconomicContract.ValidateSkirmishInputs(n, m, S3EconomicContract.FixtureSkirmishMapSha256, se, kp, out _)?.Contains("differs from the pin") == true);
+            T("skirmish: the game files and SE still gate first", S3EconomicContract.ValidateSkirmishInputs("bad", m, kp, se, kp, out _)?.Contains("native file differs") == true &&
+                S3EconomicContract.ValidateSkirmishInputs(n, m, kp, "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175", kp, out _)?.Contains("Script Extender differs") == true);
+            T("skirmish: the contract pins The Killing Plains (0.1.43)", S3EconomicContract.CargoSkirmishMapFileName == "The Killing Plains.map" &&
+                kp == "4690e34c5dcafd5aaa181545c7bdedeb9167f14a2d3fcfacff2bee1717a39c37");
+            T("skirmish header: the builtin 8-player multiplayer map of world 400 passes", S3EconomicContract.SkirmishHeaderProblem(-2, false, false, false, 1, 8, 400) == null);
+            T("skirmish header: a Free Build, user, Workshop or mission map, another player count or size refuses",
+                S3EconomicContract.SkirmishHeaderProblem(-2, false, false, false, 0, 8, 400) != null &&
+                S3EconomicContract.SkirmishHeaderProblem(-2, true, false, false, 1, 8, 400) != null &&
+                S3EconomicContract.SkirmishHeaderProblem(-2, false, true, false, 1, 8, 400) != null &&
+                S3EconomicContract.SkirmishHeaderProblem(-2, false, false, true, 1, 8, 400) != null &&
+                S3EconomicContract.SkirmishHeaderProblem(-2, false, false, false, 1, 2, 400) != null &&
+                S3EconomicContract.SkirmishHeaderProblem(-2, false, false, false, 1, 8, 200) != null &&
+                S3EconomicContract.SkirmishHeaderProblem(-1, false, false, false, 1, 8, 400) != null);
+            T("game over: no latch is no problem", S3EconomicContract.GameOverProblem(0, false, false, true) == null);
+            T("game over: a defeat names its state and the cleared skirmish", S3EconomicContract.GameOverProblem(2, true, true, false)?.Contains("gameOverState 2 (defeat") == true &&
+                S3EconomicContract.GameOverProblem(2, true, true, false).Contains("WasSkirmishModeGame True"));
+            T("game over: a victory and a bare latch are named too", S3EconomicContract.GameOverProblem(1, true, true, false)?.Contains("victory") == true &&
+                S3EconomicContract.GameOverProblem(0, true, false, false)?.Contains("latched without a state") == true);
             T("skirmish: one computer lord with a long peacetime", S3EconomicContract.SkirmishAiLordType == 0 && S3EconomicContract.SkirmishPeacetime == 60);
             T("header: Cactus Valley as a builtin map passes", S3EconomicContract.HeaderProblem(false, -2, true, false, false, false, 0, 3, 0, 200) == null);
             T("header: the fixture parsed as builtin is refused", S3EconomicContract.HeaderProblem(true, -2, true, false, false, false, 0, 3, 0, 200) != null);

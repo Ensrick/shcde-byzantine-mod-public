@@ -1,5 +1,34 @@
 # Selftest changelog
 
+## 0.1.43 S3 cargo world on the stock map The Killing Plains; game-over and wait diagnostics; S5 Naval census switch (2026-12-04)
+
+0.1.42 was a local build only (scenario L1, not landed, never installed); that number is retired and L1 follows later.
+
+- Rig run-20261204-062228 (0.1.41, cargo rerun) FAIL: the generated skirmish fixture started (SE start-skirmish
+  handler, APIShared mode CustomGame, sim running), but no lord appeared (no "Byzantine Lord appearance tagged" line;
+  S5 run-20261204-043553 on the same rig has one) and about 20 s later the simulation had stopped with
+  SkirmishModeGame cleared, as the stock game-over path (Scenarios.ManageGameOver, stopSimThread, EndMultiplayer)
+  leaves it. [inferred] The fixture's estates, ordinary MAPPER_KEEP1 per editor player, start without lords; its
+  player 2 estate (radar 178,14) is also outside the range every stock world-200 map uses.
+- The cargo world is now The Killing Plains from the game's StreamingAssets\Maps (builtin catalog folder 1, as S5),
+  sha256 4690e34c...9c37 pinned in `S3EconomicContract.CargoSkirmishMapSha256`; header must read builtin multiplayer,
+  8 players, world 400. Same stock route, one computer lord of type 0, peacetime 60, autosave 0, native estate order.
+  The runner preflights the installed map against the pin (`Get-S3CargoMapPin`, `Get-S3CargoMapProblem`) and no longer
+  copies the generated fixture into the run folder (it stays committed, marked superseded in skirmish-fixture.json).
+- Diagnostics: `s3-skirmish-wait` records every change of the skirmish wait state (at most 40); a latched stock game
+  over (`GameData.scenario.gameOverState` / `inGameoverSituationEvents`, `Director.WasSkirmishModeGame`) fails at once
+  and names the state (`S3EconomicContract.GameOverProblem`), also during the fixture and cargo stages; the 120 s
+  timeout now carries the full wait detail; each briefing Resume is noted.
+- Briefing (framework-stack's comparison with S5): the skirmish briefing Resume is pressed only once the simulation runs,
+  at most every 0.25 s and three times in all, as S5 does (0.1.41 pressed it on consecutive frames without the sim gate);
+  the wait detail carries briefingShown and briefingResumes.
+- The #170 fixture plugin is rebuilt against this harness (it pins the harness hash).
+- Runner, S5 (naval-broker, lead approval): `-NavalReachabilityCensus` (default off, batch S5 only) appends
+  `-naval-reachability-census` for ByzantineNaval 0.2.9.11's test-only reachability census. After the game
+  `Get-NavalCensusVerdict` copies the last `REACHABILITY-CENSUS` summary with the control and route lines: PASS when
+  outside > 0, outside_changed 0 and control_seen 3/3, otherwise a NOTE.
+- Offline: GuardTests 1545; test_runner_lib 349 (stock map pin, preflight and both installed copies; census switch).
+
 ## 0.1.41 S3 skirmish fixture pinned (2026-12-04)
 
 - `tools/selftest/s3_fixture/S3 Skirmish Fixture.map` (3443094 bytes, sha256 627f56a3...4acb), generated headless by

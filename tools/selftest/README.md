@@ -437,6 +437,14 @@ GuardTests). Live runs so far: run-20261127-130958 / -131804 (start and memory f
   400-record reserve. Missing or inconsistent readback refuses staging. This selects no raw limit write or new hook,
   changes no plan/schema or resource budget, and does not persist a new user setting: the existing runner transaction
   preserves/restores the game/user configuration files it covers and verifies its protected files and Saves listing.
+- **Naval reachability census (0.1.43, explicit opt-in, default off).** `-NavalReachabilityCensus` (batch S5 only;
+  other scenarios, graphics startup and recovery refuse it) appends `-naval-reachability-census` to the game command
+  line. ByzantineNaval 0.2.9.11+ then registers its test-only 0xE2610 census and a 3-call positive control and logs
+  `REACHABILITY-CENSUS-ROUTE`, `REACHABILITY-CENSUS-CONTROL` and periodic/quit `REACHABILITY-CENSUS reason=... outside=..
+  outside_changed=.. control_seen=<n>/3 ...` lines (APIShared #202 item 2: S5's computer lords run the unrelated
+  0xE2610/0xDB650 callers that N1 never does). After the game the runner copies the last summary, the control and the
+  route line into one `[runner]` line: PASS when the last summary has outside > 0, outside_changed 0 and control_seen
+  3/3, otherwise a NOTE (never a FAIL). Production Naval is unchanged without the argument.
 - **Steps** 500, 2,000 and the 10,000 requested military target, in total over all players. The ordinary setup observed
   on The Killing Plains reports `PlayState.chimps_limit` 2999 (run-20261127-131804): the native allocation-ID search
   bound is 3,000 with ID0 reserved. Stock Extreme Troops selects a bound of 10,000, exposing the existing 9,999 shared
@@ -649,7 +657,7 @@ KeepProbe run-20261204-024743 showed the game's own validator refusing MAPPER_KE
 no stock Free Build map gives player 1 a Keep at load. The generated map is committed with its SHA-256 and run id and
 pinned in S3, whose reuse-existing-Keep path then places only the Hovel, Granary, Armory and Armourer.
 
-Since 0.1.38 `-S3Stage Full` (and `-S3RetainedCargo`) loads that committed map,
+Since 0.1.38 `-S3Stage Full` loads that committed map,
 `tools/selftest/s3_fixture/S3 Free Build Fixture.map` (provenance in `fixture.json`: run-20261204-030806, harness
 0.1.37, sha256 155f9709...a799), copied into `<run>\s3-map\` as a committed run input and loaded by the stock Free Build
 route as a user map; the harness pins its SHA-256 and header. KeepProbe keeps Cactus Valley.
@@ -660,9 +668,19 @@ StandaloneMission (rig run-20261204-050606: RequestSelection Invalid, empty acti
 multiplayer editor map with two estates, an ordinary Keep for editor players 1 (393,393) and 2 (400,320) through the
 editor building route (0.1.40; MAPPER_MP_KEEP1/2 placed nothing in 0.1.39's run-20261204-052522), and saves it into
 `<run>\s3-fixture\S3 Skirmish Fixture.map`; the header must read back as a 2-player multiplayer map with two estates.
-Since 0.1.40 `-S3RetainedCargo` starts that committed map as a skirmish by S5's stock RestartSkirmishGame route (human
-slot 1, one computer lord of type 0, peacetime 60, autosave 0; a lone human could hit the native game-over check
-[unverified]) and S3 reuses the estate Keep. Until the map is pinned (`FixtureSkirmishMapSha256`) the cargo run refuses.
+0.1.40 and 0.1.41 started that map as the cargo skirmish. Rig run-20261204-062228 showed that no lord appeared on it
+(S5 logs "Byzantine Lord appearance tagged owner=1" on the same rig; this run has no such line) and the game ended by
+itself about 20 s after the start. [inferred] Its estates, ordinary Keeps per editor player, start without lords. The map
+stays committed but no run uses it.
+
+Since 0.1.43 `-S3RetainedCargo` starts the stock map **The Killing Plains** (8 estates, world 400; SHA-256
+`4690e34c...9c37` pinned as `S3EconomicContract.CargoSkirmishMapSha256`, identical on the live and rig installs). It is
+read from the game's `StreamingAssets\Maps` (builtin catalog, as S5, which has spawned both lords there on the rig) and
+started by S5's stock RestartSkirmishGame route: human slot 1, one computer lord of type 0, peacetime 60, autosave 0,
+native estate order. S3 reuses whichever estate Keep the human gets (its site search follows that Keep). The runner
+preflights the map's hash. The skirmish wait records every change of its wait state (`s3-skirmish-wait` in
+result.jsonl, at most 40). A latched stock game over (`GameData.scenario.gameOverState`, `inGameoverSituationEvents`,
+`Director.WasSkirmishModeGame`) fails at once and names the state, so a self-ending skirmish is no longer waited out.
 
 `-S3RetainedCargo` (implies Full; default timeout 2100 s) is the live acceptance of APIShared #170's retained workshop
 cargo. It runs on a rig profile that carries the #170 package with ByzantineArmorerUI parked, never on the live install:

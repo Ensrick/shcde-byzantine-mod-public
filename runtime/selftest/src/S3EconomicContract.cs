@@ -67,22 +67,41 @@ namespace ByzantineSelfTest
         internal const string FixtureSkirmishMapSha256 = "627f56a37ca68d38a8edede220f3e7ae8e9117b824f238af4bd7e847f5954acb";
         internal const int SkirmishAiLordType = 0, SkirmishPeacetime = 60;
 
+        // 0.1.43: the cargo world is the stock map The Killing Plains, not the generated fixture. Rig run-20261204-062228
+        // (0.1.41) started the fixture as a skirmish, but no lord appeared (no "Byzantine Lord appearance tagged" line,
+        // which S5 run-20261204-043553 on the same rig logs) and the game ended by itself about 20 s later: sim stopped and
+        // SkirmishModeGame cleared, as the stock game-over path leaves it. [inferred] The fixture's estates, ordinary
+        // MAPPER_KEEP1 per editor player, start without lords. S5 has spawned both lords on The Killing Plains through
+        // the same RestartSkirmishGame route on this rig. Read from the game's StreamingAssets\Maps; identical on both installs.
+        internal const string CargoSkirmishMapFileName = "The Killing Plains.map";
+        internal const string CargoSkirmishMapSha256 = "4690e34c5dcafd5aaa181545c7bdedeb9167f14a2d3fcfacff2bee1717a39c37";
+        internal const int CargoSkirmishWorldSize = 400, CargoSkirmishMaxPlayers = 8;
+
         internal static string ValidateSkirmishInputs(string native, string managed, string map, string se, string pinned, out bool tokenObservationsQualified)
         {
             string problem = ValidateInputs(native, managed, MapSha256, se, false, out tokenObservationsQualified);
             if (problem != null) return problem;
-            if (string.IsNullOrEmpty(pinned)) return "the S3 skirmish fixture map is not pinned yet (generate it with -S3Stage MakeSkirmishMap, commit it, pin FixtureSkirmishMapSha256)";
-            if (!string.Equals(map, pinned, StringComparison.OrdinalIgnoreCase)) return "the S3 skirmish fixture map differs from the committed pin " + pinned;
+            if (string.IsNullOrEmpty(pinned)) return "the S3 cargo skirmish map is not pinned";
+            if (!string.Equals(map, pinned, StringComparison.OrdinalIgnoreCase)) return "the S3 cargo skirmish map differs from the pin " + pinned;
             return null;
         }
 
-        /// <summary>The skirmish fixture as the stock parser reads it from the run folder (catalog folder 0): a normal
-        /// multiplayer map (mapType 1, not a mission map) of world 200 for at least two players.</summary>
+        /// <summary>The cargo skirmish map as the stock parser reads it from the builtin catalog (folder 1, as S5): a
+        /// normal builtin multiplayer map (mapType 1, not a mission, user or Workshop map) of world 400 for eight players.</summary>
         internal static string SkirmishHeaderProblem(int headerId, bool user, bool workshop, bool mission, int mapType, int maxPlayers, int worldSize)
         {
-            if (headerId != -2 || workshop || mission || mapType != 1 || maxPlayers < 2 || worldSize != WorldSize || !user)
-                return $"header {headerId}/type {mapType}/maxPlayers {maxPlayers}/world {worldSize}/user {user}/workshop {workshop}/mission {mission} is not a user multiplayer map of world {WorldSize} for two players";
+            if (headerId != -2 || user || workshop || mission || mapType != 1 || maxPlayers != CargoSkirmishMaxPlayers || worldSize != CargoSkirmishWorldSize)
+                return $"header {headerId}/type {mapType}/maxPlayers {maxPlayers}/world {worldSize}/user {user}/workshop {workshop}/mission {mission} is not the builtin multiplayer map of world {CargoSkirmishWorldSize} for {CargoSkirmishMaxPlayers} players";
             return null;
+        }
+
+        /// <summary>0.1.43: a skirmish that ended by itself (the stock Scenarios.setGameOverState latch) is named, not waited
+        /// out. Null while no game over is latched.</summary>
+        internal static string GameOverProblem(int gameOverState, bool latched, bool wasSkirmish, bool simRunning)
+        {
+            if (gameOverState <= 0 && !latched) return null;
+            string kind = gameOverState == 1 ? "victory for the local player" : gameOverState > 1 ? "defeat or another end (state " + gameOverState + ")" : "latched without a state";
+            return $"the skirmish ended by itself: Scenarios.gameOverState {gameOverState} ({kind}), inGameoverSituationEvents {latched}, Director.WasSkirmishModeGame {wasSkirmish}, sim {simRunning}";
         }
 
         internal static string ValidateInputs(string native, string managed, string map, string se, out bool tokenObservationsQualified)

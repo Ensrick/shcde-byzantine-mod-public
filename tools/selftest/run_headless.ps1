@@ -109,6 +109,7 @@ param(
     [ValidateRange(0, 7)][int]$S5Opponents = 0,   # S5 only and required there: computer opponents of the skirmish (1-7)
     [ValidateRange(0, 20000)][int]$S5MaxUnits = 0, # S5 only: run only the plan steps at or below this many military units (0: every step)
     [switch]$S5ExtremeTroops,      # default off; batch S5 only: stock setup option, with native readback before staging
+    [switch]$NavalReachabilityCensus,   # 0.1.43, default off; batch S5 only: passes -naval-reachability-census to ByzantineNaval 0.2.9.11+ (test-only census)
     [ValidateSet('None','Purchase','Reload')][string]$S5PaidRecruitment = 'None',
     [switch]$GraphicsStartup,       # opt-in G0: normal graphics on a never-switched private desktop; S0 boot only
     [switch]$S2CadenceObserver,     # default off; temporary native decision observer, batch S2 only
@@ -157,6 +158,9 @@ if ($DetachedArgs) {
     $runFromParent = [string]$da['Run']
 }
 
+if ($NavalReachabilityCensus -and ($Recover -or $Scenario -ne 'S5' -or $GraphicsStartup)) {
+    throw '-NavalReachabilityCensus permits only batch scenario S5 without -GraphicsStartup or -Recover.'
+}
 if ($S5ExtremeTroops -and ($Recover -or $Scenario -ne 'S5' -or $GraphicsStartup)) {
     throw '-S5ExtremeTroops permits only batch scenario S5 without -GraphicsStartup or -Recover.'
 }
@@ -189,6 +193,8 @@ $launchFlags = Get-SelfTestLaunchFlags ([bool]$GraphicsStartup) $Scenario
 if ($GraphicsStartup -and ($S5Opponents -ne 0 -or $S5MaxUnits -ne 0)) { throw '-S5Opponents and -S5MaxUnits are permitted only with batch -Scenario S5.' }
 $scenarioArgs = if ($Recover) { '' } else { Get-ScenarioArguments $Scenario $S5Opponents $S5MaxUnits ([bool]$S5ExtremeTroops) }   # throws: S5 without 1-7, or an S5 option elsewhere
 $scenarioArgsText = if ($scenarioArgs) { " $scenarioArgs" } else { '' }
+# 0.1.43 (naval-broker, #202 item 2): ByzantineNaval's test-only reachability census reads this game argument itself.
+$scenarioArgsText += Get-NavalCensusArgument ([bool]$NavalReachabilityCensus)
 # Actual runner only: capture before preflight/preparation, not its detached launcher or recovery.
 $runnerPreparationEntry = if (-not $Detach -and -not $Recover -and -not $DryRun) { Get-RunnerProcessMemorySnapshot } else { $null }
 
@@ -493,6 +499,12 @@ function Write-Verdict {
             Add-RunnerLine 'PASS' 'S5 paid recruitment witness' "requested role $($ctx.PaidRecruitment), sha256 $sha"
         }
         catch { Add-RunnerLine 'FAIL' 'S5 paid recruitment witness' $_.Exception.Message }
+    }
+    # 0.1.43: Naval's reachability census (S5 -NavalReachabilityCensus): PASS on the last summary's criterion, else a NOTE.
+    if ($ctx.Contains('NavalReachabilityCensus') -and $ctx.NavalReachabilityCensus) {
+        $census = Get-NavalCensusVerdict (Join-Path $runDir 'LogOutput.log')
+        if ($census.Pass) { Add-RunnerLine 'PASS' 'S5 Naval reachability census: last REACHABILITY-CENSUS has outside > 0, outside_changed 0, control_seen 3/3' $census.Detail }
+        else { Add-RunnerLine 'NOTE' "S5 Naval reachability census INFO (criterion outside > 0, outside_changed 0, control_seen 3/3 not met): $($census.Detail)" }
     }
     # The Script Extender's mod compatibility check: an unmet dependency is a FAIL reason (lead, 2026-12-04, N1 run A).
     $unmet = @(Get-SeUnmetDependencies (Join-Path $runDir 'LogOutput.log'))
@@ -833,10 +845,6 @@ else { Pre 'Name-bound installed members and harness metadata (BindingCheck)' $f
 # open). A missing file fails closed (every Error/Fatal line counts; every S2 target SKIP), so it is only a NOTE.
 $runInputs = @([pscustomobject]@{ Name = 'Known-issue list'; Rel = 'tools/selftest/known_issues.json'; As = 'known-issues.json'
         Use = 'a listed Error/Fatal line is reported KNOWN <row> and does not fail the run'; Missing = 'every Byzantine Error/Fatal line fails the run' })
-if ($Scenario -eq 'S3' -and $S3RetainedCargo) {
-    $runInputs += [pscustomobject]@{ Name = 'S3 skirmish fixture map'; Rel = 'tools/selftest/s3_fixture/S3 Skirmish Fixture.map'; As = 's3-map\S3 Skirmish Fixture.map'
-        Use = 'the retained-cargo stages start it as a skirmish (APIShared CustomGame) by the stock RestartSkirmishGame route (the harness checks its pinned SHA-256)'; Missing = 'the cargo run refuses before the skirmish start' }
-}
 if ($Scenario -eq 'S3' -and $S3Stage -eq 'Full') {
     $runInputs += [pscustomobject]@{ Name = 'S3 fixture map'; Rel = 'tools/selftest/s3_fixture/S3 Free Build Fixture.map'; As = 's3-map\S3 Free Build Fixture.map'
         Use = 'S3 Full loads it as a user map by the stock Free Build route and reuses its player-1 Keep (the harness checks its pinned SHA-256)'; Missing = 'S3 Full refuses before the map load' }
@@ -856,6 +864,9 @@ if ($Scenario -eq 'S5') {
 if ($S3RetainedCargo) {
     $s3CargoProblems = @(Get-S3CargoPreflightProblems $GamePath $s3CargoDll $pluginSha)
     if (Test-Path -LiteralPath $s3CargoDll -PathType Leaf) { $s3CargoSha = Get-FileSha256 $s3CargoDll }
+    # 0.1.43: the cargo world is the stock map The Killing Plains in the game's own Maps folder (pin in S3EconomicContract.cs).
+    $s3CargoMapProblem = Get-S3CargoMapProblem $GamePath (Get-S3CargoMapPin (Join-Path $repo 'runtime/selftest/src/S3EconomicContract.cs'))
+    Pre 'S3 cargo world: the stock map The Killing Plains with the pinned SHA-256' (-not $s3CargoMapProblem) $(if ($s3CargoMapProblem) { $s3CargoMapProblem } else { "StreamingAssets\Maps\The Killing Plains.map matches S3EconomicContract.CargoSkirmishMapSha256 (started by the stock RestartSkirmishGame route as S5)" })
     Pre 'S3 cargo: #170 fixture built against this harness and the installed APIShared; ByzantineArmorerUI absent' ($s3CargoProblems.Count -eq 0) $(if ($s3CargoProblems.Count) { $s3CargoProblems -join '; ' } else { "$s3CargoDll (sha256 $s3CargoSha)" })
     if ($s3CargoSha) {
         $cargoProv = Test-BuildProvenance $repo $s3CargoDll 'runtime/selftest-s3cargo'
@@ -955,6 +966,7 @@ if ($Detach) {
     $params['S3Stage'] = $S3Stage
     $params['S3RetainedCargo'] = [bool]$S3RetainedCargo
     $params['S5ExtremeTroops'] = [bool]$S5ExtremeTroops
+    $params['NavalReachabilityCensus'] = [bool]$NavalReachabilityCensus
     $argsFile = Join-Path $runDir 'detach-args.json'
     Save-JsonAtomic $argsFile ([ordered]@{ Run = $runDir; Params = $params; ParentPid = $PID; At = (Get-Date).ToString('o') })
     $pwsh = (Get-Process -Id $PID).Path
@@ -988,6 +1000,7 @@ Set-Content -LiteralPath (Join-Path $run 'preflight.txt') -Value (($pre | ForEac
 $ctx = New-Context $run $runId
 $ctx.PluginSha = $pluginSha; $ctx.AbiBefore = $abiBefore.Line; $ctx.Cap = $cap
 $ctx.S3Stage = $(if ($Scenario -eq 'S3') { $S3Stage } else { $null }); $ctx.S3RetainedCargo = [bool]$S3RetainedCargo; $ctx.S3CargoFixtureSha = $s3CargoSha
+$ctx.NavalReachabilityCensus = [bool]$NavalReachabilityCensus
 $script:windowEndUtc = $null
 Say "Run $runId, scenario $Scenario, folder $run, runner PID $PID"
 Save-State 'starting'
@@ -1024,14 +1037,6 @@ try {
         }
     }
     Add-RunInput 'tools/selftest/known_issues.json' 'known-issues.json' 'every Byzantine Error/Fatal line counts' { Copy-KnownIssues $PSScriptRoot $run }
-    if ($Scenario -eq 'S3' -and $S3RetainedCargo) {
-        Add-RunInput 'tools/selftest/s3_fixture/S3 Skirmish Fixture.map' 's3-map\S3 Skirmish Fixture.map' 'the cargo run refuses before the skirmish start' {
-            $target = Join-Path $run 's3-map\S3 Skirmish Fixture.map'
-            New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
-            Copy-Item -LiteralPath (Join-Path $repo 'tools/selftest/s3_fixture/S3 Skirmish Fixture.map') -Destination $target
-            Get-FileSha256 $target
-        }
-    }
     if ($Scenario -eq 'S3' -and $S3Stage -eq 'Full') {
         Add-RunInput 'tools/selftest/s3_fixture/S3 Free Build Fixture.map' 's3-map\S3 Free Build Fixture.map' 'S3 Full refuses before the map load' {
             $target = Join-Path $run 's3-map\S3 Free Build Fixture.map'

@@ -1070,9 +1070,44 @@ T 'runner: S3 Full copies the committed fixture map into <run>\s3-map\ as a run 
     $runnerText.Contains("if (`$Scenario -eq 'S3' -and `$S3Stage -eq 'Full') {") -and $runnerText.Contains("Add-RunInput 'tools/selftest/s3_fixture/S3 Free Build Fixture.map'") -and
     $runnerText.Contains("Rel = 'tools/selftest/s3_fixture/S3 Free Build Fixture.map'"))
 
-T 'runner (0.1.40): the cargo run copies the committed skirmish fixture into <run>\s3-map\ as a run input' (
-    $runnerText.Contains("if (`$Scenario -eq 'S3' -and `$S3RetainedCargo) {") -and $runnerText.Contains("Add-RunInput 'tools/selftest/s3_fixture/S3 Skirmish Fixture.map'") -and
-    $runnerText.Contains("Rel = 'tools/selftest/s3_fixture/S3 Skirmish Fixture.map'"))
+T 'runner (0.1.43): the cargo run no longer copies the generated skirmish fixture; it preflights the stock cargo map' (
+    -not $runnerText.Contains("Add-RunInput 'tools/selftest/s3_fixture/S3 Skirmish Fixture.map'") -and -not $runnerText.Contains("Rel = 'tools/selftest/s3_fixture/S3 Skirmish Fixture.map'") -and
+    $runnerText.Contains("Get-S3CargoMapProblem `$GamePath (Get-S3CargoMapPin (Join-Path `$repo 'runtime/selftest/src/S3EconomicContract.cs'))"))
+# ---- 0.1.43: S5 -NavalReachabilityCensus
+T 'Naval census argument: only with the switch' ((Get-NavalCensusArgument $true) -eq ' -naval-reachability-census' -and (Get-NavalCensusArgument $false) -eq '')
+$ncLog = Join-Path $WorkDir 'census-LogOutput.log'
+T 'Naval census: no log or no summary is not a PASS and says so' (-not (Get-NavalCensusVerdict (Join-Path $WorkDir 'none.log')).Pass -and (Get-NavalCensusVerdict (Join-Path $WorkDir 'none.log')).Detail -like 'no REACHABILITY-CENSUS summary*')
+Set-Content -LiteralPath $ncLog -Encoding utf8 -Value @(
+    '[Info   :Byzantine naval and Fishing Wharf] [NAVAL] REACHABILITY-CENSUS-ROUTE bound=true',
+    '[Info   :Byzantine naval and Fishing Wharf] [NAVAL] REACHABILITY-CENSUS-CONTROL direct_calls=3 seen=3 changed=0 results_ok=true',
+    '[Info   :Byzantine naval and Fishing Wharf] [NAVAL] REACHABILITY-CENSUS reason=periodic witness=10 witness_changed=0 outside=0 outside_changed=0 outside_top= outside_changed_top= db650_answered=0 db650_passed_in_input=0 db650_passed_outside=0 control_seen=3/3 control_changed=0',
+    '[Info   :Byzantine naval and Fishing Wharf] [NAVAL] REACHABILITY-CENSUS reason=quit witness=40 witness_changed=0 outside=1234 outside_changed=0 outside_top=0x1A2B:900,0x3C4D:334 outside_changed_top= db650_answered=12 db650_passed_in_input=12 db650_passed_outside=0 control_seen=3/3 control_changed=0')
+$nc = Get-NavalCensusVerdict $ncLog
+T 'Naval census: the LAST summary decides (outside 1234, changed 0, control 3/3 is PASS) and is copied' ($nc.Pass -and $nc.Detail -like 'last of 2 summary line(s): REACHABILITY-CENSUS reason=quit*outside=1234*' -and $nc.Detail -like '*control: REACHABILITY-CENSUS-CONTROL direct_calls=3*' -and $nc.Detail -like '*route: REACHABILITY-CENSUS-ROUTE bound=true')
+Set-Content -LiteralPath $ncLog -Encoding utf8 -Value @('[Info   :Byzantine naval and Fishing Wharf] [NAVAL] REACHABILITY-CENSUS reason=quit witness=4 witness_changed=0 outside=50 outside_changed=2 control_seen=3/3 control_changed=0')
+T 'Naval census: a changed outside call is not a PASS' (-not (Get-NavalCensusVerdict $ncLog).Pass)
+Set-Content -LiteralPath $ncLog -Encoding utf8 -Value @('[Info   :Byzantine naval and Fishing Wharf] [NAVAL] REACHABILITY-CENSUS reason=quit witness=4 witness_changed=0 outside=50 outside_changed=0 control_seen=2/3 control_changed=0')
+T 'Naval census: an incomplete positive control is not a PASS' (-not (Get-NavalCensusVerdict $ncLog).Pass)
+Set-Content -LiteralPath $ncLog -Encoding utf8 -Value @('[Info   :Byzantine naval and Fishing Wharf] [NAVAL] REACHABILITY-CENSUS reason=quit witness=4 witness_changed=0 outside=0 outside_changed=0 control_seen=3/3 control_changed=0')
+T 'Naval census: no outside caller is not a PASS' (-not (Get-NavalCensusVerdict $ncLog).Pass)
+T 'runner: -NavalReachabilityCensus is S5-only, appended to the game arguments, carried into detach and checked after the run' (
+    $runnerText.Contains("throw '-NavalReachabilityCensus permits only batch scenario S5 without -GraphicsStartup or -Recover.'") -and
+    $runnerText.Contains('$scenarioArgsText += Get-NavalCensusArgument ([bool]$NavalReachabilityCensus)') -and
+    $runnerText.Contains("`$params['NavalReachabilityCensus'] = [bool]`$NavalReachabilityCensus") -and
+    $runnerText.Contains('$census = Get-NavalCensusVerdict (Join-Path $runDir ''LogOutput.log'')'))
+$pin = Get-S3CargoMapPin (Join-Path $PSScriptRoot '..\..\runtime\selftest\src\S3EconomicContract.cs')
+T 'S3 cargo map pin (0.1.43): The Killing Plains sha256 read from the harness contract' ($pin -ceq '4690e34c5dcafd5aaa181545c7bdedeb9167f14a2d3fcfacff2bee1717a39c37')
+$kpGame = Join-Path $WorkDir 'kpgame'
+$kpMaps = Join-Path $kpGame 'Stronghold Crusader Definitive Edition_Data\StreamingAssets\Maps'
+New-Item -ItemType Directory -Path $kpMaps -Force | Out-Null
+T 'S3 cargo map: missing stock map named' ((Get-S3CargoMapProblem $kpGame $pin) -like '*stock map is missing*')
+[IO.File]::WriteAllBytes((Join-Path $kpMaps 'The Killing Plains.map'), [byte[]](1, 2, 3))
+T 'S3 cargo map: another file than the pin refused' ((Get-S3CargoMapProblem $kpGame $pin) -like '*not the pinned*')
+$kpSha = Get-FileSha256 (Join-Path $kpMaps 'The Killing Plains.map')
+T 'S3 cargo map: the pinned file passes; no pin refuses' ($null -eq (Get-S3CargoMapProblem $kpGame $kpSha) -and (Get-S3CargoMapProblem $kpGame $null) -like '*no CargoSkirmishMapSha256 pin*')
+foreach ($g in @('C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition', 'D:\SHCDE-rig\game')) {
+    if (Test-Path -LiteralPath $g) { T "S3 cargo map: the installed The Killing Plains at $g matches the pin" ($null -eq (Get-S3CargoMapProblem $g $pin)) }
+}
 
 # ---- 0.1.41: the committed skirmish fixture equals the harness pin and its manifest
 $skMap = Join-Path $PSScriptRoot 's3_fixture\S3 Skirmish Fixture.map'

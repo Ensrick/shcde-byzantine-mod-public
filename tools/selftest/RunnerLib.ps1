@@ -1031,6 +1031,37 @@ function Get-PageCacheState([string]$GamePath, [datetime]$NowUtc, [datetime]$Boo
 
 # N1 only: the arguments that arm ByzantineNaval's movement fixture (0.2.9.4+). Its result and trace go into the run
 # folder, where the harness driver (ScenarioN1Naval) reads them; the fixture's disposable save goes there too.
+# 0.1.43 (naval-broker, approved by the lead): S5 -NavalReachabilityCensus. ByzantineNaval 0.2.9.11+ registers a test-only
+# 0xE2610 census when the game command line carries -naval-reachability-census; production is unchanged without it.
+function Get-NavalCensusArgument([bool]$On) { if ($On) { return ' -naval-reachability-census' } else { return '' } }
+
+# The census lines (format final per naval-broker, 0.2.9.11): REACHABILITY-CENSUS-ROUTE, REACHABILITY-CENSUS-CONTROL and the
+# periodic/quit summary "REACHABILITY-CENSUS reason=... witness=.. outside=.. outside_changed=.. control_seen=<n>/3 ...".
+# PASS: the LAST summary has outside > 0, outside_changed 0 and control_seen 3/3. Otherwise not a FAIL: the caller reports a NOTE.
+function Get-NavalCensusVerdict([string]$LogPath) {
+    $route = $null; $control = $null; $last = $null; $count = 0
+    if ($LogPath -and (Test-Path -LiteralPath $LogPath -PathType Leaf)) {
+        foreach ($line in [IO.File]::ReadLines($LogPath)) {
+            $i = $line.IndexOf('REACHABILITY-CENSUS', [StringComparison]::Ordinal)
+            if ($i -lt 0) { continue }
+            $text = $line.Substring($i).Trim()
+            if ($text.StartsWith('REACHABILITY-CENSUS-ROUTE', [StringComparison]::Ordinal)) { $route = $text }
+            elseif ($text.StartsWith('REACHABILITY-CENSUS-CONTROL', [StringComparison]::Ordinal)) { $control = $text }
+            elseif ($text.StartsWith('REACHABILITY-CENSUS ', [StringComparison]::Ordinal)) { $last = $text; $count++ }
+        }
+    }
+    if (-not $last) {
+        return [pscustomobject]@{ Pass = $false; Detail = "no REACHABILITY-CENSUS summary line in LogOutput.log (Naval 0.2.9.11+ installed? route: $(if ($route) { $route } else { 'none' }))" }
+    }
+    $kv = @{}
+    foreach ($m in [regex]::Matches($last, '(\w+)=(\S+)')) { $kv[$m.Groups[1].Value] = $m.Groups[2].Value }
+    $outside = 0L; $changed = -1L
+    $okOutside = $kv.ContainsKey('outside') -and [long]::TryParse($kv['outside'], [ref]$outside)
+    $okChanged = $kv.ContainsKey('outside_changed') -and [long]::TryParse($kv['outside_changed'], [ref]$changed)
+    $pass = $okOutside -and $okChanged -and $outside -gt 0 -and $changed -eq 0 -and $kv['control_seen'] -eq '3/3'
+    return [pscustomobject]@{ Pass = $pass; Detail = "last of $count summary line(s): $last; control: $(if ($control) { $control } else { 'none' }); route: $(if ($route) { $route } else { 'none' })" }
+}
+
 function Get-NavalFixtureArguments([string]$Scenario, [string]$RunDir) {
     if ($Scenario -ne 'N1') { return '' }
     if ([string]::IsNullOrWhiteSpace($RunDir)) { throw 'N1 needs the run folder.' }
@@ -1141,6 +1172,23 @@ function Find-InstalledPluginFile([string]$GamePath, [string]$FileName) {
   APIShared.dll and this harness exactly, and ByzantineArmorerUI (an Armourer producer overlapping #170's native
   owners) must be absent. The live install fails the last two by design: the run belongs on the rig profile.
 #>
+# 0.1.43: the cargo skirmish world is a stock map read from the game install; its pin lives in the harness contract
+# (S3EconomicContract.CargoSkirmishMapSha256), which the harness checks again before the skirmish start.
+function Get-S3CargoMapPin([string]$ContractPath) {
+    if (-not (Test-Path -LiteralPath $ContractPath -PathType Leaf)) { return $null }
+    $m = [regex]::Match([IO.File]::ReadAllText($ContractPath), 'CargoSkirmishMapSha256 = "([0-9a-f]{64})"')
+    if ($m.Success) { return $m.Groups[1].Value } else { return $null }
+}
+
+function Get-S3CargoMapProblem([string]$GamePath, [string]$Sha256, [string]$Name = 'The Killing Plains.map') {
+    if (-not $Sha256) { return 'no CargoSkirmishMapSha256 pin in runtime/selftest/src/S3EconomicContract.cs' }
+    $map = Join-Path $GamePath "Stronghold Crusader Definitive Edition_Data\StreamingAssets\Maps\$Name"
+    if (-not (Test-Path -LiteralPath $map -PathType Leaf)) { return "the stock map is missing: $map" }
+    $sha = Get-FileSha256 $map
+    if ($sha -cne $Sha256) { return "$map has sha256 $sha, not the pinned $Sha256 (game update? re-pin only after S5 proves its lords spawn)" }
+    return $null
+}
+
 function Get-S3CargoPreflightProblems([string]$GamePath, [string]$FixtureDll, [string]$HarnessSha) {
     $refs = Get-S3CargoFixtureReferences $FixtureDll
     if ($refs.Problem) { return @($refs.Problem) }

@@ -22,5 +22,6 @@
     "maxPlayers": 2,
     "keep_locations": "1:98,80 2:178,14"
   },
-  "used_by": "S3 -S3RetainedCargo (harness 0.1.41): copied into <run>\\s3-map\\ as a committed run input and started as a skirmish (APIShared CustomGame) by S5's stock RestartSkirmishGame route"
+  "used_by": "S3 -S3RetainedCargo in harness 0.1.41 only: copied into <run>\\s3-map\\ as a committed run input and started as a skirmish (APIShared CustomGame) by S5's stock RestartSkirmishGame route",
+  "superseded": "harness 0.1.43 (2026-12-04): unused. Rig run-20261204-062228 started it as the cargo skirmish; no lord appeared and the game ended by itself about 20 s later. [inferred] Its estates, ordinary Keeps per editor player, start without lords. The cargo world is now the stock map The Killing Plains."
 }
