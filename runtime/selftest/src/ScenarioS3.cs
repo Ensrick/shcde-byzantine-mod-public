@@ -419,8 +419,9 @@ namespace ByzantineSelfTest
         private void PrepareBaseline()
         {
             var tiles = GameTileManagerAPI.Instance;
-            if (tiles.GetCurrentMapSize() != S3EconomicContract.WorldSize)
-                throw new InvalidOperationException("Native loaded world size differs from the pinned map header.");
+            int expectedSize = S3EconomicContract.ExpectedWorldSize(run.Decision.S3RetainedCargo), loadedSize = tiles.GetCurrentMapSize();
+            if (loadedSize != expectedSize)
+                throw new InvalidOperationException($"Native loaded world size {loadedSize} differs from the pinned map header's {expectedSize}.");
             if (!GamePlayerManagerAPI.Instance.TryGetPlayerResourcesById(Owner, out GamePlayerResources* player) || player == null)
                 throw new InvalidOperationException("Ordinary native player resources are unavailable.");
             if (player->r_KeepId > int.MaxValue) throw new InvalidOperationException("Native Keep slot is outside the managed slot range.");
@@ -446,7 +447,8 @@ namespace ByzantineSelfTest
                 cursor = 1;
             }
             run.Ev.Json("type", "s3-native-baseline", "scope", "player Keep main identity and native player counts; new reservations inspect actual occupied tiles",
-                "keepSlot", keep, "keepGlobal", existingKeep?.Global ?? 0, "reuseKeep", !placeKeep,
+                "keepSlot", keep, "keepGlobal", existingKeep?.Global ?? 0, "reuseKeep", !placeKeep, "mapSize", loadedSize,
+                "keepType", existingKeep?.Type.ToString(), "keepX", existingKeep?.Footprint.X, "keepY", existingKeep?.Footprint.Y,
                 "peasants", player->r_TotalPeasants, "ready", player->r_ReadyPeasants,
                 "civilians", player->r_TotalCivilians, "housing", player->r_CivilianHousingSpace,
                 "expectedNewPrefabs", placeKeep ? 5 : 4, "expectedCapturedParts", S3FixturePlan.ExpectedCreatedFor(placeKeep));

@@ -128,6 +128,9 @@ namespace ByzantineSelfTest.GuardTests
                 S3EconomicContract.SkirmishHeaderProblem(-2, false, false, false, 1, 2, 400) != null &&
                 S3EconomicContract.SkirmishHeaderProblem(-2, false, false, false, 1, 8, 200) != null &&
                 S3EconomicContract.SkirmishHeaderProblem(-1, false, false, false, 1, 8, 400) != null);
+            T("world size (0.1.45): the cargo skirmish expects The Killing Plains' 400, every other S3 run 200",
+                S3EconomicContract.ExpectedWorldSize(true) == 400 && S3EconomicContract.ExpectedWorldSize(false) == 200 &&
+                S3EconomicContract.ExpectedWorldSize(true) == S3EconomicContract.CargoSkirmishWorldSize);
             T("game over: no latch is no problem", S3EconomicContract.GameOverProblem(0, false, false, true) == null);
             T("game over: a defeat names its state and the cleared skirmish", S3EconomicContract.GameOverProblem(2, true, true, false)?.Contains("gameOverState 2 (defeat") == true &&
                 S3EconomicContract.GameOverProblem(2, true, true, false).Contains("WasSkirmishModeGame True"));

@@ -29,7 +29,7 @@ namespace ByzantineSelfTest.S3CargoFixture
     {
         public const string Guid = "byzantine.selftest.s3cargo";
         public const string Name = "Byzantine self-test S3 cargo fixture (never shipped)";
-        public const string Version = "0.1.40";   // 0.1.40: rebuilt against harness 0.1.43 (no behaviour change)
+        public const string Version = "0.1.41";   // 0.1.40/0.1.41: rebuilt against harness 0.1.43/0.1.45 (no behaviour change)
         internal const string GoodId = "s3-cargo-armour";
         internal const string OptionId = "s3-cargo-armour";
         internal const int BaseAmount = 2, WorkTicks = 60, IngredientAmount = 1;

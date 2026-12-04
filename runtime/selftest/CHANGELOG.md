@@ -1,5 +1,22 @@
 # Selftest changelog
 
+## 0.1.45 S3 setup: world size of the cargo map (2026-12-04)
+
+0.1.44 is scenario L1 (branch l1-wip, not landed yet); this fix lands first.
+
+- Rig run-20261204-071039 (0.1.43): the cargo skirmish started on The Killing Plains (PASS "S3 ordinary economic map
+  initialized": both lords alive, briefing resumed once), then ScenarioS3's native setup refused it: "Native loaded
+  world size differs from the pinned map header". PrepareBaseline still compared the native map size with Cactus
+  Valley's and the Free Build fixture's 200. It now expects `S3EconomicContract.ExpectedWorldSize(retainedCargo)`
+  (400 in the cargo skirmish) and names both sizes when they differ.
+- Rest of the native setup checked for the 200 fixture: none of it depends on that layout. The Keep is the player's own
+  (`r_KeepId`, any STRUCT_KEEP* of main footprint 7 in the cargo run). The site search seeds at that Keep's
+  footprint and moves the four new buildings by the 20-tile lattice; the native tile checks (inside the map diamond,
+  valid, free, walkable, one height) decide. The 800-tile reservation bound is a coordinate sanity limit, not the map.
+  The s3-native-baseline record now carries the map size and the reused Keep's type and footprint.
+- The #170 fixture plugin goes to 0.1.41, rebuilt against this harness (it pins the harness hash; no behaviour change).
+- Offline: GuardTests 1546 (+1).
+
 ## 0.1.43 S3 cargo world on the stock map The Killing Plains; game-over and wait diagnostics; S5 Naval census switch (2026-12-04)
 
 0.1.42 was a local build only (scenario L1, not landed, never installed); that number is retired and L1 follows later.

@@ -77,6 +77,11 @@ namespace ByzantineSelfTest
         internal const string CargoSkirmishMapSha256 = "4690e34c5dcafd5aaa181545c7bdedeb9167f14a2d3fcfacff2bee1717a39c37";
         internal const int CargoSkirmishWorldSize = 400, CargoSkirmishMaxPlayers = 8;
 
+        /// <summary>0.1.45: the native world size S3's setup must find: The Killing Plains' 400 in the cargo skirmish, else the
+        /// 200 of Cactus Valley and the Free Build fixture. Rig run-20261204-071039 (0.1.43) refused the cargo world because
+        /// ScenarioS3 still compared against 200.</summary>
+        internal static int ExpectedWorldSize(bool retainedCargo) => retainedCargo ? CargoSkirmishWorldSize : WorldSize;
+
         internal static string ValidateSkirmishInputs(string native, string managed, string map, string se, string pinned, out bool tokenObservationsQualified)
         {
             string problem = ValidateInputs(native, managed, MapSha256, se, false, out tokenObservationsQualified);
