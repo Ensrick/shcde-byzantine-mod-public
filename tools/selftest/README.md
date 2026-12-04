@@ -826,10 +826,18 @@ their owners to retire or delegate.
   counted in the verdict detail) and lets its own Finish through.
 - Timeouts: H1 1200 s; T1 speed, economy and quick 1200 s; T1 engines, engage and pools 2400 s (engines alone takes about
   25 minutes, tweaker 2026-12-04); a full T1 3690 s, the runner's maximum (driver deadline 3600 s). The Tweaker's own runner
-  allowed 5400 s for a full run, so it may not fit: the stages run one by one cover the same checks. Memory: unmeasured; since 2026-12-04 (lead, after rig2's
+  allowed 5400 s for a full run. Memory: unmeasured; since 2026-12-04 (lead, after rig2's
   first T1 was refused at 9.98 of 10.00 GiB) S1's measured profile (12 GiB commit, 5.5 resident, 4 reserve: 9.5 GiB
   available), as for N1 and S3, until their first completed runs record peaks. A runner-only change: the harness DLL and
   its provenance are unchanged.
+- T1 full is not run on our rigs (lead, 2026-12-04): a full Tweaker run (limits and gameplay options, pools, Knight,
+  Apothecary healing, Bedouin heal, lobby caps, crossbow guard, ranges, engines of about 25 minutes, economy;
+  crusader-de-tweaker Tests/HeadlessSelfTest.cs:300-390) is not measured and is expected to exceed the one-hour harness
+  guard (driver deadline 3600 s; its own runner allowed 5400 s; tweaker expects a cut around economy), and the guard is
+  not lifted for it. T1 runs the stages instead: `-TweakerOnly`
+  speed, economy, pools, engines, engage and `-TweakerQuick` (limits and gameplay options). Not covered by any stage
+  until the Tweaker gains one (tweaker offered a Tests-only `-Only skirmish`): Knight, Apothecary healing, Bedouin heal,
+  lobby caps, crossbow guard and ranges.
 
 ### L1 Landscape Framework editor self-test (0.1.50, 2026-12-04, source and offline tests only)
 
