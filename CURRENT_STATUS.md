@@ -1,7 +1,7 @@
 # Byzantine mod: current in-game status
 
 **Decisions waiting for the author (2026-12-03, Claude; default applies until you answer):**
-1. Install SE 2.15.0 + APIShared 0.84.0 + LandscapeAnimals 0.2.3.4 (one command, staged by se215). Rig (D: copy, cohort applied 16:24): G0 run-20261203-191019 PASS; S1 run-20261203-191306 incomplete (driver wrote no result file, cause being read) and S5 refused at launch for RAM (0.04 GiB short), both being rerun. Default: not installed.
+1. Install SE 2.15.0 + APIShared 0.84.0 + LandscapeAnimals 0.2.3.4 (one command, staged by se215). Rig (D: copy, cohort applied 16:24): G0 run-20261203-191019 PASS, S1 run-20261203-214147 PASS 110/0 (no regressions vs 2.14.6 rig S1), S5 run-20261203-214536 FAIL 24/1 then repeat run-20261203-221124 PASS 25/0. The one FAIL: after a save/load one stock AI peasant came back in AliveState 4 (SE "Unknown"; record count conserved, no unit lost), never seen in 21 S5 runs on 2.14.6 and not repeated; harness 0.1.33 will name any such record, and one more S5 runs with it. Earlier S1/S5 attempts never launched (free RAM short). Default: not installed.
 2. Release Handicap 1.3.10 (APIShared lifecycle adapter, default off; staged). Default: not released.
 3. Public `codex/` names on SE-related public repos (Ensrick/shcdese-contributions draft PRs #1-#3, four codex/* branches on the public ensrick7/shcde-script-extender fork, Ensrick/redbird-contributions #1/#2) versus your 12-02 rule that Rawra must not learn AI is involved. Default: left as they are (no public deletes), no new SE upstream issues or MRs.
 4. Offsite backup of shcde-byzantine-mod (nothing offsite since 10-07; GitLab storage limit). Default: local bundles on D: only (preserve-codex is writing them now).
