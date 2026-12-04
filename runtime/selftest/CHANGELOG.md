@@ -1,5 +1,16 @@
 # Selftest changelog
 
+## 0.1.41 S3 skirmish fixture pinned (2026-12-04)
+
+- `tools/selftest/s3_fixture/S3 Skirmish Fixture.map` (3443094 bytes, sha256 627f56a3...4acb), generated headless by
+  0.1.40's `-S3Stage MakeSkirmishMap` in run-20261204-061013 (OVERALL PASS 11/0/0; user Maps and Saves folders
+  untouched): a flat 200 multiplayer map whose two estates are the ordinary Keeps of editor players 1 (390,390) and 2
+  (397,317); header mapType 1, maxPlayers 2, estates 1:98,80 2:178,14. Provenance in `skirmish-fixture.json`. This
+  confirms the 0.1.40 reading: an estate is an editor player's Keep in a multiplayer map.
+- `S3EconomicContract.FixtureSkirmishMapSha256` pins it, so `-S3RetainedCargo` now starts it as a skirmish (APIShared
+  CustomGame) by S5's stock route instead of refusing.
+- Offline: GuardTests (pin), test_runner_lib +1 (file, pin and manifest agree).
+
 ## 0.1.40 S3 cargo world: a skirmish; estates as player Keeps (2026-12-04)
 
 - 0.1.39's MakeSkirmishMap (run-20261204-052522) made the multiplayer editor map (header mapType 1) but placed no

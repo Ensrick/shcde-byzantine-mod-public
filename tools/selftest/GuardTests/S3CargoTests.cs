@@ -116,7 +116,7 @@ namespace ByzantineSelfTest.GuardTests
             T("skirmish: another map than the pin refuses", S3EconomicContract.ValidateSkirmishInputs(n, m, fx, se, "ab" + fx.Substring(2), out _)?.Contains("differs from the committed pin") == true);
             T("skirmish: the game files and SE still gate first", S3EconomicContract.ValidateSkirmishInputs("bad", m, fx, se, fx, out _)?.Contains("native file differs") == true &&
                 S3EconomicContract.ValidateSkirmishInputs(n, m, fx, "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175", fx, out _)?.Contains("Script Extender differs") == true);
-            T("skirmish: the committed contract is not pinned yet (0.1.40)", S3EconomicContract.FixtureSkirmishMapSha256 == "");
+            T("skirmish: the committed contract pins the generated map (0.1.41)", S3EconomicContract.FixtureSkirmishMapSha256 == "627f56a37ca68d38a8edede220f3e7ae8e9117b824f238af4bd7e847f5954acb");
             T("skirmish header: a 2-player user multiplayer map of world 200 passes", S3EconomicContract.SkirmishHeaderProblem(-2, true, false, false, 1, 2, 200) == null);
             T("skirmish header: a Free Build map, too few players, another size, a mission or builtin map refuses",
                 S3EconomicContract.SkirmishHeaderProblem(-2, true, false, false, 0, 2, 200) != null &&

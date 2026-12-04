@@ -1074,5 +1074,11 @@ T 'runner (0.1.40): the cargo run copies the committed skirmish fixture into <ru
     $runnerText.Contains("if (`$Scenario -eq 'S3' -and `$S3RetainedCargo) {") -and $runnerText.Contains("Add-RunInput 'tools/selftest/s3_fixture/S3 Skirmish Fixture.map'") -and
     $runnerText.Contains("Rel = 'tools/selftest/s3_fixture/S3 Skirmish Fixture.map'"))
 
+# ---- 0.1.41: the committed skirmish fixture equals the harness pin and its manifest
+$skMap = Join-Path $PSScriptRoot 's3_fixture\S3 Skirmish Fixture.map'
+$skSha = if (Test-Path -LiteralPath $skMap) { Get-FileSha256 $skMap } else { $null }
+$skManifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 's3_fixture\skirmish-fixture.json') -Raw | ConvertFrom-Json
+T 'S3 skirmish fixture: the committed file, the harness pin and skirmish-fixture.json agree' ($skSha -and $contract.Contains("FixtureSkirmishMapSha256 = `"$skSha`"") -and $skManifest.sha256 -ceq $skSha -and $skManifest.bytes -eq (Get-Item -LiteralPath $skMap).Length -and $skManifest.generated_by.run -eq 'run-20261204-061013' -and $skManifest.header.maxPlayers -eq 2) "$skSha"
+
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

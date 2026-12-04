@@ -1,0 +1,26 @@
+{
+  "schema": "byz-selftest-s3-fixture-map/1",
+  "file": "S3 Skirmish Fixture.map",
+  "sha256": "627f56a37ca68d38a8edede220f3e7ae8e9117b824f238af4bd7e847f5954acb",
+  "bytes": 3443094,
+  "generated_by": {
+    "run": "run-20261204-061013",
+    "command": "run_headless.ps1 -Scenario S3 -S3Stage MakeSkirmishMap",
+    "harness": "0.1.40+aa6bba25741ddd02dda70f3042fd668cb49de712",
+    "harness_sha256": "e215c4d26e801eeaea39b55daf0813d32175a6ad2aea66e706232a212ead825f",
+    "script_extender": "2.14.6 (904f735abae1843d2faa2c0229f060c129f0c4c455db0eb5e9503019daa3f61d)",
+    "verdict": "OVERALL PASS, END PASS 11/0/0; runner user Maps and Saves folder checks PASS"
+  },
+  "content": "new multiplayer editor map createNewMap(200, BUILD, false, multiPlayerMap true); estates as ordinary MAPPER_KEEP1 per editor player through the editor building route: player 1 Keep slot 1 global 1 footprint 390,390 size 7; player 2 Keep slot 10 global 11 footprint 397,317 size 7; nothing else placed",
+  "header": {
+    "headerID": -2,
+    "mapType": 1,
+    "scnMissionType": 0,
+    "scnMissionSiegeOrInvasion": 3,
+    "missionLockType": 0,
+    "world_size": 200,
+    "maxPlayers": 2,
+    "keep_locations": "1:98,80 2:178,14"
+  },
+  "used_by": "S3 -S3RetainedCargo (harness 0.1.41): copied into <run>\\s3-map\\ as a committed run input and started as a skirmish (APIShared CustomGame) by S5's stock RestartSkirmishGame route"
+}
