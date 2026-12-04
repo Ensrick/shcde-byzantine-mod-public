@@ -1,5 +1,17 @@
 # Selftest changelog
 
+## 0.1.68 Runner: APIShared's data folder (Documents\SHCDE) listed, restored and checked (2026-12-04)
+
+- Gap (rig2's BugfixesAndQoL note, lead approval): APIShared and the Serp mods write `Documents\SHCDE` at every launch
+  (a new `APIShared\Inst\<id>\RestartPreparation.json.migration.json`, twelve since 2026-12-03; rewritten
+  `<mod>_Serp\settings.msgpack`), outside every folder the runner listed or restored.
+- Right before the launch: before-copies of its files up to 64 MB and its recursive listing; at exit its listing in
+  `game-exit.json`. Afterwards the attributed restore moves run-created files to `<run>\apishared-created` and puts
+  changed ones back; anything written outside the game's lifetime (the author's own sessions) is left alone; empty
+  folders stay. Runner check `APIShared data folder (Documents\SHCDE) equals its launch state`.
+- Fixtures rebuilt against this harness (#170 0.1.60, #204 0.1.14; no behaviour change).
+- Offline: GuardTests 1653, test_runner_lib 405 (+6).
+
 ## 0.1.67 T1: the Tweaker's speed stage (2026-12-04)
 
 - tweaker: since c5886d1 the Tweaker's runner has `-Only speed` (2.11.3, 98fc9fe): in that stage only it also writes

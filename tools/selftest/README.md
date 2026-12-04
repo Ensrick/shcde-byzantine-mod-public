@@ -781,6 +781,24 @@ the #204 RC plus the SDK candidate. Rally flags wait for Serpens's answer and ar
 - Memory: M1 the cargo world's unmeasured floors (16 GiB commit, 6 resident, 4 reserve), M2 S1's editor profile.
   Timeouts M1 900 s, M2 480 s.
 
+### APIShared data folder: Documents\SHCDE (0.1.68, 2026-12-04)
+
+Gap found 2026-12-04 (rig2's BugfixesAndQoL note; lead approval): APIShared and the Serp mods keep their data outside
+the game and user folders, in `Documents\SHCDE` (`APIShared\<mod>_Serp\settings.msgpack`, `APIShared\Inst\<id>\...`).
+Every launch created a new `Inst\<id>\RestartPreparation.json.migration.json` (twelve between 2026-12-03 and -04) and
+some rewrote a `settings.msgpack`; no runner check saw either, so CONVENTIONS section 10's "nothing written outside the
+run folder" did not hold there.
+
+- Right before the launch the runner before-copies every file of that folder up to 64 MB (`<run>\before\shared-data`)
+  and saves its recursive listing (`before\shared-launch.json`); `game-exit.json` carries its listing at exit (`shared`).
+- Restore step `APIShared data folder (Documents\SHCDE): put back what the run changed`: the attributed restore
+  (`Get-RestorePlan`), so only a change inside the game's lifetime is the run's. Run-created files move to
+  `<run>\apishared-created`, changed or removed ones come back from their before-copies (the run's version in
+  `<run>\apishared-after`). A file the author's own session wrote before the launch or after the exit is never touched.
+  Empty folders the run created stay (the runner deletes nothing).
+- Runner check `APIShared data folder (Documents\SHCDE) equals its launch state` (outside changes excluded); a NOTE when
+  the folder did not exist at the launch.
+
 ### H1 / T1 companion self-tests: Crusader DE Handicap and Crusader DE Tweaker (0.1.66, 2026-12-04)
 
 H1 and T1 run a companion mod's own windowless self-test through this runner, so it gets the WORK_LOG claim, the runner
