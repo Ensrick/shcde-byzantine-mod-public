@@ -74,14 +74,22 @@ namespace ByzantineSelfTest.M1Mapper
         public const string Start = "start", CamPre = "camPre", CamPost = "camPost", Done = "done", Sdk = "sdk";
     }
 
-    /// <summary>0.1.60: one camera start measured on the native view centre (GameCursorManager.r_ScreenCenterPosX/Y).</summary>
+    /// <summary>0.1.60: one camera start measured on the native view centre (GameCursorManager.r_ScreenCenterPosX/Y).
+    /// 0.1.64: <see cref="Changes"/> counts every change of the centre between the call and the settle and
+    /// <see cref="FarX"/>/<see cref="FarY"/> is the value farthest (Chebyshev) from the start point: rig run-20261204-095646
+    /// showed plain starts moving the centre for 150+ ticks and returning to exactly where it began, so the net
+    /// displacement alone reads them as "not moved".</summary>
     internal struct M1CameraStep
     {
         internal int Mapper;
         internal bool Suppressed;
         internal uint BeforeX, BeforeY, ImmediateX, ImmediateY, AfterX, AfterY;
-        internal bool Moved => AfterX != BeforeX || AfterY != BeforeY || ImmediateX != BeforeX || ImmediateY != BeforeY;
-        public override string ToString() => $"mapper {Mapper} {(Suppressed ? "suppressed" : "plain")}: {BeforeX},{BeforeY} -> {ImmediateX},{ImmediateY} (call) -> {AfterX},{AfterY} (settled){(Moved ? " MOVED" : "")}";
+        internal int Changes;
+        internal uint FarX, FarY;
+        internal long FarDistance => Changes > 0 ? Math.Max(Math.Abs((long)FarX - BeforeX), Math.Abs((long)FarY - BeforeY)) : 0;
+        internal bool Moved => AfterX != BeforeX || AfterY != BeforeY || ImmediateX != BeforeX || ImmediateY != BeforeY || Changes > 0;
+        public override string ToString() => $"mapper {Mapper} {(Suppressed ? "suppressed" : "plain")}: {BeforeX},{BeforeY} -> {ImmediateX},{ImmediateY} (call) -> {AfterX},{AfterY} (settled)"
+            + (Changes > 0 ? $", {Changes} change(s), farthest {FarX},{FarY} ({FarDistance} from the start)" : "") + (Moved ? " MOVED" : "");
     }
 
     internal static class M1Rules
@@ -138,11 +146,10 @@ namespace ByzantineSelfTest.M1Mapper
         /// <summary>The view centre moved when it is more than <paramref name="tiles"/> tiles (Chebyshev) from where it was.</summary>
         internal static bool Moved(int x0, int y0, int x1, int y1, int tiles = 8) => Math.Max(Math.Abs(x1 - x0), Math.Abs(y1 - y0)) > tiles;
 
-        /// <summary>The camera verdict over the tested family mappers: PASS (null, pass=true) when one centred without the
-        /// policy and none moved with it; FAIL when any moved with SuppressCamera; SKIP (pass=false, skip=true) when no
-        /// candidate centred without the policy (nothing to suppress).</summary>
         /// <summary>0.1.60: PASS (null, pass) when a plain start moved the native centre and no suppressed start did; FAIL
-        /// when a suppressed start moved it; SKIP when no plain start moved it (the native centre does not centre here).</summary>
+        /// when a suppressed start moved it; SKIP when no plain start moved it (the native centre does not centre here).
+        /// 0.1.64: "moved" includes any change between the call and the settle (<see cref="M1CameraStep.Changes"/>), not
+        /// only a different settled value.</summary>
         internal static string NativeCameraVerdict(IList<M1CameraStep> steps, out bool pass, out bool skip)
         {
             pass = false; skip = false;
@@ -154,6 +161,9 @@ namespace ByzantineSelfTest.M1Mapper
             return null;
         }
 
+        /// <summary>The camera verdict over the tested family mappers: PASS (null, pass=true) when one centred without the
+        /// policy and none moved with it; FAIL when any moved with SuppressCamera; SKIP (pass=false, skip=true) when no
+        /// candidate centred without the policy (nothing to suppress).</summary>
         internal static string CameraVerdict(IList<(int Mapper, bool MovedPlain, bool MovedSuppressed)> rows, out bool pass, out bool skip)
         {
             pass = false; skip = false;

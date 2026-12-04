@@ -1,5 +1,21 @@
 # Selftest changelog
 
+## 0.1.64 M1 camera: judged by the excursion, with a tail window (2026-12-04)
+
+- Rig run-20261204-095646 (M1 on 0.1.63, INCOMPLETE, camera SKIP): every start began and settled at native 45,351, so
+  the net displacement showed nothing, but the number of distinct centre values between the call and the settle was 1
+  for all three suppressed starts (52, 80, 81) and 171, 163 and 151 for the plain ones: the centre travelled for 150+
+  ticks and returned to exactly the start point. The Unity tile centre (405,558) never changed and the 60-tick control
+  did not drift. The Garrison start PASSed again.
+- Each start now counts every change of the native centre between the call and the settle and keeps the farthest value
+  (`M1CameraStep.Changes`, `FarX/FarY`); a start with any change counts as moved. `m1-camera-view` records the changes,
+  the farthest point, the ticks to settle and a trajectory sampled every 8 ticks (at most 40 points).
+- framework-stack's spec: per family type the starts run suppressed, plain, a 3 s quiet window without a start that
+  records any tail (`m1-camera-tail`, noted in the verdict when the centre changes), then suppressed again.
+- PASS when a plain start moved the centre and no suppressed start changed it at all; FAIL when one did.
+- Fixtures rebuilt against this harness (#170 0.1.56, #204 0.1.10; no behaviour change).
+- Offline: GuardTests 1621.
+
 ## 0.1.63 M1 camera: stable-to-stable measurement and a drift control (2026-12-04)
 
 - Rig run-20261204-095048 (M1 on 0.1.61, FAIL): the granary and armoury now existed (CreatePrefab 1, all three family

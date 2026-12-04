@@ -70,6 +70,14 @@ namespace ByzantineSelfTest.GuardTests
             T("native camera: no plain move is SKIP", M1Rules.NativeCameraVerdict(new List<M1CameraStep> { St(52, true, 10, 10), St(52, false, 10, 10) }, out np, out ns) != null && ns && !np);
             var imm = new M1CameraStep { Mapper = 80, Suppressed = true, BeforeX = 1, BeforeY = 1, ImmediateX = 5, ImmediateY = 1, AfterX = 1, AfterY = 1 };
             T("native camera: a move seen only at the call counts as a move", imm.Moved);
+            // 0.1.64: plain starts that travel and return to the start point (rig run-20261204-095646)
+            var roundTrip = new M1CameraStep { Mapper = 52, Suppressed = false, BeforeX = 45, BeforeY = 351, ImmediateX = 45, ImmediateY = 351, AfterX = 45, AfterY = 351, Changes = 170, FarX = 45, FarY = 132 };
+            var still = new M1CameraStep { Mapper = 52, Suppressed = true, BeforeX = 45, BeforeY = 351, ImmediateX = 45, ImmediateY = 351, AfterX = 45, AfterY = 351, Changes = 0, FarX = 45, FarY = 351 };
+            T("native camera: a round trip back to the start point counts as a move", roundTrip.Moved && roundTrip.FarDistance == 219);
+            T("native camera: round-trip plain starts and still suppressed starts are PASS", M1Rules.NativeCameraVerdict(new List<M1CameraStep> { still, roundTrip, still }, out np, out ns) == null && np && !ns);
+            var leak = still; leak.Changes = 3; leak.FarX = 45; leak.FarY = 340;
+            T("native camera: a suppressed start that moves and returns is FAIL", M1Rules.NativeCameraVerdict(new List<M1CameraStep> { leak, roundTrip }, out np, out ns)?.Contains("with SuppressCamera") == true && !np && !ns);
+            T("native camera: the row names changes and the farthest point", roundTrip.ToString().Contains("170 change(s), farthest 45,132 (219 from the start)") && !still.ToString().Contains("change(s)") && !still.Moved);
             const string Id = "byz-20261204-090000-abcdef";
             var env = new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id };
             Func<string, string> getEnv = k => env.TryGetValue(k, out string v) ? v : null;

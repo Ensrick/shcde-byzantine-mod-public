@@ -11,11 +11,13 @@
 //         result, and arm placement (MainControls action 5). Garrison's own Begin() is not reachable from outside
 //         (its GarrisonPlacementAction lives in a closure of StonePreviewPlugin.Start), so its "Garrison cursor
 //         start" lines are not asserted.
-//       - family-building camera: for each of stockpile, granary and armoury the player owns, the view is moved away
-//         (GameMap.setMapRotation, the stock rotation/centre call), the mapper started without a policy and then with
-//         the fixture's camera Pre setting SuppressCamera; the view centre (GameMap.ScreenCentreTileX/Y) is compared.
-//         PASS = one centred without the policy and none moved with it; SKIP when none centred (batch rendering may
-//         not move the view); FAIL when one moved with SuppressCamera or an invocation's order is wrong.
+//       - family-building camera: a granary and an armoury are created first; for each of stockpile, granary and
+//         armoury the player owns, the mapper is started with the fixture's camera Pre setting SuppressCamera, then
+//         without a policy (followed by a 3 s quiet window that records any tail), then with SuppressCamera again. Each
+//         start begins from a native view centre (GameCursorManager.r_ScreenCenterPosX/Y) still for 30 ticks, and every
+//         change of it until it is still again is counted (0.1.64: plain starts move it and return to the start point).
+//         PASS = a plain start moved it and no suppressed start changed it at all; SKIP when no plain start moved it;
+//         FAIL when a suppressed start changed it or an invocation's order is wrong.
 //   M2  the harness editor map, then one editor start (placeBuildingInteraction(MAPPER_GRANARY)): the in-game order
 //       (starting < camera Pre < camera Post < completed, SDK OnStarted after the camera Post, one result); the camera
 //       broker notifies in the editor too (it needs only a native world and mission session; framework-stack).
@@ -50,7 +52,7 @@ namespace ByzantineSelfTest
         private const float SkirmishStartSeconds = 120f, SettleSeconds = 0.75f;
         private const int SettleTicks = 6, FarTiles = 40;
 
-        private enum Phase { Probe, Begin, WaitSkirmish, Arm, CameraBuildings, CameraNext, CameraMoved, CameraStarted, EditorStart, Done }
+        private enum Phase { Probe, Begin, WaitSkirmish, Arm, CameraBuildings, CameraNext, CameraTail, CameraStarted, EditorStart, Done }
 
         private readonly SelfTestRun run;
         private readonly bool editor;
@@ -96,7 +98,7 @@ namespace ByzantineSelfTest
                     case Phase.Arm: DoArm(); break;
                     case Phase.CameraBuildings: CameraBuildings(now); break;
                     case Phase.CameraNext: CameraNext(now); break;
-                    case Phase.CameraMoved: CameraMoved(now); break;
+                    case Phase.CameraTail: CameraTail(now); break;
                     case Phase.CameraStarted: CameraStarted(now); break;
                     case Phase.EditorStart: DoEditorStart(); break;
                 }
@@ -361,15 +363,49 @@ namespace ByzantineSelfTest
         private int stableSince = -1, controlStart = -1;
         private (uint X, uint Y) stableValue, controlValue;
         private float stableDeadline;
-        private bool controlDone, awaitingAfter;
-        private int distinctAfter;
+        private bool controlDone;
         private (int X, int Y) unityBefore;
+
+        // 0.1.64 (rig run-20261204-095646, framework-stack's spec): every change of the native centre between the call and
+        // the settle is counted and the farthest value kept, since plain starts moved it for 150+ ticks and returned to
+        // exactly the start point; a sampled trajectory is recorded. Per family type: suppressed, plain, a 3 s quiet
+        // window recording any tail, suppressed again.
+        private const float TailSeconds = 3f;
+        private const int TrajectoryPoints = 40, TrajectoryEvery = 8;
+        private (uint X, uint Y) trackLast, trackFar;
+        private long trackFarDistance;
+        private int trackChanges, trackStartTick, trajectoryLastTick;
+        private readonly List<string> trajectory = new List<string>();
+        private float tailUntil;
+        private int tailStartTick;
+        private (uint X, uint Y) tailFrom;
+
+        private static long Chebyshev((uint X, uint Y) a, (uint X, uint Y) b) => Math.Max(Math.Abs((long)a.X - b.X), Math.Abs((long)a.Y - b.Y));
+
+        private void TrackReset((uint X, uint Y) from)
+        {
+            trackLast = from; trackFar = from; trackFarDistance = 0; trackChanges = 0; trackStartTick = SelfTestDriver.Ticks;
+            trajectoryLastTick = int.MinValue; trajectory.Clear();
+        }
+
+        /// <summary>Counts a change of the native centre against the previous read and keeps the farthest value from the
+        /// start point (<paramref name="from"/>); samples the trajectory at most every TrajectoryEvery ticks.</summary>
+        private void Track((uint X, uint Y) value, (uint X, uint Y) from)
+        {
+            if (value == trackLast) return;
+            trackLast = value;
+            trackChanges++;
+            long d = Chebyshev(value, from);
+            if (d > trackFarDistance) { trackFarDistance = d; trackFar = value; }
+            int dt = SelfTestDriver.Ticks - trackStartTick;
+            if (trajectory.Count < TrajectoryPoints && dt - trajectoryLastTick >= TrajectoryEvery) { trajectory.Add($"{dt}:{value.X},{value.Y}"); trajectoryLastTick = dt; }
+        }
 
         /// <summary>True once the native centre has not changed for StableTicks; false while it moves; throws on timeout.</summary>
         private bool Stable(float now, out (uint X, uint Y) value, string what)
         {
             value = NativeCentre();
-            if (stableSince < 0 || value != stableValue) { stableValue = value; stableSince = SelfTestDriver.Ticks; if (awaitingAfter) distinctAfter++; }
+            if (stableSince < 0 || value != stableValue) { stableValue = value; stableSince = SelfTestDriver.Ticks; }
             if (SelfTestDriver.Ticks - stableSince >= StableTicks) return true;
             if (now > stableDeadline) throw new InvalidOperationException($"the native view centre did not stay still for {StableTicks} ticks within {StableMaxSeconds:0} s {what} (last {value.X},{value.Y})");
             return false;
@@ -386,7 +422,7 @@ namespace ByzantineSelfTest
             if (cameraFailure != null) { Fail(CheckCamera, cameraFailure); return; }
             if (cameraIndex == 0 && cameraSteps.Count == 0)
             {
-                foreach (int m in cameraQueue) { cameraSteps.Add((m, true)); cameraSteps.Add((m, false)); }
+                foreach (int m in cameraQueue) { cameraSteps.Add((m, true)); cameraSteps.Add((m, false)); cameraSteps.Add((m, true)); }
                 cameraQueue.Clear();
                 stableSince = -1; stableDeadline = now + StableMaxSeconds;
             }
@@ -422,30 +458,57 @@ namespace ByzantineSelfTest
             global::EditorDirector.instance.placeBuildingInteraction((global::Enums.eMappers)cameraMapper);
             probe.SuppressCamera = false;
             cameraImmediate = NativeCentre();
+            TrackReset(cameraBefore);
+            Track(cameraImmediate, cameraBefore);
             var evs = Events(eventMark);
             string problem = M1Rules.CheckInvocation(evs, cameraMapper, inGame: true, suppress: cameraSuppressed, out int result);
             run.Ev.Json("type", "m1-camera-start", "mapper", cameraMapper, "suppressed", cameraSuppressed, "result", result, "events", M1Rules.Describe(evs),
                 "beforeX", (long)cameraBefore.X, "beforeY", (long)cameraBefore.Y, "immediateX", (long)cameraImmediate.X, "immediateY", (long)cameraImmediate.Y,
                 "unityBeforeX", unityBefore.X, "unityBeforeY", unityBefore.Y);
             if (problem != null) { Cancel(); cameraFailure = $"mapper {cameraMapper} {(cameraSuppressed ? "with" : "without")} SuppressCamera: {problem}"; return; }
-            stableSince = -1; stableDeadline = now + StableMaxSeconds; awaitingAfter = true; distinctAfter = 0;
+            stableSince = -1; stableDeadline = now + StableMaxSeconds;
             phase = Phase.CameraStarted;
         }
 
-        private void CameraMoved(float now) { phase = Phase.CameraNext; }   // unused since 0.1.60
-
         private void CameraStarted(float now)
         {
-            if (!Stable(now, out var after, "after the start")) return;
-            awaitingAfter = false;
+            bool stable = Stable(now, out var after, "after the start");
+            Track(after, cameraBefore);
+            if (!stable) return;
             var unityAfter = UnityTile();
             var step = new M1CameraStep { Mapper = cameraMapper, Suppressed = cameraSuppressed, BeforeX = cameraBefore.X, BeforeY = cameraBefore.Y,
-                ImmediateX = cameraImmediate.X, ImmediateY = cameraImmediate.Y, AfterX = after.X, AfterY = after.Y };
+                ImmediateX = cameraImmediate.X, ImmediateY = cameraImmediate.Y, AfterX = after.X, AfterY = after.Y,
+                Changes = trackChanges, FarX = trackFar.X, FarY = trackFar.Y };
             cameraResults.Add(step);
             run.Ev.Json("type", "m1-camera-view", "mapper", cameraMapper, "suppressed", cameraSuppressed, "native", step.ToString(),
-                "distinctValuesAfterStart", distinctAfter, "unityBeforeX", unityBefore.X, "unityBeforeY", unityBefore.Y, "unityAfterX", unityAfter.X, "unityAfterY", unityAfter.Y);
+                "changes", trackChanges, "farX", (long)trackFar.X, "farY", (long)trackFar.Y, "farDistance", trackFarDistance,
+                "settledAfterTicks", SelfTestDriver.Ticks - trackStartTick, "trajectory", string.Join(" ", trajectory),
+                "unityBeforeX", unityBefore.X, "unityBeforeY", unityBefore.Y, "unityAfterX", unityAfter.X, "unityAfterY", unityAfter.Y);
             Cancel();
             cameraIndex++;
+            if (!cameraSuppressed)
+            {
+                // framework-stack: a quiet window after each plain start records any tail before the next suppressed start
+                tailFrom = after; tailUntil = now + TailSeconds; tailStartTick = SelfTestDriver.Ticks;
+                TrackReset(after);
+                phase = Phase.CameraTail;
+                return;
+            }
+            stableSince = -1; stableDeadline = now + StableMaxSeconds;
+            phase = Phase.CameraNext;
+        }
+
+        private void CameraTail(float now)
+        {
+            Track(NativeCentre(), tailFrom);
+            if (now < tailUntil) return;
+            var end = NativeCentre();
+            run.Ev.Json("type", "m1-camera-tail", "mapper", cameraMapper, "seconds", TailSeconds, "ticks", SelfTestDriver.Ticks - tailStartTick,
+                "fromX", (long)tailFrom.X, "fromY", (long)tailFrom.Y, "toX", (long)end.X, "toY", (long)end.Y, "changes", trackChanges,
+                "farX", (long)trackFar.X, "farY", (long)trackFar.Y, "farDistance", trackFarDistance, "trajectory", string.Join(" ", trajectory),
+                "note", "no start; after the plain start settled and was cancelled");
+            if (trackChanges > 0)
+                cameraNotes.Add($"tail after plain {cameraMapper}: {trackChanges} change(s) in {TailSeconds:0} s without a start, {tailFrom.X},{tailFrom.Y} -> {end.X},{end.Y}, farthest {trackFar.X},{trackFar.Y}");
             stableSince = -1; stableDeadline = now + StableMaxSeconds;
             phase = Phase.CameraNext;
         }

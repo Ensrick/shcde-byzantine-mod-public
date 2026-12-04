@@ -768,9 +768,11 @@ the #204 RC plus the SDK candidate. Rally flags wait for Serpens's answer and ar
   exposes by name (GameCursorManager.r_ScreenCenterPosX/Y; the Unity view does not move in batch), and the starts
   alternate suppressed / plain over the owned family buildings, so no move-away step is needed. Since 0.1.63 each start
   begins from a centre still for 30 ticks and is measured once the centre is still again (15 s bound), after a 60-tick
-  no-start control window that records any drift by itself; PASS when a plain start
-  moved the native centre and no suppressed start did, FAIL when a suppressed start moved it or an invocation's order
-  is wrong, SKIP when no plain start moved it (then the private-desktop graphics startup is the fallback). Every
+  no-start control window that records any drift by itself. Since 0.1.64 each family type runs suppressed, plain, a 3 s
+  quiet window (`m1-camera-tail`), suppressed again, and every change of the centre between the call and the settle
+  counts (plain starts travel and return to the start point; `m1-camera-view` has the changes, the farthest point and a
+  sampled trajectory); PASS when a plain start moved the native centre and no suppressed start changed it at all, FAIL
+  when a suppressed start changed it or an invocation's order is wrong, SKIP when no plain start moved it (then the private-desktop graphics startup is the fallback). Every
   started placement is cancelled; nothing is placed or saved.
 - M2 (S0 census, the disposable editor map, one `placeBuildingInteraction(MAPPER_GRANARY)`): `M2 editor mapper start`:
   the in-game order (starting < camera Pre < camera Post < completed, SDK OnStarted after the camera Post, one
