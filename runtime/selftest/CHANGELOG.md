@@ -1,5 +1,15 @@
 # Selftest changelog
 
+## 0.1.37 S3 MakeMap: the editor's building route (2026-12-04)
+
+- 0.1.36's first live MakeMap (run-20261204-030335) made the 200 BUILD editor map (PASS) and then refused at its own arm
+  check: `placeBuildingInteraction(MAPPER_KEEP1)` armed MainControls action 5, sub 60, and the check expected the troop
+  action 7 (the decompiled editor: `placeBuilding` sets action 5, `placeEditorTroop` action 7). No Keep call was made;
+  the runner's Saves and user Maps folder checks PASSed. `S3FixtureMapMaker` now expects action 5 and makes exactly the
+  call the editor's mouse press makes for action 5 (`preDLLCallActions`, mouse state 1): `PlaceMapperItem(CurrentSubAction,
+  x, y, 0, ActivePlayerID, !IsMapEditorMode, constructingOnly false, 1)`, then `clearMouseStateForEngine()`, under
+  threadLock. Nothing else changes.
+
 ## 0.1.36 S3 fixture map generator (2026-12-04)
 
 Lead decision (option a, no editor GUI, nothing written outside the run folder) after live S3 KeepProbe

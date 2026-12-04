@@ -4,9 +4,13 @@
 // load. S3's reuse-existing-Keep path needs a map whose player 1 already owns a Keep. This run makes one, headless:
 //   1. the same editor route the harness's disposable editor map uses (InitNewScene(MapEditor), createNewMap), at
 //      S3's world size 200, BUILD;
-//   2. the player-1 Keep through the native editor tool, as S1/S2 place stock items (EditorDirector.placeBuildingInteraction
-//      then the editor's mouse-release call EngineInterface.PlaceMapperItem(mapper, x, y, 0, player, inGame false, false, 3)
-//      under EngineInterface.threadLock), verified by the native player record (Keep slot, live Keep1, owner 1);
+//   2. the player-1 Keep through the native editor building tool: EditorDirector.placeBuildingInteraction(MAPPER_KEEP1),
+//      which for a building arms MainControls action 5 (placeBuilding; troops arm action 7), then exactly the call the
+//      editor's mouse PRESS makes for action 5 (EditorDirector.preDLLCallActions, mouse state 1):
+//      EngineInterface.PlaceMapperItem(CurrentSubAction, x, y, 0, ActivePlayerID, !IsMapEditorMode, constructingOnly
+//      false, 1), then clearMouseStateForEngine(), under EngineInterface.threadLock; verified by the native player record
+//      (Keep slot, live Keep1, owner 1). 0.1.36's first run (run-20261204-030335) refused at the arm check because it
+//      expected the troop action 7;
 //   3. the stock editor map save (HUD_IngameMenu.SaveMapEditor's two calls: GameAction(Set_AI_Patrolling, 1, 1), then
 //      EditorDirector.SaveSaveGameOrMap(path, name, lockMap false, tempLockOnly false, mapSave true)) into
 //      <run>\s3-fixture\, never the user maps folder, with the stock header parser's readback of the written file.
@@ -87,16 +91,20 @@ namespace ByzantineSelfTest
                     if (ed.ActivePlayerID != Owner) ed.SetEditorPlayerID(Owner);
                     ed.placeBuildingInteraction(global::Enums.eMappers.MAPPER_KEEP1);
                     var controls = global::MainControls.instance;
-                    if (controls == null || controls.CurrentAction != 7 || controls.CurrentSubAction != (int)global::Enums.eMappers.MAPPER_KEEP1)
-                        throw new InvalidOperationException($"the editor Keep tool did not arm (action {controls?.CurrentAction}, sub {controls?.CurrentSubAction})");
+                    if (controls == null || controls.CurrentAction != 5 || controls.CurrentSubAction != (int)global::Enums.eMappers.MAPPER_KEEP1)
+                        throw new InvalidOperationException($"the editor Keep tool did not arm as a building (action {controls?.CurrentAction}, sub {controls?.CurrentSubAction}; expected 5, 60)");
+                    int sub = controls.CurrentSubAction;
+                    bool inGame = !vm.IsMapEditorMode;
                     int keepBefore;
                     lock (run.EngineLock)
                     {
                         keepBefore = KeepSlot();
                         if (keepBefore != 0) throw new InvalidOperationException("player 1 already owns Keep slot " + keepBefore + " on the new map");
-                        global::EngineInterface.PlaceMapperItem((int)global::Enums.eMappers.MAPPER_KEEP1, KeepX, KeepY, 0, Owner, false, false, 3);
+                        global::EngineInterface.PlaceMapperItem(sub, KeepX, KeepY, 0, ed.ActivePlayerID, inGame, false, 1);
+                        ed.clearMouseStateForEngine();
                     }
-                    run.Ev.Json("type", "s3-fixture-keep-call", "route", "EditorDirector.placeBuildingInteraction(MAPPER_KEEP1); EngineInterface.PlaceMapperItem(60, x, y, 0, player 1, inGame false, false, 3) under threadLock",
+                    run.Ev.Json("type", "s3-fixture-keep-call", "route", "EditorDirector.placeBuildingInteraction(MAPPER_KEEP1) -> action 5; EngineInterface.PlaceMapperItem(sub, x, y, 0, ActivePlayerID, !IsMapEditorMode, constructingOnly false, mouse state 1); clearMouseStateForEngine; under threadLock",
+                        "sub", sub, "inGame", inGame, "editorPlayer", ed.ActivePlayerID,
                         "x", KeepX, "y", KeepY, "player", Owner, "tick", SelfTestDriver.Ticks);
                     Go(Phase.WaitKeep, now, 0.25f);
                     return;
