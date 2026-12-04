@@ -10,7 +10,7 @@ gameplay, sound and first-test fallback. Full export, guarded upgrade, actual
 native launch and author acceptance are required before this becomes a release.
 
 
-## 0.1.1.12 (2026-12-03, main reconciled with the installed line; Sol's main-only fixes, source candidate on main, not built)
+## 0.1.1.12 (2026-12-03, main reconciled with the installed line; Sol's main-only fixes; Units 0.1.77.11 binding)
 
 - Main now holds the installed lineage: 0.1.1.11 (`d86ac3c2`) plus the six CataphractTest commits that existed only on
   main: fa54d4a5a (PNG pair cleanup on a failed read, page capacity), 8ce25c614 (action literals without per-call
@@ -21,6 +21,8 @@ native launch and author acceptance are required before this becomes a release.
   Codex's ready-only hand-off (`TryTakePrefetched`, `TryTakeReady`) moved into this plugin's `src/DdsReadyHandOff.cs`
   (CAT_DDS only), so the other DDS owners compile their installed loader code. FirstUseBudget is the line's newest (this plugin uses only its constants,
   `TryConsume`, `Consume` and `MaxWaitFrames`). Record: `runtime/units/recipes/0.1.77.11-main-reconcile/README.md`.
+- `UnitsBridge` accepts, under the unchanged 0.1.77 file pin, exactly Units 0.1.77.1 to 0.1.77.11 (`6b064b9a`, built
+  from main 39b94c59).
 
 ## 0.1.1.11 (2026-12-03, Codex trim-snapshot fold and Units 0.1.77.10 binding, STAGED, not installed)
 
