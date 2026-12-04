@@ -53,6 +53,11 @@ namespace ByzantineSelfTest.GuardTests
             T("no text is no result", CompanionReport.Parse(null) == null && !CompanionReport.Verdict(null).Pass);
             T("the head line alone is not counted as a check", CompanionReport.Parse("PASS\nEND PASS (0)\n").Passes == 0);
 
+            // 0.1.68: the start line (the Tweaker writes its result file only at its end; rig run-20261204-114621)
+            T("start line: the Tweaker's START line in LogOutput.log", CompanionReport.IsStartLine("[Info   :Crusader DE Tweaker] [SelfTest] START Crusader DE Tweaker 2.11.13 batch-mode self-test (only: engines)", cdt));
+            T("start line: the Handicap driver's START line", CompanionReport.IsStartLine("[Info   :Crusader DE Handicap self-test] [SelfTest] START Crusader DE Handicap 1.3.9 windowless self-test (driver plugin 1.0.0; Script Extender 2.14.6)", hc));
+            T("start line: another companion's or a plain line is not it", !CompanionReport.IsStartLine("[Info   :Crusader DE Tweaker] [SelfTest] START Crusader DE Tweaker 2.11.13", hc) && !CompanionReport.IsStartLine("[Info   :x] START Crusader DE Tweaker", cdt) && !CompanionReport.IsStartLine(null, cdt));
+
             // Quit hold
             T("quit hold: a companion quit is held while active", !CompanionReport.QuitAllowed(false, true));
             T("quit hold: the harness's own quit passes", CompanionReport.QuitAllowed(true, true));

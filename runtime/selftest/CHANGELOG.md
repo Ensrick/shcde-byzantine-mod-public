@@ -1,5 +1,19 @@
 # Selftest changelog
 
+## 0.1.68 H1/T1: the companion's start line is the start signal (2026-12-04)
+
+- Rig run-20261204-114621 (T1 -TweakerOnly engines, Tweaker 2.11.13, SE 2.15.2; rig2): FAIL "no cdt-result.txt 120 s
+  after T1 started", while the Tweaker had logged "[SelfTest] START Crusader DE Tweaker 2.11.13 ... (only: engines)",
+  two PASS lines and its first engine phase; the harness then ended the run. The Tweaker writes its result file only at
+  its end (Handicap writes a provisional one at its start), so the file was the wrong start signal. T1 speed
+  (run-20261204-113940, PASS 7/0, quit held once) and economy (run-20261204-114215) were not affected.
+- The start signal is now the companion's own `[SelfTest] START <name>` line in BepInEx\LogOutput.log
+  (`CompanionReport.IsStartLine`; read incrementally) or its result file; the 120 s grace and the rest are unchanged.
+- Renumbered: the Documents\SHCDE runner change announced as 0.1.68 (committed, never landed or installed) becomes
+  0.1.69.
+- Fixtures rebuilt against this harness (#170 0.1.60, #204 0.1.14; no behaviour change).
+- Offline: GuardTests 1656 (+3).
+
 ## 0.1.67 T1: the Tweaker's speed stage (2026-12-04)
 
 - tweaker: since c5886d1 the Tweaker's runner has `-Only speed` (2.11.3, 98fc9fe): in that stage only it also writes

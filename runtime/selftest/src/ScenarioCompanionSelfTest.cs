@@ -15,8 +15,9 @@
 //
 // IMPORTANT FOR AI AGENTS:
 // - This class never touches the map, units or input; it only reads the run folder.
-// - No result file 120 s after the scenario started, or no final result before the run's deadline (less a margin), is
-//   FAIL; so is a companion quit request without a final result.
+// - No start signal 120 s after the scenario started (0.1.68: the companion's "[SelfTest] START <name>" line in
+//   LogOutput.log, or its result file), or no final result before the run's deadline (less a margin), is FAIL; so is a
+//   companion quit request without a final result.
 //
 using System;
 using System.IO;
@@ -66,6 +67,8 @@ namespace ByzantineSelfTest
         private readonly float _started, _cap;
         private readonly string _armProblem;
         private float _next;
+        private long _logOffset;
+        private string _startLine;
 
         internal string Progress { get; private set; }
         internal string[] Expected => new[] { _spec.CheckVerdict };
@@ -96,14 +99,41 @@ namespace ByzantineSelfTest
             var r = CompanionReport.Parse(ReadShared(_result));
             if (r != null && r.Final) return Done(CompanionReport.Verdict(r).Pass, CompanionReport.Verdict(r).Detail, r);
             float elapsed = now - _started;
-            if (r == null && elapsed > StartGraceSeconds)
-                return Done(false, $"no {_spec.ResultFile} {StartGraceSeconds:0} s after {_spec.Scenario} started: the {_spec.Name} self-test did not start (is it installed and armed? see LogOutput.log)", null);
+            if (_startLine == null && r == null) ScanLogForStart();
+            if (r == null && _startLine == null && elapsed > StartGraceSeconds)
+                return Done(false, $"no {_spec.ResultFile} and no \"[SelfTest] START {_spec.Name}\" line in LogOutput.log {StartGraceSeconds:0} s after {_spec.Scenario} started: the {_spec.Name} self-test did not start (is it installed and armed?)", null);
             if (CompanionQuitHold.Requests > 0 && now - CompanionQuitHold.FirstRequestAt > QuitWithoutResultSeconds)
                 return Done(false, $"the {_spec.Name} self-test asked to quit {QuitWithoutResultSeconds:0} s ago without a final result: {CompanionReport.Verdict(r).Detail}", r);
             if (elapsed > _cap)
                 return Done(false, $"no final result {_cap:0} s after {_spec.Scenario} started (the run's deadline less {DeadlineMarginSeconds:0} s): {CompanionReport.Verdict(r).Detail}", r);
-            Progress = r == null ? $"waiting for {_spec.ResultFile}" : $"{_spec.Name} self-test running ({r.Passes} PASS, {r.Fails} FAIL, {r.Skips} SKIP so far)";
+            Progress = r == null ? (_startLine != null ? $"{_spec.Name} self-test running (started; no result file yet)" : $"waiting for {_spec.Name} to start") : $"{_spec.Name} self-test running ({r.Passes} PASS, {r.Fails} FAIL, {r.Skips} SKIP so far)";
             return false;
+        }
+
+        /// <summary>0.1.68: looks for the companion's start line in BepInEx\LogOutput.log, reading only what was added since
+        /// the last look (with a 4 KiB overlap, so a line being written is read whole next time).</summary>
+        private void ScanLogForStart()
+        {
+            string path = Path.Combine(BepInEx.Paths.BepInExRootPath, "LogOutput.log");
+            try
+            {
+                if (!File.Exists(path)) return;
+                using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                {
+                    if (stream.Length < _logOffset) _logOffset = 0;
+                    stream.Seek(_logOffset, SeekOrigin.Begin);
+                    using (var reader = new StreamReader(stream))
+                    {
+                        string line;
+                        while ((line = reader.ReadLine()) != null)
+                            if (CompanionReport.IsStartLine(line, _spec)) { _startLine = line.Trim(); break; }
+                        _logOffset = Math.Max(0, stream.Length - 4096);
+                    }
+                }
+                if (_startLine != null) _run.Ev.Note($"{_spec.Scenario}: the {_spec.Name} self-test started: {_startLine}");
+            }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
         }
 
         private bool Done(bool pass, string detail, CompanionResult r)

@@ -818,8 +818,9 @@ their owners to retire or delegate.
   <stage>` / `-cdt-selftest-quick`). The harness runs the S0 census, then `ScenarioCompanionSelfTest` only reads the
   result file (`CompanionReport`): check `<H1|T1> <name> self-test verdict` is PASS only for a final result (an `END PASS`
   line) whose first line is PASS, with a PASS check and no FAIL line; the companion's SKIP lines are named in the detail.
-  No result file 120 s after the scenario started, no final result before the run's deadline less 45 s, or a companion
-  quit request without a final result is FAIL.
+  No start signal 120 s after the scenario started (since 0.1.68 the companion's `[SelfTest] START <name>` line in
+  LogOutput.log, or its result file: the Tweaker writes its result only at its end), no final result before the run's
+  deadline less 45 s, or a companion quit request without a final result is FAIL.
 - Quit hold: both drivers end with `Application.Quit()`, which would race the harness's END line. While H1/T1 run the
   harness answers Unity's `Application.wantsToQuit` with false for any quit it did not ask for (`CompanionQuitHold`;
   counted in the verdict detail) and lets its own Finish through.

@@ -103,6 +103,12 @@ namespace ByzantineSelfTest
             return (pass, why + counts + fails + skips);
         }
 
+        /// <summary>0.1.68: the companion's own start line in LogOutput.log ("[Info   :<source>] [SelfTest] START <name> ...").
+        /// The start signal, since the Tweaker writes its result file only at its end (rig run-20261204-114621: T1 engines was
+        /// cut at 120 s while its engine stage ran); Handicap's provisional result file counts as well.</summary>
+        internal static bool IsStartLine(string line, CompanionSpec spec) =>
+            line != null && spec != null && line.IndexOf("[SelfTest] START " + spec.Name, StringComparison.Ordinal) >= 0;
+
         /// <summary>Whether the harness lets a quit request through: always once the harness itself finishes, otherwise
         /// only while no companion hold is active (H1/T1 hold the companion driver's own Application.Quit until the harness
         /// has mapped its final result and written its END line).</summary>
