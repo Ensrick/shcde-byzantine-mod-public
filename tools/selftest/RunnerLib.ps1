@@ -773,7 +773,7 @@ function Get-VerdictExitCode([string]$Head) {
   (S2: the boot and the editor map, the probe, about 27 placements and eight move legs of up to 120 s each; the driver
   stops starting legs when less than 165 s remain, runtime/selftest/src/ScenarioS2.cs).
 #>
-function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0, [bool]$S3RetainedCargo = $false, [bool]$TweakerStage = $false) {
+function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0, [bool]$S3RetainedCargo = $false, [string]$TweakerStage = '') {
     if ($Explicit -ne 0) {
         if ($Explicit -lt 150 -or $Explicit -gt 3690) { throw "-TimeoutSeconds $Explicit is outside 150-3690" }
         return $Explicit
@@ -786,7 +786,13 @@ function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0, [bool]$S3Ret
     # H1 (0.1.66): the Handicap run took 71 s on the live game (CrusaderDEHandicap logs/selftest-20261128-093316) but
     # its bill stages may wait up to 1200 s; T1 with -TweakerOnly/-TweakerQuick runs minutes, a full T1 run gets the
     # maximum (the Tweaker's own runner allowed 5400 s; a longer run has to be split into -TweakerOnly stages).
-    if ($Scenario -eq 'T1') { if ($TweakerStage) { return 1200 } else { return 3690 } }
+    # 2026-12-04 (tweaker; rig run-20261204-114621): the engines stage alone takes about 25 minutes (five engines x three
+    # phases plus the Crossbowman rungs; crusader-de-tweaker scripts/README.md), so engines, engage and pools get 2400 s.
+    # A full run includes engines and more; it gets the runner's maximum (3690 s, driver deadline 3600 s) and may not fit:
+    # the stages run one by one cover the same checks.
+    if ($Scenario -eq 'T1') {
+        switch ($TweakerStage) { 'engines' { return 2400 } 'engage' { return 2400 } 'pools' { return 2400 } '' { return 3690 } default { return 1200 } }
+    }
     switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } 'N1' { return 900 } 'L1' { return 1200 } 'H1' { return 1200 } 'M1' { return 900 } 'S5' { return 2400 } default { return 480 } }
 }
 

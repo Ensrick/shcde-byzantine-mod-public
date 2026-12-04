@@ -78,7 +78,7 @@
          before the launch, -hc-selftest <run>\hc-result.txt), T1 the installed Crusader DE Tweaker's -cdt-selftest
          (its test values written right before the launch; -TweakerOnly <stage> / -TweakerQuick); the author's configs
          go back from their before-copies. Default -TimeoutSeconds: 480 s for S0/S1/S4, 900 s for S2/S3/N1/M1, 1200 s for
-         L1/H1 and a T1 stage, 3690 s for a full T1, 2400 s for S5.
+         L1/H1 and T1 speed/economy/quick, 2400 s for T1 engines/engage/pools and S5, 3690 s for a full T1.
       7. overall.txt: OVERALL PASS / FAIL / INCOMPLETE (the driver's verdict: INCOMPLETE when a required check was
          SKIP or a memory floor ended the run), runner checks (window hits, restore steps, crash dumps, outside changes,
          hashes, load order, Unity exceptions in unity.log, AbiCheck before/after, peak job memory and working sets,
@@ -214,7 +214,7 @@ if ($S1DdsFactoryProfile -and ($Recover -or $Scenario -ne 'S1' -or $GraphicsStar
 }
 $readDelayProblem = Get-ReadDelayRequestProblem $S1ColdReadDelayMs $Scenario ([bool]$GraphicsStartup) ([bool]$Recover)
 if ($readDelayProblem) { throw $readDelayProblem }
-if (-not $Recover) { $TimeoutSeconds = Get-ScenarioTimeout $Scenario $TimeoutSeconds ([bool]$S3RetainedCargo) ([bool]($TweakerOnly -or $TweakerQuick)) }   # throws outside 150-3690
+if (-not $Recover) { $TimeoutSeconds = Get-ScenarioTimeout $Scenario $TimeoutSeconds ([bool]$S3RetainedCargo) $(if ($TweakerQuick) { 'quick' } else { $TweakerOnly }) }   # throws outside 150-3690
 $launchFlags = Get-SelfTestLaunchFlags ([bool]$GraphicsStartup) $Scenario
 if ($GraphicsStartup -and ($S5Opponents -ne 0 -or $S5MaxUnits -ne 0)) { throw '-S5Opponents and -S5MaxUnits are permitted only with batch -Scenario S5.' }
 $scenarioArgs = if ($Recover) { '' } else { Get-ScenarioArguments $Scenario $S5Opponents $S5MaxUnits ([bool]$S5ExtremeTroops) }   # throws: S5 without 1-7, or an S5 option elsewhere

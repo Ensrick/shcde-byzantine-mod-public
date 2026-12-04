@@ -824,8 +824,9 @@ their owners to retire or delegate.
 - Quit hold: both drivers end with `Application.Quit()`, which would race the harness's END line. While H1/T1 run the
   harness answers Unity's `Application.wantsToQuit` with false for any quit it did not ask for (`CompanionQuitHold`;
   counted in the verdict detail) and lets its own Finish through.
-- Timeouts: H1 1200 s, a T1 stage 1200 s, a full T1 3690 s (the runner's maximum; the Tweaker's own runner allowed 5400 s,
-  so a longer run has to be split into `-TweakerOnly` stages). Memory: unmeasured; since 2026-12-04 (lead, after rig2's
+- Timeouts: H1 1200 s; T1 speed, economy and quick 1200 s; T1 engines, engage and pools 2400 s (engines alone takes about
+  25 minutes, tweaker 2026-12-04); a full T1 3690 s, the runner's maximum (driver deadline 3600 s). The Tweaker's own runner
+  allowed 5400 s for a full run, so it may not fit: the stages run one by one cover the same checks. Memory: unmeasured; since 2026-12-04 (lead, after rig2's
   first T1 was refused at 9.98 of 10.00 GiB) S1's measured profile (12 GiB commit, 5.5 resident, 4 reserve: 9.5 GiB
   available), as for N1 and S3, until their first completed runs record peaks. A runner-only change: the harness DLL and
   its provenance are unchanged.
