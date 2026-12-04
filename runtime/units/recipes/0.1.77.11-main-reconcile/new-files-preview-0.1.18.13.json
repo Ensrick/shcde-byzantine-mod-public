@@ -1,0 +1,38 @@
+[
+  {
+    "target": "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+    "source": "preview/ByzantinePreview.dll",
+    "sha256": "16A82CC416878818B03B2C9FEF857FCA4DFED22B7DD4039D9B7EDF1D5C324473",
+    "sourceCommit": "2bb2387366c8db8ae9b630473ada9ea4e5a6354c",
+    "version": "0.1.18.13",
+    "buildProperties": {
+      "DdsPreviewPageIndexDataSource": {
+        "value": "C:/Users/danjo/source/repos/shcde-byzantine-mod/_work/voice-apishared-20261126/inputs/TrustedPageIndexData.g.cs",
+        "sha256": "E9A8E7918BE3ED1C9A7C712107829EE38B2A317E78F2CF23F5FC2D2F741E823B"
+      },
+      "HeraldryReferencePath": {
+        "value": "C:/Users/danjo/source/repos/shcde-byzantine-mod/_work/voice-apishared-20261126/inputs/ByzantineTeamHeraldry.dll",
+        "sha256": "15F73A3D7FF677D1F002E0B8DECD5F60B992807677A4C9E0C88FEB3C9D8309FE"
+      }
+    },
+    "replaces": "8DA4C5B2DD58E8999ADA7435DCA939E13354318BCC9C28923A0A9281D438E2B4"
+  },
+  {
+    "target": "BepInEx/plugins/ByzantinePreview/info.json",
+    "source": "preview/info.json",
+    "sha256": "B3DDC5A3D52016A3EFA914B51CF167B72AC06EAFE4531F1337E46C1A523A1C7E",
+    "sourceCommit": "2bb2387366c8db8ae9b630473ada9ea4e5a6354c",
+    "version": "0.1.18.13",
+    "buildProperties": {
+      "DdsPreviewPageIndexDataSource": {
+        "value": "C:/Users/danjo/source/repos/shcde-byzantine-mod/_work/voice-apishared-20261126/inputs/TrustedPageIndexData.g.cs",
+        "sha256": "E9A8E7918BE3ED1C9A7C712107829EE38B2A317E78F2CF23F5FC2D2F741E823B"
+      },
+      "HeraldryReferencePath": {
+        "value": "C:/Users/danjo/source/repos/shcde-byzantine-mod/_work/voice-apishared-20261126/inputs/ByzantineTeamHeraldry.dll",
+        "sha256": "15F73A3D7FF677D1F002E0B8DECD5F60B992807677A4C9E0C88FEB3C9D8309FE"
+      }
+    },
+    "replaces": "B0937C3E43DFBFC9DC0E37E96788F83BBB8B031E87F6B26B437B5961E576E483"
+  }
+]

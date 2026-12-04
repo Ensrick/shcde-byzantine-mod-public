@@ -63,7 +63,7 @@ was merged three-way, so the commit has the merged CHANGELOG and the working cop
 uncommitted. `git status` before and after: 4998 and 4995 lines; the only changes are the three corrupt files becoming
 clean; two staged entries of other sessions were untouched. gc and maintenance stay off (plumbing only).
 
-## Built from main and staged (not installed)
+## Built from main: Units 0.1.77.11 and CataphractTest 0.1.1.12 (installed 18:46, receipt 20261203-184655)
 
 | Plugin | Version | Main commit | DLL | Replaces (installed 18:07) |
 |---|---|---|---|---|
@@ -81,4 +81,23 @@ Units ([`dependency-pins.txt`](dependency-pins.txt)); installer `--dry-run`: eve
 page 21 is already in Sentinel's first-use set; its read was still in flight under the 50 ms per-file stress delay when
 the drawn unit needed it. No Sentinel change in 0.1.77.11. See `../0.1.77.9-engine-reads/FOLLOW_UP.md` section 3.
 
-Not established: installation of Units 0.1.77.11 / CataphractTest 0.1.1.12, launch, play.
+## Preview 0.1.18.13: Codex FrameSpec reuse, built from main (STAGED, not installed)
+
+preserve-codex's manifest (`shcde-framework-plan/evidence/CODEX_PRESERVATION_2026-12-03.md`, 6ac1372) lists Codex's
+private FrameSpec branch at `refs/preserve/codex/a20261130/preview-frame-spec-private-135/heads/codex/preview-frame-spec-reuse-20261203`
+(99172531 on 9ff2755). The picks reviewed earlier (21078f68: the FrameSpec reuse applied inside 817459f3b's
+`RegisterFrames`; 7a5f5841: no default None/EmbeddedResource globbing) went onto main as `9e599300` and `944dd283`
+(Codex authorship kept), plus `2bb23873` (version 0.1.18.13 and changelog). Main was advanced with the same plumbing
+rules (compare-and-swap, only the five changed paths refreshed, no other path's status changed).
+
+| Plugin | Version | Main commit | DLL | Replaces (installed) |
+|---|---|---|---|---|
+| ByzantinePreview | 0.1.18.13 | `2bb23873` | `16A82CC4...` | 0.1.18.12 `8DA4C5B2` |
+
+Bundle `_work/main-011813-20261203/bundle` ([`new-files-preview-0.1.18.13.json`](new-files-preview-0.1.18.13.json)). Built
+twice, byte-identical; AbiCheck PASS (1 pre-existing warning); ParityGate against the installed 0.1.18.12: only
+`DemandLoader.RegisterFrames`' body and the version members; first-use checks 43/43 with the installed Units 0.1.77.11;
+no installed file pins the Preview DLL ([`dependency-pins-preview-0.1.18.13.txt`](dependency-pins-preview-0.1.18.13.txt));
+installer `--dry-run`: every precondition passed.
+
+Not established: installation of Preview 0.1.18.13, launch, play.

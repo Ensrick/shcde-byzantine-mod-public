@@ -10,7 +10,7 @@ gameplay, sound and first-test fallback. Full export, guarded upgrade, actual
 native launch and author acceptance are required before this becomes a release.
 
 
-## 0.1.1.12 (2026-12-03, main reconciled with the installed line; Sol's main-only fixes; Units 0.1.77.11 binding; STAGED from main b43f167e, DLL 3DB60705, not installed)
+## 0.1.1.12 (2026-12-03, main reconciled with the installed line; Sol's main-only fixes; Units 0.1.77.11 binding; built from main b43f167e, DLL 3DB60705, installed 18:46, receipt 20261203-184655)
 
 - Main now holds the installed lineage: 0.1.1.11 (`d86ac3c2`) plus the six CataphractTest commits that existed only on
   main: fa54d4a5a (PNG pair cleanup on a failed read, page capacity), 8ce25c614 (action literals without per-call

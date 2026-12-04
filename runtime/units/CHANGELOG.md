@@ -1,5 +1,5 @@
 # Changelog: Byzantine units (runtime/units)
-## 0.1.77.11 main reconciled with the installed line; 0.1.78 Vanguard route context (2026-12-03, STAGED from main 39b94c59, DLL 6B064B9A, not installed)
+## 0.1.77.11 main reconciled with the installed line; 0.1.78 Vanguard route context (2026-12-03, built from main 39b94c59, DLL 6B064B9A, installed 18:46, receipt 20261203-184655)
 
 - Main now holds the installed lineage: this source is 0.1.77.10 (`a647ec09`, the Codex fold) plus the one change unique to
   main's 0.1.78/0.1.79 candidates, Sol's 704b442ed (0.1.78 below: Vanguard route rows distinguish global ID, native kit,
