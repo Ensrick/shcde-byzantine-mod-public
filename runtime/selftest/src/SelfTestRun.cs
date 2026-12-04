@@ -150,6 +150,7 @@ namespace ByzantineSelfTest
             else if (Decision.Scenario == "S3" && Decision.S3MakeMap) Ev.Expect(S3FixtureMapMaker.Checks);
             else if (Decision.Scenario == "S3") Ev.Expect(S3EconomicFixture.CheckMap, ScenarioS3.CheckSetup, ScenarioS3.CheckEmployment);
             if (Decision.S3RetainedCargo) Ev.Expect(S3Cargo.S3CargoRules.ChecksFor(Decision.S3CargoDemolishFaded));
+            if (Decision.S3RetainedCargo) Ev.Expect(S3EconomicContract.CheckWildlifeClear);
             if (Decision.Scenario == "S5")
             {
                 Ev.Expect(ScenarioS5Stress.Expected);

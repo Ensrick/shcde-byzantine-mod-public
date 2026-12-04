@@ -25,7 +25,7 @@ namespace ByzantineSelfTest.MapperStartFixture
     {
         public const string Guid = "byzantine.selftest.mapperstart";
         public const string Name = "Byzantine self-test #204 mapper-start fixture (never shipped)";
-        public const string Version = "0.1.2";   // 0.1.1/0.1.2: rebuilt against harness 0.1.55/0.1.56 (no behaviour change)
+        public const string Version = "0.1.3";   // 0.1.3: plugin versions in the identity; rebuilt against harness 0.1.57
         private const int Order = 1000;   // after the SDK's own observer (default order), so its OnStarted precedes our completed
 
         private void Awake()
@@ -49,8 +49,12 @@ namespace ByzantineSelfTest.MapperStartFixture
 
             internal Probe(BepInEx.Logging.ManualLogSource logger) { log = logger; }
 
-            public string Identity => $"fixture {Version}; APIShared {typeof(MapperStartEvents).Assembly.GetName().Version} MVID {typeof(MapperStartEvents).Module.ModuleVersionId}; " +
-                $"ByzantineSdk {typeof(ByzantineSdk.GameMapperAPI).Assembly.GetName().Version} MVID {typeof(ByzantineSdk.GameMapperAPI).Module.ModuleVersionId}";
+            // 0.1.3 (framework-stack): the BepInPlugin versions too (the SDK's assembly version stays 1.0.0.0).
+            public string Identity => $"fixture {Version}; APIShared plugin {PluginVersion("APIShared_Serp")} assembly {typeof(MapperStartEvents).Assembly.GetName().Version} MVID {typeof(MapperStartEvents).Module.ModuleVersionId}; " +
+                $"ByzantineSdk plugin {PluginVersion("byzantine.sdk")} assembly {typeof(ByzantineSdk.GameMapperAPI).Assembly.GetName().Version} MVID {typeof(ByzantineSdk.GameMapperAPI).Module.ModuleVersionId}";
+
+            private static string PluginVersion(string guid) =>
+                BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue(guid, out var info) && info?.Metadata != null ? info.Metadata.Version.ToString() : "not loaded";
 
             public bool SuppressCamera { get => suppress; set => suppress = value; }
 

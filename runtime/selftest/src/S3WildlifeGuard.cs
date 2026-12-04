@@ -25,10 +25,51 @@ namespace ByzantineSelfTest
 
         internal S3WildlifeGuard(SelfTestRun owner) { run = owner; }
 
+        private bool censused;
+
+        /// <summary>0.1.57 (lead): hostile wild animals on the map, and within <paramref name="radius"/> tiles of (x, y).</summary>
+        internal (int Total, int Near) Census(int x, int y, int radius)
+        {
+            int total = 0, near = 0;
+            lock (run.EngineLock)
+            {
+                var api = GameUnitManagerAPI.Instance;
+                if (api == null) return (0, 0);
+                int span = api.GetUnitArray().Length;
+                for (int id = 1; id <= span; id++)
+                {
+                    if (!api.TryGetUnitById(id, out GameUnit* u) || u == null || u->r_AliveState != AliveState.IsAlive) continue;
+                    if (!S3EconomicContract.IsHostileWildAnimal(u->r_UnitChimp.ToString(), u->r_ControllableForPlayerId)) continue;
+                    total++;
+                    if (x >= 0 && Math.Max(Math.Abs(u->r_CurrentTilePositionX - x), Math.Abs(u->r_CurrentTilePositionY - y)) <= radius) near++;
+                }
+            }
+            return (total, near);
+        }
+
+        /// <summary>The human Keep's centre tile, or (-1, -1).</summary>
+        internal (int X, int Y) KeepCentre()
+        {
+            lock (run.EngineLock)
+            {
+                if (GamePlayerManagerAPI.Instance.TryGetPlayerResourcesById(1, out GamePlayerResources* p) && p != null &&
+                    GameBuildingManagerAPI.Instance.TryGetBuildingById((int)p->r_KeepId, out GameBuilding* keep) && keep != null)
+                    return (keep->r_TilePositionXBegin + 3, keep->r_TilePositionYBegin + 3);
+            }
+            return (-1, -1);
+        }
+
         internal void Sweep(float now)
         {
             if (now < next || run.EngineLock == null) return;
             next = now + 0.5f;
+            if (!censused)
+            {
+                var (kx, ky) = KeepCentre();
+                var before = Census(kx, ky, S3EconomicContract.WildlifeRadiusTiles);
+                run.Ev.Json("type", "s3-wildlife-census", "when", "before the first sweep", "total", before.Total, "nearKeep", before.Near,
+                    "radius", S3EconomicContract.WildlifeRadiusTiles, "keepX", kx, "keepY", ky);
+            }
             lock (run.EngineLock)
             {
                 var api = GameUnitManagerAPI.Instance;
@@ -43,7 +84,7 @@ namespace ByzantineSelfTest
                     bool ok;
                     try { ok = api.DeleteUnitSafe(id); } catch (Exception) { ok = false; }
                     if (ok) removed++; else refused++;
-                    if (records < 200)
+                    if (records < 200 && (ok || refused <= 5))
                     {
                         records++;
                         run.Ev.Json("type", "s3-wildlife-removed", "tick", SelfTestDriver.Ticks, "unit", id, "global", (long)global, "chimp", chimp,
@@ -54,5 +95,15 @@ namespace ByzantineSelfTest
         }
 
         internal string Summary => $"wildlife guard removed {removed} hostile wild animal(s){(refused > 0 ? $", {refused} delete(s) refused" : "")}";
+
+        internal void AfterFirstSweep()
+        {
+            if (censused) return;
+            censused = true;
+            var (kx, ky) = KeepCentre();
+            var after = Census(kx, ky, S3EconomicContract.WildlifeRadiusTiles);
+            run.Ev.Json("type", "s3-wildlife-census", "when", "after the first sweep", "total", after.Total, "nearKeep", after.Near,
+                "radius", S3EconomicContract.WildlifeRadiusTiles, "removed", removed);
+        }
     }
 }

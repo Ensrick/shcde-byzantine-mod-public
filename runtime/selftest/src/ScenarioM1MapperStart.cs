@@ -16,9 +16,9 @@
 //         the fixture's camera Pre setting SuppressCamera; the view centre (GameMap.ScreenCentreTileX/Y) is compared.
 //         PASS = one centred without the policy and none moved with it; SKIP when none centred (batch rendering may
 //         not move the view); FAIL when one moved with SuppressCamera or an invocation's order is wrong.
-//   M2  the harness editor map, then one editor start (placeBuildingInteraction(MAPPER_GRANARY)): starting <
-//       completed and the SDK OnStarted with the same result; the camera broker notifies in the editor too (it needs
-//       only a native world and mission session), so a camera Pre/Post pair, when present, keeps the in-game order.
+//   M2  the harness editor map, then one editor start (placeBuildingInteraction(MAPPER_GRANARY)): the in-game order
+//       (starting < camera Pre < camera Post < completed, SDK OnStarted after the camera Post, one result); the camera
+//       broker notifies in the editor too (it needs only a native world and mission session; framework-stack).
 //   The runner checks the SDK's startup line and that the rig hook-chain probe shows no ByzantineSdk owner on
 //   StartMapperItem.
 //
@@ -260,8 +260,35 @@ namespace ByzantineSelfTest
 
         // ---- family-building camera
 
+        // 0.1.57 (lead, framework-stack): a fresh skirmish owns only the stockpile (STRUCT_GOODS_YARD); the granary and the
+        // armoury are created through S3's native route (GameBuildingManagerAPI.CreatePrefab) at the sites the estate-0
+        // cargo runs used (Keep footprint + (0,20) and + (20,20); rig run-20261204-090856), so all three are measured.
+        private static readonly (int Mapper, int Dx, int Dy)[] FamilySites = { (MapperGranary, 0, 20), (MapperArmoury, 20, 20) };
+
+        private void PlaceFamilyBuildings()
+        {
+            int kx = -1, ky = -1;
+            lock (run.EngineLock)
+            {
+                if (GamePlayerManagerAPI.Instance.TryGetPlayerResourcesById(Owner, out GamePlayerResources* p) && p != null &&
+                    GameBuildingManagerAPI.Instance.TryGetBuildingById((int)p->r_KeepId, out GameBuilding* keep) && keep != null)
+                { kx = keep->r_TilePositionXBegin; ky = keep->r_TilePositionYBegin; }
+                if (kx < 0) { cameraNotes.Add("no Keep: family buildings not placed"); return; }
+                foreach (var (mapper, dx, dy) in FamilySites)
+                {
+                    long result;
+                    try { result = GameBuildingManagerAPI.Instance.CreatePrefab(Owner, kx + dx, ky + dy, (eMappers)mapper, 4, 0, true, false); }
+                    catch (Exception ex) { result = long.MinValue; cameraNotes.Add($"mapper {mapper}: CreatePrefab threw {ex.GetType().Name}"); }
+                    run.Ev.Json("type", "m1-family-prefab", "mapper", mapper, "x", kx + dx, "y", ky + dy, "opaqueReturn", result,
+                        "route", "GameBuildingManagerAPI.CreatePrefab(1, x, y, mapper, 4, 0, true, false), S3's native placement");
+                    cameraNotes.Add($"mapper {mapper}: CreatePrefab at {kx + dx},{ky + dy} returned {result}");
+                }
+            }
+        }
+
         private void PrepareCamera()
         {
+            PlaceFamilyBuildings();
             lock (run.EngineLock)
             {
                 if (GamePlayerManagerAPI.Instance.TryGetPlayerResourcesById(Owner, out GamePlayerResources* p) && p != null &&

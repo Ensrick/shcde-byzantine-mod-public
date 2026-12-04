@@ -82,9 +82,8 @@ namespace ByzantineSelfTest.M1Mapper
         /// camPost, done and sdk for the mapper, ordered start &lt; camPre &lt; camPost &lt; done and camPost &lt; sdk
         /// (the SDK raises OnStarted from its own completed observer, after the camera scope), done and sdk carrying
         /// camPost's original result, and the suppression request/active flags equal to <paramref name="suppress"/>.
-        /// In the editor (0.1.56): APIShared's camera broker notifies whenever a native world and mission session exist,
-        /// which the editor has (rig run-20261204-091603), so a camera Pre/Post pair is allowed there and, when present,
-        /// held to the in-game order; without it start &lt; done, start &lt; sdk and equal results are required.
+        /// In the editor (0.1.57, framework-stack): APIShared's camera broker notifies whenever a native world and mission
+        /// session exist, which the editor has (rig run-20261204-091603), so the editor requires the same order as in game.
         /// Null when it holds; <paramref name="result"/> is the native result (or int.MinValue).</summary>
         internal static string CheckInvocation(IList<M1Event> events, int mapper, bool inGame, bool suppress, out int result)
         {
@@ -119,12 +118,9 @@ namespace ByzantineSelfTest.M1Mapper
                 result = post.Value.Result;
                 return null;
             }
-            if (mine.Any(e => e.Kind == CamPre || e.Kind == CamPost))
-                return CheckInvocation(events, mapper, inGame: true, suppress: suppress, out result);
-            if (!(start.Value.Seq < done.Value.Seq && start.Value.Seq < sdk.Value.Seq)) return "order is not starting < completed and starting < SDK OnStarted: " + Describe(mine);
-            if (done.Value.Result != sdk.Value.Result) return $"results differ: completed {done.Value.Result}, SDK OnStarted {sdk.Value.Result}";
-            result = done.Value.Result;
-            return null;
+            if (!mine.Any(e => e.Kind == CamPre || e.Kind == CamPost))
+                return "no camera Pre/Post in the editor (APIShared #204 notifies whenever a native world and mission session exist): " + Describe(mine);
+            return CheckInvocation(events, mapper, inGame: true, suppress: suppress, out result);
         }
 
         internal static string Describe(IEnumerable<M1Event> events) => string.Join(" | ", events.Select(e => e.ToString()));

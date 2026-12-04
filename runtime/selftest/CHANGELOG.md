@@ -1,5 +1,22 @@
 # Selftest changelog
 
+## 0.1.57 Wildlife census and check; M2 requires the editor camera pair; M1 family buildings (2026-12-04)
+
+- Wildlife (lead): the guard records a census before and after its first sweep (`s3-wildlife-census`: hostile wild
+  animals on the map and within 60 tiles of the human Keep), and the cargo world has a new required check, "S3 cargo
+  world: no hostile wild animal within 60 tiles of the Keep at the cargo start", run when the cargo stages begin. The
+  continuous map-wide removal of 0.1.54 stays.
+- M2 (framework-stack): the editor now requires the in-game order, camera pair included (#204 never promised an editor
+  skip; the broker bypasses only non-Unity calls and calls without a native world or mission session). An editor start
+  without camera Pre/Post fails.
+- M1 camera (lead, framework-stack): a fresh skirmish owns only the stockpile (STRUCT_GOODS_YARD, matched since
+  0.1.55). M1 now creates a granary and an armoury with S3's native GameBuildingManagerAPI.CreatePrefab at the estate-0
+  cargo sites (Keep footprint + (0,20) and + (20,20), as in run-20261204-090856) before the camera plan, so all three
+  family mappers are measured (`m1-family-prefab` records).
+- #204 fixture 0.1.3 (framework-stack): the identity names the BepInPlugin versions of APIShared and ByzantineSdk too
+  (the SDK's assembly version stays 1.0.0.0). #170 fixture 0.1.49 rebuilt (no behaviour change).
+- Offline: GuardTests 1606.
+
 ## 0.1.56 M2: the camera broker notifies in the editor (2026-12-04)
 
 - Rig run-20261204-091603 (M2 on 0.1.54): startup proof PASS, fixture PASS; "M2 editor mapper start" FAILed on my

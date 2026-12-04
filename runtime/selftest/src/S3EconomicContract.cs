@@ -93,6 +93,9 @@ namespace ByzantineSelfTest
         // had two lions at the base. LandscapeAnimals was parked, so these are The Killing Plains' stock animals (the
         // 074455 loss, with a bear spawn at the same moment, was most likely the same) [inferred]. The cargo world
         // removes hostile wild animals (no owner) from the skirmish start to the end of the cargo stages.
+        internal const int WildlifeRadiusTiles = 60;   // 0.1.57 (lead): the cargo-start check's radius around the human Keep
+        internal const string CheckWildlifeClear = "S3 cargo world: no hostile wild animal within 60 tiles of the Keep at the cargo start";
+
         internal static bool IsHostileWildAnimal(string chimp, int owner)
         {
             if (owner != 0 || string.IsNullOrEmpty(chimp)) return false;

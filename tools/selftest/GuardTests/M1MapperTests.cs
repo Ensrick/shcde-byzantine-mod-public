@@ -49,12 +49,12 @@ namespace ByzantineSelfTest.GuardTests
             var other = Seq((M1Kinds.Start, B, 0, false), (M1Kinds.CamPre, B, 0, false), (M1Kinds.Start, 52, 0, false), (M1Kinds.CamPost, B, 3, false), (M1Kinds.Sdk, B, 3, false), (M1Kinds.Done, B, 3, false));
             T("an event for another mapper during the invocation fails", M1Rules.CheckInvocation(other, B, true, false, out _)?.Contains("another mapper") == true);
             var ed = Seq((M1Kinds.Start, 80, 0, false), (M1Kinds.Sdk, 80, 1, false), (M1Kinds.Done, 80, 1, false));
-            T("editor: starting < completed and SDK with one result passes without camera events", M1Rules.CheckInvocation(ed, 80, false, false, out int er) == null && er == 1);
+            T("editor (0.1.57): no camera Pre/Post fails (the broker notifies in the editor)", M1Rules.CheckInvocation(ed, 80, false, false, out _)?.Contains("no camera Pre/Post in the editor") == true);
             var edCam = Seq((M1Kinds.Start, 80, 0, false), (M1Kinds.CamPre, 80, 0, false), (M1Kinds.CamPost, 80, 1, false), (M1Kinds.Sdk, 80, 1, false), (M1Kinds.Done, 80, 1, false));
             T("editor (0.1.56): a camera pair in the in-game order passes (run-20261204-091603)", M1Rules.CheckInvocation(edCam, 80, false, false, out int ecr) == null && ecr == 1);
             var edCamBad = Seq((M1Kinds.Start, 80, 0, false), (M1Kinds.CamPre, 80, 0, false), (M1Kinds.Sdk, 80, 1, false), (M1Kinds.CamPost, 80, 1, false), (M1Kinds.Done, 80, 1, false));
             T("editor: a camera pair out of order fails", M1Rules.CheckInvocation(edCamBad, 80, false, false, out _) != null);
-            T("editor: no SDK OnStarted fails", M1Rules.CheckInvocation(Seq((M1Kinds.Start, 80, 0, false), (M1Kinds.Done, 80, 1, false)), 80, false, false, out _)?.Contains("0 sdk") == true);
+            T("editor: no SDK OnStarted fails", M1Rules.CheckInvocation(Seq((M1Kinds.Start, 80, 0, false), (M1Kinds.CamPre, 80, 0, false), (M1Kinds.CamPost, 80, 1, false), (M1Kinds.Done, 80, 1, false)), 80, false, false, out _)?.Contains("0 sdk") == true);
 
             T("view moved: more than 8 tiles", M1Rules.Moved(100, 100, 109, 100) && !M1Rules.Moved(100, 100, 108, 92));
             var rows = new List<(int, bool, bool)> { (52, false, false), (80, true, false) };

@@ -103,7 +103,7 @@ namespace ByzantineSelfTest
                         }
                         break;
                     case Phase.Fixture:
-                        if (skirmish) (wildlife ?? (wildlife = new S3WildlifeGuard(run))).Sweep(now);
+                        if (skirmish) { (wildlife ?? (wildlife = new S3WildlifeGuard(run))).Sweep(now); wildlife.AfterFirstSweep(); }
                         if (skirmish ? SkirmishProblem(false, out string changed) != null : !ReadOrdinary(out changed))
                             throw new InvalidOperationException("Ordinary/native single-player admission changed: " + changed);
                         if (!fixture.Tick(now)) break;
@@ -114,6 +114,14 @@ namespace ByzantineSelfTest
                                 run.Ev.Skip(c, "S3 setup and natural Armourer employment did not both pass; the #170 cargo stages need an employed worker");
                             phase = Phase.Done;
                             break;
+                        }
+                        if (wildlife != null)
+                        {
+                            // 0.1.57 (lead): the cargo stages start with no predator near the base.
+                            var (kx, ky) = wildlife.KeepCentre();
+                            var census = wildlife.Census(kx, ky, S3EconomicContract.WildlifeRadiusTiles);
+                            string text = $"{census.Near} hostile wild animal(s) within {S3EconomicContract.WildlifeRadiusTiles} tiles of the Keep centre {kx},{ky}, {census.Total} on the map; {wildlife.Summary}";
+                            if (census.Near == 0) run.Ev.Pass(S3EconomicContract.CheckWildlifeClear, text); else run.Ev.Fail(S3EconomicContract.CheckWildlifeClear, text);
                         }
                         cargo = new ScenarioS3Cargo(run, fixture.CargoTarget(), () => skirmish ? SkirmishProblem(true, out _) : ReadOrdinary(out string d) ? null : d);
                         phase = Phase.Cargo;

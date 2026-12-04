@@ -697,7 +697,9 @@ cargo. It runs on a rig profile that carries the #170 package with ByzantineArmo
   it); the fixture must be built from committed source. The harness fails registration too if LandscapeAnimals loads.
 - Wildlife guard (0.1.54): the cargo world removes the map's hostile wild animals (no owner: lions, crocodiles, any
   bear, wolf, boar or burning-animal type) from the skirmish start to the end of the cargo stages (rig
-  run-20261204-090856: a stock lion killed the Armourer). Each removal is an `s3-wildlife-removed` record.
+  run-20261204-090856: a stock lion killed the Armourer). Each removal is an `s3-wildlife-removed` record; a census
+  before and after the first sweep is `s3-wildlife-census`, and the required check "S3 cargo world: no hostile wild
+  animal within 60 tiles of the Keep at the cargo start" runs when the cargo stages begin (0.1.57).
 - Worker watch (0.1.47): from the selection on, the fixture worker is sampled every frame (`s3-cargo-worker` on each
   change of alive state, AI state, health, killed-by-projectile flag or 4-tile cell) and the SE's OnUnitDelete,
   OnUnitKilledByMelee and OnUnitKilledByProjectile hooks are filtered to its slot (`s3-cargo-worker-event`, with the
@@ -751,15 +753,16 @@ the #204 RC plus the SDK candidate. Rally flags wait for Serpens's answer and ar
   (what the SDK's GameMapperAPI.BeginPlacement, Garrison's arming route, does; the harness adds the 15 stone) must give
   one starting < camera Pre < camera Post < completed and one SDK OnStarted after the camera Post with the native
   result, and arm placement (action 5). Garrison's own Begin() lives in a closure of StonePreviewPlugin.Start and is not
-  reachable, so its "Garrison cursor start" lines are not asserted. `M1 family-building camera`: for each of stockpile,
-  granary and armoury the player owns, the view is moved 40 tiles away (GameMap.setMapRotation) and the mapper started
+  reachable, so its "Garrison cursor start" lines are not asserted. `M1 family-building camera`: the stockpile is the
+  skirmish's own STRUCT_GOODS_YARD; a granary and an armoury are created first with S3's native CreatePrefab at the
+  estate-0 cargo sites (Keep footprint + (0,20), + (20,20); 0.1.57). For each of stockpile, granary and armoury the player owns, the view is moved 40 tiles away (GameMap.setMapRotation) and the mapper started
   without and with SuppressCamera; PASS when one centred without the policy and none moved with it, SKIP when none
   centred (batch rendering may not move the view) or the view does not follow setMapRotation, FAIL when the camera moved
   with SuppressCamera or an invocation's order is wrong. Every started placement is cancelled; nothing is placed or saved.
 - M2 (S0 census, the disposable editor map, one `placeBuildingInteraction(MAPPER_GRANARY)`): `M2 editor mapper start`:
-  starting < completed and the SDK OnStarted with the same result. APIShared's camera broker also notifies in the
-  editor (it needs only a native world and mission session; rig run-20261204-091603), so a camera Pre/Post pair there
-  is allowed and held to the in-game order (0.1.56).
+  the in-game order (starting < camera Pre < camera Post < completed, SDK OnStarted after the camera Post, one
+  result). APIShared's camera broker notifies in the editor too (it needs only a native world and mission session;
+  rig run-20261204-091603), so the camera pair is required there (0.1.57, framework-stack).
 - Memory: M1 the cargo world's unmeasured floors (16 GiB commit, 6 resident, 4 reserve), M2 S1's editor profile.
   Timeouts M1 900 s, M2 480 s.
 
