@@ -781,6 +781,49 @@ the #204 RC plus the SDK candidate. Rally flags wait for Serpens's answer and ar
 - Memory: M1 the cargo world's unmeasured floors (16 GiB commit, 6 resident, 4 reserve), M2 S1's editor profile.
   Timeouts M1 900 s, M2 480 s.
 
+### H1 / T1 companion self-tests: Crusader DE Handicap and Crusader DE Tweaker (0.1.66, 2026-12-04)
+
+H1 and T1 run a companion mod's own windowless self-test through this runner, so it gets the WORK_LOG claim, the runner
+lock, the install lock, memory admission with a job cap, the private desktop and the full restore (ISSUES
+SELFTEST-OWNLAUNCH-01 items 3 and 4). Both companions are used unchanged; their `scripts/test_headless.ps1` stay for
+their owners to retire or delegate.
+
+    pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario H1 [-HandicapDriver <dll>] [-HandicapApiSharedLifecycle] -WorkLogClaim "<claim>" -Detach
+    pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario T1 [-TweakerOnly economy|pools|engines|engage | -TweakerQuick] -WorkLogClaim "<claim>" -Detach
+
+- H1 tests the INSTALLED Crusader DE Handicap (1.3.6 or later) with its test-only driver plugin
+  `CrusaderDEHandicap.SelfTest.dll` (default `<repos>\CrusaderDEHandicap\tests\CrusaderDEHandicap.SelfTest\bin\Release`,
+  built by its owner). Preflight (`Get-HandicapProblems`): the Handicap and its config folder are installed, the Crusader
+  DE Tweaker is not (the Handicap's own runner refuses it), no second driver folder, the DLL carries `-hc-selftest`;
+  AbiCheck `--plugin` on the driver against the installed SE; the driver's source state is recorded, not gated. The driver
+  is installed into the test plugin folder and archived with it.
+- H1 test configs: `tools/selftest/h1_handicap/*` (verbatim from CrusaderDEHandicap 0024732 `scripts/test_headless.ps1`;
+  run inputs, so committed and copied into `<run>\h1-configs`). `-HandicapApiSharedLifecycle` appends
+  `UseApiSharedLifecycle = true` as that script does. Runner check `H1 #9 the Upkeep file with a syntax error is not
+  rewritten` compares the file's SHA-256 at the end of the run with the one written.
+- T1 tests the INSTALLED Crusader DE Tweaker's built-in `-cdt-selftest`; the runner never deploys the Tweaker (the
+  preflight names it when absent: it is not installed in the live game as of 2026-12-04). The test values are those of
+  crusader-de-tweaker c5886d1 `scripts/test_headless.ps1`, applied by `Get-TweakerTestEdits` (its Set-TomlKey /
+  Add-TomlSection, ported) to its four config files; a missing file or section is a preflight refusal.
+- Config writes (both): after the before-copies and the launch listings, before the foreign and memory rechecks
+  (`Get-CompanionWritePlan` refuses a file without a before-copy; `Write-CompanionConfigs` keeps a copy in
+  `<run>\companion-written`). Afterwards `Restore-CompanionWrites` runs whatever happened to the launch: the end state of
+  each file goes to `<run>\companion-after`, the author's file comes back from its before-copy with its time stamp, a file
+  the runner created moves to `<run>\game-created`. Runner check `<H1|T1> companion test configs written and the author's
+  files put back`.
+- Launch: `-hc-selftest "<run>\hc-result.txt"` or `-cdt-selftest "<run>\cdt-result.txt"` (plus `-cdt-selftest-only
+  <stage>` / `-cdt-selftest-quick`). The harness runs the S0 census, then `ScenarioCompanionSelfTest` only reads the
+  result file (`CompanionReport`): check `<H1|T1> <name> self-test verdict` is PASS only for a final result (an `END PASS`
+  line) whose first line is PASS, with a PASS check and no FAIL line; the companion's SKIP lines are named in the detail.
+  No result file 120 s after the scenario started, no final result before the run's deadline less 45 s, or a companion
+  quit request without a final result is FAIL.
+- Quit hold: both drivers end with `Application.Quit()`, which would race the harness's END line. While H1/T1 run the
+  harness answers Unity's `Application.wantsToQuit` with false for any quit it did not ask for (`CompanionQuitHold`;
+  counted in the verdict detail) and lets its own Finish through.
+- Timeouts: H1 1200 s, a T1 stage 1200 s, a full T1 3690 s (the runner's maximum; the Tweaker's own runner allowed 5400 s,
+  so a longer run has to be split into `-TweakerOnly` stages). Memory: unmeasured, the M1 skirmish floors (16 GiB commit,
+  6 resident, 4 reserve).
+
 ### L1 Landscape Framework editor self-test (0.1.50, 2026-12-04, source and offline tests only)
 
 L1 runs Landscape Framework's own windowless editor self-test (LandscapeFramework.Game EditorSelfTest) through this

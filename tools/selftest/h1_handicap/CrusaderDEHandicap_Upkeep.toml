@@ -1,0 +1,30 @@
+# Crusader DE Handicap windowless self-test (scripts/test_headless.ps1); your own file is put back after the run.
+[CHIMP_TYPE_ARCHER]
+UpkeepPerMonth     = 2
+MonthsBeforeUpkeep = 0
+UpkeepPeriodMonths = 1
+
+[CHIMP_TYPE_SPEARMAN]
+UpkeepPerMonth     = 3
+MonthsBeforeUpkeep = 0
+UpkeepPeriodMonths = 1
+
+[CHIMP_TYPE_SWORDSMAN]
+UpkeepPerMonth     = 17
+MonthsBeforeUpkeep = 1
+UpkeepPeriodMonths = 1
+
+[CHIMP_TYPE_ARAB_BOW]
+UpkeepPerMonth     = 11
+MonthsBeforeUpkeep = 1
+UpkeepPeriodMonths = 1
+
+[CHIMP_TYPE_MACEMAN]
+UpkeepPerMonth     = 13
+MonthsBeforeUpkeep = 1
+UpkeepPeriodMonths = 1
+
+[CHIMP_TYPE_PIKEMAN]
+UpkeepPerMonth     = 5x
+MonthsBeforeUpkeep = 0
+UpkeepPeriodMonths = 1

@@ -66,6 +66,8 @@
     <!-- M1/M2 (0.1.51): APIShared #204 mapper start. -->
     <Compile Include="..\..\..\runtime\selftest\src\M1MapperContract.cs" Link="M1MapperContract.cs" />
     <Compile Include="M1MapperTests.cs" />
+    <Compile Include="..\..\..\runtime\selftest\src\CompanionReport.cs" Link="CompanionReport.cs" />
+    <Compile Include="CompanionReportTests.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\Perf02GcAcceptance.cs" Link="Perf02GcAcceptance.cs" />
     <Compile Include="Perf02GcTests.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\NavalFixtureReport.cs" Link="NavalFixtureReport.cs" />

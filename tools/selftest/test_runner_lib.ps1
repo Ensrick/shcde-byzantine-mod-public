@@ -1162,13 +1162,13 @@ $f = Get-LandscapeLogFindings $lfLog
 T 'L1 log: a refusal and an already-modified site are read' ($f.Refused.Count -eq 1 -and $f.Refused[0] -eq 'output folder is not empty' -and $f.SiteModified.Count -eq 1 -and -not $f.BrokerReady -and $null -eq $f.Scheduled)
 T 'runner: L1 in the ValidateSet, armed in the launch line, preflight and post-run log checks wired, -L1AcceptedCells L1-only' (
     $runnerText -match "\[ValidateSet\('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1'[,)]" -and
-    $runnerText.Contains("`$(Get-LandscapeFixtureArguments `$Scenario `$run) -byz-deadline") -and
+    $runnerText.Contains("`$(Get-LandscapeFixtureArguments `$Scenario `$run)`$(Get-CompanionFixtureArguments") -and
     (& $named 'Get-LandscapeFixtureProblem').Count -eq 1 -and (& $named 'Get-LandscapeLogFindings').Count -eq 1 -and
     $runnerText.Contains("throw '-L1AcceptedCells permits only -Scenario L1.'"))
 
 # ---- 0.1.51: scenarios M1/M2 (APIShared #204 mapper start)
 T 'M1/M2: in the ValidateSet, batch only, -MapperFixture M1/M2 only' (
-    $runnerText -match "\[ValidateSet\('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1', 'M1', 'M2'\)\]" -and
+    $runnerText -match "\[ValidateSet\('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1', 'M1', 'M2'[,)]" -and
     $runnerText.Contains("throw '-Scenario M1/M2 are batch only.'") -and $runnerText.Contains("throw '-MapperFixture permits only -Scenario M1 or M2.'"))
 $m1Mem = Get-ScenarioMemoryNeed 'M1'; $m2Mem = Get-ScenarioMemoryNeed 'M2'
 T 'M1 memory: the skirmish floors (16 / 6 / 4); M2: the editor profile (12 / 5.5 / 4); M1 timeout 900 s' (
@@ -1206,6 +1206,133 @@ T 'runner: M1/M2 preflight, install and post-run startup checks are wired' (
     $runnerText.Contains("Copy-Item -LiteralPath `$mapperDll -Destination `$testPlugin") -and
     $runnerText.Contains("'M1/M2 SDK observes APIShared''s shared StartMapperItem hook (startup proof)'") -and
     $runnerText.Contains("Test-BuildProvenance `$repo `$mapperDll 'runtime/selftest-mapperstart'"))
+
+# ---- 0.1.66: scenarios H1 (Crusader DE Handicap's self-test driver) and T1 (Crusader DE Tweaker's self-test)
+T 'H1/T1 arguments: the result file in the run folder, T1 stage flags, nothing for other scenarios' (
+    (Get-CompanionFixtureArguments 'H1' 'C:\r\run-1') -eq ' -hc-selftest "C:\r\run-1\hc-result.txt"' -and
+    (Get-CompanionFixtureArguments 'T1' 'C:\r\run-1') -eq ' -cdt-selftest "C:\r\run-1\cdt-result.txt"' -and
+    (Get-CompanionFixtureArguments 'T1' 'C:\r\run-1' 'economy') -eq ' -cdt-selftest "C:\r\run-1\cdt-result.txt" -cdt-selftest-only economy' -and
+    (Get-CompanionFixtureArguments 'T1' 'C:\r\run-1' '' $true) -eq ' -cdt-selftest "C:\r\run-1\cdt-result.txt" -cdt-selftest-quick' -and
+    (Get-CompanionFixtureArguments 'L1' 'C:\r\run-1') -eq '')
+T 'H1/T1 timeouts: H1 1200 s, a T1 stage 1200 s, a full T1 3690 s' ((Get-ScenarioTimeout 'H1' 0) -eq 1200 -and (Get-ScenarioTimeout 'T1' 0 $false $true) -eq 1200 -and (Get-ScenarioTimeout 'T1' 0) -eq 3690 -and (Get-ScenarioTimeout 'T1' 900) -eq 900)
+$mH1 = Get-ScenarioMemoryNeed 'H1'; $mT1 = Get-ScenarioMemoryNeed 'T1'
+T 'H1/T1 memory: the unmeasured M1 skirmish floors (16 / 6 / 4 GiB)' ($mH1.JobGB -eq 16 -and $mH1.WorkingSetGB -eq 6 -and $mH1.ReserveGB -eq 4 -and $mH1.Basis -like 'H1 unmeasured*' -and $mT1.JobGB -eq 16 -and $mT1.Basis -like 'T1 unmeasured*')
+
+$hcGame = Join-Path $WorkDir 'hcgame'
+$hcDriver = Join-Path $WorkDir 'hcdriver\CrusaderDEHandicap.SelfTest.dll'
+New-Item -ItemType Directory -Path (Join-Path $hcGame 'BepInEx\plugins'), (Split-Path -Parent $hcDriver) -Force | Out-Null
+$p = @(Get-HandicapProblems $hcGame $hcDriver)
+T 'H1 preflight: no Handicap, no config folder, no driver are named' ($p.Count -eq 3 -and $p[0] -like '*Handicap is not installed*' -and $p[1] -like '*config\CrusaderDEHandicap is missing*' -and $p[2] -like '*driver is missing*')
+New-Item -ItemType Directory -Path (Join-Path $hcGame 'BepInEx\plugins\CrusaderDEHandicap'), (Join-Path $hcGame 'BepInEx\config\CrusaderDEHandicap') -Force | Out-Null
+[IO.File]::WriteAllBytes((Join-Path $hcGame 'BepInEx\plugins\CrusaderDEHandicap\CrusaderDEHandicap.dll'), [byte[]](1, 2, 3))
+Set-Content -LiteralPath (Join-Path $hcGame 'BepInEx\plugins\CrusaderDEHandicap\info.json') -Value '{ "GUID": "CrusaderDEHandicap", "Version": "1.3.9" }' -Encoding utf8
+[IO.File]::WriteAllBytes($hcDriver, [byte[]](@(0, 1) + [Text.Encoding]::Unicode.GetBytes('-hc-selftest') + @(2, 3)))
+$p = @(Get-HandicapProblems $hcGame $hcDriver)
+T 'H1 preflight: Handicap 1.3.9, its config folder and the driver pass' ($p.Count -eq 0) ($p -join '; ')
+T 'H1 preflight: the installed version is read from info.json' ((Get-InstalledPluginVersion $hcGame 'CrusaderDEHandicap') -eq '1.3.9')
+Set-Content -LiteralPath (Join-Path $hcGame 'BepInEx\plugins\CrusaderDEHandicap\info.json') -Value '{ "GUID": "CrusaderDEHandicap", "Version": "1.3.5" }' -Encoding utf8
+T 'H1 preflight: a Handicap older than 1.3.6 is refused' (@(Get-HandicapProblems $hcGame $hcDriver) -join ';' -like '*1.3.5; its self-test driver supports 1.3.6 and later*')
+Set-Content -LiteralPath (Join-Path $hcGame 'BepInEx\plugins\CrusaderDEHandicap\info.json') -Value '{ "GUID": "CrusaderDEHandicap", "Version": "1.3.10" }' -Encoding utf8
+New-Item -ItemType Directory -Path (Join-Path $hcGame 'BepInEx\plugins\CrusaderDETweaker'), (Join-Path $hcGame 'BepInEx\plugins\CrusaderDEHandicap.SelfTest') -Force | Out-Null
+$p = @(Get-HandicapProblems $hcGame $hcDriver)
+T 'H1 preflight: an installed Tweaker and a second driver folder are refused' ($p.Count -eq 2 -and $p[0] -like '*Tweaker is installed*' -and $p[1] -like '*driver folder is already installed*') ($p -join '; ')
+Remove-Item -LiteralPath (Join-Path $hcGame 'BepInEx\plugins\CrusaderDETweaker'), (Join-Path $hcGame 'BepInEx\plugins\CrusaderDEHandicap.SelfTest')
+[IO.File]::WriteAllBytes($hcDriver, [byte[]](1, 2, 3))
+T 'H1 preflight: a DLL without -hc-selftest is not the driver' (@(Get-HandicapProblems $hcGame $hcDriver) -join ';' -like '*not the Handicap self-test driver*')
+
+$hcCfg = Get-HandicapTestConfigs (Join-Path $PSScriptRoot 'h1_handicap')
+$hcKeys = @($hcCfg.Keys)
+T 'H1 configs: three files under BepInEx/config/CrusaderDEHandicap, CRLF, the #9 syntax error kept' ($hcKeys.Count -eq 3 -and $hcKeys[0] -eq 'BepInEx/config/CrusaderDEHandicap/CrusaderDEHandicap_Upkeep.toml' -and
+    $hcCfg[$hcKeys[0]].Contains("UpkeepPerMonth     = 5x`r`n") -and -not ($hcCfg[$hcKeys[0]] -match "[^`r]`n") -and -not $hcCfg[$hcKeys[2]].Contains('[APIShared]'))
+$hcCfgOn = Get-HandicapTestConfigs (Join-Path $PSScriptRoot 'h1_handicap') $true
+T 'H1 configs: -HandicapApiSharedLifecycle appends the switch as the Handicap runner does' ($hcCfgOn[$hcKeys[2]].EndsWith("`r`n`r`n[APIShared]`r`n`r`nUseApiSharedLifecycle = true`r`n") -and $hcCfgOn[$hcKeys[0]] -eq $hcCfg[$hcKeys[0]])
+# Drift guard, when the Handicap checkout is present: the pinned files equal its runner's here-strings at the pinned commit.
+$commonGit = @(& git -C $PSScriptRoot rev-parse --git-common-dir 2>$null)   # the main checkout's .git, also from a worktree
+$hcRepo = if ($commonGit.Count) { $cg = if ([IO.Path]::IsPathRooted($commonGit[0])) { $commonGit[0] } else { Join-Path $PSScriptRoot $commonGit[0] }; Join-Path (Split-Path -Parent (Split-Path -Parent ([IO.Path]::GetFullPath($cg)))) 'CrusaderDEHandicap' } else { '' }
+if ($hcRepo -and (Test-Path -LiteralPath (Join-Path $hcRepo '.git'))) {
+    $hcScript = (@(& git -C $hcRepo show '0024732:scripts/test_headless.ps1' 2>$null) -join "`n")
+    $same = $true
+    foreach ($pair in @(@('upkeepToml', 0), @('productionToml', 1), @('settingsCfg', 2))) {
+        $m = [regex]::Match($hcScript, "(?ms)^\`$$($pair[0]) = @'\n(.*?)\n'@$")
+        if (-not $m.Success -or $m.Groups[1].Value.Replace("`n", "`r`n") -cne $hcCfg[$hcKeys[$pair[1]]]) { $same = $false }
+    }
+    T 'H1 configs: identical to CrusaderDEHandicap 0024732 scripts/test_headless.ps1' $same
+}
+
+$cdtGame = Join-Path $WorkDir 'cdtgame'
+New-Item -ItemType Directory -Path (Join-Path $cdtGame 'BepInEx\plugins'), (Join-Path $cdtGame 'BepInEx\config\CrusaderDETweaker') -Force | Out-Null
+$p = @(Get-TweakerProblems $cdtGame)
+T 'T1 preflight: a missing Tweaker is named (the runner does not deploy it)' ($p.Count -eq 1 -and $p[0] -like '*Tweaker is not installed*does not deploy it*')
+New-Item -ItemType Directory -Path (Join-Path $cdtGame 'BepInEx\plugins\CrusaderDETweaker') -Force | Out-Null
+[IO.File]::WriteAllBytes((Join-Path $cdtGame 'BepInEx\plugins\CrusaderDETweaker\CrusaderDETweaker.dll'), [byte[]](@(0) + [Text.Encoding]::Unicode.GetBytes('-cdt-selftest') + @(0) + [Text.Encoding]::Unicode.GetBytes('-cdt-selftest-only') + @(0)))
+$p = @(Get-TweakerProblems $cdtGame)
+T 'T1 preflight: missing config files are named' ($p.Count -eq 1 -and $p[0] -like '*CrusaderDETweaker_Units.toml is missing*') ($p -join '; ')
+$cdtUnits = "[CHIMP_TYPE_ARCHER]`r`nSpeed = -1`r`nAttackRange = -1`r`n`r`n[CHIMP_TYPE_XBOWMAN]`r`nEngageRange = -1`r`n`r`n[CHIMP_TYPE_MACEMAN]`r`nMaxCount = -1`r`n`r`n[CHIMP_TYPE_CATAPULT]`r`nSpeed = -1`r`n`r`n[CHIMP_TYPE_SIEGE_TOWER]`r`nSpeed = -1`r`n`r`n[CHIMP_TYPE_WOODCUTTER]`r`nGoodYieldMultiplier = 1.0`r`n`r`n[CHIMP_TYPE_HUNTER]`r`n`r`n[CHIMP_TYPE_QUARRY_GRUNT]`r`n`r`n[CHIMP_TYPE_MILLER]`r`n"
+$cdtGlobals = "[`"Gameplay Options`"]`r`nImprovedSpearman = false`r`n`r`n[`"Army Size`"]`r`nUnitLimit = -1`r`n"
+$cdtMult = "[Multipliers]`r`nBedouinHealMultiplier = 1`r`n"
+$cdtStruct = "[STRUCT_HOVEL]`r`nGoldCost = -1`r`n"
+$cdtDir = Join-Path $cdtGame 'BepInEx\config\CrusaderDETweaker'
+foreach ($f in @(@('CrusaderDETweaker_Units.toml', $cdtUnits), @('CrusaderDETweaker_GameplaySettings.toml', $cdtGlobals), @('CrusaderDETweaker_GlobalMultipliers.cfg', $cdtMult), @('CrusaderDETweaker_Structures.toml', $cdtStruct))) {
+    [IO.File]::WriteAllText((Join-Path $cdtDir $f[0]), $f[1], [Text.UTF8Encoding]::new($false))
+}
+$p = @(Get-TweakerProblems $cdtGame 'economy')
+T 'T1 preflight: the Tweaker with -cdt-selftest(-only) and its four files passes' ($p.Count -eq 0) ($p -join '; ')
+T 'T1 preflight: -TweakerQuick needs the -cdt-selftest-quick flag' (@(Get-TweakerProblems $cdtGame '' $true) -join ';' -like '*no -cdt-selftest-quick flag*')
+$cdt = Get-TweakerTestConfigs $cdtGame
+$u = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml']; $g = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_GameplaySettings.toml']
+$m = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_GlobalMultipliers.cfg']; $s = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Structures.toml']
+T 'T1 edits: unit speeds, Archer ranges, Crossbowman engage, Maceman cap and yields (existing keys replaced, missing keys added)' (
+    $u -match '(?ms)^\[CHIMP_TYPE_ARCHER\]\r\n(?:(?!^\[).)*^Speed = 8\r$' -and $u -match '(?ms)^\[CHIMP_TYPE_ARCHER\]\r\n(?:(?!^\[).)*^AttackRange = 80\r$' -and
+    $u -match '(?ms)^\[CHIMP_TYPE_ARCHER\]\r\n(?:(?!^\[).)*^EngageRange = 80\r$' -and $u -match '(?ms)^\[CHIMP_TYPE_XBOWMAN\]\r\nEngageRange = 80\r$' -and
+    $u -match '(?ms)^\[CHIMP_TYPE_MACEMAN\]\r\nMaxCount = 1\r$' -and $u -match '(?ms)^\[CHIMP_TYPE_SIEGE_TOWER\]\r\nSpeed = 1\r$' -and
+    $u -match '(?ms)^\[CHIMP_TYPE_WOODCUTTER\]\r\nGoodYieldMultiplier = 2.0\r$' -and $u -match '(?ms)^\[CHIMP_TYPE_MILLER\]\r\nGoodYieldMultiplier = 3.0\r$')
+T 'T1 edits: team colours, apothecary, starting troops, army size, building limit, gameplay options; multipliers and Stockpile cost' (
+    $g.Contains("[`"Team Colors`"]`r`nBlue = `"#FF00FF`"`r`nRed = [0, 255, 0]`r`n") -and $g.Contains('UnitLimit = 4000') -and $g.Contains("[`"Building Limit`"]`r`nBuildingLimit = 32000") -and
+    $g.Contains("[`"Skirmish Starting Troops`".Normal]`r`nKnight = 2`r`nSpearman = 0`r`nArcher = 3") -and $g.Contains('ImprovedSpearman = true') -and $g.Contains('AdvancedSkirmishOptionsEnabled = false') -and
+    $g.Contains('NeedsWorker = false') -and $m.Contains('BedouinHealMultiplier = 0') -and $s.Contains("[STRUCT_GOODS_YARD]`r`nWoodCost = 5`r`nGoldCost = 20"))
+[IO.File]::WriteAllText((Join-Path $cdtDir 'CrusaderDETweaker_Units.toml'), $cdtUnits.Replace("[CHIMP_TYPE_XBOWMAN]`r`nEngageRange = -1`r`n`r`n", ''), [Text.UTF8Encoding]::new($false))
+T 'T1 preflight: a Units file without a needed section is named' (@(Get-TweakerProblems $cdtGame) -join ';' -like '*Section `[CHIMP_TYPE_XBOWMAN`] not found*')
+[IO.File]::WriteAllText((Join-Path $cdtDir 'CrusaderDETweaker_Units.toml'), $cdtUnits, [Text.UTF8Encoding]::new($false))
+
+# Write plan, write and restore on the fixture game (the author's file back with its time; a created file moved away)
+$cwFiles = Join-Path $WorkDir 'cw-before\files'
+$cwRun = Join-Path $WorkDir 'cw-run'
+$existingRel = 'BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_GlobalMultipliers.cfg'
+(Get-Item -LiteralPath (Join-Path $cdtGame $existingRel)).LastWriteTimeUtc = [datetime]::new(2026, 1, 2, 3, 4, 5, [DateTimeKind]::Utc)
+$authorSha = Get-FileSha256 (Join-Path $cdtGame $existingRel)
+$cwTexts = [ordered]@{ $existingRel = "[Multipliers]`r`nBedouinHealMultiplier = 0`r`n"; 'BepInEx/config/CrusaderDETweaker/new.toml' = "x = 1`r`n" }
+$threw = $false; try { $null = Get-CompanionWritePlan $cdtGame $cwTexts $cwFiles } catch { $threw = $_.Exception.Message -like '*no before-copy of*' }
+T 'companion writes: an existing file without a before-copy is refused before anything is written' $threw
+$null = Backup-Files $cdtGame @($existingRel) $cwFiles
+$cwPlan = @(Get-CompanionWritePlan $cdtGame $cwTexts $cwFiles)
+Write-CompanionConfigs $cdtGame $cwTexts (Join-Path $cwRun 'companion-written')
+T 'companion writes: plan records existence and the SHA-256 of the written bytes' ($cwPlan.Count -eq 2 -and $cwPlan[0].Existed -and -not $cwPlan[1].Existed -and
+    $cwPlan[0].ShaWritten -eq (Get-FileSha256 (Join-Path $cdtGame $existingRel)) -and (Test-Path -LiteralPath (Join-Path $cwRun 'companion-written\BepInEx\config\CrusaderDETweaker\new.toml')))
+[IO.File]::WriteAllText((Join-Path $cdtGame 'BepInEx/config/CrusaderDETweaker/new.toml'), "x = 2`r`n")   # the companion rewrote it
+$cwRec = @(Restore-CompanionWrites $cdtGame ($cwPlan | ForEach-Object { [pscustomobject]$_ }) $cwFiles $cwRun)
+T 'companion restore: the author''s file back byte for byte with its time stamp' ($cwRec[0].Ok -and $cwRec[0].Action -eq 'put back from the before-copy' -and (Get-FileSha256 (Join-Path $cdtGame $existingRel)) -eq $authorSha -and
+    (Get-Item -LiteralPath (Join-Path $cdtGame $existingRel)).LastWriteTimeUtc -eq [datetime]::new(2026, 1, 2, 3, 4, 5, [DateTimeKind]::Utc) -and $cwRec[0].ShaAtExit -eq $cwPlan[0].ShaWritten)
+T 'companion restore: a runner-created file is moved into game-created, its end state kept in companion-after' ($cwRec[1].Ok -and $cwRec[1].Action -like 'created by the runner: moved to*' -and
+    -not (Test-Path -LiteralPath (Join-Path $cdtGame 'BepInEx/config/CrusaderDETweaker/new.toml')) -and (Test-Path -LiteralPath (Join-Path $cwRun 'game-created\BepInEx\config\CrusaderDETweaker\new.toml')) -and
+    $cwRec[1].ShaAtExit -ne $cwPlan[1].ShaWritten -and (Test-Path -LiteralPath (Join-Path $cwRun 'companion-after\BepInEx\config\CrusaderDETweaker\new.toml')))
+$cwRec2 = @(Restore-CompanionWrites $cdtGame @([pscustomobject]@{ Rel = $existingRel; Existed = $true; ShaWritten = 'x' }) (Join-Path $WorkDir 'cw-none') $cwRun)
+T 'companion restore: a missing before-copy is a failed action, never a delete' (-not $cwRec2[0].Ok -and $cwRec2[0].Action -eq 'no before-copy: left as it is' -and (Test-Path -LiteralPath (Join-Path $cdtGame $existingRel)))
+
+T 'runner: H1/T1 in the ValidateSet, switches scoped, preflight, install, config writes, launch arguments, restore and #9 wired' (
+    $runnerText.Contains("[ValidateSet('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1', 'M1', 'M2', 'H1', 'T1')][string]`$Scenario = 'S0'") -and
+    $runnerText.Contains("throw '-HandicapDriver and -HandicapApiSharedLifecycle permit only -Scenario H1.'") -and
+    $runnerText.Contains("throw '-TweakerOnly and -TweakerQuick permit only -Scenario T1.'") -and
+    $runnerText.Contains("Pre 'H1: Crusader DE Handicap 1.3.6+ installed, its self-test driver present, the Crusader DE Tweaker absent'") -and
+    $runnerText.Contains("Pre 'H1: the Handicap driver links against the installed SE and game (AbiCheck --plugin)'") -and
+    $runnerText.Contains("Pre 'T1: Crusader DE Tweaker installed with its -cdt-selftest and its four config files'") -and
+    $runnerText.Contains("Copy-Item -LiteralPath `$handicapDriverDll -Destination `$testPlugin") -and
+    $runnerText.Contains('$(Get-CompanionFixtureArguments $Scenario $run $TweakerOnly ([bool]$TweakerQuick)) -byz-deadline') -and
+    $runnerText.Contains("`$ctx.CompanionWrites = @(Get-CompanionWritePlan `$GamePath `$companionTexts `$filesDir)") -and
+    $runnerText.IndexOf('Write-CompanionConfigs $GamePath') -lt $runnerText.IndexOf('$game = [HiddenDesktopProcess]::Start(') -and
+    $runnerText.IndexOf('Save-JsonAtomic (Join-Path $beforeDir ''listing-launch.json'') $l1') -lt $runnerText.IndexOf('Write-CompanionConfigs $GamePath') -and
+    $runnerText.Contains("Invoke-Step 'companion test configs: put back the author''s files'") -and
+    $runnerText.Contains("'H1 #9 the Upkeep file with a syntax error is not rewritten'") -and
+    $runnerText.Contains('Add-RunInput "tools/selftest/h1_handicap/$n"'))
 
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

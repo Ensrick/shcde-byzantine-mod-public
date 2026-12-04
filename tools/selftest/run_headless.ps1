@@ -73,7 +73,12 @@
          selects the stock Extreme Troops setup with pre-staging native readback); N1 the S0 census, then
          ByzantineNaval's own movement fixture (0.2.9.4+, armed by -naval-movement-test -naval-test-result
          <run>\naval-result.txt; its editor map, units, clicks and save stay in the fixture and the run folder), mapped
-         into checks by ScenarioN1Naval. Default -TimeoutSeconds: 480 s for S0/S1/S4, 900 s for S2/S3/N1, 2400 s for S5.
+         into checks by ScenarioN1Naval; H1/T1 (0.1.66) the S0 census, then a companion's own self-test, unchanged: H1
+         Crusader DE Handicap's test-only driver (installed into the test plugin folder, its test configs written right
+         before the launch, -hc-selftest <run>\hc-result.txt), T1 the installed Crusader DE Tweaker's -cdt-selftest
+         (its test values written right before the launch; -TweakerOnly <stage> / -TweakerQuick); the author's configs
+         go back from their before-copies. Default -TimeoutSeconds: 480 s for S0/S1/S4, 900 s for S2/S3/N1/M1, 1200 s for
+         L1/H1 and a T1 stage, 3690 s for a full T1, 2400 s for S5.
       7. overall.txt: OVERALL PASS / FAIL / INCOMPLETE (the driver's verdict: INCOMPLETE when a required check was
          SKIP or a memory floor ended the run), runner checks (window hits, restore steps, crash dumps, outside changes,
          hashes, load order, Unity exceptions in unity.log, AbiCheck before/after, peak job memory and working sets,
@@ -105,9 +110,13 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1', 'M1', 'M2')][string]$Scenario = 'S0',
+    [ValidateSet('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1', 'M1', 'M2', 'H1', 'T1')][string]$Scenario = 'S0',
     [string]$MapperFixture = '',     # 0.1.51, M1/M2: built #204 fixture DLL; default runtime\selftest-mapperstart\bin\Release\net481\ByzantineSelfTest.MapperStart.dll
     [switch]$L1AcceptedCells,        # L1 only (APIShared #203 profile): require the accepted-cell broker line, refuse an already-modified site
+    [string]$HandicapDriver = '',    # 0.1.66, H1: the Handicap self-test driver DLL; default <repos>\CrusaderDEHandicap\tests\CrusaderDEHandicap.SelfTest\bin\Release\CrusaderDEHandicap.SelfTest.dll
+    [switch]$HandicapApiSharedLifecycle,   # H1 only: UseApiSharedLifecycle = true in the run's Handicap settings (Handicap 1.3.10+)
+    [ValidateSet('', 'economy', 'pools', 'engines', 'engage')][string]$TweakerOnly = '',   # T1 only: -cdt-selftest-only <stage>
+    [switch]$TweakerQuick,           # T1 only: -cdt-selftest-quick (unit limit and gameplay options stages)
     [ValidateRange(0, 7)][int]$S5Opponents = 0,   # S5 only and required there: computer opponents of the skirmish (1-7)
     [ValidateRange(0, 20000)][int]$S5MaxUnits = 0, # S5 only: run only the plan steps at or below this many military units (0: every step)
     [switch]$S5ExtremeTroops,      # default off; batch S5 only: stock setup option, with native readback before staging
@@ -187,6 +196,10 @@ if ($L1AcceptedCells -and ($Recover -or $Scenario -ne 'L1')) { throw '-L1Accepte
 if ($Scenario -eq 'L1' -and $GraphicsStartup) { throw '-Scenario L1 is batch only (Landscape Framework''s self-test requires -batchmode).' }
 if ($Scenario -in @('M1', 'M2') -and $GraphicsStartup) { throw '-Scenario M1/M2 are batch only.' }
 if ($MapperFixture -and ($Recover -or $Scenario -notin @('M1', 'M2'))) { throw '-MapperFixture permits only -Scenario M1 or M2.' }
+if (($HandicapDriver -or $HandicapApiSharedLifecycle) -and ($Recover -or $Scenario -ne 'H1')) { throw '-HandicapDriver and -HandicapApiSharedLifecycle permit only -Scenario H1.' }
+if (($TweakerOnly -or $TweakerQuick) -and ($Recover -or $Scenario -ne 'T1')) { throw '-TweakerOnly and -TweakerQuick permit only -Scenario T1.' }
+if ($TweakerOnly -and $TweakerQuick) { throw '-TweakerOnly and -TweakerQuick are mutually exclusive.' }
+if ($Scenario -in @('H1', 'T1') -and $GraphicsStartup) { throw '-Scenario H1/T1 are batch only (both companion self-tests require -batchmode).' }
 if ($S2CadenceObserver -and ($Recover -or $Scenario -ne 'S2' -or $GraphicsStartup)) {
     throw '-S2CadenceObserver permits only batch scenario S2 without -GraphicsStartup or -Recover.'
 }
@@ -201,7 +214,7 @@ if ($S1DdsFactoryProfile -and ($Recover -or $Scenario -ne 'S1' -or $GraphicsStar
 }
 $readDelayProblem = Get-ReadDelayRequestProblem $S1ColdReadDelayMs $Scenario ([bool]$GraphicsStartup) ([bool]$Recover)
 if ($readDelayProblem) { throw $readDelayProblem }
-if (-not $Recover) { $TimeoutSeconds = Get-ScenarioTimeout $Scenario $TimeoutSeconds ([bool]$S3RetainedCargo) }   # throws outside 150-3690
+if (-not $Recover) { $TimeoutSeconds = Get-ScenarioTimeout $Scenario $TimeoutSeconds ([bool]$S3RetainedCargo) ([bool]($TweakerOnly -or $TweakerQuick)) }   # throws outside 150-3690
 $launchFlags = Get-SelfTestLaunchFlags ([bool]$GraphicsStartup) $Scenario
 if ($GraphicsStartup -and ($S5Opponents -ne 0 -or $S5MaxUnits -ne 0)) { throw '-S5Opponents and -S5MaxUnits are permitted only with batch -Scenario S5.' }
 $scenarioArgs = if ($Recover) { '' } else { Get-ScenarioArguments $Scenario $S5Opponents $S5MaxUnits ([bool]$S5ExtremeTroops) }   # throws: S5 without 1-7, or an S5 option elsewhere
@@ -244,6 +257,8 @@ $pluginDll = Join-Path $PluginBuild 'ByzantineSelfTest.dll'
 $pluginInfo = Join-Path $repo 'runtime\selftest\info.json'
 $s3CargoDll = if ($S3CargoFixture) { [IO.Path]::GetFullPath($S3CargoFixture) } else { Join-Path $repo 'runtime\selftest-s3cargo\bin\Release\net481\ByzantineSelfTest.S3Cargo.dll' }
 $s3CargoSha = $null
+$handicapDriverDll = if ($HandicapDriver) { [IO.Path]::GetFullPath($HandicapDriver) } else { Join-Path (Split-Path -Parent $repo) 'CrusaderDEHandicap\tests\CrusaderDEHandicap.SelfTest\bin\Release\CrusaderDEHandicap.SelfTest.dll' }
+$handicapDriverSha = $null
 $mapperDll = if ($MapperFixture) { [IO.Path]::GetFullPath($MapperFixture) } else { Join-Path $repo 'runtime\selftest-mapperstart\bin\Release\net481\ByzantineSelfTest.MapperStart.dll' }
 $mapperSha = $null
 $workLog = Join-Path $repo 'WORK_LOG.md'
@@ -389,6 +404,18 @@ function Invoke-Afterwards {
                     $ctx.ArchivedTo = $dest
                     Lock-Record "moved BepInEx\plugins\ByzantineSelfTest to $dest (run $($ctx.RunId))"
                 }
+            }
+        }
+        # 0.1.66 H1/T1: the companion test configs go back whatever happened to the launch (once: a -Recover after this
+        # step keeps the first record, whose ShaAtExit is the #9 evidence).
+        $companionWrites = @(if ($ctx.Contains('CompanionWrites')) { @($ctx.CompanionWrites) | Where-Object { $_ } })
+        $companionDone = @(if ($ctx.Contains('CompanionRestore')) { @($ctx.CompanionRestore) | Where-Object { $_ } })
+        if ($companionWrites.Count -and -not $companionDone.Count) {
+            Invoke-Step 'companion test configs: put back the author''s files' {
+                $recs = @(Restore-CompanionWrites $GamePath $companionWrites $filesDir $runDir)
+                $ctx.CompanionRestore = @($recs | ForEach-Object { [ordered]@{ Rel = $_.Rel; ShaWritten = $_.ShaWritten; ShaAtExit = $_.ShaAtExit; Action = $_.Action; Ok = $_.Ok } })
+                $ctx.RestoreActions += @($recs | ForEach-Object { [ordered]@{ Text = "companion config $($_.Rel) -> $($_.Action)"; Ok = $_.Ok; Outside = $false } })
+                Lock-Record "self-test run $($ctx.RunId) companion test configs: $((@($recs | ForEach-Object { "$($_.Rel) $($_.Action)" })) -join '; ')"
             }
         }
         if ($ctx.Launched) {
@@ -537,6 +564,20 @@ function Write-Verdict {
         if ($ctx.Contains('L1AcceptedCells') -and $ctx.L1AcceptedCells) {
             Add-RunnerLine $(if ($lf.BrokerReady) { 'PASS' } else { 'FAIL' }) 'L1 accepted-cell observation ready through APIShared TerrainCellEditBroker' $(if ($lf.BrokerReady) { 'LogOutput.log has the broker line' } else { 'no "Landscape accepted-cell observation ready through APIShared TerrainCellEditBroker; no private patch." line' })
             Add-RunnerLine $(if ($lf.SiteModified.Count -eq 0) { 'PASS' } else { 'FAIL' }) 'L1 no accepted-cell site already modified' $(if ($lf.SiteModified.Count -eq 0) { 'none in LogOutput.log' } else { $lf.SiteModified -join ' | ' })
+        }
+    }
+    # 0.1.66 H1/T1: the companion configs were written and went back; H1 #9: the Upkeep file with a syntax error is not
+    # rewritten by the Handicap (its own runner's check, CrusaderDEHandicap scripts/test_headless.ps1).
+    if ($ctx.Scenario -in @('H1', 'T1')) {
+        $cr = @(if ($ctx.Contains('CompanionRestore')) { @($ctx.CompanionRestore) | Where-Object { $_ } })
+        $crBad = @($cr | Where-Object { -not $_.Ok })
+        Add-RunnerLine $(if ($cr.Count -and -not $crBad.Count) { 'PASS' } else { 'FAIL' }) "$($ctx.Scenario) companion test configs written and the author's files put back" $(if (-not $cr.Count) { 'no restore record (the configs were not written, or the restore step did not run)' } else { (@($cr | ForEach-Object { "$($_.Rel): $($_.Action)" })) -join '; ' })
+        if ($ctx.Scenario -eq 'H1') {
+            $up = $null; $prod = $null
+            foreach ($x in $cr) { if ("$($x.Rel)" -like '*/CrusaderDEHandicap_Upkeep.toml') { $up = $x } elseif ("$($x.Rel)" -like '*/CrusaderDEHandicap_ProductionCosts.toml') { $prod = $x } }
+            $nineOk = $ctx.Launched -and $up -and $up.ShaAtExit -and $up.ShaAtExit -eq $up.ShaWritten
+            Add-RunnerLine $(if ($nineOk) { 'PASS' } else { 'FAIL' }) 'H1 #9 the Upkeep file with a syntax error is not rewritten' $(if ($up) { "SHA-256 as written by the runner $($up.ShaWritten), at the end of the run $($up.ShaAtExit)$(if (-not $ctx.Launched) { ' (the game never launched)' })" } else { 'no record of the Upkeep file' })
+            if ($prod) { Add-RunnerLine 'NOTE' "H1 production costs TOML (valid for 1.3.7+): $(if ($prod.ShaAtExit -and $prod.ShaAtExit -ne $prod.ShaWritten) { 'rewritten by the Handicap (comments refreshed)' } else { 'not rewritten' })" }
         }
     }
     # The Script Extender's mod compatibility check: an unmet dependency is a FAIL reason (lead, 2026-12-04, N1 run A).
@@ -904,6 +945,12 @@ if ($Scenario -eq 'S5') {
     $s5Problems = @(Test-S5Plan (Join-Path $repo 'tools/selftest/s5_stress_plan.json') $S5Opponents $RamKillFloorGB $CommitKillFloorGB $S5MaxUnits ([ref]$s5PlanSha256) ([ref]$admittedS5Plan))
     Pre 'S5 plan: lords, steps and soft memory floors' ($s5Problems.Count -eq 0) $(if ($s5Problems.Count) { $s5Problems -join '; ' } else { "-S5Opponents $S5Opponents, -S5MaxUnits $(if ($S5MaxUnits -gt 0) { $S5MaxUnits } else { '0 (every plan step)' }), -S5ExtremeTroops $([bool]$S5ExtremeTroops); the plan's soft floors end a step at least 1 GiB above the runtime kill floors ($RamKillFloorGB GiB RAM / $CommitKillFloorGB GiB commit); every step is admitted in the game only by its memory projection (stopped-by-headroom otherwise)" })
 }
+if ($Scenario -eq 'H1') {
+    foreach ($n in @('CrusaderDEHandicap_Upkeep.toml', 'CrusaderDEHandicap_ProductionCosts.toml', 'CrusaderDEHandicap_Settings.cfg')) {
+        $runInputs += [pscustomobject]@{ Name = "H1 Handicap test config $n"; Rel = "tools/selftest/h1_handicap/$n"; As = "h1-configs\$n"
+            Use = 'written into BepInEx\config\CrusaderDEHandicap right before the launch (the author''s file goes back after the run)'; Missing = 'H1 refuses before the launch' }
+    }
+}
 if ($S3RetainedCargo) {
     $s3CargoProblems = @(Get-S3CargoPreflightProblems $GamePath $s3CargoDll $pluginSha)
     if (Test-Path -LiteralPath $s3CargoDll -PathType Leaf) { $s3CargoSha = Get-FileSha256 $s3CargoDll }
@@ -940,6 +987,29 @@ if ($Scenario -eq 'L1') {
 if ($Scenario -eq 'N1') {
     $navalProblem = Get-NavalFixtureProblem $GamePath
     Pre 'N1: ByzantineNaval with the 0.2.9.4 movement fixture installed' (-not $navalProblem) $(if ($navalProblem) { $navalProblem } else { 'BepInEx\plugins\ByzantineNaval\ByzantineNaval.dll carries the SPEECH-SHIP-ORDER verdict line' })
+}
+if ($Scenario -eq 'H1') {
+    $hcProblems = @(Get-HandicapProblems $GamePath $handicapDriverDll)
+    if (Test-Path -LiteralPath $handicapDriverDll -PathType Leaf) { $handicapDriverSha = Get-FileSha256 $handicapDriverDll }
+    Pre 'H1: Crusader DE Handicap 1.3.6+ installed, its self-test driver present, the Crusader DE Tweaker absent' ($hcProblems.Count -eq 0) $(if ($hcProblems.Count) { $hcProblems -join '; ' } else { "Handicap $(Get-InstalledPluginVersion $GamePath 'CrusaderDEHandicap'); driver $handicapDriverDll (sha256 $handicapDriverSha)$(if ($HandicapApiSharedLifecycle) { '; UseApiSharedLifecycle = true for this run' })" })
+    if ($handicapDriverSha) {
+        if (Test-Path -LiteralPath $AbiCheckDll) {
+            $o = @(& dotnet $AbiCheckDll --game $GamePath --plugin $handicapDriverDll --only ([IO.Path]::GetFileNameWithoutExtension($handicapDriverDll)) 2>&1 | ForEach-Object { "$_" })
+            $r = Read-AbiCheckResult $o $LASTEXITCODE
+            Pre 'H1: the Handicap driver links against the installed SE and game (AbiCheck --plugin)' $r.Ok $r.Line
+        }
+        $hcTop = @(& git --no-optional-locks -C (Split-Path -Parent $handicapDriverDll) rev-parse --show-toplevel 2>$null)
+        $hcSource = if ($LASTEXITCODE -eq 0 -and $hcTop.Count) {
+            $hcHead = @(& git --no-optional-locks -C $hcTop[0] log -1 --format='%h %cs' -- tests/CrusaderDEHandicap.SelfTest 2>$null)
+            $hcDirty = @(& git --no-optional-locks -C $hcTop[0] status --porcelain -- tests/CrusaderDEHandicap.SelfTest 2>$null)
+            "$($hcTop[0]): tests/CrusaderDEHandicap.SelfTest last changed in $(if ($hcHead.Count) { $hcHead[0] } else { 'unknown' }), $(if ($hcDirty.Count) { "uncommitted changes: $($hcDirty -join '; ')" } else { 'clean' }); DLL written $((Get-Item -LiteralPath $handicapDriverDll).LastWriteTime.ToString('yyyy-MM-dd HH:mm'))"
+        } else { 'not inside a git checkout' }
+        Pre 'H1: Handicap driver source (the companion''s own build; recorded, not gated)' $true $hcSource -Info
+    }
+}
+if ($Scenario -eq 'T1') {
+    $cdtProblems = @(Get-TweakerProblems $GamePath $TweakerOnly ([bool]$TweakerQuick))
+    Pre 'T1: Crusader DE Tweaker installed with its -cdt-selftest and its four config files' ($cdtProblems.Count -eq 0) $(if ($cdtProblems.Count) { $cdtProblems -join '; ' } else { "Tweaker $(Get-InstalledPluginVersion $GamePath 'CrusaderDETweaker'); $(if ($TweakerOnly) { "-cdt-selftest-only $TweakerOnly" } elseif ($TweakerQuick) { '-cdt-selftest-quick' } else { 'full run' }); test values from crusader-de-tweaker c5886d1 scripts/test_headless.ps1" })
 }
 if ($paidSpecRel) {
     $st = Test-InputCommitted $repo $paidSpecRel
@@ -981,6 +1051,7 @@ $plan = @(
     "S3 stage: $(if ($Scenario -eq 'S3') { "$S3Stage$(if ($S3RetainedCargo) { ' + retained cargo (#170): select, issue, stock demolish, checkpoint save, reload, credits, final save; saves in <run>\s3-saves\ (never the game''s Saves folder); after the game the runner reads both saves'' Workshop rows (tools\selftest\s3cargo_archive.py)' }); child BYZ_SELFTEST_S3_FULL_RUN $(if ($S3Stage -eq 'Full') { '= exact run id' } else { 'removed' }), BYZ_SELFTEST_S3_CARGO_RUN $(if ($S3RetainedCargo) { '= exact run id' } else { 'removed' })" } else { 'not S3; both S3 tokens removed from the child environment' })",
     $(if ($Scenario -eq 'S5') { "Run folder input: tools\selftest\s5_stress_plan.json -> <run>\s5-stress-plan.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there); S5 writes its saves into <run>\s5-saves\ (never the game's Saves folder, which the runner still compares) and <run>\s5-result.json; their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" }
       elseif ($Scenario -eq 'S2') { "Run folder input: tools\selftest\s2_speed_targets.json -> <run>\s2-speed-targets.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there; nothing else is written); their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" } else { "Run folder input: tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads it there; nothing else is written); its commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and the copy's sha256 and state is a NOTE in overall.txt" }),
+    $(if ($Scenario -eq 'H1') { "H1 (0.1.66): install the Handicap self-test driver $handicapDriverDll (sha256 $handicapDriverSha) into $testPlugin; after the before-copies write the three tools\selftest\h1_handicap files (from the run folder copies) into BepInEx\config\CrusaderDEHandicap$(if ($HandicapApiSharedLifecycle) { ' with UseApiSharedLifecycle = true' }); launch with -hc-selftest <run>\hc-result.txt; afterwards the author's files back from their before-copies, #9 (the Upkeep file with a syntax error not rewritten)" } elseif ($Scenario -eq 'T1') { "T1 (0.1.66): after the before-copies apply the Tweaker's test values to its four files in BepInEx\config\CrusaderDETweaker; launch with -cdt-selftest <run>\cdt-result.txt$(if ($TweakerOnly) { " -cdt-selftest-only $TweakerOnly" })$(if ($TweakerQuick) { ' -cdt-selftest-quick' }); afterwards the author's files back from their before-copies" } else { 'Companion self-test (H1/T1): not this scenario' }),
     "Right before the launch: before-copies (config/**, cache/**, diagnostics/**, small text files of plugins/**, game-root and BepInEx top-level files <= 8 MB, LogOutput.log, abi-guard.txt, the web view's <data>/Plugins/x86_64/VuplexWebViewChromium/**/*.log <= 64 MB); hard links of every crash dump; user-folder top-level copies; Saves listing; launch listings",
     "Launch on a private desktop (job: kill on close, no WER dialog, memory cap $([Math]::Round($cap / $gib, 1)) GB, native memory watchdog every 100 ms (available RAM < $RamKillFloorGB GB or commit headroom < $CommitKillFloorGB GB ends the job), below-normal priority; graphics startup $([bool]$GraphicsStartup)): `"$exe`" $launchFlags -byz-selftest `"$runPlan`" -byz-run <run id> -byz-scenario $Scenario$scenarioArgsText$(Get-NavalFixtureArguments $Scenario $runPlan)$(Get-LandscapeFixtureArguments $Scenario $runPlan) -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$runPlan\unity.log`"",
     "Child environment only: SteamAppId=3024040 SteamGameId=3024040 BYZ_SELFTEST_RUN=<run id>",
@@ -1031,6 +1102,8 @@ if ($Detach) {
     $params['S3CargoNoReload'] = [bool]$S3CargoNoReload
     $params['S3CargoVanilla'] = [bool]$S3CargoVanilla
     $params['L1AcceptedCells'] = [bool]$L1AcceptedCells
+    $params['HandicapApiSharedLifecycle'] = [bool]$HandicapApiSharedLifecycle
+    $params['TweakerQuick'] = [bool]$TweakerQuick
     $params['S5ExtremeTroops'] = [bool]$S5ExtremeTroops
     $params['NavalReachabilityCensus'] = [bool]$NavalReachabilityCensus
     $argsFile = Join-Path $runDir 'detach-args.json'
@@ -1070,6 +1143,9 @@ $ctx.NavalReachabilityCensus = [bool]$NavalReachabilityCensus
 $ctx.S3CargoDemolishFaded = [bool]$S3CargoDemolishFaded
 $ctx.S3CargoNoReload = [bool]$S3CargoNoReload
 $ctx.L1AcceptedCells = [bool]$L1AcceptedCells
+$ctx.HandicapDriverSha = $handicapDriverSha; $ctx.HandicapApiSharedLifecycle = [bool]$HandicapApiSharedLifecycle
+$ctx.TweakerOnly = $TweakerOnly; $ctx.TweakerQuick = [bool]$TweakerQuick
+$ctx.CompanionWrites = @(); $ctx.CompanionRestore = @()
 $script:windowEndUtc = $null
 Say "Run $runId, scenario $Scenario, folder $run, runner PID $PID"
 Save-State 'starting'
@@ -1112,6 +1188,17 @@ try {
             New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
             Copy-Item -LiteralPath (Join-Path $repo 'tools/selftest/s3_fixture/S3 Free Build Fixture.map') -Destination $target
             Get-FileSha256 $target
+        }
+    }
+    if ($Scenario -eq 'H1') {
+        foreach ($n in @('CrusaderDEHandicap_Upkeep.toml', 'CrusaderDEHandicap_ProductionCosts.toml', 'CrusaderDEHandicap_Settings.cfg')) {
+            Add-RunInput "tools/selftest/h1_handicap/$n" "h1-configs\$n" 'H1 refuses before the launch' {
+                $target = Join-Path $run "h1-configs\$n"
+                New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
+                Copy-Item -LiteralPath (Join-Path $repo "tools/selftest/h1_handicap/$n") -Destination $target
+                Get-FileSha256 $target
+            }
+            if (-not (Test-Path -LiteralPath (Join-Path $run "h1-configs\$n"))) { throw "H1 test config $n was not copied into the run folder." }
         }
     }
     if ($S3PrepareOnly -or $S3StorageSnapshot) {
@@ -1177,6 +1264,11 @@ try {
         if ((Get-FileSha256 (Join-Path $testPlugin 'ByzantineSelfTest.MapperStart.dll')) -cne $mapperSha) { throw 'Installed #204 mapper fixture differs from the preflight-qualified DLL.' }
         Lock-Record "installed the test-only #204 fixture ByzantineSelfTest.MapperStart.dll (sha256 $mapperSha) into BepInEx\plugins\ByzantineSelfTest for self-test run $runId; archived with that folder after the run"
     }
+    if ($Scenario -eq 'H1') {
+        Copy-Item -LiteralPath $handicapDriverDll -Destination $testPlugin
+        if ((Get-FileSha256 (Join-Path $testPlugin (Split-Path -Leaf $handicapDriverDll))) -cne $handicapDriverSha) { throw 'Installed Handicap self-test driver differs from the preflight-qualified DLL.' }
+        Lock-Record "installed the test-only Crusader DE Handicap self-test driver $(Split-Path -Leaf $handicapDriverDll) (sha256 $handicapDriverSha) into BepInEx\plugins\ByzantineSelfTest for self-test run $runId; archived with that folder after the run"
+    }
     if ($S3RetainedCargo) {
         Copy-Item -LiteralPath $s3CargoDll -Destination $testPlugin
         if ((Get-FileSha256 (Join-Path $testPlugin 'ByzantineSelfTest.S3Cargo.dll')) -cne $s3CargoSha) { throw 'Installed S3 cargo fixture differs from the preflight-qualified DLL.' }
@@ -1209,8 +1301,17 @@ try {
     Save-JsonAtomic (Join-Path $beforeDir 'user-launch.json') (Get-UserListing $userData)
     Say "Before-state: $($h0.Count) hashed files, $($l0.Count) listed files, $copied before-copies ($resynced re-copied), $($userTop.Count) user files, $($kept.Count) crash dumps kept ($(@($kept.Values | ForEach-Object { $_.How }) | Group-Object | ForEach-Object { "$($_.Count) $($_.Name)" }))"
 
+    # 0.1.66 H1/T1: the companion's test configs are written after the before-copies and the launch listings (before the
+    # foreign and memory rechecks, which must stay last), so the author's versions are what Restore-CompanionWrites puts back (also when the launch itself fails).
+    if ($Scenario -in @('H1', 'T1')) {
+        $companionTexts = if ($Scenario -eq 'H1') { Get-HandicapTestConfigs (Join-Path $run 'h1-configs') ([bool]$HandicapApiSharedLifecycle) } else { Get-TweakerTestConfigs $GamePath }
+        $ctx.CompanionWrites = @(Get-CompanionWritePlan $GamePath $companionTexts $filesDir)
+        Save-State 'companion-configs'
+        Write-CompanionConfigs $GamePath $companionTexts (Join-Path $run 'companion-written')
+        Lock-Record "wrote the $Scenario test configs for self-test run $runId ($(@($ctx.CompanionWrites | ForEach-Object { $_.Rel }) -join ', ')); the author's versions are in $filesDir and go back after the run"
+    }
     # ---- launch on a private desktop
-    $arguments = "$launchFlags -byz-selftest `"$run`" -byz-run $runId -byz-scenario $Scenario$scenarioArgsText$(Get-NavalFixtureArguments $Scenario $run)$(Get-LandscapeFixtureArguments $Scenario $run) -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$(Join-Path $run 'unity.log')`""
+    $arguments = "$launchFlags -byz-selftest `"$run`" -byz-run $runId -byz-scenario $Scenario$scenarioArgsText$(Get-NavalFixtureArguments $Scenario $run)$(Get-LandscapeFixtureArguments $Scenario $run)$(Get-CompanionFixtureArguments $Scenario $run $TweakerOnly ([bool]$TweakerQuick)) -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$(Join-Path $run 'unity.log')`""
     $envOverrides = @{ SteamAppId = '3024040'; SteamGameId = '3024040'; BYZ_SELFTEST_RUN = $runId }
     # A null override removes an inherited token from the copied child environment block.
     $envOverrides['BYZ_SELFTEST_S2_CADENCE_RUN'] = $(if ($S2CadenceObserver) { $runId } else { $null })

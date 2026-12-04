@@ -1,5 +1,28 @@
 # Selftest changelog
 
+## 0.1.66 Scenarios H1 and T1: the Handicap and Tweaker self-tests through the runner (2026-12-04)
+
+Lead's request (ISSUES SELFTEST-OWNLAUNCH-01 items 3 and 4): CrusaderDEHandicap and crusader-de-tweaker launch the game
+from their own `scripts/test_headless.ps1`, without the WORK_LOG claim, the runner lock, memory floors or a job cap (the
+Tweaker's also without the install lock and the Saves check). Both self-tests now run through this runner, unchanged.
+
+- H1: the installed Crusader DE Handicap (1.3.6+) with its test-only driver `CrusaderDEHandicap.SelfTest.dll`, installed
+  into the test plugin folder and archived with it; AbiCheck `--plugin` on the driver; the Tweaker must not be installed.
+  Its three test configs are pinned in `tools/selftest/h1_handicap` (verbatim from CrusaderDEHandicap 0024732; run
+  inputs); `-HandicapApiSharedLifecycle` adds the 1.3.10 switch. Runner check `H1 #9 the Upkeep file with a syntax error
+  is not rewritten`.
+- T1: the installed Crusader DE Tweaker's `-cdt-selftest` (`-TweakerOnly <stage>`, `-TweakerQuick`), with the test
+  values of crusader-de-tweaker c5886d1 applied to its four config files (`Get-TweakerTestEdits`). The runner never
+  deploys the Tweaker; it is not installed in the live game today, so T1's live run waits for it.
+- Config writes after the before-copies and the launch listings; `Restore-CompanionWrites` puts the author's files back
+  whatever happened to the launch (end states kept in `<run>\companion-after`).
+- Harness: `ScenarioCompanionSelfTest` after the S0 census reads the companion's result (`CompanionReport`: PASS only for
+  a final END PASS with a PASS check and no FAIL line) and holds the companion's own `Application.Quit` through Unity's
+  `Application.wantsToQuit` (`CompanionQuitHold`) until the harness has written its END line.
+- Timeouts H1 1200 s, T1 stage 1200 s, full T1 3690 s; memory unmeasured (16 / 6 / 4 GiB).
+- Fixtures rebuilt against this harness (#170 0.1.58, #204 0.1.12; no behaviour change).
+- Offline: GuardTests 1653 (+29 CompanionReportTests), test_runner_lib 397 (+25), test_recover 24, test_memory_admission 109.
+
 ## 0.1.65 M1 camera: the trajectory sampler takes samples (2026-12-04)
 
 - Rig run-20261204-100408 (M1 on 0.1.64): OVERALL PASS, the family-building camera check included. The six suppressed

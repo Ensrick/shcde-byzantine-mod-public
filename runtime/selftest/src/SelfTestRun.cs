@@ -24,6 +24,10 @@
 //             editor self-test (armed by the runner, --landscape-verify-editor <run>\lf-out) runs and writes lf-out.
 //   N1        S0 census, then ScenarioN1Naval at the main menu (no harness editor map): ByzantineNaval's own movement
 //             fixture (armed by the runner) runs and writes <run>\naval-result.txt; N1 maps its verdict lines to checks.
+//   H1, T1    S0 census, then ScenarioCompanionSelfTest at the main menu (0.1.66, no harness editor map): Crusader DE
+//             Handicap's test-only driver (H1, -hc-selftest) or the Crusader DE Tweaker's built-in self-test (T1,
+//             -cdt-selftest), both armed by the runner, drive the game and write their result into the run folder; the
+//             harness maps its END line and holds the companion's own Application.Quit (CompanionQuitHold).
 //   Finish    result.txt "END PASS|FAIL|INCOMPLETE", captured-log.txt, then Application.Quit().
 //
 // IMPORTANT FOR AI AGENTS:
@@ -79,6 +83,7 @@ namespace ByzantineSelfTest
         private ScenarioN1Naval _n1;
         private ScenarioL1Landscape _l1;
         private ScenarioM1MapperStart _m1;
+        private ScenarioCompanionSelfTest _companion;
         private S1DdsFactoryProfile _ddsFactoryProfile;
         private bool _graphicsWitnessReported;
         private bool _graphicsMenuSnapshotReported;
@@ -136,9 +141,10 @@ namespace ByzantineSelfTest
             Ev.Header($"harness {Path.GetFileName(info?.Location ?? "ByzantineSelfTest.dll")} {SelfTestPlugin.Guid} {Ev.Version} sha256 {Ev.Sha256}");
             Ev.Expect(CheckLibrary, CheckMainMenu, CheckRefused, CheckDeclared, CheckCompanionErrors, CheckCrossErrors, CheckAbiGuard, CheckLateErrors);
             if (Decision.GraphicsStartup) Ev.Expect(CheckGraphicsWitness, CheckGraphicsProgress);
-            else if (Decision.Scenario != "S3" && Decision.Scenario != "S5" && Decision.Scenario != "N1" && Decision.Scenario != "L1" && Decision.Scenario != "M1" && !Decision.S3PreparedProbe) Ev.Expect(CheckEditorMap);
+            else if (Decision.Scenario != "S3" && Decision.Scenario != "S5" && Decision.Scenario != "N1" && Decision.Scenario != "L1" && Decision.Scenario != "M1" && CompanionSpec.For(Decision.Scenario) == null && !Decision.S3PreparedProbe) Ev.Expect(CheckEditorMap);
             if (Decision.Scenario == "N1") Ev.Expect(ScenarioN1Naval.Expected);
             if (Decision.Scenario == "L1") Ev.Expect(ScenarioL1Landscape.Expected);
+            if (CompanionSpec.For(Decision.Scenario) != null) Ev.Expect(CompanionSpec.For(Decision.Scenario).CheckVerdict);
             if (Decision.Scenario == "M1") Ev.Expect(ScenarioM1MapperStart.ExpectedM1);
             if (Decision.Scenario == "M2") Ev.Expect(ScenarioM1MapperStart.ExpectedM2);
             if (Decision.S3PreparedProbe) Ev.Expect(S3PreparedIdentityProbe.CheckName);
@@ -219,7 +225,7 @@ namespace ByzantineSelfTest
         /// <summary>Seconds until the run's hard deadline (-byz-deadline).</summary>
         internal float SecondsLeft => _hardDeadline - Time.realtimeSinceStartup;
 
-        private string ScenarioProgress => _s1 != null ? _s1.Progress : _s2 != null ? _s2.Progress : _s3 != null ? _s3.Progress : _s4 != null ? _s4.Progress : _s5 != null ? _s5.Progress : _n1 != null ? _n1.Progress : _l1 != null ? _l1.Progress : _m1 != null ? _m1.Progress : null;
+        private string ScenarioProgress => _s1 != null ? _s1.Progress : _s2 != null ? _s2.Progress : _s3 != null ? _s3.Progress : _s4 != null ? _s4.Progress : _s5 != null ? _s5.Progress : _n1 != null ? _n1.Progress : _l1 != null ? _l1.Progress : _m1 != null ? _m1.Progress : _companion != null ? _companion.Progress : null;
 
         private void Advance(Stage stage, float seconds)
         {
@@ -243,7 +249,7 @@ namespace ByzantineSelfTest
                 }
                 if (now > _hardDeadline) { if (Decision.GraphicsStartup) ReportGraphicsMenuSnapshot("hard-deadline"); Ev.Fail("Run time", $"the whole run passed its {_hardDeadlineSeconds:0} s deadline at stage {_stage}{(ScenarioProgress != null ? " (" + ScenarioProgress + ")" : "")}"); Finish(); return; }
                 if (_stage != Stage.Scenario && now > _deadline) { if (Decision.GraphicsStartup) ReportGraphicsMenuSnapshot("stage-deadline"); Ev.Fail("Stage " + _stage, "did not complete in time"); Finish(); return; }
-                if (_stage == Stage.Scenario) { if (_s1 != null ? _s1.Tick(now) : _s2 != null ? _s2.Tick(now) : _s3 != null ? _s3.Tick(now) : _s5 != null ? _s5.Tick(now) : _n1 != null ? _n1.Tick(now) : _l1 != null ? _l1.Tick(now) : _m1 != null ? _m1.Tick(now) : _s4.Tick(now)) Finish(); return; }
+                if (_stage == Stage.Scenario) { if (_s1 != null ? _s1.Tick(now) : _s2 != null ? _s2.Tick(now) : _s3 != null ? _s3.Tick(now) : _s5 != null ? _s5.Tick(now) : _n1 != null ? _n1.Tick(now) : _l1 != null ? _l1.Tick(now) : _m1 != null ? _m1.Tick(now) : _companion != null ? _companion.Tick(now) : _s4.Tick(now)) Finish(); return; }
                 bool graphicsStage = _stage == Stage.GraphicsStartup;
                 if (now < _next)
                 {
@@ -301,6 +307,12 @@ namespace ByzantineSelfTest
                         if (Decision.Scenario == "M1")
                         {
                             _m1 = new ScenarioM1MapperStart(this, editorStage: false); // starts its own skirmish
+                            _stage = Stage.Scenario;
+                            return;
+                        }
+                        if (CompanionSpec.For(Decision.Scenario) != null)
+                        {
+                            _companion = new ScenarioCompanionSelfTest(this, CompanionSpec.For(Decision.Scenario)); // the companion drives the game itself
                             _stage = Stage.Scenario;
                             return;
                         }
@@ -863,6 +875,7 @@ namespace ByzantineSelfTest
             if (Decision.S1DdsFactoryProfile) S1DdsFactoryProfile.FinishRequested(this, _ddsFactoryProfile);
             Ev.End();
             Log.LogInfo("[ByzSelfTest] Result written; quitting the game.");
+            CompanionQuitHold.HarnessFinishing();
             Application.Quit();
         }
 

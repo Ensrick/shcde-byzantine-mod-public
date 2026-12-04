@@ -119,7 +119,7 @@ namespace ByzantineSelfTest
         public const string EnvS3CargoVanillaRun = "BYZ_SELFTEST_S3_CARGO_VANILLA_RUN";
         public const string EnvS3MakeMapRun = "BYZ_SELFTEST_S3_MAKE_MAP_RUN";
         public const string EnvS3MakeSkirmishMapRun = "BYZ_SELFTEST_S3_MAKE_SKIRMISH_MAP_RUN";
-        public static readonly string[] Scenarios = { "S0", "S1", "S2", "S3", "S4", "S5", "N1", "L1", "M1", "M2" };
+        public static readonly string[] Scenarios = { "S0", "S1", "S2", "S3", "S4", "S5", "N1", "L1", "M1", "M2", "H1", "T1" };
 
         private static readonly Regex RunIdPattern = new Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$", RegexOptions.CultureInvariant);
         private static readonly Regex QualifiedPath = new Regex(@"^(?:[A-Za-z]:[\\/]|\\\\[^\\/]+[\\/][^\\/]+)", RegexOptions.CultureInvariant);

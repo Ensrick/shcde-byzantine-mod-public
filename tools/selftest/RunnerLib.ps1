@@ -486,7 +486,7 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
             throw 'Scenario commitment and physical budgets must be finite and nonnegative (0 selects the profile).'
         }
     }
-    if ($Scenario -notin @('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1', 'M1', 'M2')) { throw "Unknown memory scenario '$Scenario'." }
+    if ($Scenario -notin @('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1', 'M1', 'M2', 'H1', 'T1')) { throw "Unknown memory scenario '$Scenario'." }
     if ($GraphicsStartup -and $Scenario -ne 'S0') { throw 'Graphics startup memory profile requires scenario S0.' }
     if ($S3RetainedCargo -and $Scenario -ne 'S3') { throw 'The retained-cargo memory profile requires scenario S3.' }
     $job = 12; $ws = 4; $reserve = 7; $measured = $false
@@ -523,6 +523,10 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     # plus one mapper start: S1's measured editor profile. Kill floors unchanged.
     if ($Scenario -eq 'M1') { $job = 16; $ws = 6; $reserve = 4 }
     if ($Scenario -eq 'M2') { $ws = 5.5; $reserve = 4 }
+    # H1/T1 (0.1.66): the companion drives its own skirmish (Handicap: one custom skirmish, a save, a load and a second
+    # mission; Tweaker: an editor map, a real skirmish and, in its full run or -TweakerOnly pools, thousands of units).
+    # Unmeasured: the retained-cargo / M1 floors (16 GiB commit, 6 GiB resident, 4 GiB reserve). Kill floors unchanged.
+    if ($Scenario -in @('H1', 'T1')) { $job = 16; $ws = 6; $reserve = 4 }
     if ($GraphicsStartup) { $ws = 4.5; $reserve = 4; $measured = $true }
     if ($JobGB -gt 0) { $job = $JobGB }
     if ($WorkingSetGB -gt 0) { $ws = $WorkingSetGB }
@@ -532,7 +536,7 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     return [pscustomobject]@{
         JobGB = [double]$job; WorkingSetGB = [double]$ws; ReserveGB = [double]$reserve
         Profile = $(if ($GraphicsStartup) { 'G0' } elseif ($S3RetainedCargo) { 'S3-cargo' } else { $Scenario })
-        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($Scenario -eq 'S3' -and $S3RetainedCargo) { 'S3 retained cargo: unmeasured 16 / 6 GiB floors with the 4 GiB reserve (two batches, save, reload, save)' } elseif ($Scenario -eq 'S3') { 'S3 Full run-20261204-034850: resident peak 4.80 GiB, job commit 9.81 GiB; budget 5.5 = 1.15 x, commit 12 = 1.22 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'L1') { 'L1 unmeasured: N1''s measured profile (one small editor map) until an L1 run records its peaks' } elseif ($Scenario -eq 'N1') { 'N1 measured 2026-12-04: nine runs incl. the full voyages run-20261204-051517 and -050938 peaked at 4.82 GiB resident and 10.06 GiB commit; budget 5.5 = 1.14 x, commit 12 = 1.19 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'S4' -and -not $GraphicsStartup) { 'six 2026-10-21 S4 runs: resident peak 4.63 GiB, job commit 9.63 GiB; budget 5.5 = 1.19 x that peak (1.16 x the current-cohort S1 peak 4.75 GiB); reserve = the 4 GiB kill floor' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
+        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($Scenario -eq 'S3' -and $S3RetainedCargo) { 'S3 retained cargo: unmeasured 16 / 6 GiB floors with the 4 GiB reserve (two batches, save, reload, save)' } elseif ($Scenario -eq 'S3') { 'S3 Full run-20261204-034850: resident peak 4.80 GiB, job commit 9.81 GiB; budget 5.5 = 1.15 x, commit 12 = 1.22 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'L1') { 'L1 unmeasured: N1''s measured profile (one small editor map) until an L1 run records its peaks' } elseif ($Scenario -in @('H1', 'T1')) { "$Scenario unmeasured: the M1 skirmish floors (16 / 6 GiB, 4 GiB reserve) until a run records its peaks" } elseif ($Scenario -eq 'N1') { 'N1 measured 2026-12-04: nine runs incl. the full voyages run-20261204-051517 and -050938 peaked at 4.82 GiB resident and 10.06 GiB commit; budget 5.5 = 1.14 x, commit 12 = 1.19 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'S4' -and -not $GraphicsStartup) { 'six 2026-10-21 S4 runs: resident peak 4.63 GiB, job commit 9.63 GiB; budget 5.5 = 1.19 x that peak (1.16 x the current-cohort S1 peak 4.75 GiB); reserve = the 4 GiB kill floor' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
     }
 }
 
@@ -767,7 +771,7 @@ function Get-VerdictExitCode([string]$Head) {
   (S2: the boot and the editor map, the probe, about 27 placements and eight move legs of up to 120 s each; the driver
   stops starting legs when less than 165 s remain, runtime/selftest/src/ScenarioS2.cs).
 #>
-function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0, [bool]$S3RetainedCargo = $false) {
+function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0, [bool]$S3RetainedCargo = $false, [bool]$TweakerStage = $false) {
     if ($Explicit -ne 0) {
         if ($Explicit -lt 150 -or $Explicit -gt 3690) { throw "-TimeoutSeconds $Explicit is outside 150-3690" }
         return $Explicit
@@ -777,7 +781,11 @@ function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0, [bool]$S3Ret
     if ($Scenario -eq 'S3' -and $S3RetainedCargo) { return 2100 }
     # L1: Landscape Framework caps its own editor self-test at 900 s; plus boot, census and the restore margin.
     # M1: census, skirmish start (up to 120 s), arming and up to six camera starts; M2: the editor map and one start.
-    switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } 'N1' { return 900 } 'L1' { return 1200 } 'M1' { return 900 } 'S5' { return 2400 } default { return 480 } }
+    # H1 (0.1.66): the Handicap run took 71 s on the live game (CrusaderDEHandicap logs/selftest-20261128-093316) but
+    # its bill stages may wait up to 1200 s; T1 with -TweakerOnly/-TweakerQuick runs minutes, a full T1 run gets the
+    # maximum (the Tweaker's own runner allowed 5400 s; a longer run has to be split into -TweakerOnly stages).
+    if ($Scenario -eq 'T1') { if ($TweakerStage) { return 1200 } else { return 3690 } }
+    switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } 'N1' { return 900 } 'L1' { return 1200 } 'H1' { return 1200 } 'M1' { return 900 } 'S5' { return 2400 } default { return 480 } }
 }
 
 <#
@@ -1437,4 +1445,235 @@ function Get-NativeCrashCompletion([string]$Text, [byte[]]$DumpPrefix, [long]$Du
         }
     }
     return [pscustomobject]@{ CompleteText = [bool]$complete; MinidumpNote = $minidump; DumpState = $dumpState }
+}
+
+# ---- H1 / T1 (0.1.66): companion self-tests through the runner (ISSUES SELFTEST-OWNLAUNCH-01 items 3 and 4) --------
+# H1 runs Crusader DE Handicap's test-only driver (CrusaderDEHandicap tests/CrusaderDEHandicap.SelfTest) against the
+# installed Handicap; T1 runs the installed Crusader DE Tweaker's built-in self-test. Both drivers are used unchanged:
+# the runner writes their test configs right before the launch (the values of their own scripts/test_headless.ps1:
+# CrusaderDEHandicap 0024732, crusader-de-tweaker c5886d1) and puts the author's files back afterwards; the harness
+# holds their Application.Quit until it has mapped their END line.
+
+function Get-CompanionFixtureArguments([string]$Scenario, [string]$RunDir, [string]$TweakerOnly = '', [bool]$TweakerQuick = $false) {
+    if ($Scenario -notin @('H1', 'T1')) { return '' }
+    if ([string]::IsNullOrWhiteSpace($RunDir)) { throw "$Scenario needs the run folder." }
+    if ($Scenario -eq 'H1') { return " -hc-selftest `"$(Join-Path $RunDir 'hc-result.txt')`"" }
+    $a = " -cdt-selftest `"$(Join-Path $RunDir 'cdt-result.txt')`""
+    if ($TweakerOnly) { $a += " -cdt-selftest-only $TweakerOnly" }
+    if ($TweakerQuick) { $a += ' -cdt-selftest-quick' }
+    return $a
+}
+
+function Get-InstalledPluginVersion([string]$GamePath, [string]$Folder) {
+    $info = Join-Path $GamePath "BepInEx\plugins\$Folder\info.json"
+    if (-not (Test-Path -LiteralPath $info -PathType Leaf)) { return $null }
+    try { return [string](Get-Content -LiteralPath $info -Raw | ConvertFrom-Json).Version } catch { return $null }
+}
+
+<#
+  H1 preflight: one problem per line (none: acceptable). The Handicap must be installed (1.3.6 or later: the driver
+  reaches its internals by reflection from 1.3.6 on), with its config folder; the Crusader DE Tweaker must not be (the
+  Handicap's own runner refuses it: its exact price and bill checks); no second driver folder; the driver DLL must be
+  the Handicap self-test driver (its "-hc-selftest" flag as a UTF-16 user string).
+#>
+function Get-HandicapProblems([string]$GamePath, [string]$DriverDll) {
+    $p = New-Object System.Collections.Generic.List[string]
+    $plugins = Join-Path $GamePath 'BepInEx\plugins'
+    $dll = Join-Path $plugins 'CrusaderDEHandicap\CrusaderDEHandicap.dll'
+    if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) { $p.Add("Crusader DE Handicap is not installed ($dll missing); the runner does not deploy it") }
+    else {
+        $v = Get-InstalledPluginVersion $GamePath 'CrusaderDEHandicap'
+        $parsed = $null
+        if (-not $v -or -not [version]::TryParse($v, [ref]$parsed)) { $p.Add("the installed Handicap's info.json has no readable Version ('$v')") }
+        elseif ($parsed -lt [version]'1.3.6') { $p.Add("the installed Handicap is $v; its self-test driver supports 1.3.6 and later") }
+    }
+    if (-not (Test-Path -LiteralPath (Join-Path $GamePath 'BepInEx\config\CrusaderDEHandicap') -PathType Container)) { $p.Add('BepInEx\config\CrusaderDEHandicap is missing (the Handicap creates it at its first start)') }
+    if (Test-Path -LiteralPath (Join-Path $plugins 'CrusaderDETweaker')) { $p.Add('the Crusader DE Tweaker is installed (BepInEx\plugins\CrusaderDETweaker); the Handicap self-test refuses it (its exact price and bill checks; CrusaderDEHandicap scripts/test_headless.ps1)') }
+    if (Test-Path -LiteralPath (Join-Path $plugins 'CrusaderDEHandicap.SelfTest')) { $p.Add('a Handicap self-test driver folder is already installed (BepInEx\plugins\CrusaderDEHandicap.SelfTest); move it away first') }
+    if (-not $DriverDll -or -not (Test-Path -LiteralPath $DriverDll -PathType Leaf)) { $p.Add("the Handicap self-test driver is missing: $DriverDll (build it in CrusaderDEHandicap: msbuild tests\CrusaderDEHandicap.SelfTest\CrusaderDEHandicap.SelfTest.csproj -restore /p:Configuration=Release)") }
+    else {
+        try { $bytes = [IO.File]::ReadAllBytes($DriverDll) } catch { $bytes = $null; $p.Add("the Handicap self-test driver is unreadable: $($_.Exception.Message)") }
+        if ($bytes -and -not (Test-ByteSequence $bytes ([Text.Encoding]::Unicode.GetBytes('-hc-selftest')))) { $p.Add("$DriverDll is not the Handicap self-test driver (no -hc-selftest flag)") }
+    }
+    return $p.ToArray()
+}
+
+# The Handicap's three test files (tools/selftest/h1_handicap, verbatim from CrusaderDEHandicap 0024732
+# scripts/test_headless.ps1), keyed by their path under the game folder; CRLF, as that script writes them.
+# -ApiSharedLifecycle appends the [APIShared] switch to the settings file exactly as that script does.
+function Get-HandicapTestConfigs([string]$Dir, [bool]$ApiSharedLifecycle = $false) {
+    $out = [ordered]@{}
+    foreach ($name in @('CrusaderDEHandicap_Upkeep.toml', 'CrusaderDEHandicap_ProductionCosts.toml', 'CrusaderDEHandicap_Settings.cfg')) {
+        $src = Join-Path $Dir $name
+        if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { throw "H1 test config missing: $src" }
+        $text = [IO.File]::ReadAllText($src).Replace("`r`n", "`n").TrimEnd("`n")
+        if ($name -eq 'CrusaderDEHandicap_Settings.cfg' -and $ApiSharedLifecycle) { $text += "`n`n[APIShared]`n`nUseApiSharedLifecycle = true`n" }
+        $out["BepInEx/config/CrusaderDEHandicap/$name"] = $text.Replace("`n", "`r`n")
+    }
+    return $out
+}
+
+<#
+  T1 preflight: one problem per line. The Tweaker must be installed with its built-in self-test (the "-cdt-selftest"
+  flag as a UTF-16 user string; for -Only / -Quick their flags too) and the four config files its test values go into
+  (the Tweaker writes them at its first start); every section the edits need must exist (Get-TweakerTestConfigs).
+#>
+function Get-TweakerProblems([string]$GamePath, [string]$Only = '', [bool]$Quick = $false) {
+    $p = New-Object System.Collections.Generic.List[string]
+    $dll = Join-Path $GamePath 'BepInEx\plugins\CrusaderDETweaker\CrusaderDETweaker.dll'
+    if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) { $p.Add("the Crusader DE Tweaker is not installed ($dll missing); the runner does not deploy it (installing it needs the author's go)"); return $p.ToArray() }
+    try { $bytes = [IO.File]::ReadAllBytes($dll) } catch { $p.Add("CrusaderDETweaker.dll is unreadable: $($_.Exception.Message)"); return $p.ToArray() }
+    $flags = @('-cdt-selftest') + $(if ($Only) { @('-cdt-selftest-only') } else { @() }) + $(if ($Quick) { @('-cdt-selftest-quick') } else { @() })
+    foreach ($f in $flags) { if (-not (Test-ByteSequence $bytes ([Text.Encoding]::Unicode.GetBytes($f)))) { $p.Add("the installed CrusaderDETweaker.dll has no $f flag") } }
+    try { $null = Get-TweakerTestConfigs $GamePath } catch { $p.Add($_.Exception.Message) }
+    return $p.ToArray()
+}
+
+# The Tweaker script's TOML edits (crusader-de-tweaker c5886d1 scripts/test_headless.ps1, Set-TomlKey / Add-TomlSection).
+function Set-CdtTomlKey([string]$text, [string]$header, [string]$key, [string]$value) {
+    $h = [regex]::Escape($header)
+    $section = [regex]::Match($text, "(?ms)^$h[ \t]*\r?\n(?<body>.*?)(?=^\[|\z)")
+    if (-not $section.Success) { throw "Section $header not found" }
+    $body = $section.Groups['body']
+    $line = [regex]::Match($body.Value, "(?m)^$([regex]::Escape($key))[ \t]*=.*?(?=\r?$)")
+    if ($line.Success) {
+        $start = $body.Index + $line.Index
+        return $text.Substring(0, $start) + "$key = $value" + $text.Substring($start + $line.Length)
+    }
+    return $text.Substring(0, $body.Index) + "$key = $value`r`n" + $text.Substring($body.Index)
+}
+
+function Add-CdtTomlSection([string]$text, [string]$header) {
+    if ($text -match ('(?m)^' + [regex]::Escape($header) + '[ \t]*\r?$')) { return $text }
+    return $text.TrimEnd() + "`r`n`r`n$header`r`n"
+}
+
+<#
+  The Tweaker's test values applied to its four config texts, in that script's order (keep in sync with crusader-de-tweaker
+  Tests/HeadlessSelfTest*.cs; c5886d1). $Texts: Units, Globals, Multipliers, Structures. Returns the same keys, edited.
+#>
+function Get-TweakerTestEdits($Texts) {
+    $unitSpeeds = [ordered]@{ 'CHIMP_TYPE_CATAPULT' = 8; 'CHIMP_TYPE_SIEGE_TOWER' = 1; 'CHIMP_TYPE_ARCHER' = 8 }
+    $teamColors = [ordered]@{ 'Red' = '[0, 255, 0]'; 'Blue' = '"#FF00FF"' }
+    $xbowRanges = [ordered]@{ 'AttackRange' = 80; 'EngageRange' = 80 }
+    $apothecaryHealing = [ordered]@{ 'HealPercent' = '10'; 'HealHitPoints' = '-1'; 'RadiusTiles' = '8'; 'IntervalTicks' = '50'; 'OutOfCombatTicks' = '200'; 'NeedsWorker' = 'false' }
+    $bedouinHealMultiplier = '0'
+    $macemanMaxCount = '1'
+    $stockpileCost = [ordered]@{ 'GoldCost' = 20; 'WoodCost' = 5 }
+    $goodYield = [ordered]@{ 'CHIMP_TYPE_WOODCUTTER' = '2.0'; 'CHIMP_TYPE_HUNTER' = '1.25'; 'CHIMP_TYPE_QUARRY_GRUNT' = '3.0'; 'CHIMP_TYPE_MILLER' = '3.0' }
+    $startTroops = [ordered]@{ 'Archer' = 3; 'Spearman' = 0; 'Knight' = 2 }
+    $unitLimit = 4000
+    $buildingLimit = 32000
+    $gameplayOptions = [ordered]@{ 'ImprovedSpearman' = 'true'; 'AdvancedOptionsEnabled' = 'false'; 'AdvancedSkirmishOptionsEnabled' = 'false' }
+
+    $units = [string]$Texts['Units']
+    foreach ($k in $unitSpeeds.Keys) { $units = Set-CdtTomlKey $units "[$k]" 'Speed' ([string]$unitSpeeds[$k]) }
+    foreach ($k in $xbowRanges.Keys) { $units = Set-CdtTomlKey $units '[CHIMP_TYPE_ARCHER]' $k ([string]$xbowRanges[$k]) }
+    $units = Set-CdtTomlKey $units '[CHIMP_TYPE_XBOWMAN]' 'EngageRange' '80'
+    $units = Set-CdtTomlKey $units '[CHIMP_TYPE_MACEMAN]' 'MaxCount' $macemanMaxCount
+    foreach ($k in $goodYield.Keys) { $units = Set-CdtTomlKey $units "[$k]" 'GoodYieldMultiplier' $goodYield[$k] }
+    $globals = [string]$Texts['Globals']
+    if ($globals -notmatch '(?m)^\["Team Colors"\]') { $globals = $globals.TrimEnd() + "`r`n`r`n[`"Team Colors`"]`r`n" }
+    foreach ($k in $teamColors.Keys) { $globals = Set-CdtTomlKey $globals '["Team Colors"]' $k $teamColors[$k] }
+    if ($globals -notmatch '(?m)^\["Apothecary Healing"\]') { $globals = $globals.TrimEnd() + "`r`n`r`n[`"Apothecary Healing`"]`r`n" }
+    foreach ($k in $apothecaryHealing.Keys) { $globals = Set-CdtTomlKey $globals '["Apothecary Healing"]' $k $apothecaryHealing[$k] }
+    $multipliers = Set-CdtTomlKey ([string]$Texts['Multipliers']) '[Multipliers]' 'BedouinHealMultiplier' $bedouinHealMultiplier
+    $globals = Add-CdtTomlSection $globals '["Skirmish Starting Troops".Normal]'
+    foreach ($k in $startTroops.Keys) { $globals = Set-CdtTomlKey $globals '["Skirmish Starting Troops".Normal]' $k ([string]$startTroops[$k]) }
+    if ($globals -notmatch '(?m)^\["Army Size"\]') { $globals = $globals.TrimEnd() + "`r`n`r`n[`"Army Size`"]`r`n" }
+    $globals = Set-CdtTomlKey $globals '["Army Size"]' 'UnitLimit' ([string]$unitLimit)
+    $globals = Add-CdtTomlSection $globals '["Building Limit"]'
+    $globals = Set-CdtTomlKey $globals '["Building Limit"]' 'BuildingLimit' ([string]$buildingLimit)
+    foreach ($k in $gameplayOptions.Keys) { $globals = Set-CdtTomlKey $globals '["Gameplay Options"]' $k $gameplayOptions[$k] }
+    $structures = Add-CdtTomlSection ([string]$Texts['Structures']) '[STRUCT_GOODS_YARD]'
+    foreach ($k in $stockpileCost.Keys) { $structures = Set-CdtTomlKey $structures '[STRUCT_GOODS_YARD]' $k ([string]$stockpileCost[$k]) }
+    return [ordered]@{ Units = $units; Globals = $globals; Multipliers = $multipliers; Structures = $structures }
+}
+
+# The Tweaker's four config files as they are now, with the test values applied, keyed by their path under the game folder.
+function Get-TweakerTestConfigs([string]$GamePath) {
+    $files = [ordered]@{ Units = 'CrusaderDETweaker_Units.toml'; Globals = 'CrusaderDETweaker_GameplaySettings.toml'; Multipliers = 'CrusaderDETweaker_GlobalMultipliers.cfg'; Structures = 'CrusaderDETweaker_Structures.toml' }
+    $texts = [ordered]@{}
+    foreach ($k in $files.Keys) {
+        $path = Join-Path $GamePath "BepInEx\config\CrusaderDETweaker\$($files[$k])"
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "BepInEx\config\CrusaderDETweaker\$($files[$k]) is missing (the Tweaker writes it at its first start)" }
+        $texts[$k] = [IO.File]::ReadAllText($path)
+    }
+    $edited = Get-TweakerTestEdits $texts
+    $out = [ordered]@{}
+    foreach ($k in $files.Keys) { $out["BepInEx/config/CrusaderDETweaker/$($files[$k])"] = $edited[$k] }
+    return $out
+}
+
+<#
+  The companion configs the runner is about to write: one record per file { Rel; Existed; ShaWritten } (UTF-8 without a
+  BOM, as both companion scripts write). Throws, before anything is written, when an existing file has no before-copy
+  under $FilesDir (the restore could not put the author's version back).
+#>
+function Get-CompanionWritePlan([string]$GamePath, $Texts, [string]$FilesDir) {
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    $plan = New-Object System.Collections.Generic.List[object]
+    foreach ($rel in @($Texts.Keys)) {
+        $existed = Test-Path -LiteralPath (Join-Path $GamePath $rel) -PathType Leaf
+        if ($existed -and -not (Test-Path -LiteralPath (Join-Path $FilesDir $rel) -PathType Leaf)) { throw "no before-copy of $rel; refusing to write the companion test configs" }
+        $sha = [Security.Cryptography.SHA256]::Create()
+        try { $digest = ([BitConverter]::ToString($sha.ComputeHash($utf8.GetBytes([string]$Texts[$rel])))).Replace('-', '').ToLowerInvariant() } finally { $sha.Dispose() }
+        $plan.Add([ordered]@{ Rel = $rel; Existed = [bool]$existed; ShaWritten = $digest })
+    }
+    return $plan.ToArray()
+}
+
+# Writes the planned texts (UTF-8 without a BOM) and a copy of each into $EvidenceDir\<rel>.
+function Write-CompanionConfigs([string]$GamePath, $Texts, [string]$EvidenceDir) {
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    foreach ($rel in @($Texts.Keys)) {
+        foreach ($target in @((Join-Path $GamePath $rel), (Join-Path $EvidenceDir $rel))) {
+            New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
+            [IO.File]::WriteAllText($target, [string]$Texts[$rel], $utf8)
+        }
+    }
+}
+
+<#
+  Puts the author's companion configs back, whatever happened to the launch: each written file's state at this point is
+  kept in $RunDir\companion-after\<rel> (ShaAtExit), then a file that existed is put back from its before-copy (with
+  its time stamp, so the launch listing matches again) and a file the runner created is moved to $RunDir\game-created.
+  One record per file: { Rel; ShaWritten; ShaAtExit; Action; Ok }. Nothing is deleted.
+#>
+function Restore-CompanionWrites([string]$GamePath, $Writes, [string]$FilesDir, [string]$RunDir) {
+    $out = New-Object System.Collections.Generic.List[object]
+    foreach ($w in @($Writes)) {
+        if ($null -eq $w) { continue }
+        $rel = [string]$w.Rel
+        $live = Join-Path $GamePath $rel
+        $rec = [ordered]@{ Rel = $rel; ShaWritten = [string]$w.ShaWritten; ShaAtExit = $null; Action = ''; Ok = $true }
+        try {
+            if (Test-Path -LiteralPath $live -PathType Leaf) {
+                $rec.ShaAtExit = Get-FileSha256 $live
+                $after = Join-Path (Join-Path $RunDir 'companion-after') $rel
+                New-Item -ItemType Directory -Path (Split-Path -Parent $after) -Force | Out-Null
+                Copy-Item -LiteralPath $live -Destination $after -Force
+            }
+            if ([bool]$w.Existed) {
+                $copy = Join-Path $FilesDir $rel
+                if (-not (Test-Path -LiteralPath $copy -PathType Leaf)) { $rec.Action = 'no before-copy: left as it is'; $rec.Ok = $false }
+                else {
+                    New-Item -ItemType Directory -Path (Split-Path -Parent $live) -Force | Out-Null
+                    Copy-Item -LiteralPath $copy -Destination $live -Force
+                    (Get-Item -LiteralPath $live).LastWriteTimeUtc = (Get-Item -LiteralPath $copy).LastWriteTimeUtc
+                    $rec.Action = 'put back from the before-copy'
+                }
+            }
+            elseif (Test-Path -LiteralPath $live -PathType Leaf) {
+                $dst = Join-Path (Join-Path $RunDir 'game-created') $rel
+                New-Item -ItemType Directory -Path (Split-Path -Parent $dst) -Force | Out-Null
+                Move-Item -LiteralPath $live -Destination $dst -Force
+                $rec.Action = "created by the runner: moved to $dst"
+            }
+            else { $rec.Action = 'created by the runner and already gone: nothing to put back' }
+        }
+        catch { $rec.Action = "FAILED: $($_.Exception.Message)"; $rec.Ok = $false }
+        $out.Add([pscustomobject]$rec)
+    }
+    return $out.ToArray()
 }
