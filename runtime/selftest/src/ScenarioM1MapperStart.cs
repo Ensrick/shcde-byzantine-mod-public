@@ -69,6 +69,7 @@ namespace ByzantineSelfTest
         private int cameraMapper, farX, farY, keepX = -1, keepY = -1, eventMark;
         private bool cameraSuppressed, cameraPlainMoved;
         private string cameraFailure;
+        private List<string> ownedTypes = new List<string>();
 
         internal string Progress { get; private set; } = "M1 starting";
 
@@ -266,14 +267,16 @@ namespace ByzantineSelfTest
                     GameBuildingManagerAPI.Instance.TryGetBuildingById((int)p->r_KeepId, out GameBuilding* keep) && keep != null)
                 { keepX = keep->r_TilePositionXBegin + 3; keepY = keep->r_TilePositionYBegin + 3; }
                 var owned = OwnedTypes();
-                foreach (var (mapper, has) in new[] { (MapperStores, owned.Any(n => n.Contains("STOCKPILE") || n.Contains("STORES"))),
+                ownedTypes = owned.OrderBy(n => n).ToList();
+                // 0.1.55: the stockpile is STRUCT_GOODS_YARD (rig run-20261204-091258 matched STOCKPILE/STORES and found none)
+                foreach (var (mapper, has) in new[] { (MapperStores, owned.Contains(eStructs.STRUCT_GOODS_YARD.ToString())),
                     (MapperGranary, owned.Contains(eStructs.STRUCT_GRANARY.ToString())), (MapperArmoury, owned.Contains(eStructs.STRUCT_ARMOURY.ToString())) })
                 {
                     if (has) cameraQueue.Enqueue(mapper);
                     cameraNotes.Add($"mapper {mapper}: player {Owner} {(has ? "owns" : "has no")} such building");
                 }
             }
-            run.Ev.Json("type", "m1-camera-plan", "keepX", keepX, "keepY", keepY, "candidates", string.Join(" | ", cameraNotes));
+            run.Ev.Json("type", "m1-camera-plan", "keepX", keepX, "keepY", keepY, "candidates", string.Join(" | ", cameraNotes), "ownedTypes", string.Join(",", ownedTypes));
             phase = Phase.CameraNext;
         }
 

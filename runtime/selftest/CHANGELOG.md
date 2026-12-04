@@ -1,5 +1,16 @@
 # Selftest changelog
 
+## 0.1.55 M1 camera: the stockpile is STRUCT_GOODS_YARD (2026-12-04)
+
+- Rig run-20261204-091258 (M1 on 0.1.52, OVERALL INCOMPLETE): startup proof PASS (SDK observing line; StartMapperItem
+  owners APIShared, dynamic, ByzantinePreview, ByzantineUnits, ByzantineNaval, HospitallerTest, MamelukVoiceTest, no
+  ByzantineSdk), fixture PASS, skirmish PASS (estate order 0,1), Garrison mapper start PASS (MAPPER_BARRACKS_STONE
+  result 87, action 5; start < camera Pre < camera Post < SDK OnStarted < completed). The camera check was SKIP: the
+  owned-building scan matched the stockpile by STOCKPILE/STORES, but its SE type is STRUCT_GOODS_YARD, and a fresh
+  skirmish has no granary or armoury.
+- The stockpile candidate (MAPPER_STORES) now matches STRUCT_GOODS_YARD; m1-camera-plan lists the owned types.
+- Fixtures rebuilt against this harness (#170 0.1.47, #204 0.1.1; no behaviour change).
+
 ## 0.1.54 S3 cargo world: wildlife guard (2026-12-04)
 
 - Rig run-20261204-090856 (0.1.52): the estate pin worked (Keep 273,407); setup, employment, registration, selection and
