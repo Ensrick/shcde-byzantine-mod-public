@@ -88,6 +88,18 @@ namespace ByzantineSelfTest
 
         internal static string KeepOrderText(int[] order) => order == null ? "none" : string.Join(",", order);
 
+        // 0.1.54: rig run-20261204-090856 (estate 0, control batch credited) lost the Armourer to the map's own wildlife:
+        // SE OnUnitKilledByMelee named CHIMP_TYPE_LION 95/1121, owner 0, on its walk to the stockpile; the loss census
+        // had two lions at the base. LandscapeAnimals was parked, so these are The Killing Plains' stock animals (the
+        // 074455 loss, with a bear spawn at the same moment, was most likely the same) [inferred]. The cargo world
+        // removes hostile wild animals (no owner) from the skirmish start to the end of the cargo stages.
+        internal static bool IsHostileWildAnimal(string chimp, int owner)
+        {
+            if (owner != 0 || string.IsNullOrEmpty(chimp)) return false;
+            return chimp == "CHIMP_TYPE_LION" || chimp == "CHIMP_TYPE_CROCODILE" ||
+                chimp.Contains("BEAR") || chimp.Contains("WOLF") || chimp.Contains("BOAR") || chimp.Contains("BURNING_ANIMAL");
+        }
+
         /// <summary>0.1.45: the native world size S3's setup must find: The Killing Plains' 400 in the cargo skirmish, else the
         /// 200 of Cactus Valley and the Free Build fixture. Rig run-20261204-071039 (0.1.43) refused the cargo world because
         /// ScenarioS3 still compared against 200.</summary>

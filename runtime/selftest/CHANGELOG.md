@@ -1,5 +1,33 @@
 # Selftest changelog
 
+## 0.1.54 S3 cargo world: wildlife guard (2026-12-04)
+
+- Rig run-20261204-090856 (0.1.52): the estate pin worked (Keep 273,407); setup, employment, registration, selection and
+  the control batch (credited 3) PASS. During WaitCargo the SE's OnUnitKilledByMelee hook fired for the worker: the
+  attacker was CHIMP_TYPE_LION 95/1121, owner 0, at 294,426, on the worker's walk to the stockpile (last sample hp
+  200/5000). The loss census found two lions at the base. LandscapeAnimals was parked, so these are The Killing Plains'
+  own animals. The 074455 loss (a bear spawned at the same moment) was most likely the same [inferred].
+- `S3WildlifeGuard` (cargo world only): from the skirmish start to the end of the cargo stages, at most every 0.5 s,
+  every hostile wild animal (no owner; `S3EconomicContract.IsHostileWildAnimal`: lion, crocodile, any bear, wolf, boar
+  or burning-animal type) is removed with GameUnitManagerAPI.DeleteUnitSafe under the engine lock. Each removal is
+  recorded (`s3-wildlife-removed`, at most 200) and the total noted at the end. No other unit is touched.
+- The #170 fixture plugin goes to 0.1.46 (rebuilt against this harness; no behaviour change).
+- Offline: GuardTests 1605 (+1).
+
+## 0.1.53 S3 cargo faded-carrier verdict refined (2026-12-04)
+
+framework-stack's rule for the opt-in -S3CargoDemolishFaded variant (0.1.49):
+
+- FAIL "custody retired too early" only when the worker is IsAlive again with its global id, still CHIMP_TYPE_ARMOURER,
+  in AI 7 (stored-output search) or 8 (delivery walk): those native states run only with stored cargo
+  (`S3CargoRules.ReturnLooksLikeCarrier`, `FadedVerdict`).
+- The same global id IsAlive again as another chimp or in another AI state is a NOTE ("returned without carrier
+  state"; #170 retiring that row is correct) and the check PASSes.
+- The Armory fixture good is recorded at the receipt, on every change and at the end. A credit above the baseline
+  without a carrier return is a FAIL: a credit without a live carrier. No return and no credit is PASS.
+- The #170 fixture plugin goes to 0.1.45 (rebuilt against this harness; no behaviour change).
+- Offline: GuardTests 1604 (+4).
+
 ## 0.1.52 S3 cargo and M1 skirmish: the human's estate is pinned (2026-12-04)
 
 - Rig run-20261204-085440 (0.1.48): the skirmish started, but the native setup failed: CreatePrefab MAPPER_ARMOURER

@@ -695,6 +695,9 @@ cargo. It runs on a rig profile that carries the #170 package with ByzantineArmo
   absent from `BepInEx\plugins` (an archived copy is fine), and so must ByzantineGoodsIntegration (it depends on ArmorerUI)
   and LandscapeAnimals (its wild animals can kill the fixture worker: a bear spawned when rig run-20261204-074455 lost
   it); the fixture must be built from committed source. The harness fails registration too if LandscapeAnimals loads.
+- Wildlife guard (0.1.54): the cargo world removes the map's hostile wild animals (no owner: lions, crocodiles, any
+  bear, wolf, boar or burning-animal type) from the skirmish start to the end of the cargo stages (rig
+  run-20261204-090856: a stock lion killed the Armourer). Each removal is an `s3-wildlife-removed` record.
 - Worker watch (0.1.47): from the selection on, the fixture worker is sampled every frame (`s3-cargo-worker` on each
   change of alive state, AI state, health, killed-by-projectile flag or 4-tile cell) and the SE's OnUnitDelete,
   OnUnitKilledByMelee and OnUnitKilledByProjectile hooks are filtered to its slot (`s3-cargo-worker-event`, with the
@@ -702,8 +705,9 @@ cargo. It runs on a rig profile that carries the #170 package with ByzantineArmo
   last hook event, every unit within 16 tiles) and the stop text names the hook event and the last samples.
 - Faded-carrier variant (0.1.49, opt-in, after the outside-carrier verdict): `-S3CargoDemolishFaded` demolishes at the
   first phase-Cargo read while the carrier is still faded inside the workshop (AI 109) and watches the worker slot for
-  120 ticks; PASS when the worker never returns to IsAlive (the case #170 rules out of scope), FAIL when it does
-  (#170 retired the custody row too early). No saves are written.
+  120 ticks. FAIL when the worker returns to IsAlive as a carrier (its global id, still an Armourer, AI 7 or 8: #170
+  retired the custody row too early) or the Armory is credited without a live carrier (0.1.53, framework-stack); a
+  return in another chimp or AI state is a NOTE; otherwise PASS (the case #170 rules out of scope). No saves.
 - The fixture (`runtime/selftest-s3cargo`, plugin byzantine.selftest.s3cargo) is the only code that references APIShared.
   It registers one Armory good, one Armourer option (base 2, 60 work ticks, 1 iron, stored output, delivery after
   workshop removal) and a BuildingRemoval observer, and implements `IS3CargoProbe` (`runtime/selftest/src/S3CargoContract.cs`).

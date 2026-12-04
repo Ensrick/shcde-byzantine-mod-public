@@ -128,6 +128,28 @@ namespace ByzantineSelfTest.S3Cargo
         /// <summary>The faded variant demolishes at phase Cargo while the carrier is still faded in (AI 109).</summary>
         internal static bool CarrierFadedInside(int aiState) => aiState == FadeAiState;
 
+        internal const string ArmourerChimp = "CHIMP_TYPE_ARMOURER";
+
+        /// <summary>0.1.53 (framework-stack): a return still looks like a carrier when the worker is IsAlive again with
+        /// its global id, still an Armourer, in the stored-output search (7) or the delivery walk (8): those native
+        /// states run only with stored cargo.</summary>
+        internal static bool ReturnLooksLikeCarrier(string chimp, int aiState)
+            => chimp == ArmourerChimp && (aiState == StoredOutputSearchAiState || aiState == DeliveryAiState);
+
+        /// <summary>The faded-carrier verdict. FAIL when the worker came back as a carrier (#170 retired custody too
+        /// early) or the Armory was credited although no carrier came back (a credit without a live carrier). Otherwise
+        /// PASS; a return without carrier state (another chimp or AI state) is reported as a note in the detail.</summary>
+        internal static string FadedVerdict(bool returned, string chimp, int aiState, bool armoryCredited, out bool pass, out string note)
+        {
+            pass = false; note = null;
+            bool carrier = returned && ReturnLooksLikeCarrier(chimp, aiState);
+            if (carrier) return $"the faded carrier returned to IsAlive as a carrier ({chimp}, AI {aiState}): #170 retired the custody row too early";
+            if (armoryCredited) return "the Armory was credited during the watch although no live carrier returned: a credit without a live carrier";
+            if (returned) note = $"returned without carrier state ({chimp}, AI {aiState}); #170 retiring that row is correct";
+            pass = true;
+            return null;
+        }
+
         internal const int PhaseCargo = 2;
 
         // 0.1.48: rig run-20261204-084155 demolished while the carrier was still at the workshop (entrance tile, AI 109/7,

@@ -358,8 +358,8 @@ namespace ByzantineSelfTest
 
         private bool Faded => run.Decision.S3CargoDemolishFaded;
         private string IssuedCheck => Faded ? S3CargoRules.CheckFadedIssued : S3CargoRules.CheckIssued;
-        private int fadedWatchStart = -1, fadedReturnTick = -1;
-        private string fadedReturn;
+        private int fadedWatchStart = -1, fadedReturnTick = -1, fadedReturnAi = -1, fadedArmoryFirst = -1, fadedArmoryLast = -1;
+        private string fadedReturn, fadedReturnChimp;
 
         private void DoFadedWatch(float now)
         {
@@ -374,18 +374,35 @@ namespace ByzantineSelfTest
                 try { armory = ReadArmory("during the faded watch"); } catch (S3CargoStop) { armory = -1; }
             }
             string now1 = $"slot {t.WorkerSlot}: global {global}, {chimp}, AliveState {state} ({(int)state}), AI {ai}, link {link}, at {x},{y}; Armory fixture good {armory} (baseline {baseline})";
-            if (fadedReturnTick < 0 && global == t.WorkerGlobal && state == AliveState.IsAlive)
+            if (armory >= 0)
+            {
+                if (fadedArmoryFirst < 0) fadedArmoryFirst = armory;
+                if (armory != fadedArmoryLast && fadedArmoryLast >= 0)
+                    run.Ev.Json("type", "s3-cargo-faded-watch", "result", "Armory changed", "tick", SelfTestDriver.Ticks, "from", fadedArmoryLast, "to", armory, "baseline", baseline);
+                fadedArmoryLast = armory;
+            }
+            // 0.1.53 (framework-stack): the most carrier-like return is kept (a carrier return outranks any other return).
+            if (global == t.WorkerGlobal && state == AliveState.IsAlive &&
+                (fadedReturnTick < 0 || (!S3CargoRules.ReturnLooksLikeCarrier(fadedReturnChimp, fadedReturnAi) && S3CargoRules.ReturnLooksLikeCarrier(chimp, ai))))
             {
                 fadedReturnTick = SelfTestDriver.Ticks;
-                fadedReturn = now1;
-                run.Ev.Json("type", "s3-cargo-faded-watch", "result", "returned to IsAlive", "ticksAfterReceipt", fadedReturnTick - fadedWatchStart, "detail", now1);
+                fadedReturn = now1; fadedReturnChimp = chimp; fadedReturnAi = ai;
+                run.Ev.Json("type", "s3-cargo-faded-watch", "result", "returned to IsAlive", "ticksAfterReceipt", fadedReturnTick - fadedWatchStart,
+                    "carrierState", S3CargoRules.ReturnLooksLikeCarrier(chimp, ai), "detail", now1);
             }
             if (SelfTestDriver.Ticks - fadedWatchStart < S3CargoRules.FadedWatchTicks) return;
-            run.Ev.Json("type", "s3-cargo-faded-watch", "result", fadedReturnTick >= 0 ? "returned" : "no return", "ticks", SelfTestDriver.Ticks - fadedWatchStart, "final", now1);
-            if (fadedReturnTick >= 0)
-                Fail(S3CargoRules.CheckFadedOutcome, $"the faded carrier returned to IsAlive {fadedReturnTick - fadedWatchStart} ticks after the removal receipt ({fadedReturn}); final {now1}. #170 retires the row within 8 ticks of leaving IsAlive, so its custody ended too early (framework-stack)");
+            bool credited = fadedArmoryLast >= 0 && fadedArmoryLast > baseline;
+            run.Ev.Json("type", "s3-cargo-faded-watch", "result", fadedReturnTick >= 0 ? "returned" : "no return", "ticks", SelfTestDriver.Ticks - fadedWatchStart,
+                "armoryBaseline", baseline, "armoryAtReceipt", fadedArmoryFirst, "armoryFinal", fadedArmoryLast, "final", now1);
+            string why = S3CargoRules.FadedVerdict(fadedReturnTick >= 0, fadedReturnChimp, fadedReturnAi, credited, out bool fadedPass, out string fadedNote);
+            string armoryText = $"Armory fixture good baseline {baseline}, at the receipt {fadedArmoryFirst}, final {fadedArmoryLast}";
+            if (!fadedPass)
+                Fail(S3CargoRules.CheckFadedOutcome, $"{why}; {(fadedReturnTick >= 0 ? $"return {fadedReturnTick - fadedWatchStart} ticks after the removal receipt ({fadedReturn}); " : "")}{armoryText}; final {now1}");
             else
-                Pass(S3CargoRules.CheckFadedOutcome, $"no return to IsAlive within {S3CargoRules.FadedWatchTicks} ticks after the removal receipt; final {now1}; the trail is in s3-cargo-worker records");
+            {
+                if (fadedNote != null) run.Ev.Note("S3 cargo faded carrier: " + fadedNote + $" ({fadedReturnTick - fadedWatchStart} ticks after the receipt: {fadedReturn})");
+                Pass(S3CargoRules.CheckFadedOutcome, $"{(fadedNote ?? $"no return to IsAlive within {S3CargoRules.FadedWatchTicks} ticks after the removal receipt")}; {armoryText}; final {now1}; the trail is in s3-cargo-worker records");
+            }
             ResumeIfPaused();
             phase = Phase.Done;
         }

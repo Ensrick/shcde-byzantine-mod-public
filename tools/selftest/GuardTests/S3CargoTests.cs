@@ -71,6 +71,16 @@ namespace ByzantineSelfTest.GuardTests
                 S3CargoRules.ChecksFor(true).Length == 6 && new HashSet<string>(S3CargoRules.ChecksFor(true)).Count == 6 &&
                 S3CargoRules.ChecksFor(true)[3] == S3CargoRules.CheckFadedIssued && S3CargoRules.ChecksFor(true)[5] == S3CargoRules.CheckFadedOutcome &&
                 Array.IndexOf(S3CargoRules.ChecksFor(true), S3CargoRules.CheckCheckpointSave) < 0 && S3CargoRules.ChecksFor(false) == S3CargoRules.Checks);
+            // 0.1.53: framework-stack's faded verdict
+            T("faded verdict: no return and no credit is PASS without a note", S3CargoRules.FadedVerdict(false, null, -1, false, out bool fp, out string fn) == null && fp && fn == null);
+            T("faded verdict: an Armourer back in AI 7 or 8 is FAIL (custody retired too early)",
+                S3CargoRules.FadedVerdict(true, "CHIMP_TYPE_ARMOURER", 8, false, out fp, out _)?.Contains("too early") == true && !fp &&
+                S3CargoRules.FadedVerdict(true, "CHIMP_TYPE_ARMOURER", 7, false, out fp, out _) != null && !fp);
+            T("faded verdict: a return as a peasant or in another AI state is PASS with a note",
+                S3CargoRules.FadedVerdict(true, "CHIMP_TYPE_PEASANT", 8, false, out fp, out fn) == null && fp && fn?.Contains("without carrier state") == true &&
+                S3CargoRules.FadedVerdict(true, "CHIMP_TYPE_ARMOURER", 2, false, out fp, out fn) == null && fp && fn != null);
+            T("faded verdict: an Armory credit without a live carrier is FAIL", S3CargoRules.FadedVerdict(false, null, -1, true, out fp, out _)?.Contains("without a live carrier") == true && !fp &&
+                S3CargoRules.FadedVerdict(true, "CHIMP_TYPE_PEASANT", 2, true, out fp, out _) != null && !fp);
             T("faded inside means AI 109 only", S3CargoRules.CarrierFadedInside(109) && !S3CargoRules.CarrierFadedInside(7) && !S3CargoRules.CarrierFadedInside(8) &&
                 S3CargoRules.FadedWatchTicks == 120);
             T("full token with another run id refuses", Decide("S3", Env(full: Id + "x")).Mode == GuardMode.RefuseAndQuit);
@@ -162,6 +172,12 @@ namespace ByzantineSelfTest.GuardTests
             T("estate order (0.1.52): human on estate 0, AI on estate 1, the rest native default", S3EconomicContract.SkirmishKeepOrder.Length == 8 &&
                 S3EconomicContract.SkirmishKeepOrder[0] == 0 && S3EconomicContract.SkirmishKeepOrder[1] == 1 &&
                 System.Linq.Enumerable.All(System.Linq.Enumerable.Skip(S3EconomicContract.SkirmishKeepOrder, 2), v => v == -10) && S3EconomicContract.KeepOrderText(S3EconomicContract.SkirmishKeepOrder) == "0,1,-10,-10,-10,-10,-10,-10");
+            T("wildlife (0.1.54): ownerless lions, crocodiles, bears, wolves and burning animals are hostile; owned or passive animals are not",
+                S3EconomicContract.IsHostileWildAnimal("CHIMP_TYPE_LION", 0) && S3EconomicContract.IsHostileWildAnimal("CHIMP_TYPE_CROCODILE", 0) &&
+                S3EconomicContract.IsHostileWildAnimal("CHIMP_TYPE_BURNING_ANIMAL_BIG", 0) && S3EconomicContract.IsHostileWildAnimal("CHIMP_TYPE_BEAR", 0) &&
+                !S3EconomicContract.IsHostileWildAnimal("CHIMP_TYPE_LION", 1) && !S3EconomicContract.IsHostileWildAnimal("CHIMP_TYPE_DEER", 0) &&
+                !S3EconomicContract.IsHostileWildAnimal("CHIMP_TYPE_COW", 0) && !S3EconomicContract.IsHostileWildAnimal("CHIMP_TYPE_ARMOURER", 0) &&
+                !S3EconomicContract.IsHostileWildAnimal(null, 0));
             T("game over: no latch is no problem", S3EconomicContract.GameOverProblem(0, false, false, true) == null);
             T("game over: a defeat names its state and the cleared skirmish", S3EconomicContract.GameOverProblem(2, true, true, false)?.Contains("gameOverState 2 (defeat") == true &&
                 S3EconomicContract.GameOverProblem(2, true, true, false).Contains("WasSkirmishModeGame True"));

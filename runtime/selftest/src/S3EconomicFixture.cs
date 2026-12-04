@@ -17,6 +17,7 @@ namespace ByzantineSelfTest
         private S3EconomicReadyTicks readyTicks;
         private ScenarioS3 fixture;
         private ScenarioS3Cargo cargo;
+        private S3WildlifeGuard wildlife;   // 0.1.54: cargo world only
         private S3FixtureMapMaker maker;   // 0.1.36: -S3Stage MakeMap replaces the Free Build route
         private S3SkirmishMapMaker skirmishMaker;   // 0.1.39: -S3Stage MakeSkirmishMap
         private bool tokenObservationsQualified;
@@ -102,6 +103,7 @@ namespace ByzantineSelfTest
                         }
                         break;
                     case Phase.Fixture:
+                        if (skirmish) (wildlife ?? (wildlife = new S3WildlifeGuard(run))).Sweep(now);
                         if (skirmish ? SkirmishProblem(false, out string changed) != null : !ReadOrdinary(out changed))
                             throw new InvalidOperationException("Ordinary/native single-player admission changed: " + changed);
                         if (!fixture.Tick(now)) break;
@@ -118,7 +120,12 @@ namespace ByzantineSelfTest
                         break;
                     case Phase.Cargo:
                         // The cargo stages pause, save and reload; they check ordinary readiness themselves.
-                        if (cargo.Tick(now)) phase = Phase.Done;
+                        wildlife?.Sweep(now);
+                        if (cargo.Tick(now))
+                        {
+                            phase = Phase.Done;
+                            if (wildlife != null) run.Ev.Note("S3 cargo world: " + wildlife.Summary + " (s3-wildlife-removed records)");
+                        }
                         break;
                 }
             }
