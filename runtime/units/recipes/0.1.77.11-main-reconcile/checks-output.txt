@@ -1,0 +1,29 @@
+Checks on merge 569ccff04710b0e32504a7ee85951d74f1020a0b, 2026-12-03 18:36, startup-perf
+build units-0.1.77.11: BUILT ByzantineUnits 0.1.77.11 from 569ccff04710: 978F693D655DE345F19B853EBB0393CDF9598072BF8C0973B8609E7B95AD5553
+build preview-0.1.18.12-main: BUILT ByzantinePreview 0.1.18.12 from 569ccff04710: 2AA56ECDD0B58C0C3A2EF308A89B7C6503952944B7DA4D2D64A02886DCDD10AA
+build cat-0.1.1.12: BUILT ByzantineCataphractTest 0.1.1.12 from 569ccff04710: AAF0FB6F97C069F6437C64D2BE0F0AFBFFF772C2055D82C5ED05DA9270AD637D
+AbiCheck ByzantineUnits.dll: PASS: 1 assemblies link against SE 2.14.6.0; 2 warnings.
+AbiCheck ByzantinePreview.dll: PASS: 1 assemblies link against SE 2.14.6.0; 1 warnings.
+AbiCheck ByzantineCataphractTest.dll: PASS: 1 assemblies link against SE 2.14.6.0; 0 warnings.
+ParityGate preview vs staged: 1 - custom-attribute=1
+ParityGate units vs staged: 23 - assembly-identity=1 custom-attribute=2 field-added=6 field-metadata=1 method-added=3 method-body=4 method-removed=2 string-literal-added=2 string-literal-removed=1 type-shape=1
+ParityGate cat vs staged: 51 - assembly-identity=1 assembly-reference-changed=1 custom-attribute=2 field-added=6 field-metadata=1 field-removed=4 method-added=5 method-body=11 method-removed=2 property-added=1 string-literal-added=2 string-literal-removed=9 type-added=5 type-removed=1
+CataphractTest build_check.py exit 0: build CataphractTest.csproj=0, build Checks.csproj=0, Checks.dll=0, build Lifecycle.csproj=0, Lifecycle.dll normal=0, Lifecycle.dll delay=0, Lifecycle.dll hash=0, Lifecycle.dll missing=0, Lifecycle.dll bound=0, Lifecycle.dll observe=0
+CataphractTest dds-checks: build 0 Error(s); exit 0 complete=True TrimEntry allocationPassed=True WarmTrimDemand demandAllocated=0
+build IconBearerController.csproj: 0 Error(s)
+build HeraldryRuntime.csproj: 0 Error(s)
+build BorderRiderActions.csproj: 0 Error(s)
+build Variants.csproj: 0 Error(s)
+build RuntimeFirstUseChecks.csproj: 0 Error(s)
+RuntimeFirstUseChecks (bound-template from dds-checks) exit 0: PASS actual Runtime deferred lifecycle 17 checks; Unity/native/MonoMod/IPageIo are controlled boundaries, not native acceptance.
+UnitsChecks --identities-only exit 0: {"schema":"units-identity-codec-checks/1","rawExit":0,"originalIdentityChecksInvoked":true,"additionalCases":5,"failedAdditionalNames":[],"scope":"Act
+UnitsChecks --vanguard-route-logs-only exit 0: {"schema":"units-vanguard-route-log-checks/1","rawExit":0,"totalCases":18,"failedNames":[],"observations":{"AllocationCounter.PositiveBytes":56,"Dupli
+VanguardRouteContextChecks exit 0: VANGUARD_CONTEXT_SUMMARY groups=21 passed=21 failed=0 boundary=actual_old_new_state_and_actual_observe_doubled_log_no_unity_native
+prefetch-checks exit 0: PASS 27 checks passed, 0 failed
+engine-read-checks exit 0: PASS 14 checks passed, 0 failed
+first-use-checks (merge-built DLLs) exit 0: PASS 43 checks passed, 0 failed
+Built from main after landing: ByzantineUnits 0.1.77.11 from 39b94c59 = 6B064B9A (twice); ByzantineCataphractTest 0.1.1.12 from b43f167e = 3DB60705 (twice); AbiCheck PASS (2 / 0 warnings)
+CataphractTest BindingChecks --new Units 0.1.77.11: --also installed 0.1.77.10 PASS 26/0; --also 0.1.77.1 PASS 26/0
+CataphractTest build_check.py on b43f167e: exit 0 x10 (cat-lifecycle.txt)
+The landed tree's build inputs equal the checked merge 569ccff0 (git diff empty for every plugin and shared root).
+Installer --dry-run on the bundle: DRY RUN: every precondition passed; nothing was written.

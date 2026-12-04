@@ -1,5 +1,5 @@
 # Changelog: Byzantine units (runtime/units)
-## 0.1.77.11 main reconciled with the installed line; 0.1.78 Vanguard route context (2026-12-03, source candidate on main, not built)
+## 0.1.77.11 main reconciled with the installed line; 0.1.78 Vanguard route context (2026-12-03, STAGED from main 39b94c59, DLL 6B064B9A, not installed)
 
 - Main now holds the installed lineage: this source is 0.1.77.10 (`a647ec09`, the Codex fold) plus the one change unique to
   main's 0.1.78/0.1.79 candidates, Sol's 704b442ed (0.1.78 below: Vanguard route rows distinguish global ID, native kit,
@@ -8,7 +8,7 @@
 - 0.1.79 below is superseded: its only code change (art-row clock endpoints in the shared `ArtEvidence.cs`) reached the
   line byte-identical through Codex's 817459f3b in 0.1.77.10; its plugin edits were version numbers.
 
-## 0.1.77.10 Codex fold: optional shared troop HUD (default off), #63 diagnostic, Vanguard page 1 prefetch, ghost pump (2026-12-03, staged from a side branch, not installed)
+## 0.1.77.10 Codex fold: optional shared troop HUD (default off), #63 diagnostic, Vanguard page 1 prefetch, ghost pump (2026-12-03, installed 18:07, receipt 20261203-180731)
 
 - Built on 0.1.77.9 (289770db); carries 0.1.77.1-0.1.77.9. The 0.1.78/0.1.79 candidates must carry all ten.
 - Codex's #64 work, reviewed and folded in, both default off: `Hud.DistinctTroopGroups` (b7d6fe321 + 0a035b217: APIShared

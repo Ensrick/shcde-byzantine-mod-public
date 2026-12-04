@@ -10,7 +10,7 @@ gameplay, sound and first-test fallback. Full export, guarded upgrade, actual
 native launch and author acceptance are required before this becomes a release.
 
 
-## 0.1.1.12 (2026-12-03, main reconciled with the installed line; Sol's main-only fixes; Units 0.1.77.11 binding)
+## 0.1.1.12 (2026-12-03, main reconciled with the installed line; Sol's main-only fixes; Units 0.1.77.11 binding; STAGED from main b43f167e, DLL 3DB60705, not installed)
 
 - Main now holds the installed lineage: 0.1.1.11 (`d86ac3c2`) plus the six CataphractTest commits that existed only on
   main: fa54d4a5a (PNG pair cleanup on a failed read, page capacity), 8ce25c614 (action literals without per-call
@@ -24,7 +24,7 @@ native launch and author acceptance are required before this becomes a release.
 - `UnitsBridge` accepts, under the unchanged 0.1.77 file pin, exactly Units 0.1.77.1 to 0.1.77.11 (`6b064b9a`, built
   from main 39b94c59).
 
-## 0.1.1.11 (2026-12-03, Codex trim-snapshot fold and Units 0.1.77.10 binding, STAGED, not installed)
+## 0.1.1.11 (2026-12-03, Codex trim-snapshot fold and Units 0.1.77.10 binding, installed 18:07, receipt 20261203-180731)
 
 - Built from `claude/cataphract-011111-codex-fold-20261203` (`d86ac3c2`, DLL `32B94A2F`) on 0.1.1.10 (`44bdd559`).
 - Codex 737bf99a7 (made on 0.1.1.7), ported onto 0.1.1.8's deferred pages: the bank builds the active-action snapshot only

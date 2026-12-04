@@ -1,4 +1,4 @@
-# Codex fold: Units 0.1.77.10, Preview 0.1.18.12, CataphractTest 0.1.1.11 (2026-12-03, STAGED, not installed)
+# Codex fold: Units 0.1.77.10, Preview 0.1.18.12, CataphractTest 0.1.1.11 (2026-12-03, installed 18:07, receipt 20261203-180731)
 
 Lead-directed (claim CODEX-FOLD-20261203): fold the candidates an audit found on Codex's local branches into the
 installed lines, each reviewed and tested. Built from commits only (the main tree holds another session's uncommitted

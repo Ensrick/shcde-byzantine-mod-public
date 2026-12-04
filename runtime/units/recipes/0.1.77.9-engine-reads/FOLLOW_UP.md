@@ -110,3 +110,10 @@ What the player would notice:
    need next: Vanguard page1 above.
 3. Offer the hold as an opt-in setting (`[Performance] HoldFrameForNewPage`, default off) only if the author wants to
    try it, for example on a slow disk. Not built.
+
+**Second measured case, #42 (2026-12-03, read-delay S1 run-20261203-181405, Units 0.1.77.10):** Sentinel frame 8364,
+121.3 ms. The Sentinel was placed at frame ~8359 and drew its first frame at 8362; at 8364 the drawn unit needed alert
+page 21. That page is already in Sentinel's first-use set (`{2, 21, 20}`) and was queued at placement, but under the
+50 ms per-file stress delay its read was still in flight about 25 ms later, so the Unity thread waited for it
+(prefetch-wait 51.4 ms) and then uploaded two textures (54.4 ms). More prefetching cannot remove this case; only the
+hold would. On this NVMe nothing waits. Lead decision: record as evidence, no change (Units 0.1.77.11 has none).

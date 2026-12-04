@@ -22,7 +22,7 @@ receipt 20261203-173531); 0.1.18.12 is the Codex fold. Every later Preview takes
   actual Unity callback ordering and a cause of slow frames are not established.
 
 
-## 0.1.18.12 Codex fold: Hoplite metadata reuse, narrower cursor prefetch, HUD matchers, ghost pump (2026-12-03, STAGED from a side branch, not installed)
+## 0.1.18.12 Codex fold: Hoplite metadata reuse, narrower cursor prefetch, HUD matchers, ghost pump (2026-12-03, installed 18:07, receipt 20261203-180731; main holds it since merge 39b94c59)
 
 - Built from `claude/preview-011812-codex-fold-20261203` (`1de5abb0`, DLL `8DA4C5B2`) on 0.1.18.11 (`693de15f`,
   installed 17:36, receipt 20261203-173531); carries 0.1.18.1 to 0.1.18.11 (PRV-05 included).
