@@ -154,7 +154,7 @@ namespace ByzantineSelfTest
             if (phase < Phase.WaitSelected || run.EngineLock == null) return;
             lock (run.EngineLock)
             {
-                if (GameUnitManagerAPI.Instance.TryGetUnitById(t.WorkerSlot, out GameUnit* u) && u != null && u->r_GlobalId == t.WorkerGlobal)
+                if (GameUnitManagerAPI.Instance.TryGetUnitById(t.WorkerSlot, out GameUnit* u) && u != null && (u->r_GlobalId == t.WorkerGlobal || lossWatchStart >= 0))
                 {
                     // framework-stack: the public #170 reads (WeaponProduction.TryGetWorkerBatch / TryGetSelection through the
                     // fixture probe) give the batch phase and the selection at the moment of a loss.
@@ -186,7 +186,8 @@ namespace ByzantineSelfTest
 
         private void Step(float now)
         {
-            if (phase != Phase.Credit && phase != Phase.ControlDeliver && now < next) return;
+            // 0.1.48: WaitCargo polls every frame too (the carrier leaves the workshop about 11 ticks after phase Cargo).
+            if (phase != Phase.Credit && phase != Phase.ControlDeliver && phase != Phase.WaitCargo && phase != Phase.WaitReceipt && now < next) return;
             switch (phase)
             {
                 case Phase.Register: DoRegister(now); break;
@@ -305,27 +306,76 @@ namespace ByzantineSelfTest
         private void DoWaitCargo(float now)
         {
             next = now + 0.25f;
-            bool ok; S3CargoBatch batch; string detail; int armory;
+            bool ok; S3CargoBatch batch; string detail; int armory, wx = -1, wy = -1, ai = -1;
             lock (run.EngineLock)
             {
                 RequireWorkshopAndWorker("while waiting for the cargo");
                 ok = probe.TryReadWorkerBatch(t.WorkerSlot, t.WorkerGlobal, out batch, out detail);
                 armory = ReadArmory("while waiting for the cargo");
+                if (GameUnitManagerAPI.Instance.TryGetUnitById(t.WorkerSlot, out GameUnit* w) && w != null) { wx = w->r_CurrentTilePositionX; wy = w->r_CurrentTilePositionY; ai = w->r_AIState; }
             }
+            var fp = t.WorkshopFootprint;
+            int away = wx < 0 ? -1 : S3CargoRules.DistanceToFootprint(wx, wy, fp.X, fp.Y, fp.Width, fp.Height);
             if (armory != baseline)
             {
                 Fail(S3CargoRules.CheckIssued, $"the Armory was credited ({baseline} -> {armory}) before the harness saw the fixture worker carry the batch: the demolish window was missed; {detail}");
                 return;
             }
-            if (ok && batch.Phase == S3CargoRules.PhaseCargo && batch.FixtureOption && batch.FixtureOutput &&
-                batch.HomeBuildingId == t.WorkshopSlot && batch.HomeGlobalId == t.WorkshopGlobal)
+            bool carrying = ok && batch.Phase == S3CargoRules.PhaseCargo && batch.FixtureOption && batch.FixtureOutput &&
+                batch.HomeBuildingId == t.WorkshopSlot && batch.HomeGlobalId == t.WorkshopGlobal;
+            if (carrying && cargoSeenTick < 0)
             {
-                Pass(S3CargoRules.CheckIssued, $"after {Elapsed(now):0.0} s / {TicksIn} ticks: worker {t.WorkerSlot}/{t.WorkerGlobal} carries the fixture batch (phase Cargo, fixture option and stored output, home {t.WorkshopSlot}/{t.WorkshopGlobal}); {detail}");
+                cargoSeenTick = SelfTestDriver.Ticks;
+                run.Ev.Json("type", "s3-cargo-phase-seen", "tick", cargoSeenTick, "x", wx, "y", wy, "tilesFromWorkshop", away, "ai", ai,
+                    "note", "phase Cargo seen; the demolish waits until the carrier is outside: AI not " + S3CargoRules.FadeAiState + " (faded in), resumed to " +
+                    S3CargoRules.StoredOutputSearchAiState + " or " + S3CargoRules.DeliveryAiState + ", " + S3CargoRules.CarrierClearTiles + " tiles from the workshop footprint");
+            }
+            if (carrying && S3CargoRules.CarrierOutside(ai, away))
+            {
+                Pass(S3CargoRules.CheckIssued, $"after {Elapsed(now):0.0} s / {TicksIn} ticks: carrier outside at {wx},{wy} (AI {ai}), {away} tiles from the workshop footprint, {SelfTestDriver.Ticks - cargoSeenTick} ticks after phase Cargo; worker {t.WorkerSlot}/{t.WorkerGlobal} carries the fixture batch (phase Cargo, fixture option and stored output, home {t.WorkshopSlot}/{t.WorkshopGlobal}); {detail}");
                 Go(Phase.Demolish, now);
                 return;
             }
             if (Elapsed(now) > IssueSeconds || TicksIn > IssueTicks)
                 Fail(S3CargoRules.CheckIssued, $"no fixture cargo within {IssueSeconds:0} s / {IssueTicks} ticks: read={ok}, phase={batch.Phase}, fixtureOption={batch.FixtureOption}, fixtureOutput={batch.FixtureOutput}, home={batch.HomeBuildingId}/{batch.HomeGlobalId}; {detail}");
+        }
+
+        private int cargoSeenTick = -1;
+
+        // 0.1.48 (lead, framework-stack): in run-20261204-084155 the worker read AliveState 4 (outside the SE enum) one
+        // tick after the demolish and the stop came at once, so whether 4 is a transient stock transition was not
+        // observed. A worker that is not IsAlive when the receipt arrives is now watched, unpaused and sampled every
+        // frame (whatever its slot then holds), for LossWatchTicks; if it returns to IsAlive with the same identity the
+        // stages continue, otherwise the ordinary RequireWorker stop (#170's own IsReallyAlive predicate also requires
+        // IsAlive) follows with the whole post-removal trail.
+        private const int LossWatchTicks = 120;
+        private int lossWatchStart = -1;
+
+        private bool WorkerSettledAfterRemoval()
+        {
+            AliveState state; uint global;
+            lock (run.EngineLock)
+            {
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(t.WorkerSlot, out GameUnit* u) || u == null) return true;   // RequireWorker names it
+                state = u->r_AliveState; global = u->r_GlobalId;
+            }
+            if (global != t.WorkerGlobal || state == AliveState.IsAlive)
+            {
+                if (lossWatchStart >= 0)
+                    run.Ev.Json("type", "s3-cargo-loss-watch", "result", state == AliveState.IsAlive && global == t.WorkerGlobal ? "returned to IsAlive" : "slot holds another unit",
+                        "ticks", SelfTestDriver.Ticks - lossWatchStart, "state", state.ToString(), "global", (long)global);
+                return true;
+            }
+            if (lossWatchStart < 0)
+            {
+                lossWatchStart = SelfTestDriver.Ticks;
+                run.Ev.Json("type", "s3-cargo-loss-watch", "result", "watching", "tick", lossWatchStart, "state", state.ToString(), "stateValue", (int)state,
+                    "note", "worker not IsAlive at the removal receipt; unpaused and sampled every frame for " + LossWatchTicks + " ticks before the verdict");
+                return false;
+            }
+            if (SelfTestDriver.Ticks - lossWatchStart < LossWatchTicks) return false;
+            run.Ev.Json("type", "s3-cargo-loss-watch", "result", "still not IsAlive", "ticks", SelfTestDriver.Ticks - lossWatchStart, "state", state.ToString(), "stateValue", (int)state);
+            return true;
         }
 
         private void DoDemolish(float now)
@@ -351,6 +401,7 @@ namespace ByzantineSelfTest
                 if (S3CargoRules.IsTerminalRemoval(r, t.WorkshopSlot, t.WorkshopGlobal, (int)eStructs.STRUCT_ARMOURERS_WORKSHOP, Owner)) { receipt = r; break; }
             }
             removalsSeen += removals.Count;
+            if (receipt.HasValue && !WorkerSettledAfterRemoval()) return;
             if (receipt.HasValue)
             {
                 // Hold the world still at once: the checkpoint must precede the first credit.
@@ -551,17 +602,17 @@ namespace ByzantineSelfTest
         {
             int x = u->r_CurrentTilePositionX, y = u->r_CurrentTilePositionY;
             if (u->r_AliveState == AliveState.IsAlive) { lastWorkerX = x; lastWorkerY = y; }
-            string key = $"{u->r_AliveState}|{u->r_AIState}|{u->r_CurrentHealth}|{u->r_IsKilledByProjectile}|{x / 4}|{y / 4}|{sampleBatch}";
+            string key = $"{u->r_AliveState}|{u->r_AIState}|{u->r_ResumeAIState}|{u->r_GlobalId}|{u->r_UnitChimp}|{u->r_LinkedProductionBuildingId}|{u->r_CurrentHealth}|{u->r_IsKilledByProjectile}|{x / 4}|{y / 4}|{sampleBatch}";
             if (key == lastWorkerKey) return;
             lastWorkerKey = key;
-            workerTrail.Enqueue($"t{SelfTestDriver.Ticks} {phase} {u->r_AliveState} AI {u->r_AIState} hp {u->r_CurrentHealth}/{u->r_MaxHealth} at {x},{y} to {u->r_TargetTilePositionX},{u->r_TargetTilePositionY} deathTicker {u->r_TimeSinceDeathTicker} killedByProjectile {u->r_IsKilledByProjectile} attacking {u->r_AttackingUnitId}; {sampleBatch}");
-            while (workerTrail.Count > 8) workerTrail.Dequeue();
+            workerTrail.Enqueue($"t{SelfTestDriver.Ticks} {phase} g{u->r_GlobalId} {u->r_UnitChimp} {u->r_AliveState}({(int)u->r_AliveState}) AI {u->r_AIState}/{u->r_ResumeAIState} link {u->r_LinkedProductionBuildingId} hp {u->r_CurrentHealth}/{u->r_MaxHealth} at {x},{y} to {u->r_TargetTilePositionX},{u->r_TargetTilePositionY} stateTimer {u->r_TimeSinceDeathTicker} killedByProjectile {u->r_IsKilledByProjectile} attacking {u->r_AttackingUnitId}; {sampleBatch}");
+            while (workerTrail.Count > 24) workerTrail.Dequeue();
             if (workerRecords >= 300) return;
             workerRecords++;
-            run.Ev.Json("type", "s3-cargo-worker", "tick", SelfTestDriver.Ticks, "stage", phase.ToString(), "alive", u->r_AliveState.ToString(),
+            run.Ev.Json("type", "s3-cargo-worker", "tick", SelfTestDriver.Ticks, "stage", phase.ToString(), "global", (long)u->r_GlobalId, "alive", u->r_AliveState.ToString(), "aliveValue", (int)u->r_AliveState,
                 "ai", (int)u->r_AIState, "resumeAi", (int)u->r_ResumeAIState, "hp", (long)u->r_CurrentHealth, "maxHp", (long)u->r_MaxHealth,
                 "x", x, "y", y, "targetX", (int)u->r_TargetTilePositionX, "targetY", (int)u->r_TargetTilePositionY,
-                "deathTicker", (int)u->r_TimeSinceDeathTicker, "killedByProjectile", (int)u->r_IsKilledByProjectile, "attacking", (int)u->r_AttackingUnitId, "chimp", u->r_UnitChimp.ToString(),
+                "stateTimer", (int)u->r_TimeSinceDeathTicker, "killedByProjectile", (int)u->r_IsKilledByProjectile, "attacking", (int)u->r_AttackingUnitId, "chimp", u->r_UnitChimp.ToString(),
                 "link", (long)u->r_LinkedProductionBuildingId, "batch", sampleBatch);
         }
 

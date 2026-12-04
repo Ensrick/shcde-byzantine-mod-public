@@ -131,6 +131,20 @@ namespace ByzantineSelfTest.GuardTests
             T("world size (0.1.45): the cargo skirmish expects The Killing Plains' 400, every other S3 run 200",
                 S3EconomicContract.ExpectedWorldSize(true) == 400 && S3EconomicContract.ExpectedWorldSize(false) == 200 &&
                 S3EconomicContract.ExpectedWorldSize(true) == S3EconomicContract.CargoSkirmishWorldSize);
+            // 0.1.48: demolish only once the carrier is clear of the workshop (run-20261204-084155 footprint 445,278 size 4)
+            T("carrier: on the entrance tile below the workshop is 1 tile away, not clear", S3CargoRules.DistanceToFootprint(447, 282, 445, 278, 4, 4) == 1 &&
+                !S3CargoRules.CarrierClearOfWorkshop(447, 282, 445, 278, 4, 4));
+            T("carrier: inside the footprint is 0 tiles away", S3CargoRules.DistanceToFootprint(446, 279, 445, 278, 4, 4) == 0);
+            T("carrier: 446,284 on the walk to the Armory is 3 tiles away and clear", S3CargoRules.DistanceToFootprint(446, 284, 445, 278, 4, 4) == 3 &&
+                S3CargoRules.CarrierClearOfWorkshop(446, 284, 445, 278, 4, 4));
+            T("carrier: left, above and right of the footprint are measured too", S3CargoRules.DistanceToFootprint(440, 279, 445, 278, 4, 4) == 5 &&
+                S3CargoRules.DistanceToFootprint(446, 274, 445, 278, 4, 4) == 4 && S3CargoRules.DistanceToFootprint(452, 281, 445, 278, 4, 4) == 4 &&
+                S3CargoRules.DistanceToFootprint(450, 285, 445, 278, 4, 4) == 4);
+            T("carrier outside: AI 8 or 7 three tiles out passes; faded (109), another state or too close does not",
+                S3CargoRules.CarrierOutside(8, 3) && S3CargoRules.CarrierOutside(7, 4) && !S3CargoRules.CarrierOutside(109, 5) &&
+                !S3CargoRules.CarrierOutside(2, 5) && !S3CargoRules.CarrierOutside(8, 2));
+            T("carrier outside: 084155's demolish moment (AI 109 on the entrance tile, 1 tile) is refused",
+                !S3CargoRules.CarrierOutside(109, S3CargoRules.DistanceToFootprint(447, 282, 445, 278, 4, 4)));
             T("game over: no latch is no problem", S3EconomicContract.GameOverProblem(0, false, false, true) == null);
             T("game over: a defeat names its state and the cleared skirmish", S3EconomicContract.GameOverProblem(2, true, true, false)?.Contains("gameOverState 2 (defeat") == true &&
                 S3EconomicContract.GameOverProblem(2, true, true, false).Contains("WasSkirmishModeGame True"));

@@ -1,5 +1,32 @@
 # Selftest changelog
 
+## 0.1.48 S3 cargo: demolish only once the carrier has left the workshop (2026-12-04)
+
+- Rig run-20261204-084155 (0.1.47, animals parked): the control batch PASS (credited 3, not the base 2: the worker yield
+  pipeline applies) and "issued" PASS, then the stock demolish took the worker: at tick 5195, one tick after the
+  DeleteBuilding call, its AliveState was outside the SE enum ("Unknown"), death ticker 11, home link 0, full health;
+  no SE delete or kill hook fired for its slot; the removal receipt arrived (object 24/1004, originalReturned).
+  The trail shows why: "issued" passed at phase Cargo while the carrier still stood on the workshop entrance tile
+  (447,282, AI 109), and the harness demolished 11 ticks later with the worker still at the building. In the control
+  batch the same worker left the entrance 11 ticks after phase Cargo (AI 7 then 8, walking to the Armory).
+- "Issued" now also requires the carrier to be outside (framework-stack's reading of the trail: AI state 109 = 0x6D is
+  the native fade state, the worker inside its building; 7 = the Armourer's stored-output search, 8 = its delivery
+  walk): `S3CargoRules.CarrierOutside` = AI not 109, AI 7 or 8, and `CarrierClearTiles` (3) tiles from the workshop
+  footprint (`DistanceToFootprint`, Chebyshev). WaitCargo polls every frame; the first phase-Cargo sighting is
+  recorded (`s3-cargo-phase-seen`) and the PASS names the carrier tile, its distance and the ticks since phase Cargo.
+  The retained-cargo contract is the carrier outside the removed workshop; whether #170 should also keep a carrier
+  still at the building is framework-stack's question, not this harness's.
+- Post-removal watch (lead, framework-stack): a worker that is not IsAlive when the removal receipt arrives (the
+  value 4 seen in 084155 is outside the SE enum) is no longer stopped at once. The world stays unpaused for 120 ticks
+  while the worker slot is sampled every frame, whatever it then holds (global id, chimp, alive value, AI and resume AI,
+  home link, tile, batch read) (`s3-cargo-loss-watch` records start and verdict); a return to IsAlive with
+  the same identity continues the stages, otherwise the ordinary worker stop follows with the post-removal trail.
+  WaitReceipt polls every frame. (The walk to the Armory took about 500 ticks in the control batch, so 120 ticks
+  cannot reach the first credit from 3 tiles out.) The worker field r_TimeSinceDeathTicker is recorded as `stateTimer`
+  (framework-stack: a workshop state timer for living workers, not a death clock); the in-memory trail keeps 24 samples.
+- The #170 fixture plugin goes to 0.1.43 (rebuilt against this harness; no behaviour change).
+- Offline: GuardTests 1552 (+6 carrier distance and outside rule).
+
 ## 0.1.47 S3 cargo: worker watch (samples, kill/delete hooks, loss census); LandscapeAnimals parked (2026-12-04)
 
 0.1.46 is scenario L1 (branch l1-wip, not landed); it takes the next free number when it lands.

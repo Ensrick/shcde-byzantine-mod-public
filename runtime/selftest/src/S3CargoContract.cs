@@ -113,6 +113,33 @@ namespace ByzantineSelfTest.S3Cargo
 
         internal const int PhaseCargo = 2;
 
+        // 0.1.48: rig run-20261204-084155 demolished while the carrier was still at the workshop (entrance tile, AI 109/7,
+        // phase Cargo): the stock demolish took the worker with the building (AliveState outside the SE enum, death
+        // ticker 11, home link 0, no SE delete or kill hook). In the control batch the same worker left the entrance
+        // 11 ticks after phase Cargo (AI 8, walking to the Armory). The retained cargo is the carrier OUTSIDE the
+        // workshop, so the harness demolishes only once the carrier is this many tiles from the workshop footprint.
+        internal const int CarrierClearTiles = 3;
+
+        /// <summary>Chebyshev tile distance from (x, y) to a footprint [fx, fx + width) x [fy, fy + height); 0 inside.</summary>
+        internal static int DistanceToFootprint(int x, int y, int fx, int fy, int width, int height)
+        {
+            int dx = x < fx ? fx - x : x >= fx + width ? x - (fx + width - 1) : 0;
+            int dy = y < fy ? fy - y : y >= fy + height ? y - (fy + height - 1) : 0;
+            return Math.Max(dx, dy);
+        }
+
+        internal static bool CarrierClearOfWorkshop(int x, int y, int fx, int fy, int width, int height)
+            => DistanceToFootprint(x, y, fx, fy, width, height) >= CarrierClearTiles;
+
+        // framework-stack (#170 WeaponProductionNativeRuntime.Ingredients.cs:11): AI state 0x6D (109) is the native fade
+        // state, the worker inside its building; 7 is the Armourer's stored-output search and 8 its delivery walk.
+        internal const int FadeAiState = 109, StoredOutputSearchAiState = 7, DeliveryAiState = 8;
+
+        /// <summary>The carrier may be demolished behind: not faded into the building, resumed to the stored-output search
+        /// or the delivery walk, and CarrierClearTiles from the footprint.</summary>
+        internal static bool CarrierOutside(int aiState, int tilesFromWorkshop)
+            => aiState != FadeAiState && (aiState == StoredOutputSearchAiState || aiState == DeliveryAiState) && tilesFromWorkshop >= CarrierClearTiles;
+
         /// <summary>Old link kept or cleared is the retained-delivery contract; any other nonzero link is a new home.</summary>
         internal static S3CargoHome ClassifyHome(int linkId, uint linkGlobal, int oldHomeId, uint oldHomeGlobal)
         {
