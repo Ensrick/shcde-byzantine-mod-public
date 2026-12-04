@@ -123,9 +123,9 @@ param(
     [string]$WorkLogClaim = '',
     [ValidateRange(0, 3690)][int]$TimeoutSeconds = 0,   # 0: the scenario default (Get-ScenarioTimeout: S0/S1/S4 480 s, S2/S3 900 s, S5 2400 s); else 150-3690
     [ValidateRange(20, 5000)][int]$StallMs = 100,
-    [double]$RamFloorGB = 0,          # 0: scenario reserve (measured G0/S1/S2/S4 and G0-based S5 4 GiB; unmeasured S0/S3 7); positive: larger author reserve
+    [double]$RamFloorGB = 0,          # 0: scenario reserve (G0/S1/S2/S4, G0-based S5, and S3/N1 until measured: 4 GiB; unmeasured S0 7); positive: larger author reserve
     [double]$MinJobMemoryGB = 0,      # 0: scenario commitment budget (G0/S0/S1/S4/S5 12 GiB; S2/S3 16)
-    [double]$MinWorkingSetGB = 0,     # 0: resident budget (G0 4.5 GiB; S1/S2/S4/S5 5.5; unmeasured S0 4, S3 6)
+    [double]$MinWorkingSetGB = 0,     # 0: resident budget (G0 4.5 GiB; S1/S2/S4/S5/N1 5.5; S3 6; unmeasured S0 4)
     [double]$CommitMarginGB = 8,      # commit headroom left to the rest of the system when the cap is sized (at least 2)
     [double]$JobMemoryMaxGB = 32,     # the commit cap never exceeds this
     [double]$JobMemoryCapGB = 0,      # explicit commit cap (overrides the headroom sizing; at most -JobMemoryMaxGB)
