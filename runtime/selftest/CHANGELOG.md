@@ -1,5 +1,61 @@
 # Selftest changelog
 
+## 0.1.35 S3: full setup stage and the APIShared #170 retained-cargo acceptance (2026-12-04)
+
+Lead go 2026-12-04 on framework-stack's proposal (APIShared #170 needs live evidence: a stored Armourer batch whose worker
+already carries cargo survives demolition of its workshop and a save/reload, is credited to the Armory, and its worker
+row retires). Default S3 is unchanged: without the new flags it still makes the single diagnostic Keep call.
+
+- S3 admits SE 2.14.6 (904f735a, the live reference) and SE 2.15.0 (e4e4694d, the D: rig, where the #170 acceptance
+  runs; lead 2026-12-04) besides exact5cb (2.14.3), each by exact sha. Before this, plain S3 on the live game stopped in
+  its input check before loading the map: S3EconomicContract.cs:43 (0.1.34) refuses any SE but 5cb1c33b with "Script
+  Extender differs from the proposed exact5cb diagnostic contract", called from S3EconomicFixture.cs:90 before the map
+  load; and S3EconomicContract.cs:32 PrefabDiagnosticSingleCall = true limits S3 to one Keep call even on 5cb (gate 0,
+  recorded from source instead of a launch, lead). The exact5cb-only token observations (mirror field, target cell) now
+  report "not qualified on this SE" on 904f and e4e4 instead of reading by token.
+- Runner `-S3Stage KeepProbe|Full` (batch S3 only; default KeepProbe = the single diagnostic Keep call). Full sets the
+  child token `BYZ_SELFTEST_S3_FULL_RUN` = run id, and S3 then places the complete Keep/Hovel/Granary/Armory/Armourer
+  fixture and runs the employment probe. Live order (lead): KeepProbe then Full on 904f (live), then KeepProbe then Full on e4e4 (rig), then the cargo
+  stages on the rig; each only after the previous passes. If Full reproduces the 2026-10-21 access violation, stop,
+  preserve the logs (FAILED_CHANGE_REVIEW.md) and report.
+- Runner `-S3RetainedCargo` (batch S3 only, implies Full, child token `BYZ_SELFTEST_S3_CARGO_RUN`; default timeout
+  2100 s). It is for the rig profile only. The preflight refuses unless the fixture DLL names the installed
+  `APIShared_Serp\APIShared.dll` and this harness by SHA-256. It also refuses when ByzantineArmorerUI is installed (the
+  live install fails both on purpose) and when the fixture is not built from committed source.
+  - New test-only assembly `runtime/selftest-s3cargo` (ByzantineSelfTest.S3Cargo.dll, plugin
+    byzantine.selftest.s3cargo). It is the only code that references APIShared; the harness never does, so a missing
+    #170 type cannot break another scenario. It is staged in the test plugin folder only with the flag and archived
+    with it. At LibraryLoaded it registers one Armory good and one Armourer option (STORED_METAL_ARMOUR template, base 2,
+    60 work ticks, 1 iron, WithStoredOutput, WithDeliveryAfterWorkshopRemoval) and a BuildingRemoval observer, then
+    hands the harness an `IS3CargoProbe` (`S3CargoContract.cs`).
+  - Stages after S3's employment PASS, each a required check (`ScenarioS3Cargo`): registered; option selected
+    (`RequestSelection`); a control batch delivered without demolition, whose Armory credit N is the expected yield
+    (framework-stack/lead: base 2 passes through SE yield events, the shared production-bonus base/fixed/fear rules and
+    fractional credits kept by the worker, so it is not guaranteed; a control N other than 2 is a NOTE); cargo issued (`TryGetWorkerBatch` phase Cargo); stock demolish (`EngineInterface.DeleteBuilding`,
+    the demolish tool's call) proven by the matching `WorldMutationEvents` removal receipt, then the stock pause;
+    checkpoint save before the first credit; reload by S5's stock route (fresh world, same worker, no new home);
+    credits (Armory quantity of the registered good every frame: exactly N, with the first credit leaving a remainder);
+    final save with the worker alive. Saves go to `<run>\s3-saves\`, never the game's Saves folder, so no
+    profile isolation is needed (the held private-profile route stays held).
+  - A dead worker, a new home, a missed demolish window, a missing receipt, a failed save or load, or a timeout is a
+    bounded FAIL of its stage, and the later stages are SKIP. Intermediate carry is a NOTE only: #170 has no public
+    read once the home is destroyed (framework-stack: option (b), the public surface stays).
+  - After the game exits the runner checks both saves' Workshop rows with `tools/selftest/s3cargo_archive.py`. The
+    checkpoint must name the carrier with home-removed custody and the final save must have no row for that slot. The
+    decoder is Codex's reviewed reader (checkpoints.py, sha256 c38d68ef), and the record format is unchanged between
+    81f3959 and the RC head d331c2f.
+- Runner fail-fast for a modal dialog (lead, from N1 run A run-20261204-015313: SE 2.15's compatibility check found
+  BugfixesAndQoL needing APIShared 0.86.0 and showed a '#32770' "Script Extender" dialog on the private desktop; the
+  game waited until "killed: timeout after 900 s"). The watch loop now ends the run after 20 s of a visible `#32770`
+  dialog owned by the run's processes, as FAIL "blocked by a modal dialog: '<title>': <static text>"
+  (`HiddenDesktopProcess.VisibleDialogsOfRun` / `DialogText` by WM_GETTEXT with a 500 ms timeout,
+  `Update-ModalDialogWatch`, `<run>\modal-dialog.json`), and restores as usual. Every
+  `[PrepareAllAndCheckCompatibility] ... unmet dependency` line in the run's LogOutput.log is a runner FAIL line
+  (`Get-SeUnmetDependencies`).
+- Offline: GuardTests 1510 PASS (+56 S3CargoTests); test_runner_lib 322 PASS (+34); test_s3cargo_archive 14 PASS;
+  test_memory_admission 106. The fixture compiled against Codex's local #170 build (APIShared sha256 9a7c87fa). The rig
+  run needs it rebuilt against framework-stack's exact RC bytes. No game run of S3 Full or cargo yet.
+
 ## 0.1.34 N1: ByzantineNaval movement fixture handoff (2026-12-03)
 
 - New scenario N1 (naval-broker, FWP-COINST-01 / APIShared #200 acceptance). ByzantineNaval's native movement fixture

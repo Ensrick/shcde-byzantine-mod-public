@@ -10,15 +10,17 @@ namespace ByzantineSelfTest
     {
         internal const string CheckMap = "S3 ordinary economic map initialized";
         private const float LoadSeconds = 15f;
-        private enum Phase { Begin, WaitOrdinary, Fixture, Done }
+        private enum Phase { Begin, WaitOrdinary, Fixture, Cargo, Done }
         private readonly SelfTestRun run;
         private Phase phase;
         private float loadStarted;
         private S3EconomicReadyTicks readyTicks;
         private ScenarioS3 fixture;
+        private ScenarioS3Cargo cargo;
+        private bool tokenObservationsQualified;
         private bool mapPassed;
         private string mapPath;
-        internal string Progress => fixture != null ? fixture.Progress : "S3 economic " + phase;
+        internal string Progress => cargo != null ? cargo.Progress : fixture != null ? fixture.Progress : "S3 economic " + phase;
 
         internal S3EconomicFixture(SelfTestRun owner) { run = owner; }
 
@@ -45,14 +47,28 @@ namespace ByzantineSelfTest
                         {
                             mapPassed = true;
                             run.Ev.Pass(CheckMap, detail + "; fresh simulation generation at two distinct ticks after the full public Free Build route. Hiring remains untested.");
-                            fixture = new ScenarioS3(run);
+                            fixture = new ScenarioS3(run, tokenObservationsQualified);
                             phase = Phase.Fixture;
                         }
                         break;
                     case Phase.Fixture:
                         if (!ReadOrdinary(out string changed))
                             throw new InvalidOperationException("Ordinary/native single-player admission changed: " + changed);
-                        if (fixture.Tick(now)) phase = Phase.Done;
+                        if (!fixture.Tick(now)) break;
+                        if (!run.Decision.S3RetainedCargo) { phase = Phase.Done; break; }
+                        if (!fixture.EmploymentPassed)
+                        {
+                            foreach (string c in S3Cargo.S3CargoRules.Checks)
+                                run.Ev.Skip(c, "S3 setup and natural Armourer employment did not both pass; the #170 cargo stages need an employed worker");
+                            phase = Phase.Done;
+                            break;
+                        }
+                        cargo = new ScenarioS3Cargo(run, fixture.CargoTarget(), () => ReadOrdinary(out string d) ? null : d);
+                        phase = Phase.Cargo;
+                        break;
+                    case Phase.Cargo:
+                        // The cargo stages pause, save and reload; they check ordinary readiness themselves.
+                        if (cargo.Tick(now)) phase = Phase.Done;
                         break;
                 }
             }
@@ -64,12 +80,16 @@ namespace ByzantineSelfTest
                     run.Ev.Skip(ScenarioS3.CheckSetup, "The ordinary native economic map was not admitted; no fixture prefab attempted.");
                     run.Ev.Skip(ScenarioS3.CheckEmployment, "Native ordinary initialization failed; no hiring conclusion.");
                 }
+                else if (cargo != null) cargo.Refuse(ex.GetType().Name + ": " + ex.Message);
                 else if (fixture != null) fixture.Refuse(ex.GetType().Name + ": " + ex.Message);
                 else
                 {
                     run.Ev.Fail(ScenarioS3.CheckSetup, ex.GetType().Name + ": " + ex.Message);
                     run.Ev.Skip(ScenarioS3.CheckEmployment, "Native fixture could not be created; no hiring conclusion.");
                 }
+                if (run.Decision.S3RetainedCargo && cargo == null)
+                    foreach (string c in S3Cargo.S3CargoRules.Checks)
+                        run.Ev.Skip(c, "S3 ended before an employed worker existed: " + ex.GetType().Name);
                 phase = Phase.Done;
             }
             if (phase == Phase.Done) Dispose();
@@ -86,8 +106,9 @@ namespace ByzantineSelfTest
             string se = Evidence.Sha256File(Path.Combine(run.GameRoot, "BepInEx", "plugins", "000shcdese", "SHCDESE.dll"));
             run.Ev.Json("type", "s3-input-contract", "scope", "setup file identities only, before header/native calls",
                 "native", native, "managed", managed, "map", map, "mapPath", mapPath, "se", se,
-                "diagnosticBindingsQualified", S3EconomicContract.PrefabDiagnosticBindingsQualified);
-            string problem = S3EconomicContract.ValidateDiagnosticInputs(native, managed, map, se);
+                "diagnosticBindingsQualified", S3EconomicContract.PrefabDiagnosticBindingsQualified,
+                "stage", run.Decision.S3Full ? "full setup and employment" : "single diagnostic Keep call", "retainedCargo", run.Decision.S3RetainedCargo);
+            string problem = S3EconomicContract.ValidateInputs(native, managed, map, se, out tokenObservationsQualified);
             if (problem != null) throw new InvalidOperationException("S3 ordinary map refused: " + problem);
         }
 

@@ -45,6 +45,29 @@ namespace ByzantineSelfTest
             return null;
         }
 
+        // 0.1.35: S3 admits these exact Script Extender builds. Only exact5cb (2.14.3) has qualified mirror and
+        // target-cell token observations; on another admitted build those diagnostic reads report that they are not
+        // qualified and never block or alter a call. 904f is SE 2.14.6, the live reference install since 2026-11-26;
+        // e4e4 is SE 2.15.0 on the D: rig, where the APIShared #170 acceptance runs (lead, 2026-12-04).
+        internal const string Se2146Sha256 = "904f735abae1843d2faa2c0229f060c129f0c4c455db0eb5e9503019daa3f61d";
+        internal const string Se2150Sha256 = "e4e4694d948eee7b6704cf9ed7a45c52239d03b63fdde5924e4a111279c5f132";
+
+        internal static string ValidateInputs(string native, string managed, string map, string se, out bool tokenObservationsQualified)
+        {
+            tokenObservationsQualified = false;
+            string prior = ValidateHashes(native, managed, map);
+            if (prior != null) return prior;
+            if (string.Equals(se, DiagnosticSeSha256, StringComparison.OrdinalIgnoreCase))
+            {
+                if (!PrefabDiagnosticBindingsQualified) return "exact5cb diagnostic metadata/producer IL/native guard qualification is pending; no header/native use admitted";
+                tokenObservationsQualified = true;
+                return null;
+            }
+            if (string.Equals(se, Se2146Sha256, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(se, Se2150Sha256, StringComparison.OrdinalIgnoreCase)) return null;
+            return "Script Extender differs from every admitted S3 build (exact5cb 2.14.3, 904f 2.14.6, e4e4 2.15.0)";
+        }
+
         internal static bool IdenticalDiagnosticRequest(int index, int x, int y, int scale, bool newKeep)
             => newKeep && index == 0 && x == 376 && y == 386 && scale == 7;
 

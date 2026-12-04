@@ -28,6 +28,10 @@
 //       A nonempty mismatched/non-S1/graphics token refuses; inactive harnesses do not read it.
 //       Optional BYZ_SELFTEST_DDS_PHASE_RUN independently opts into S1 factory profiling under the same rule.
 //       It never follows from the metadata-only token; inactive harnesses do not read either token.
+//       Optional BYZ_SELFTEST_S3_FULL_RUN (0.1.35) is absent/empty (off: S3 keeps its single diagnostic Keep call)
+//       or equals this exact run id for batch S3 only: the complete five-building setup and employment probe.
+//       Optional BYZ_SELFTEST_S3_CARGO_RUN (0.1.35, APIShared #170 retained cargo) follows the same rule and
+//       additionally requires BYZ_SELFTEST_S3_FULL_RUN; inactive harnesses do not read either token.
 //       Graphics additionally requires BYZ_SELFTEST_DESKTOP to match the real current thread desktop,
 //       named ByzSelfTest-<exact run id>-<32 lowercase hex>; an absent/failing identity reader refuses.
 //
@@ -61,6 +65,8 @@ namespace ByzantineSelfTest
         public bool S3StorageSnapshot;
         public bool S3PreparedProbe => S3PrepareOnly || S3StorageSnapshot;
         public string S3PrepareCohortSha;
+        public bool S3Full;            // 0.1.35: complete S3 setup + employment instead of the single diagnostic Keep call
+        public bool S3RetainedCargo;   // 0.1.35: APIShared #170 retained-cargo stages after employment (requires S3Full)
         public string DesktopName;
         public int DeadlineSeconds;
         public int StallMs;
@@ -70,7 +76,7 @@ namespace ByzantineSelfTest
         public string S5PaidRecruitmentSha;   // explicit owned-run spec
 
         public override string ToString() =>
-            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, s2CadenceObserver={S2CadenceObserver}, s3PrepareOnly={S3PrepareOnly}, s5Opponents={S5Opponents}, s5MaxUnits={S5MaxUnits}, s5ExtremeTroops={S5ExtremeTroops}, desktop={DesktopName ?? "-"})";
+            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, s2CadenceObserver={S2CadenceObserver}, s3PrepareOnly={S3PrepareOnly}, s3Full={S3Full}, s3RetainedCargo={S3RetainedCargo}, s5Opponents={S5Opponents}, s5MaxUnits={S5MaxUnits}, s5ExtremeTroops={S5ExtremeTroops}, desktop={DesktopName ?? "-"})";
     }
 
     internal static class SelfTestGuard
@@ -97,6 +103,8 @@ namespace ByzantineSelfTest
         public const string EnvS3PrepareRun = "BYZ_SELFTEST_S3_PREPARE_RUN";
         public const string EnvS3StorageSnapshotRun = "BYZ_SELFTEST_S3_STORAGE_SNAPSHOT_RUN";
         public const string EnvS3PrepareCohortSha = "BYZ_SELFTEST_S3_PREPARE_COHORT_SHA";
+        public const string EnvS3FullRun = "BYZ_SELFTEST_S3_FULL_RUN";
+        public const string EnvS3CargoRun = "BYZ_SELFTEST_S3_CARGO_RUN";
         public static readonly string[] Scenarios = { "S0", "S1", "S2", "S3", "S4", "S5", "N1" };
 
         private static readonly Regex RunIdPattern = new Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$", RegexOptions.CultureInvariant);
@@ -309,6 +317,22 @@ namespace ByzantineSelfTest
             }
             else if (!string.IsNullOrEmpty(cohortSha)) return Refuse("S3 prepare cohort without explicit prepared diagnostic opt-in");
 
+            // 0.1.35: default off; S3 without the token keeps its single diagnostic Keep call.
+            string s3FullRun, s3CargoRun;
+            try { s3FullRun = getEnvironment?.Invoke(EnvS3FullRun); s3CargoRun = getEnvironment?.Invoke(EnvS3CargoRun); }
+            catch (Exception) { return Refuse("S3 full/cargo authorization cannot be read"); }
+            bool s3Full = !string.IsNullOrEmpty(s3FullRun);
+            bool s3Cargo = !string.IsNullOrEmpty(s3CargoRun);
+            foreach (var (on, value, token) in new[] { (s3Full, s3FullRun, EnvS3FullRun), (s3Cargo, s3CargoRun, EnvS3CargoRun) })
+            {
+                if (!on) continue;
+                if (!isBatchMode || graphicsStartup || scenario != "S3")
+                    return Refuse(token + " permits only batch scenario S3 without graphics startup");
+                if (!string.Equals(value, runId, StringComparison.Ordinal))
+                    return Refuse(token + " does not equal the " + FlagRun + " value");
+            }
+            if (s3Cargo && !s3Full) return Refuse(EnvS3CargoRun + " requires " + EnvS3FullRun + " (the cargo stages need the complete S3 setup)");
+
             return new GuardDecision
             {
                 Mode = GuardMode.Active,
@@ -326,6 +350,8 @@ namespace ByzantineSelfTest
                 S3PrepareOnly = s3PrepareOnly,
                 S3StorageSnapshot = s3StorageSnapshot,
                 S3PrepareCohortSha = cohortSha,
+                S3Full = s3Full,
+                S3RetainedCargo = s3Cargo,
                 DesktopName = verifiedDesktop,
                 DeadlineSeconds = deadline,
                 StallMs = stallMs,

@@ -80,7 +80,33 @@ namespace ByzantineSelfTest
         private bool placing, overflow, setupPassed;
         private float started = -1f, nextPoll, nextSnapshot;
         internal string Progress => $"S3 {phase}, search {searchAttempt}/{S3FixturePlan.MaximumCandidates}, prefab index {cursor}/{Buildings.Length}, reusedKeep={existingKeep != null}";
-        internal ScenarioS3(SelfTestRun owner) { run = owner; }
+        // 0.1.35: the single diagnostic Keep call is the default; BYZ_SELFTEST_S3_FULL_RUN lifts it for this run.
+        private readonly bool singleCall;
+        private readonly bool tokenObservationsQualified;
+        private int employedWorkerSlot;
+        internal bool EmploymentPassed { get; private set; }
+
+        internal ScenarioS3(SelfTestRun owner, bool tokenObservationsQualified)
+        {
+            run = owner;
+            singleCall = S3EconomicContract.PrefabDiagnosticSingleCall && !owner.Decision.S3Full;
+            this.tokenObservationsQualified = tokenObservationsQualified;
+        }
+
+        /// <summary>The fixture identities the cargo stages continue with; valid after EmploymentPassed.</summary>
+        internal S3CargoTarget CargoTarget()
+        {
+            Created workshop = created.Find(c => c.Type == eStructs.STRUCT_ARMOURERS_WORKSHOP);
+            Created armory = created.Find(c => c.Type == eStructs.STRUCT_ARMOURY);
+            if (!EmploymentPassed || workshop == null || armory == null || employedWorkerSlot <= 0 || firstWorkerGlobal == 0)
+                throw new InvalidOperationException("No employed fixture worker to continue with.");
+            return new S3CargoTarget
+            {
+                WorkshopSlot = workshop.Slot, WorkshopGlobal = workshop.Global, WorkshopFootprint = workshop.Footprint,
+                ArmorySlot = armory.Slot, ArmoryGlobal = armory.Global,
+                WorkerSlot = employedWorkerSlot, WorkerGlobal = firstWorkerGlobal,
+            };
+        }
 
         internal bool Tick(float now)
         {
@@ -114,7 +140,7 @@ namespace ByzantineSelfTest
                         case Phase.Place:
                             ValidateExistingKeep();
                             Place();
-                            if (S3EconomicContract.PrefabDiagnosticSingleCall)
+                            if (singleCall)
                             {
                                 run.Ev.Skip(CheckSetup, "Diagnostic-only identical Keep call completed; no full fixture conclusion.");
                                 run.Ev.Skip(CheckEmployment, "Diagnostic-only attempt stops before further prefabs, Supply or Employ.");
@@ -147,6 +173,7 @@ namespace ByzantineSelfTest
                             if (linked)
                             {
                                 run.Ev.Pass(CheckEmployment, detail + "; same live reciprocal worker identity observed on two distinct simulation ticks. Production/delivery remains untested.");
+                                EmploymentPassed = true;
                                 phase = Phase.Done;
                             }
                             else if (now - started >= EmploymentSeconds || SelfTestDriver.Ticks - startTicks >= MaxTicks)
@@ -327,6 +354,11 @@ namespace ByzantineSelfTest
             if (diagnosticMirrorObservationAttempted) { diagnosticFaults++; return; }
             diagnosticMirrorObservationAttempted = true;
             diagnosticMirrorEnabled = null; diagnosticManagerValueCreated = null; diagnosticMirrorFault = null;
+            if (!tokenObservationsQualified)
+            {
+                diagnosticMirrorFault = "not qualified on this Script Extender: the mirror field tokens are pinned to exact5cb";
+                return;
+            }
             try
             {
                 Type managerType = typeof(SHCDESE.DebugMenu.DebugMenuManager);
@@ -394,7 +426,7 @@ namespace ByzantineSelfTest
             if (player->r_KeepId > int.MaxValue) throw new InvalidOperationException("Native Keep slot is outside the managed slot range.");
             int keep = (int)player->r_KeepId;
             placeKeep = keep == 0;
-            if (S3EconomicContract.PrefabDiagnosticSingleCall && !placeKeep)
+            if (singleCall && !placeKeep)
                 throw new InvalidOperationException("Diagnostic reproduction requires absent native Keep; no substitute existing-Keep/Hovel call admitted.");
             if (!placeKeep)
             {
@@ -439,7 +471,7 @@ namespace ByzantineSelfTest
             ValidateExistingKeep();
             var candidate = S3FixturePlan.CreateCandidate(scales, searchAttempt++, seedX, seedY);
             lastSearchProblem = S3FixturePlan.ValidateActive(candidate, placeKeep, InspectTile, out int height);
-            if (S3EconomicContract.PrefabDiagnosticSingleCall && (searchAttempt != 1 || lastSearchProblem != null))
+            if (singleCall && (searchAttempt != 1 || lastSearchProblem != null))
                 throw new InvalidOperationException("Diagnostic candidate0 reservation changed; no alternate search/call admitted: " + lastSearchProblem);
             if (lastSearchProblem != null) return false;
             plan = candidate; fixtureHeight = height;
@@ -455,7 +487,7 @@ namespace ByzantineSelfTest
         {
             if (plan == null) throw new InvalidOperationException("Native placement has no admitted complete reservation.");
             var item = Buildings[cursor]; var area = plan[cursor];
-            if (S3EconomicContract.PrefabDiagnosticSingleCall && !S3EconomicContract.IdenticalDiagnosticRequest(cursor, area.X, area.Y, area.Scale, placeKeep))
+            if (singleCall && !S3EconomicContract.IdenticalDiagnosticRequest(cursor, area.X, area.Y, area.Scale, placeKeep))
                 throw new InvalidOperationException("Diagnostic reproduction differs from the frozen Keep request; no call admitted.");
             string problem = S3FixturePlan.ValidateOne(area, InspectTile, fixtureHeight, out _);
             if (problem != null) throw new InvalidOperationException("Next native prefab envelope changed before " + item.Mapper + ": " + problem);
@@ -592,6 +624,7 @@ namespace ByzantineSelfTest
                 run.Ev.Json("type", "s3-employment", "sample", snapshots, "utc", Evidence.Utc(), "detail", detail, "playerIron", players.GetGoodAmount(Owner, eGoods.STORED_IRON_INGOTS), "playerHeavy", players.GetGoodAmount(Owner, eGoods.STORED_METAL_ARMOUR), "editorTimePaused", GameData.Instance.lastGameState?.editor_time_paused);
             }
             bool stable = valid && workerGlobal == firstWorkerGlobal && tick != firstWorkerTick;
+            if (stable) employedWorkerSlot = workerSlot;
             if (!valid || workerGlobal != firstWorkerGlobal) { firstWorkerGlobal = valid ? workerGlobal : 0; firstWorkerTick = tick; }
             return stable;
         }

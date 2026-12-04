@@ -106,6 +106,9 @@ public sealed class HiddenDesktopProcess : IDisposable
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint pid);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr hwnd, StringBuilder text, int max);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr hwnd, StringBuilder text, int max);
+    [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr parent, EnumWindowsProc callback, IntPtr lParam);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    static extern IntPtr SendMessageTimeout(IntPtr hwnd, uint msg, IntPtr wParam, StringBuilder lParam, uint flags, uint timeout, out IntPtr result);
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern IntPtr CreateJobObject(IntPtr security, string name);
     [DllImport("kernel32.dll", SetLastError = true)] static extern bool SetInformationJobObject(IntPtr job, int infoClass, ref ExtendedLimits limits, uint size);
     [DllImport("kernel32.dll", SetLastError = true)] static extern bool QueryInformationJobObject(IntPtr job, int infoClass, IntPtr info, uint size, out uint returned);
@@ -412,6 +415,52 @@ public sealed class HiddenDesktopProcess : IDisposable
             return true;
         }, IntPtr.Zero);
         return found.ToArray();
+    }
+
+    /// <summary>Visible standard dialogs (class #32770, a MessageBox or similar) of the run's processes on the private
+    /// desktop, as "0x&lt;hwnd&gt;|pid &lt;pid&gt;|&lt;title&gt;". A modal one blocks the game until someone presses a button nobody can see.</summary>
+    public string[] VisibleDialogsOfRun()
+    {
+        var found = new List<string>();
+        if (_desktop == IntPtr.Zero) return found.ToArray();
+        var pids = OwnedPids();
+        EnumDesktopWindows(_desktop, (hwnd, l) =>
+        {
+            uint pid;
+            GetWindowThreadProcessId(hwnd, out pid);
+            if (!pids.Contains(pid) || !IsWindowVisible(hwnd)) return true;
+            var cls = new StringBuilder(64);
+            GetClassName(hwnd, cls, 64);
+            if (cls.ToString() != "#32770") return true;
+            var title = new StringBuilder(256);
+            GetWindowText(hwnd, title, 256);
+            found.Add("0x" + hwnd.ToInt64().ToString("x") + "|pid " + pid + "|" + title);
+            return true;
+        }, IntPtr.Zero);
+        return found.ToArray();
+    }
+
+    /// <summary>The text of a dialog's Static child controls (WM_GETTEXT with a 500 ms timeout, so a hung owner
+    /// cannot stall the runner), joined by " / ". Empty when there is none or the window is gone.</summary>
+    public static string DialogText(long hwnd)
+    {
+        var parts = new List<string>();
+        EnumChildWindows(new IntPtr(hwnd), (child, l) =>
+        {
+            var cls = new StringBuilder(64);
+            GetClassName(child, cls, 64);
+            if (cls.ToString() != "Static" || parts.Count >= 16) return true;
+            var text = new StringBuilder(4096);
+            IntPtr ignored;
+            const uint WM_GETTEXT = 0x000D, SMTO_ABORTIFHUNG = 0x0002;
+            if (SendMessageTimeout(child, WM_GETTEXT, new IntPtr(text.Capacity), text, SMTO_ABORTIFHUNG, 500, out ignored) != IntPtr.Zero)
+            {
+                string s = text.ToString().Trim();
+                if (s.Length > 0) parts.Add(s.Replace("\r", " ").Replace("\n", " "));
+            }
+            return true;
+        }, IntPtr.Zero);
+        return string.Join(" / ", parts);
     }
 
     static string Describe(IntPtr hwnd, uint pid)

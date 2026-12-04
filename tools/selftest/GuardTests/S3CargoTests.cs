@@ -1,0 +1,194 @@
+// tools/selftest/GuardTests/S3CargoTests.cs
+//
+// PURPOSE: Offline proof of the S3 retained-cargo rules (harness 0.1.35, runtime/selftest/src/S3CargoContract.cs):
+//          the opt-in guard tokens, the admitted Script Extender builds, the home-link classification, the terminal
+//          removal receipt match, the credit-sequence verdict and the fixture registration point. The live stages
+//          (ScenarioS3Cargo.cs) need the game; these cases fix the decisions they rely on.
+//
+using System;
+using System.Collections.Generic;
+using ByzantineSelfTest.S3Cargo;
+
+namespace ByzantineSelfTest.GuardTests
+{
+    internal static class S3CargoTests
+    {
+        private static int _passed, _failed;
+        private const string Id = "byz-20261204-010203-abcdef";
+        private const string Dir = @"C:\work\run-s3";
+
+        internal static (int Passed, int Failed) Run()
+        {
+            Guard();
+            Inputs();
+            Home();
+            Receipts();
+            Credits();
+            Host();
+            Console.WriteLine($"S3CargoTests: {_passed} PASS, {_failed} FAIL");
+            return (_passed, _failed);
+        }
+
+        private static GuardDecision Decide(string scenario, Dictionary<string, string> env, bool batch = true)
+        {
+            var args = new List<string> { "game.exe" };
+            if (batch) args.Add("-batchmode");
+            args.AddRange(new[] { "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", scenario });
+            return SelfTestGuard.Decide(args.ToArray(), batch, k => env.TryGetValue(k, out string v) ? v : null,
+                p => string.Equals(p, Dir, StringComparison.OrdinalIgnoreCase), null);
+        }
+
+        private static Dictionary<string, string> Env(string full = null, string cargo = null)
+        {
+            var env = new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id };
+            if (full != null) env[SelfTestGuard.EnvS3FullRun] = full;
+            if (cargo != null) env[SelfTestGuard.EnvS3CargoRun] = cargo;
+            return env;
+        }
+
+        private static void Guard()
+        {
+            var d = Decide("S3", Env());
+            T("S3 without tokens keeps the single diagnostic Keep call", d.Mode == GuardMode.Active && !d.S3Full && !d.S3RetainedCargo);
+            d = Decide("S3", Env(full: ""));
+            T("empty S3 full token is off", d.Mode == GuardMode.Active && !d.S3Full);
+            d = Decide("S3", Env(full: Id));
+            T("exact-run S3 full token", d.Mode == GuardMode.Active && d.S3Full && !d.S3RetainedCargo);
+            d = Decide("S3", Env(full: Id, cargo: Id));
+            T("exact-run S3 full + cargo tokens", d.Mode == GuardMode.Active && d.S3Full && d.S3RetainedCargo);
+            T("cargo without full refuses", Decide("S3", Env(cargo: Id)).Mode == GuardMode.RefuseAndQuit);
+            T("full token with another run id refuses", Decide("S3", Env(full: Id + "x")).Mode == GuardMode.RefuseAndQuit);
+            T("cargo token with another run id refuses", Decide("S3", Env(full: Id, cargo: Id.ToUpperInvariant())).Mode == GuardMode.RefuseAndQuit);
+            T("full token on S0 refuses", Decide("S0", Env(full: Id)).Mode == GuardMode.RefuseAndQuit);
+            T("full token on S5 refuses", Decide("S5", Env(full: Id)).Mode == GuardMode.RefuseAndQuit);
+            T("cargo tokens on S2 refuse", Decide("S2", Env(full: Id, cargo: Id)).Mode == GuardMode.RefuseAndQuit);
+            T("full token without batch mode refuses", Decide("S3", Env(full: Id), batch: false).Mode == GuardMode.RefuseAndQuit);
+            T("whitespace full token is not off", Decide("S3", Env(full: " ")).Mode == GuardMode.RefuseAndQuit);
+            var inactive = SelfTestGuard.Decide(new[] { "game.exe" }, true, _ => throw new InvalidOperationException("read"), _ => true, null);
+            T("an inactive harness does not read the S3 tokens", inactive.Mode == GuardMode.Inactive);
+        }
+
+        private static void Inputs()
+        {
+            string n = S3FixturePlan.NativeSha256, m = S3EconomicContract.ManagedSha256, map = S3EconomicContract.MapSha256;
+            T("SE 2.14.6 (904f) is admitted without token observations",
+                S3EconomicContract.ValidateInputs(n, m, map, S3EconomicContract.Se2146Sha256, out bool q) == null && !q);
+            T("exact5cb (2.14.3) is admitted with qualified token observations",
+                S3EconomicContract.ValidateInputs(n, m, map, S3EconomicContract.DiagnosticSeSha256, out q) == null && q);
+            T("uppercase SE digest is the same build",
+                S3EconomicContract.ValidateInputs(n, m, map, S3EconomicContract.Se2146Sha256.ToUpperInvariant(), out _) == null);
+            T("SE 2.15.0 (e4e4, the rig) is admitted without token observations",
+                S3EconomicContract.ValidateInputs(n, m, map, "e4e4694d948eee7b6704cf9ed7a45c52239d03b63fdde5924e4a111279c5f132", out q) == null && !q &&
+                S3EconomicContract.Se2150Sha256 == "e4e4694d948eee7b6704cf9ed7a45c52239d03b63fdde5924e4a111279c5f132");
+            T("an unlisted SE (2.14.2, 577f) is not admitted",
+                S3EconomicContract.ValidateInputs(n, m, map, "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175", out q)?.Contains("Script Extender differs") == true && !q);
+            T("missing SE refuses", S3EconomicContract.ValidateInputs(n, m, map, null, out _)?.Contains("Script Extender differs") == true);
+            T("native file identity still gates first", S3EconomicContract.ValidateInputs("bad", m, map, S3EconomicContract.Se2146Sha256, out _)?.Contains("native file differs") == true);
+            T("the single diagnostic Keep call stays the default", S3EconomicContract.PrefabDiagnosticSingleCall);
+        }
+
+        private static void Home()
+        {
+            T("old exact link is retained", S3CargoRules.ClassifyHome(12, 3012, 12, 3012) == S3CargoHome.RetainedOldLink);
+            T("cleared link", S3CargoRules.ClassifyHome(0, 0, 12, 3012) == S3CargoHome.Cleared);
+            T("another building is a new home", S3CargoRules.ClassifyHome(13, 3013, 12, 3012) == S3CargoHome.NewHome);
+            T("the same slot with another global is a new home", S3CargoRules.ClassifyHome(12, 4012, 12, 3012) == S3CargoHome.NewHome);
+            T("a half-cleared link is a new home", S3CargoRules.ClassifyHome(0, 3012, 12, 3012) == S3CargoHome.NewHome &&
+                S3CargoRules.ClassifyHome(12, 0, 12, 3012) == S3CargoHome.NewHome);
+            T("new home is named", S3CargoRules.Describe(S3CargoHome.NewHome, 13, 3013).Contains("NEW HOME 13/3013"));
+        }
+
+        private static S3CargoRemoval R(int slot = 12, uint global = 3012, int type = 66, int owner = 1, bool ret = true, bool normal = true, bool failure = false, bool current = true)
+            => new S3CargoRemoval { ObjectId = slot, GlobalId = global, NativeType = type, Owner = owner, OriginalReturned = ret, BatchReturnedNormally = normal, BatchContainsFailure = failure, BatchCurrentWorld = current, BatchId = 5 };
+
+        private static void Receipts()
+        {
+            bool M(S3CargoRemoval r) => S3CargoRules.IsTerminalRemoval(r, 12, 3012, 66, 1);
+            T("matching receipt is terminal", M(R()));
+            T("another slot is not", !M(R(slot: 13)));
+            T("another global is not", !M(R(global: 3013)));
+            T("another type is not", !M(R(type: 67)));
+            T("another owner is not", !M(R(owner: 2)));
+            T("an original that did not return is not", !M(R(ret: false)));
+            T("a batch that did not return normally is not", !M(R(normal: false)));
+            T("a batch with an original failure is not", !M(R(failure: true)));
+            T("a batch published in another world is not", !M(R(current: false)));
+        }
+
+        private static S3CreditState Credit(int yield, params (int Tick, int Qty)[] samples)
+        {
+            var c = new S3CargoCredits(5, yield, 100);
+            foreach (var s in samples) c.Observe(s.Tick, s.Qty);
+            return c.Verdict(out _);
+        }
+
+        private static void Credits()
+        {
+            T("no credit yet is waiting", Credit(2, (101, 5), (102, 5)) == S3CreditState.Waiting);
+            T("first +1 keeps the remainder: waiting", Credit(2, (101, 6)) == S3CreditState.Waiting);
+            T("+1 then +1 on later ticks passes", Credit(2, (101, 5), (110, 6), (140, 6), (141, 7)) == S3CreditState.Pass);
+            T("+1 then +1 on adjacent ticks passes", Credit(2, (101, 6), (102, 7)) == S3CreditState.Pass);
+            T("the whole yield in one commit one tick apart fails", Credit(2, (101, 5), (102, 7)) == S3CreditState.Fail);
+            T("the whole yield between samples several ticks apart is not separable", Credit(2, (101, 5), (105, 7)) == S3CreditState.NotSeparable);
+            T("more than the yield fails", Credit(2, (101, 6), (102, 7), (103, 8)) == S3CreditState.Fail);
+            T("a jump past the yield fails", Credit(2, (101, 6), (102, 8)) == S3CreditState.Fail);
+            T("a negative change fails", Credit(2, (101, 6), (102, 5)) == S3CreditState.Fail);
+            T("yield 3 in +1 +2 passes", Credit(3, (101, 6), (130, 8)) == S3CreditState.Pass);
+            var c = new S3CargoCredits(0, 2, 10);
+            c.Observe(11, 1); c.Observe(20, 2);
+            c.Verdict(out string detail);
+            T("the verdict detail lists each commit with its tick", detail.Contains("+1 at tick 11") && detail.Contains("+1 at tick 20") && detail.Contains("credited 2"));
+            bool threw = false;
+            try { new S3CargoCredits(0, 0, 0); } catch (ArgumentOutOfRangeException) { threw = true; }
+            T("a non-positive yield refuses", threw);
+            var rec = S3CargoCredits.Recorder(3, 50);
+            rec.Observe(60, 4); rec.Observe(61, 4); rec.Observe(90, 6);
+            T("the control recorder keeps every commit and the credited total (a fractional-yield 3 shows as 3)",
+                rec.Credited == 3 && rec.Commits.Count == 2 && rec.Commits[0].Delta == 1 && rec.Commits[1].Delta == 2 && rec.Verdict(out _) == S3CreditState.Waiting);
+            T("the retained batch is held to the control yield, not the option base", Credit(3, (101, 6), (140, 8)) == S3CreditState.Pass &&
+                Credit(3, (101, 6), (140, 7)) == S3CreditState.Waiting);
+        }
+
+        private sealed class FakeProbe : IS3CargoProbe
+        {
+            public string Identity => "fake";
+            public int Yield => 2;
+            public bool Registered(out string detail) { detail = "ok"; return true; }
+            public bool TryRequestSelection(int b, uint g, out string d) { d = ""; return true; }
+            public bool TryReadSelection(int b, uint g, out bool n, out bool c, out string d) { n = c = true; d = ""; return true; }
+            public bool TryReadWorkerBatch(int u, uint g, out S3CargoBatch batch, out string d) { batch = default; d = ""; return false; }
+            public bool TryReadArmoryQuantity(int b, out int q, out string d) { q = 0; d = ""; return true; }
+            public bool TryReadWorld(out long s, out long g) { s = g = 1; return true; }
+            public int CopyRemovals(int from, List<S3CargoRemoval> into) => 0;
+        }
+
+        private static void Host()
+        {
+            S3CargoHost.ResetForTests();
+            T("not requested by default", !S3CargoHost.Requested && S3CargoHost.Probe == null && S3CargoHost.Refusal == null);
+            S3CargoHost.Request();
+            var p = new FakeProbe();
+            S3CargoHost.Register(p);
+            T("requested and registered", S3CargoHost.Requested && ReferenceEquals(S3CargoHost.Probe, p));
+            bool threw = false;
+            try { S3CargoHost.Register(new FakeProbe()); } catch (InvalidOperationException) { threw = true; }
+            T("a second registration refuses", threw && ReferenceEquals(S3CargoHost.Probe, p));
+            S3CargoHost.Refuse("late");
+            T("a refusal after registration is ignored", S3CargoHost.Refusal == null);
+            S3CargoHost.ResetForTests();
+            S3CargoHost.Refuse("no APIShared");
+            T("a refusal is kept and blocks a later registration", S3CargoHost.Refusal == "no APIShared" && Throws(() => S3CargoHost.Register(new FakeProbe())));
+            S3CargoHost.ResetForTests();
+            T("nine distinct cargo checks, the control batch right after the selection", new HashSet<string>(S3CargoRules.Checks).Count == 9 &&
+                S3CargoRules.Checks.Length == 9 && S3CargoRules.Checks[2] == S3CargoRules.CheckControl && S3CargoRules.Checks[3] == S3CargoRules.CheckIssued);
+        }
+
+        private static bool Throws(Action a) { try { a(); return false; } catch (InvalidOperationException) { return true; } }
+
+        private static void T(string name, bool ok)
+        {
+            if (ok) _passed++; else _failed++;
+            Console.WriteLine($"{(ok ? "PASS" : "FAIL")} S3 cargo: {name}");
+        }
+    }
+}

@@ -751,11 +751,14 @@ function Get-VerdictExitCode([string]$Head) {
   (S2: the boot and the editor map, the probe, about 27 placements and eight move legs of up to 120 s each; the driver
   stops starting legs when less than 165 s remain, runtime/selftest/src/ScenarioS2.cs).
 #>
-function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0) {
+function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0, [bool]$S3RetainedCargo = $false) {
     if ($Explicit -ne 0) {
         if ($Explicit -lt 150 -or $Explicit -gt 3690) { throw "-TimeoutSeconds $Explicit is outside 150-3690" }
         return $Explicit
     }
+    # 0.1.35: S3's setup and employment (about 170 s with the map) plus the bounded cargo stages (at most 1220 s,
+    # ScenarioS3Cargo.RequiredSeconds, including the control batch), plus the 90 s driver margin.
+    if ($Scenario -eq 'S3' -and $S3RetainedCargo) { return 2100 }
     switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } 'N1' { return 900 } 'S5' { return 2400 } default { return 480 } }
 }
 
@@ -1051,6 +1054,107 @@ function Test-ByteSequence([byte[]]$Bytes, [byte[]]$Needle) {
         $i = [Array]::IndexOf($Bytes, $Needle[0], $i + 1)
     }
     return $false
+}
+
+<#
+  Fail-fast for a modal dialog nobody can see (lead, 2026-12-04, N1 run A run-20261204-015313: SE 2.15's mod
+  compatibility check showed a '#32770' "Script Extender" dialog on the private desktop and the game waited for the
+  900 s timeout). $Seen maps a dialog key (HiddenDesktopProcess.VisibleDialogsOfRun: "0x<hwnd>|pid <pid>|<title>") to
+  its first sighting; keys no longer visible are dropped. Returns the first key visible for at least $Seconds, or $null.
+#>
+function Update-ModalDialogWatch([hashtable]$Seen, [string[]]$Dialogs, [datetime]$Now, [double]$Seconds = 20) {
+    $current = @{}
+    foreach ($d in @($Dialogs)) { if ($d) { $current[$d] = $true } }
+    foreach ($k in @($Seen.Keys)) { if (-not $current.ContainsKey($k)) { $Seen.Remove($k) } }
+    foreach ($k in @($current.Keys | Sort-Object)) { if (-not $Seen.ContainsKey($k)) { $Seen[$k] = $Now } }
+    foreach ($k in @($Seen.Keys | Sort-Object)) { if (($Now - $Seen[$k]).TotalSeconds -ge $Seconds) { return $k } }
+    return $null
+}
+
+<#
+  The Script Extender's own mod compatibility check ([GameAssetModManager] [PrepareAllAndCheckCompatibility]) in a
+  BepInEx log: every "... has an unmet dependency: ..." message, at most $Max, without the log prefix. An unmet
+  dependency is a FAIL reason of the run (lead, 2026-12-04): the SE also raises a modal dialog for it.
+#>
+function Get-SeUnmetDependencies([string]$LogPath, [int]$Max = 8) {
+    if (-not $LogPath -or -not (Test-Path -LiteralPath $LogPath -PathType Leaf)) { return @() }
+    $found = @()
+    foreach ($line in [IO.File]::ReadLines($LogPath)) {
+        if ($line -match '\[PrepareAllAndCheckCompatibility\]\s*(.*unmet dependency.*)$') {
+            $found += $Matches[1].Trim()
+            if ($found.Count -ge $Max) { break }
+        }
+    }
+    return $found
+}
+
+<#
+  S3 retained cargo (harness 0.1.35, -S3RetainedCargo): runner-side checks of the #170 fixture assembly
+  (runtime/selftest-s3cargo, ByzantineSelfTest.S3Cargo.dll). Its csproj embeds the SHA-256 of the exact APIShared.dll
+  and harness DLL it compiled against as AssemblyMetadata ApiSharedReferenceSha256 / HarnessReferenceSha256. In the
+  custom attribute blob each value is a SerString right after its name: one length byte 0x40, then 64 lowercase hex.
+#>
+function Get-S3CargoFixtureReferences([string]$Dll) {
+    if (-not (Test-Path -LiteralPath $Dll -PathType Leaf)) { return [pscustomobject]@{ ApiShared = $null; Harness = $null; Problem = "the S3 cargo fixture DLL is not built: $Dll" } }
+    $text = [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes($Dll))   # ISO-8859-1: one char per byte
+    $found = @{}
+    foreach ($key in @('ApiSharedReferenceSha256', 'HarnessReferenceSha256')) {
+        $m = [regex]::Matches($text, [regex]::Escape($key) + '\x40([0-9a-f]{64})')
+        $found[$key] = if ($m.Count -eq 1) { $m[0].Groups[1].Value } else { $null }
+    }
+    $problem = if (-not $found['ApiSharedReferenceSha256'] -or -not $found['HarnessReferenceSha256']) {
+        "the S3 cargo fixture DLL does not carry exactly one ApiSharedReferenceSha256 and HarnessReferenceSha256 (build it with runtime/selftest-s3cargo/ByzantineSelfTest.S3Cargo.csproj)"
+    } else { $null }
+    return [pscustomobject]@{ ApiShared = $found['ApiSharedReferenceSha256']; Harness = $found['HarnessReferenceSha256']; Problem = $problem }
+}
+
+# Installed ByzantineArmorerUI anywhere under BepInEx\plugins (plugins_archive is a sibling, not scanned).
+function Find-InstalledArmorerUi([string]$GamePath) {
+    $root = Join-Path $GamePath 'BepInEx\plugins'
+    if (-not (Test-Path -LiteralPath $root -PathType Container)) { return @() }
+    return @(Get-ChildItem -LiteralPath $root -Recurse -File -Filter 'ByzantineArmorerUI.dll' -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+}
+
+<#
+  Every reason the #170 cargo run cannot start on this game folder: the fixture must exist and name the installed
+  APIShared.dll and this harness exactly, and ByzantineArmorerUI (an Armourer producer overlapping #170's native
+  owners) must be absent. The live install fails the last two by design: the run belongs on the rig profile.
+#>
+function Get-S3CargoPreflightProblems([string]$GamePath, [string]$FixtureDll, [string]$HarnessSha) {
+    $refs = Get-S3CargoFixtureReferences $FixtureDll
+    if ($refs.Problem) { return @($refs.Problem) }
+    $problems = @()
+    $api = Join-Path $GamePath 'BepInEx\plugins\APIShared_Serp\APIShared.dll'
+    if (-not (Test-Path -LiteralPath $api -PathType Leaf)) { $problems += "APIShared is not installed ($api missing)" }
+    else {
+        $apiSha = Get-FileSha256 $api
+        if ($apiSha -cne $refs.ApiShared) { $problems += "the game's APIShared.dll (sha256 $apiSha) is not the one the fixture was built against ($($refs.ApiShared)): install the #170 package on this rig, or rebuild the fixture with -p:ApiSharedDll=<that exact file>" }
+    }
+    if (-not $HarnessSha) { $problems += 'the harness DLL hash is unknown (harness not built)' }
+    elseif ($refs.Harness -cne $HarnessSha) { $problems += "the fixture was built against harness sha256 $($refs.Harness), not this harness ($HarnessSha): rebuild the fixture after the harness" }
+    $ui = @(Find-InstalledArmorerUi $GamePath)
+    if ($ui.Count) { $problems += "ByzantineArmorerUI is installed ($($ui -join ', ')): its Armourer producer overlaps the #170 native owners; park it in this rig profile" }
+    return $problems
+}
+
+<#
+  After the game exits: tools/selftest/s3cargo_archive.py run <run> checks the two run-folder saves' Workshop rows
+  (checkpoint names the carrier with home-removed custody; the final save does not). Exit 0 PASS, 1 FAIL, 2 cannot check.
+  { Status = PASS|FAIL|SKIP; Detail }. A missing Python or reader is FAIL: the check is required for the flag.
+#>
+function Get-S3CargoArchiveVerdict([string]$Run, [string]$Reader, [string]$Python = 'py') {
+    if (-not (Test-Path -LiteralPath $Reader -PathType Leaf)) { return [pscustomobject]@{ Status = 'FAIL'; Detail = "archive reader missing: $Reader" } }
+    try { $out = @(& $Python -3 -I $Reader run $Run 2>&1 | ForEach-Object { "$_" }); $code = $LASTEXITCODE }
+    catch { return [pscustomobject]@{ Status = 'FAIL'; Detail = "the archive reader could not run: $($_.Exception.Message)" } }
+    $text = $out -join "`n"
+    $json = $null
+    try { $json = $text | ConvertFrom-Json -ErrorAction Stop } catch { }
+    $status = switch ($code) { 0 { 'PASS' } 1 { 'FAIL' } 2 { 'SKIP' } default { 'FAIL' } }
+    if ($null -eq $json -or $json.status -cne $status) { return [pscustomobject]@{ Status = 'FAIL'; Detail = "the archive reader exited $code with unexpected output: $text" } }
+    $detail = if ($status -eq 'PASS') {
+        "checkpoint record $($json.checkpoint.recordVersion)/$($json.checkpoint.minimumReader) names worker $($json.worker.slot)/$($json.worker.gid) of home $($json.worker.home_slot)/$($json.worker.home_gid) in phase Cargo with custody player $($json.custody.issuing_player), home removed; the final save (record $($json.final.recordVersion)/$($json.final.minimumReader), $($json.final.workerRows) worker rows) has no row for that slot; catalogues $($json.checkpoint.catalogue) / $($json.final.catalogue)"
+    } else { $json.reason }
+    return [pscustomobject]@{ Status = $status; Detail = $detail }
 }
 
 function Get-ScenarioArguments([string]$Scenario, [int]$S5Opponents = 0, [int]$S5MaxUnits = 0, [bool]$S5ExtremeTroops = $false) {

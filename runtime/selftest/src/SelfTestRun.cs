@@ -137,6 +137,7 @@ namespace ByzantineSelfTest
             if (Decision.S1DdsFactoryProfile) Ev.Expect(S1DdsFactoryProfile.CheckName);
             if (Decision.Scenario == "S2") Ev.Expect(S2Checks.Expected);
             if (Decision.Scenario == "S3") Ev.Expect(S3EconomicFixture.CheckMap, ScenarioS3.CheckSetup, ScenarioS3.CheckEmployment);
+            if (Decision.S3RetainedCargo) Ev.Expect(S3Cargo.S3CargoRules.Checks);
             if (Decision.Scenario == "S5")
             {
                 Ev.Expect(ScenarioS5Stress.Expected);

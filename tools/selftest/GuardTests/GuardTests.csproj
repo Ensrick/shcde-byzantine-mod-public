@@ -57,6 +57,9 @@
     <!-- S5 skirmish stress: the guard flag and the pure plan/slot/pool/stop/result rules. -->
     <Compile Include="..\..\..\runtime\selftest\src\S5StressContract.cs" Link="S5StressContract.cs" />
     <Compile Include="S5StressTests.cs" />
+    <!-- S3 retained cargo (0.1.35): the opt-in guard tokens, admitted SE builds, home/receipt/credit rules. -->
+    <Compile Include="..\..\..\runtime\selftest\src\S3CargoContract.cs" Link="S3CargoContract.cs" />
+    <Compile Include="S3CargoTests.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\Perf02GcAcceptance.cs" Link="Perf02GcAcceptance.cs" />
     <Compile Include="Perf02GcTests.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\NavalFixtureReport.cs" Link="NavalFixtureReport.cs" />

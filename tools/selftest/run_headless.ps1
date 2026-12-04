@@ -117,6 +117,9 @@ param(
     [ValidateRange(0, 2000)][int]$S1ColdReadDelayMs = 0,   # default 0 (off); batch S1 only: page-file read delay in the child
     [switch]$S3PrepareOnly,         # default off; boot-only typed prepare identity, no capture/calls/Enable
     [switch]$S3StorageSnapshot,     # separate default-off S0 raw7cells diagnostic; excludes S3PrepareOnly
+    [ValidateSet('KeepProbe', 'Full')][string]$S3Stage = 'KeepProbe',   # 0.1.35, batch S3 only: KeepProbe = the single diagnostic Keep call (default); Full = setup + employment
+    [switch]$S3RetainedCargo,       # 0.1.35, batch S3 only (implies -S3Stage Full): APIShared #170 retained-cargo stages; rig profile only
+    [string]$S3CargoFixture = '',   # 0.1.35: built fixture DLL; default runtime\selftest-s3cargo\bin\Release\net481\ByzantineSelfTest.S3Cargo.dll
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
     [string]$PluginBuild = '',
     [string]$Session = 'byz-selftest',
@@ -161,6 +164,11 @@ if ($S3PrepareOnly -and $S3StorageSnapshot) { throw '-S3PrepareOnly and -S3Stora
 if (($S3PrepareOnly -or $S3StorageSnapshot) -and ($Recover -or $Scenario -ne 'S0' -or $GraphicsStartup -or $AllowUncommittedBuild -or $AllowUncommittedInputs)) {
     throw '-S3PrepareOnly requires committed harness/inputs and batch S0 without GraphicsStartup or Recover.'
 }
+if ($S3RetainedCargo) { $S3Stage = 'Full' }
+if (($S3Stage -ne 'KeepProbe' -or $S3RetainedCargo -or $S3CargoFixture) -and ($Recover -or $Scenario -ne 'S3' -or $GraphicsStartup)) {
+    throw '-S3Stage Full, -S3RetainedCargo and -S3CargoFixture permit only batch scenario S3 without -GraphicsStartup or -Recover.'
+}
+if ($S3CargoFixture -and -not $S3RetainedCargo) { throw '-S3CargoFixture requires -S3RetainedCargo.' }
 if ($S2CadenceObserver -and ($Recover -or $Scenario -ne 'S2' -or $GraphicsStartup)) {
     throw '-S2CadenceObserver permits only batch scenario S2 without -GraphicsStartup or -Recover.'
 }
@@ -175,7 +183,7 @@ if ($S1DdsFactoryProfile -and ($Recover -or $Scenario -ne 'S1' -or $GraphicsStar
 }
 $readDelayProblem = Get-ReadDelayRequestProblem $S1ColdReadDelayMs $Scenario ([bool]$GraphicsStartup) ([bool]$Recover)
 if ($readDelayProblem) { throw $readDelayProblem }
-if (-not $Recover) { $TimeoutSeconds = Get-ScenarioTimeout $Scenario $TimeoutSeconds }   # throws outside 150-3690
+if (-not $Recover) { $TimeoutSeconds = Get-ScenarioTimeout $Scenario $TimeoutSeconds ([bool]$S3RetainedCargo) }   # throws outside 150-3690
 $launchFlags = Get-SelfTestLaunchFlags ([bool]$GraphicsStartup) $Scenario
 if ($GraphicsStartup -and ($S5Opponents -ne 0 -or $S5MaxUnits -ne 0)) { throw '-S5Opponents and -S5MaxUnits are permitted only with batch -Scenario S5.' }
 $scenarioArgs = if ($Recover) { '' } else { Get-ScenarioArguments $Scenario $S5Opponents $S5MaxUnits ([bool]$S5ExtremeTroops) }   # throws: S5 without 1-7, or an S5 option elsewhere
@@ -214,6 +222,8 @@ $crashDir = Join-Path $bepinex 'crashdumps'
 $lockFile = Join-Path $bepinex 'byzantine-install.lock'
 $pluginDll = Join-Path $PluginBuild 'ByzantineSelfTest.dll'
 $pluginInfo = Join-Path $repo 'runtime\selftest\info.json'
+$s3CargoDll = if ($S3CargoFixture) { [IO.Path]::GetFullPath($S3CargoFixture) } else { Join-Path $repo 'runtime\selftest-s3cargo\bin\Release\net481\ByzantineSelfTest.S3Cargo.dll' }
+$s3CargoSha = $null
 $workLog = Join-Path $repo 'WORK_LOG.md'
 $activeFile = Join-Path $EvidenceRoot 'ACTIVE_RUN.json'
 # One lock per machine, whatever -GamePath and -EvidenceRoot say (RunnerLib Enter-RunnerLock; no parameter overrides it).
@@ -479,6 +489,17 @@ function Write-Verdict {
             Add-RunnerLine 'PASS' 'S5 paid recruitment witness' "requested role $($ctx.PaidRecruitment), sha256 $sha"
         }
         catch { Add-RunnerLine 'FAIL' 'S5 paid recruitment witness' $_.Exception.Message }
+    }
+    # The Script Extender's mod compatibility check: an unmet dependency is a FAIL reason (lead, 2026-12-04, N1 run A).
+    $unmet = @(Get-SeUnmetDependencies (Join-Path $runDir 'LogOutput.log'))
+    if ($unmet.Count) { Add-RunnerLine 'FAIL' 'Script Extender mod compatibility check: no unmet dependency' ("$($unmet.Count) unmet: " + ($unmet -join ' | ')) }
+    # 0.1.35 S3 retained cargo: the two run-folder saves' Workshop rows (tools/selftest/s3cargo_archive.py). The check
+    # can only be skipped while the driver's own final-save check did not pass; a PASSed final save must be readable.
+    if ($ctx.Contains('S3RetainedCargo') -and $ctx.S3RetainedCargo -and $driverDone -and -not $ctx.MemoryFloor) {
+        $cargoArchive = Get-S3CargoArchiveVerdict $runDir (Join-Path $PSScriptRoot 's3cargo_archive.py')
+        $finalSaved = @($resultSnapshot.Lines | Where-Object { "$_".StartsWith('PASS S3 cargo final save written', [StringComparison]::Ordinal) }).Count -eq 1
+        $cargoStatus = if ($cargoArchive.Status -eq 'SKIP' -and $finalSaved) { 'FAIL' } else { $cargoArchive.Status }
+        Add-RunnerLine $cargoStatus 'S3 cargo archive rows: the checkpoint names the carrier with home-removed custody, the final save has no row for it' $cargoArchive.Detail
     }
 
     if (-not $ctx.Installed) { Add-RunnerLine 'NOTE' "the run stopped before the test plugin was installed: nothing was installed or launched ($($ctx.EndReason))" }
@@ -818,6 +839,17 @@ if ($Scenario -eq 'S5') {
     $s5Problems = @(Test-S5Plan (Join-Path $repo 'tools/selftest/s5_stress_plan.json') $S5Opponents $RamKillFloorGB $CommitKillFloorGB $S5MaxUnits ([ref]$s5PlanSha256) ([ref]$admittedS5Plan))
     Pre 'S5 plan: lords, steps and soft memory floors' ($s5Problems.Count -eq 0) $(if ($s5Problems.Count) { $s5Problems -join '; ' } else { "-S5Opponents $S5Opponents, -S5MaxUnits $(if ($S5MaxUnits -gt 0) { $S5MaxUnits } else { '0 (every plan step)' }), -S5ExtremeTroops $([bool]$S5ExtremeTroops); the plan's soft floors end a step at least 1 GiB above the runtime kill floors ($RamKillFloorGB GiB RAM / $CommitKillFloorGB GiB commit); every step is admitted in the game only by its memory projection (stopped-by-headroom otherwise)" })
 }
+if ($S3RetainedCargo) {
+    $s3CargoProblems = @(Get-S3CargoPreflightProblems $GamePath $s3CargoDll $pluginSha)
+    if (Test-Path -LiteralPath $s3CargoDll -PathType Leaf) { $s3CargoSha = Get-FileSha256 $s3CargoDll }
+    Pre 'S3 cargo: #170 fixture built against this harness and the installed APIShared; ByzantineArmorerUI absent' ($s3CargoProblems.Count -eq 0) $(if ($s3CargoProblems.Count) { $s3CargoProblems -join '; ' } else { "$s3CargoDll (sha256 $s3CargoSha)" })
+    if ($s3CargoSha) {
+        $cargoProv = Test-BuildProvenance $repo $s3CargoDll 'runtime/selftest-s3cargo'
+        if ($cargoProv.Ok) { Pre 'S3 cargo fixture built from committed source' $true $cargoProv.Detail }
+        elseif ($AllowUncommittedBuild) { Pre 'S3 cargo fixture built from committed source' $false ("-AllowUncommittedBuild: " + $cargoProv.Detail) -Info }
+        else { Pre 'S3 cargo fixture built from committed source' $false ($cargoProv.Detail + ' (AGENTS.md rule 3)') }
+    }
+}
 if ($Scenario -eq 'N1') {
     $navalProblem = Get-NavalFixtureProblem $GamePath
     Pre 'N1: ByzantineNaval with the 0.2.9.4 movement fixture installed' (-not $navalProblem) $(if ($navalProblem) { $navalProblem } else { 'BepInEx\plugins\ByzantineNaval\ByzantineNaval.dll carries the SPEECH-SHIP-ORDER verdict line' })
@@ -858,7 +890,8 @@ $plan = @(
     "Run folder (git-ignored): $runPlan  (run id byz-<stamp>-<6 hex>)",
     "Lock: py -3 -I $LockTool acquire --game <game> --session `"$Session (<run id>)`" --minutes $lockMinutes (purpose names the runner PID and run-state.json); every change below journaled with 'record'; run-state.json + $activeFile track the phase for -Recover",
     "Before-state: SHA-256 of $($hashZones -join ', ') ; listing of the whole game folder (excluding $($listingExclude -join ', '))",
-    "Install: create $testPlugin with ByzantineSelfTest.dll (sha256 $(if ($pluginSha) { $pluginSha } else { 'n/a' })) and info.json",
+    "Install: create $testPlugin with ByzantineSelfTest.dll (sha256 $(if ($pluginSha) { $pluginSha } else { 'n/a' })) and info.json$(if ($S3RetainedCargo) { " plus the #170 fixture ByzantineSelfTest.S3Cargo.dll (sha256 $(if ($s3CargoSha) { $s3CargoSha } else { 'n/a' }))" })",
+    "S3 stage: $(if ($Scenario -eq 'S3') { "$S3Stage$(if ($S3RetainedCargo) { ' + retained cargo (#170): select, issue, stock demolish, checkpoint save, reload, credits, final save; saves in <run>\s3-saves\ (never the game''s Saves folder); after the game the runner reads both saves'' Workshop rows (tools\selftest\s3cargo_archive.py)' }); child BYZ_SELFTEST_S3_FULL_RUN $(if ($S3Stage -eq 'Full') { '= exact run id' } else { 'removed' }), BYZ_SELFTEST_S3_CARGO_RUN $(if ($S3RetainedCargo) { '= exact run id' } else { 'removed' })" } else { 'not S3; both S3 tokens removed from the child environment' })",
     $(if ($Scenario -eq 'S5') { "Run folder input: tools\selftest\s5_stress_plan.json -> <run>\s5-stress-plan.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there); S5 writes its saves into <run>\s5-saves\ (never the game's Saves folder, which the runner still compares) and <run>\s5-result.json; their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" }
       elseif ($Scenario -eq 'S2') { "Run folder input: tools\selftest\s2_speed_targets.json -> <run>\s2-speed-targets.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there; nothing else is written); their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" } else { "Run folder input: tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads it there; nothing else is written); its commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and the copy's sha256 and state is a NOTE in overall.txt" }),
     "Right before the launch: before-copies (config/**, cache/**, diagnostics/**, small text files of plugins/**, game-root and BepInEx top-level files <= 8 MB, LogOutput.log, abi-guard.txt, the web view's <data>/Plugins/x86_64/VuplexWebViewChromium/**/*.log <= 64 MB); hard links of every crash dump; user-folder top-level copies; Saves listing; launch listings",
@@ -905,6 +938,8 @@ if ($Detach) {
     $params['S1ColdReadDelayMs'] = $S1ColdReadDelayMs
     $params['S3PrepareOnly'] = [bool]$S3PrepareOnly
     $params['S3StorageSnapshot'] = [bool]$S3StorageSnapshot
+    $params['S3Stage'] = $S3Stage
+    $params['S3RetainedCargo'] = [bool]$S3RetainedCargo
     $params['S5ExtremeTroops'] = [bool]$S5ExtremeTroops
     $argsFile = Join-Path $runDir 'detach-args.json'
     Save-JsonAtomic $argsFile ([ordered]@{ Run = $runDir; Params = $params; ParentPid = $PID; At = (Get-Date).ToString('o') })
@@ -938,6 +973,7 @@ New-Item -ItemType Directory -Path $beforeDir, $filesDir -Force | Out-Null
 Set-Content -LiteralPath (Join-Path $run 'preflight.txt') -Value (($pre | ForEach-Object { "$($_.Status) $($_.Name): $($_.Detail)" }) + '' + $plan) -Encoding utf8
 $ctx = New-Context $run $runId
 $ctx.PluginSha = $pluginSha; $ctx.AbiBefore = $abiBefore.Line; $ctx.Cap = $cap
+$ctx.S3Stage = $(if ($Scenario -eq 'S3') { $S3Stage } else { $null }); $ctx.S3RetainedCargo = [bool]$S3RetainedCargo; $ctx.S3CargoFixtureSha = $s3CargoSha
 $script:windowEndUtc = $null
 Say "Run $runId, scenario $Scenario, folder $run, runner PID $PID"
 Save-State 'starting'
@@ -1032,6 +1068,11 @@ try {
     Copy-Item -LiteralPath $pluginInfo -Destination $testPlugin
     $ctx.InstalledPluginSha = Get-FileSha256 (Join-Path $testPlugin 'ByzantineSelfTest.dll')
     if ($ctx.InstalledPluginSha -cne $pluginSha) { throw 'Installed test plugin differs from the preflight-qualified DLL.' }
+    if ($S3RetainedCargo) {
+        Copy-Item -LiteralPath $s3CargoDll -Destination $testPlugin
+        if ((Get-FileSha256 (Join-Path $testPlugin 'ByzantineSelfTest.S3Cargo.dll')) -cne $s3CargoSha) { throw 'Installed S3 cargo fixture differs from the preflight-qualified DLL.' }
+        Lock-Record "installed the test-only #170 fixture ByzantineSelfTest.S3Cargo.dll (sha256 $s3CargoSha) into BepInEx\plugins\ByzantineSelfTest for self-test run $runId; archived with that folder after the run"
+    }
     Lock-Record "installed test-only plugin folder BepInEx\plugins\ByzantineSelfTest (ByzantineSelfTest.dll sha256 $pluginSha + info.json) for self-test run $runId; moved to plugins_archive after the run"
 
     # ---- right before the launch: before-copies, crash-dump links, user folder, launch listings
@@ -1069,6 +1110,8 @@ try {
     $envOverrides['BYZ_SELFTEST_S3_PREPARE_RUN'] = $(if ($S3PrepareOnly) { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_S3_STORAGE_SNAPSHOT_RUN'] = $(if ($S3StorageSnapshot) { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_S3_PREPARE_COHORT_SHA'] = $(if ($S3PrepareOnly -or $S3StorageSnapshot) { $s3PrepareCohortSha } else { $null })
+    $envOverrides['BYZ_SELFTEST_S3_FULL_RUN'] = $(if ($Scenario -eq 'S3' -and $S3Stage -eq 'Full') { $runId } else { $null })
+    $envOverrides['BYZ_SELFTEST_S3_CARGO_RUN'] = $(if ($S3RetainedCargo) { $runId } else { $null })
     if ($GraphicsStartup) { $envOverrides['BYZ_SELFTEST_GRAPHICS'] = '1' }
     # Right before the launch (RIG_COINSTALL finding 4: the previous last check, after the lock, was about 70 s earlier).
     $foreignNow = @(Get-ForeignGames)
@@ -1100,7 +1143,7 @@ try {
     Lock-Record "launched the game windowless for self-test run $runId (PID $($ctx.GamePid), private desktop $($game.DesktopName), job memory cap $([Math]::Round($cap / $gib, 1)) GB, memory kill floors $RamKillFloorGB GB RAM / $CommitKillFloorGB GB commit)"
     Say "Game PID $($ctx.GamePid) on private desktop $($game.DesktopName); arguments: $arguments"
     $deadline = $launchAt.AddSeconds($TimeoutSeconds)
-    $lastNote = Get-Date; $lastBeat = Get-Date; $finalAt = $null; $privateWindows = @{}
+    $lastNote = Get-Date; $lastBeat = Get-Date; $finalAt = $null; $privateWindows = @{}; $dialogsSeen = @{}
     while (-not $game.WaitForExit(250)) {
         $nativeMemoryAbort = $game.WatchdogReason
         if ($nativeMemoryAbort) {
@@ -1141,6 +1184,15 @@ try {
         $pw = $game.PeakWorkingSetBytes(); if ($pw -gt [UInt64]$ctx.PeakWs) { $ctx.PeakWs = $pw }
         $jw = $game.JobWorkingSetBytes($owned); if ($jw -gt [UInt64]$ctx.PeakJobWs) { $ctx.PeakJobWs = $jw }
         foreach ($w in $game.WindowsOnPrivateDesktop()) { $privateWindows[$w] = $true }
+        # A modal dialog on the private desktop waits for a button nobody can press: fail fast after 20 s, with its text.
+        $blocking = Update-ModalDialogWatch $dialogsSeen @($game.VisibleDialogsOfRun()) (Get-Date) 20
+        if ($blocking) {
+            $parts = $blocking -split '\|', 3
+            $dialogText = try { [HiddenDesktopProcess]::DialogText([Convert]::ToInt64($parts[0].Substring(2), 16)) } catch { "unreadable: $($_.Exception.Message)" }
+            $ctx.ModalDialog = [ordered]@{ Window = $blocking; Title = $(if ($parts.Count -ge 3) { $parts[2] } else { '' }); Text = $dialogText; SeenSince = $dialogsSeen[$blocking].ToString('o'); At = (Get-Date).ToString('o') }
+            Save-JsonAtomic (Join-Path $run 'modal-dialog.json') $ctx.ModalDialog
+            $game.Kill(); $ctx.EndReason = "blocked by a modal dialog: '$($ctx.ModalDialog.Title)': $(if ($dialogText) { $dialogText } else { '(no static text read)' }) (visible 20 s on the private desktop, $($parts[1]))"; break
+        }
         if ((Get-Date) -gt $deadline) { $game.Kill(); $ctx.EndReason = "killed: timeout after $TimeoutSeconds s"; break }
         $resultSnapshot = $null
         if (-not $finalAt) {

@@ -62,6 +62,8 @@ namespace ByzantineSelfTest
 
             if (_armed) return;
             _armed = true;
+            // 0.1.35: before the S3 cargo fixture plugin's Awake (it depends on this plugin); an unrequested fixture stays inert.
+            if (decision.S3RetainedCargo) S3Cargo.S3CargoHost.Request();
             Logger.LogWarning($"[ByzSelfTest] {(decision.GraphicsStartup ? "PRIVATE-DESKTOP GRAPHICS STARTUP" : "BATCHMODE")} SELF-TEST RUN {decision.RunId}; NOT AN AUTHOR SESSION");
             try
             {

@@ -1,0 +1,550 @@
+// S3 retained-cargo stages (APIShared #170; harness 0.1.35, opt-in -S3RetainedCargo, default off).
+// Runs only after ScenarioS3's complete setup and employment PASS (S3 Full). Everything APIShared goes through
+// IS3CargoProbe (runtime/selftest-s3cargo); this file uses only the stock game and named SE members.
+//
+//   Select     WeaponProduction.RequestSelection for the fixture Armourer; wait until Next/Current is the fixture option.
+//   Control    one ordinary fixture batch, no demolition: its Armory credit N is the expected yield of the retained
+//              batch (framework-stack/lead 2026-12-04: base 2 passes through SE yield events, the shared production-bonus
+//              base/fixed/fear rules, and fractional credits stay with the worker, so base 2 is not guaranteed).
+//   Issue      wait until TryGetWorkerBatch shows the employed worker carrying the next fixture batch (phase Cargo).
+//   Remove     the stock demolish tool's call (EngineInterface.DeleteBuilding, mouse press; once more held) on the
+//              workshop; wait for the matching WorldMutationEvents BuildingRemoval receipt; stock pause at once.
+//   Checkpoint the Armory has not been credited yet; save to <run>\s3-saves (S5's route), never the game's Saves.
+//   Reload     S5's stock load route; fresh world generation, the same worker and Armory identities, no new home.
+//   Credit     resume; sample the Armory's registered-good quantity every frame with the tick count. PASS when N
+//              arrives, the first credit leaving a remainder; the worker stays alive with no new home.
+//   Final      stock pause, final save with the worker alive, resume.
+// The runner reads <run>\s3-cargo.json after the game exits and checks the two saves' Workshop archive rows
+// (tools/selftest/s3cargo_archive.py): the checkpoint names the carrier with home-removed custody, the final save does not.
+// Intermediate carry is NOTE only: by contract no public read exists once the home is destroyed (framework-stack, 2026-12-04).
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using ByzantineSelfTest.S3Cargo;
+using SHCDESE.API;
+using SHCDESE.Interop;
+using SHCDESE.Interop.Enums;
+
+namespace ByzantineSelfTest
+{
+    internal sealed class S3CargoTarget
+    {
+        internal int WorkshopSlot, ArmorySlot, WorkerSlot;
+        internal uint WorkshopGlobal, ArmoryGlobal, WorkerGlobal;
+        internal S3Footprint WorkshopFootprint;
+    }
+
+    internal sealed unsafe class ScenarioS3Cargo
+    {
+        private const int Owner = 1;
+        internal const string ArmorerUiGuid = "ByzantineArmorerUI", MediumGoodsGuid = "ByzantineMediumGoods";
+        private const float SelectSeconds = 20f, IssueSeconds = 300f, ReceiptSeconds = 20f, QuietLimitSeconds = 10f,
+            LoadReadySeconds = 20f, CreditSeconds = 240f;
+        private const int IssueTicks = 12000, ReceiptTicks = 300, CreditTicks = 9600, FinalSettleTicks = 20;
+        // The control batch is one more issue and delivery.
+        internal const float RequiredSeconds = SelectSeconds + 2 * (IssueSeconds + CreditSeconds) + ReceiptSeconds + 2 * QuietLimitSeconds + LoadReadySeconds + 60f;
+
+        private enum Phase { Register, Select, WaitSelected, ControlDeliver, WaitCargo, Demolish, WaitReceipt, Pause, CheckpointSave, Load, PostLoad, Credit, FinalPause, FinalSave, Done }
+
+        private readonly SelfTestRun run;
+        private readonly S3CargoTarget t;
+        private readonly Func<string> ordinaryProblem;   // S3EconomicFixture's ordinary Free Build readiness, pause ignored
+        private IS3CargoProbe probe;
+        private Phase phase;
+        private float phaseStart, next, quietSince;
+        private int phaseTicks, quietTicks, demolishTries, removalsSeen, baseline, finalSettle = -1;
+        private long sessionBefore, generationBefore;
+        private bool worldBefore;
+        private S3CargoCredits credits, control;
+        private int expectedYield, controlBaseline, controlLastCommitTick = -1;
+        private readonly List<S3CargoRemoval> removals = new List<S3CargoRemoval>();
+        private S3CargoRemoval? receipt;
+        private string checkpointPath, finalPath, checkpointSha, finalSha;
+        private string homeAfterRemoval, homeAfterLoad, homeAtFinal;
+        private readonly List<string> notes = new List<string>();
+        private int checksDone;
+
+        internal string Progress => $"S3 cargo {phase}" + (credits != null ? $", credited {credits.Credited}/{expectedYield}" : control != null ? $", control credited {control.Credited}" : "");
+
+        internal ScenarioS3Cargo(SelfTestRun owner, S3CargoTarget target, Func<string> ordinaryReadyProblem)
+        {
+            run = owner; t = target; ordinaryProblem = ordinaryReadyProblem;
+        }
+
+        internal bool Tick(float now)
+        {
+            if (phase == Phase.Done) return true;
+            try { Step(now); }
+            catch (Exception ex) { Refuse(ex.GetType().Name + ": " + ex.Message); }
+            return phase == Phase.Done;
+        }
+
+        private void Go(Phase p, float now, float delay = 0f)
+        {
+            phase = p; phaseStart = now; phaseTicks = SelfTestDriver.Ticks; next = now + delay;
+        }
+
+        private float Elapsed(float now) => now - phaseStart;
+        private int TicksIn => SelfTestDriver.Ticks - phaseTicks;
+
+        private void Step(float now)
+        {
+            if (phase != Phase.Credit && phase != Phase.ControlDeliver && now < next) return;
+            switch (phase)
+            {
+                case Phase.Register: DoRegister(now); break;
+                case Phase.Select: DoSelect(now); break;
+                case Phase.WaitSelected: DoWaitSelected(now); break;
+                case Phase.ControlDeliver: DoControlDeliver(now); break;
+                case Phase.WaitCargo: DoWaitCargo(now); break;
+                case Phase.Demolish: DoDemolish(now); break;
+                case Phase.WaitReceipt: DoWaitReceipt(now); break;
+                case Phase.Pause: DoPause(now, Phase.CheckpointSave); break;
+                case Phase.CheckpointSave: DoCheckpointSave(now); break;
+                case Phase.Load: DoLoad(now); break;
+                case Phase.PostLoad: DoPostLoad(now); break;
+                case Phase.Credit: DoCredit(now); break;
+                case Phase.FinalPause: DoPause(now, Phase.FinalSave); break;
+                case Phase.FinalSave: DoFinalSave(now); break;
+            }
+        }
+
+        // ---- registration and selection
+
+        private void DoRegister(float now)
+        {
+            probe = S3CargoHost.Probe;
+            if (probe == null)
+            {
+                string why = S3CargoHost.Refusal ?? "no IS3CargoProbe registered (ByzantineSelfTest.S3Cargo.dll not loaded, or its APIShared dependency missing)";
+                Fail(S3CargoRules.CheckRegistered, why);
+                return;
+            }
+            if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(ArmorerUiGuid))
+            {
+                Fail(S3CargoRules.CheckRegistered, "ByzantineArmorerUI is loaded: its Armourer producer overlaps the #170 native owners; park it on the rig profile (the runner refuses it too)");
+                return;
+            }
+            if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(MediumGoodsGuid))
+                run.Ev.Note("S3 cargo: ByzantineMediumGoods is loaded alongside the #170 fixture (not an Armourer producer; recorded for the review)");
+            if (!probe.Registered(out string detail)) { Fail(S3CargoRules.CheckRegistered, detail + "; " + probe.Identity); return; }
+            if (probe.Yield <= 0) { Fail(S3CargoRules.CheckRegistered, "the registered option reports no positive yield; " + probe.Identity); return; }
+            if (run.SecondsLeft < RequiredSeconds) { Fail(S3CargoRules.CheckRegistered, $"insufficient run time for the bounded cargo stages: {run.SecondsLeft:0} s left, {RequiredSeconds:0} s needed (runner -TimeoutSeconds)"); return; }
+            Pass(S3CargoRules.CheckRegistered, detail + "; " + probe.Identity + $"; yield {probe.Yield}");
+            Go(Phase.Select, now);
+        }
+
+        private void DoSelect(float now)
+        {
+            lock (run.EngineLock) RequireWorkshopAndWorker("before the selection request");
+            bool sent = probe.TryRequestSelection(t.WorkshopSlot, t.WorkshopGlobal, out string detail);
+            run.Ev.Json("type", "s3-cargo-select", "workshop", t.WorkshopSlot, "global", t.WorkshopGlobal, "sent", sent, "detail", detail);
+            if (!sent) { Fail(S3CargoRules.CheckSelected, "WeaponProduction.RequestSelection refused: " + detail); return; }
+            Go(Phase.WaitSelected, now, 0.25f);
+        }
+
+        private void DoWaitSelected(float now)
+        {
+            next = now + 0.25f;
+            bool ok, nextFixture, currentFixture; string detail;
+            lock (run.EngineLock)
+            {
+                RequireWorkshopAndWorker("while waiting for the selection");
+                ok = probe.TryReadSelection(t.WorkshopSlot, t.WorkshopGlobal, out nextFixture, out currentFixture, out detail);
+            }
+            if (ok && (nextFixture || currentFixture))
+            {
+                Pass(S3CargoRules.CheckSelected, $"after {Elapsed(now):0.0} s: next={nextFixture}, current={currentFixture}; {detail}");
+                lock (run.EngineLock) controlBaseline = ReadArmory("baseline");
+                run.Ev.Json("type", "s3-cargo-baseline", "armory", t.ArmorySlot, "global", t.ArmoryGlobal, "quantity", controlBaseline, "stage", "control batch");
+                control = S3CargoCredits.Recorder(controlBaseline, SelfTestDriver.Ticks);
+                Go(Phase.ControlDeliver, now);
+                return;
+            }
+            if (Elapsed(now) > SelectSeconds)
+                Fail(S3CargoRules.CheckSelected, $"the fixture option was not selected within {SelectSeconds:0} s: read={ok}, next={nextFixture}, current={currentFixture}; {detail}");
+        }
+
+        // ---- control batch: one ordinary delivery measures the expected yield
+
+        private void DoControlDeliver(float now)
+        {
+            bool ok; S3CargoBatch batch; string detail; int armory;
+            lock (run.EngineLock)
+            {
+                RequireWorkshopAndWorker("during the control batch");
+                ok = probe.TryReadWorkerBatch(t.WorkerSlot, t.WorkerGlobal, out batch, out detail);
+                armory = ReadArmory("during the control batch");
+            }
+            int before = control.Commits.Count;
+            control.Observe(SelfTestDriver.Ticks, armory);
+            if (control.Commits.Count != before) controlLastCommitTick = SelfTestDriver.Ticks;
+            control.Verdict(out string commits);
+            if (control.Commits.Any(c => c.Delta < 0)) { Fail(S3CargoRules.CheckControl, "the Armory's fixture good went down during the control batch: " + commits); return; }
+            bool carrying = ok && batch.Phase == S3CargoRules.PhaseCargo;
+            // Delivered: something was credited, the worker no longer carries, and nothing changed for the settle window.
+            if (control.Credited > 0 && !carrying && controlLastCommitTick >= 0 && SelfTestDriver.Ticks - controlLastCommitTick >= FinalSettleTicks)
+            {
+                expectedYield = control.Credited;
+                string vsBase = expectedYield == probe.Yield ? $"equal to the option's base {probe.Yield}" : $"NOT the option's base {probe.Yield}: the worker yield pipeline (yield events, production-bonus rules, fear level, fractional credits) applies";
+                Pass(S3CargoRules.CheckControl, $"after {Elapsed(now):0.0} s / {TicksIn} ticks the ordinary fixture batch credited {expectedYield} ({vsBase}); {commits}; now {detail}. Expected yield of the retained batch: {expectedYield}");
+                if (expectedYield != probe.Yield) run.Ev.Note($"S3 cargo: the control batch credited {expectedYield}, not the option's base {probe.Yield}; the retained batch is held to {expectedYield}");
+                baseline = armory;
+                Go(Phase.WaitCargo, now);
+                return;
+            }
+            if (Elapsed(now) > IssueSeconds + CreditSeconds || TicksIn > IssueTicks + CreditTicks)
+                Fail(S3CargoRules.CheckControl, $"the ordinary fixture batch was not delivered within {IssueSeconds + CreditSeconds:0} s / {IssueTicks + CreditTicks} ticks: carrying={carrying}; {commits}; {detail}");
+        }
+
+        // ---- issue, demolish, receipt
+
+        private void DoWaitCargo(float now)
+        {
+            next = now + 0.25f;
+            bool ok; S3CargoBatch batch; string detail; int armory;
+            lock (run.EngineLock)
+            {
+                RequireWorkshopAndWorker("while waiting for the cargo");
+                ok = probe.TryReadWorkerBatch(t.WorkerSlot, t.WorkerGlobal, out batch, out detail);
+                armory = ReadArmory("while waiting for the cargo");
+            }
+            if (armory != baseline)
+            {
+                Fail(S3CargoRules.CheckIssued, $"the Armory was credited ({baseline} -> {armory}) before the harness saw the fixture worker carry the batch: the demolish window was missed; {detail}");
+                return;
+            }
+            if (ok && batch.Phase == S3CargoRules.PhaseCargo && batch.FixtureOption && batch.FixtureOutput &&
+                batch.HomeBuildingId == t.WorkshopSlot && batch.HomeGlobalId == t.WorkshopGlobal)
+            {
+                Pass(S3CargoRules.CheckIssued, $"after {Elapsed(now):0.0} s / {TicksIn} ticks: worker {t.WorkerSlot}/{t.WorkerGlobal} carries the fixture batch (phase Cargo, fixture option and stored output, home {t.WorkshopSlot}/{t.WorkshopGlobal}); {detail}");
+                Go(Phase.Demolish, now);
+                return;
+            }
+            if (Elapsed(now) > IssueSeconds || TicksIn > IssueTicks)
+                Fail(S3CargoRules.CheckIssued, $"no fixture cargo within {IssueSeconds:0} s / {IssueTicks} ticks: read={ok}, phase={batch.Phase}, fixtureOption={batch.FixtureOption}, fixtureOutput={batch.FixtureOutput}, home={batch.HomeBuildingId}/{batch.HomeGlobalId}; {detail}");
+        }
+
+        private void DoDemolish(float now)
+        {
+            int x = t.WorkshopFootprint.X + 1, y = t.WorkshopFootprint.Y + 1;
+            int mouseState = demolishTries == 0 ? 1 : 2;   // the demolish tool's press, then held (CrusaderDEHandicap self-test, measured 2026-10-12)
+            removalsSeen = probe.CopyRemovals(0, new List<S3CargoRemoval>());
+            global::EngineInterface.DeleteBuilding(x, y, Owner, inGameNotEditor: true, mouseState: mouseState);
+            demolishTries++;
+            run.Ev.Json("type", "s3-cargo-demolish", "workshop", t.WorkshopSlot, "global", t.WorkshopGlobal, "x", x, "y", y,
+                "mouseState", mouseState, "try", demolishTries, "tick", SelfTestDriver.Ticks, "receiptsBefore", removalsSeen,
+                "route", "EngineInterface.DeleteBuilding(x, y, player 1, inGameNotEditor, mouseState): the stock demolish tool's call");
+            Go(Phase.WaitReceipt, now);
+        }
+
+        private void DoWaitReceipt(float now)
+        {
+            removals.Clear();
+            probe.CopyRemovals(removalsSeen, removals);
+            foreach (var r in removals)
+            {
+                run.Ev.Json("type", "s3-cargo-removal-receipt", "receipt", S3CargoRules.Describe(r));
+                if (S3CargoRules.IsTerminalRemoval(r, t.WorkshopSlot, t.WorkshopGlobal, (int)eStructs.STRUCT_ARMOURERS_WORKSHOP, Owner)) { receipt = r; break; }
+            }
+            removalsSeen += removals.Count;
+            if (receipt.HasValue)
+            {
+                // Hold the world still at once: the checkpoint must precede the first credit.
+                global::Director.instance.SetPausedState(true);
+                string worker; int armory;
+                lock (run.EngineLock) { worker = RequireWorker("after the removal", out homeAfterRemoval); armory = ReadArmory("after the removal"); }
+                bool batchRead;
+                lock (run.EngineLock) batchRead = probe.TryReadWorkerBatch(t.WorkerSlot, t.WorkerGlobal, out _, out _);
+                notes.Add($"after removal: TryGetWorkerBatch {(batchRead ? "still reads a batch" : "unavailable (home destroyed, by contract)")}");
+                run.Ev.Note($"S3 cargo: after the terminal removal the worker batch read is {(batchRead ? "still available" : "unavailable, as the #170 contract states for a destroyed home")}; intermediate carry is not observable through the public API");
+                if (armory != baseline)
+                {
+                    Fail(S3CargoRules.CheckRemoved, $"the Armory was already credited ({baseline} -> {armory}) when the removal receipt arrived; the checkpoint between removal and first credit cannot be taken");
+                    return;
+                }
+                Pass(S3CargoRules.CheckRemoved, $"{S3CargoRules.Describe(receipt.Value)} after {demolishTries} demolish call(s), {TicksIn} ticks; {worker}; {homeAfterRemoval}; stock pause set");
+                Go(Phase.Pause, now, 0.1f);
+                quietTicks = SelfTestDriver.Ticks; quietSince = now;
+                return;
+            }
+            next = now + 0.1f;
+            if (Elapsed(now) > ReceiptSeconds || TicksIn > ReceiptTicks)
+            {
+                if (demolishTries == 1) { Go(Phase.Demolish, now); return; }
+                Fail(S3CargoRules.CheckRemoved, $"no matching BuildingRemoval receipt within {ReceiptSeconds:0} s / {ReceiptTicks} ticks after {demolishTries} demolish calls; {removalsSeen} receipt(s) seen (see s3-cargo-removal-receipt lines)");
+            }
+        }
+
+        // ---- pause, save, load (ScenarioS5Stress's stock route; saves in the run folder)
+
+        private void DoPause(float now, Phase then)
+        {
+            next = now + 0.1f;
+            var director = global::Director.instance;
+            if (!director.Paused) director.SetPausedState(true);
+            if (SelfTestDriver.Ticks != quietTicks) { quietTicks = SelfTestDriver.Ticks; quietSince = now; }
+            if (Elapsed(now) > QuietLimitSeconds)
+            {
+                Fail(then == Phase.CheckpointSave ? S3CargoRules.CheckCheckpointSave : S3CargoRules.CheckFinalSave, $"the simulation did not stop ticking within {QuietLimitSeconds:0} s of the stock pause");
+                return;
+            }
+            if (now - quietSince < 0.5f || !director.Paused) return;
+            Go(then, now);
+        }
+
+        private string Save(string name, out string sha, out string problem)
+        {
+            string dir = Path.Combine(run.Decision.RunDir, "s3-saves");
+            Directory.CreateDirectory(dir);
+            string path = Path.Combine(dir, name);
+            var sw = Stopwatch.StartNew();
+            DateTime started = DateTime.UtcNow;
+            problem = null; sha = null;
+            try { global::EditorDirector.instance.SaveSaveGameOrMap(path, ""); }   // the in-game save's own call (HUD_IngameMenu Save)
+            catch (Exception ex) { problem = "threw " + ex.GetType().Name + ": " + ex.Message; }
+            sw.Stop();
+            var fi = new FileInfo(path);
+            if (problem == null && !(fi.Exists && fi.Length > 0 && fi.LastWriteTimeUtc >= started.AddSeconds(-2))) problem = "wrote no new file";
+            if (problem == null) sha = Evidence.Sha256File(path);
+            run.Ev.Bz("counter", problem != null, "topic", "s3-cargo-save", "file", name, "ok", problem == null, "ms", Math.Round(sw.Elapsed.TotalMilliseconds, 1), "bytes", fi.Exists ? fi.Length : 0);
+            return path;
+        }
+
+        private void DoCheckpointSave(float now)
+        {
+            int armory; string worker;
+            lock (run.EngineLock) { worker = RequireWorker("at the checkpoint", out _); armory = ReadArmory("at the checkpoint"); }
+            if (armory != baseline) { Fail(S3CargoRules.CheckCheckpointSave, $"the Armory was credited ({baseline} -> {armory}) before the checkpoint save"); return; }
+            worldBefore = probe.TryReadWorld(out sessionBefore, out generationBefore);
+            checkpointPath = Save("s3-cargo-checkpoint.sav", out checkpointSha, out string problem);
+            if (problem != null) { Fail(S3CargoRules.CheckCheckpointSave, $"EditorDirector.SaveSaveGameOrMap({checkpointPath}) {problem}"); return; }
+            WriteManifest("checkpoint");
+            Pass(S3CargoRules.CheckCheckpointSave, $"{new FileInfo(checkpointPath).Length} bytes sha256 {checkpointSha} at {checkpointPath} (paused; Armory {armory} = baseline; {worker}; world {(worldBefore ? $"{sessionBefore}/{generationBefore}" : "unreadable")})");
+            Go(Phase.Load, now);
+        }
+
+        private void DoLoad(float now)
+        {
+            var director = global::Director.instance;
+            if (director.MultiplayerGame) { Fail(S3CargoRules.CheckReload, "Director.MultiplayerGame is true: the single-player load route is not available"); return; }
+            var header = global::MapFileManager.Instance.GetFileInfoFromFileName(checkpointPath, checkpointPath, 0, false);
+            if (header == null) { Fail(S3CargoRules.CheckReload, "the real header parser returned no header for the checkpoint save"); return; }
+            var sw = Stopwatch.StartNew();
+            string error = null;
+            try
+            {
+                // The stock in-game Load (KeyManager / HUD_IngameMenu Normal), as ScenarioS5Stress.DoLoad.
+                director.SetPausedState(false);
+                global::EditorDirector.instance.stopGameSim();
+                global::Platform_Multiplayer.Instance.gameMembers = null;
+                global::EditorDirector.instance.loadSaveGame(header.filePath, header.standAlone_filename, header);
+                global::CrusaderDE.MainViewModel.Instance.InitObjectiveGoodsPanelDelayed();
+            }
+            catch (Exception ex) { error = ex.GetType().Name + ": " + ex.Message; }
+            sw.Stop();
+            bool running = director.SimRunning;
+            if (running) director.SetPausedState(true);   // hold the loaded state still for the identity read
+            run.Ev.Bz("counter", !running || error != null, "topic", "s3-cargo-load", "ok", error == null && running, "ms", Math.Round(sw.Elapsed.TotalMilliseconds, 1));
+            if (error != null || !running)
+            {
+                Fail(S3CargoRules.CheckReload, $"the stock load route {(error != null ? "threw " + error : "returned without a running simulation")} after {sw.Elapsed.TotalMilliseconds:0} ms");
+                return;
+            }
+            Go(Phase.PostLoad, now, 0.25f);
+        }
+
+        private void DoPostLoad(float now)
+        {
+            next = now + 0.25f;
+            string problem = ordinaryProblem();
+            if (problem != null)
+            {
+                if (Elapsed(now) > LoadReadySeconds) Fail(S3CargoRules.CheckReload, $"the loaded Free Build world was not ordinary-ready within {LoadReadySeconds:0} s: {problem}");
+                return;
+            }
+            bool worldAfter = probe.TryReadWorld(out long sessionAfter, out long generationAfter);
+            string worker; int armory;
+            lock (run.EngineLock)
+            {
+                worker = RequireWorker("after the reload", out homeAfterLoad);
+                RequireArmory("after the reload");
+                armory = ReadArmory("after the reload");
+            }
+            string world;
+            if (worldBefore && worldAfter)
+            {
+                if (sessionAfter == sessionBefore && generationAfter == generationBefore)
+                {
+                    Fail(S3CargoRules.CheckReload, $"no fresh world: WorldMutationEvents reads the same world {sessionAfter}/{generationAfter} before the save and after the load");
+                    return;
+                }
+                world = $"world {sessionBefore}/{generationBefore} -> {sessionAfter}/{generationAfter}";
+            }
+            else
+            {
+                // TryGetCurrentWorld is documented for a publisher context; from the Unity thread it may read false.
+                world = $"world generation unreadable here (before {(worldBefore ? $"{sessionBefore}/{generationBefore}" : "false")}, after {(worldAfter ? $"{sessionAfter}/{generationAfter}" : "false")}); the stock load route returned a running simulation";
+                run.Ev.Note("S3 cargo: " + world);
+            }
+            if (armory != baseline) { Fail(S3CargoRules.CheckReload, $"the Armory reads {armory} after the reload, not the saved {baseline}"); return; }
+            Pass(S3CargoRules.CheckReload, $"{world}; {worker}; {homeAfterLoad}; Armory {t.ArmorySlot}/{t.ArmoryGlobal} holds {armory} (baseline)");
+            credits = new S3CargoCredits(baseline, expectedYield, SelfTestDriver.Ticks);
+            global::Director.instance.SetPausedState(false);
+            Go(Phase.Credit, now);
+        }
+
+        // ---- credits
+
+        private void DoCredit(float now)
+        {
+            int armory; string worker, home;
+            lock (run.EngineLock) { worker = RequireWorker("during delivery", out home); armory = ReadArmory("during delivery"); }
+            credits.Observe(SelfTestDriver.Ticks, armory);
+            var state = credits.Verdict(out string detail);
+            if (state == S3CreditState.Waiting)
+            {
+                if (Elapsed(now) > CreditSeconds || TicksIn > CreditTicks)
+                    Fail(S3CargoRules.CheckCredited, $"the full yield was not credited within {CreditSeconds:0} s / {CreditTicks} ticks after the reload: {detail}; {worker}; {home}");
+                return;
+            }
+            if (state == S3CreditState.Fail) { Fail(S3CargoRules.CheckCredited, detail + "; " + worker + "; " + home); return; }
+            if (state == S3CreditState.NotSeparable)
+            {
+                Skip(S3CargoRules.CheckCredited, "the whole yield appeared between two samples several ticks apart, so separate commits cannot be told apart: " + detail);
+                return;
+            }
+            if (finalSettle < 0) { finalSettle = SelfTestDriver.Ticks; return; }
+            if (SelfTestDriver.Ticks - finalSettle < FinalSettleTicks) return;   // let anything extra show before the verdict
+            Pass(S3CargoRules.CheckCredited, detail + $"; stable {FinalSettleTicks} ticks after the final credit; {worker}; {home}");
+            homeAtFinal = home;
+            Go(Phase.FinalPause, now, 0.1f);
+            quietTicks = SelfTestDriver.Ticks; quietSince = now;
+        }
+
+        private void DoFinalSave(float now)
+        {
+            string worker;
+            lock (run.EngineLock) worker = RequireWorker("at the final save", out homeAtFinal);
+            finalPath = Save("s3-cargo-final.sav", out finalSha, out string problem);
+            if (problem != null) { Fail(S3CargoRules.CheckFinalSave, $"EditorDirector.SaveSaveGameOrMap({finalPath}) {problem}"); return; }
+            WriteManifest("final");
+            Pass(S3CargoRules.CheckFinalSave, $"{new FileInfo(finalPath).Length} bytes sha256 {finalSha} at {finalPath}; {worker}; {homeAtFinal}");
+            global::Director.instance.SetPausedState(false);
+            phase = Phase.Done;
+        }
+
+        // ---- reads (callers hold the engine monitor)
+
+        private string RequireWorker(string when, out string home)
+        {
+            if (!GameUnitManagerAPI.Instance.TryGetUnitById(t.WorkerSlot, out GameUnit* u) || u == null)
+                throw new S3CargoStop($"the worker slot {t.WorkerSlot} is unreadable {when}");
+            if (u->r_GlobalId != t.WorkerGlobal) throw new S3CargoStop($"the worker {t.WorkerSlot}/{t.WorkerGlobal} is gone {when}: the slot now holds global {u->r_GlobalId}");
+            if (u->r_AliveState != AliveState.IsAlive) throw new S3CargoStop($"the worker {t.WorkerSlot}/{t.WorkerGlobal} is not alive {when} (state {u->r_AliveState})");
+            if (u->r_ControllableForPlayerId != Owner) throw new S3CargoStop($"the worker {t.WorkerSlot}/{t.WorkerGlobal} changed owner {when} ({u->r_ControllableForPlayerId})");
+            int linkId = (int)u->r_LinkedProductionBuildingId; uint linkGlobal = (uint)u->r_LinkedProductionBuildingGlobalId;
+            var cls = S3CargoRules.ClassifyHome(linkId, linkGlobal, t.WorkshopSlot, t.WorkshopGlobal);
+            home = S3CargoRules.Describe(cls, linkId, linkGlobal);
+            if (cls == S3CargoHome.NewHome) throw new S3CargoStop($"the worker {t.WorkerSlot}/{t.WorkerGlobal} got a new home {when}: {home}");
+            return $"worker {t.WorkerSlot}/{t.WorkerGlobal} alive, {u->r_UnitChimp}, owner {Owner}";
+        }
+
+        private void RequireWorkshopAndWorker(string when)
+        {
+            if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(t.WorkshopSlot, out GameBuilding* b) || b == null || b->r_GlobalId != t.WorkshopGlobal ||
+                b->r_AliveState != AliveState.IsAlive || b->r_BuildingType != eStructs.STRUCT_ARMOURERS_WORKSHOP || b->r_PlayerIdOwner != Owner)
+                throw new S3CargoStop($"the fixture Armourer {t.WorkshopSlot}/{t.WorkshopGlobal} is not alive with its identity {when}");
+            RequireWorker(when, out string home);
+            if (!home.StartsWith("home link retained", StringComparison.Ordinal))
+                throw new S3CargoStop($"the employed worker left the fixture Armourer {when}: {home}");
+            RequireArmory(when);
+        }
+
+        private void RequireArmory(string when)
+        {
+            if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(t.ArmorySlot, out GameBuilding* b) || b == null || b->r_GlobalId != t.ArmoryGlobal ||
+                b->r_AliveState != AliveState.IsAlive || b->r_BuildingType != eStructs.STRUCT_ARMOURY || b->r_PlayerIdOwner != Owner)
+                throw new S3CargoStop($"the fixture Armory {t.ArmorySlot}/{t.ArmoryGlobal} is not alive with its identity {when}");
+        }
+
+        private int ReadArmory(string when)
+        {
+            if (!probe.TryReadArmoryQuantity(t.ArmorySlot, out int quantity, out string detail))
+                throw new S3CargoStop($"the Armory's registered good is unreadable {when}: {detail}");
+            return quantity;
+        }
+
+        // ---- results
+
+        private void WriteManifest(string stage)
+        {
+            var o = new S5Obj();
+            o.Add("schema", "byz-selftest-s3-cargo/1").Add("stage", stage).Add("issuing_player", Owner)
+             .Add("worker_slot", t.WorkerSlot).Add("worker_global", (long)t.WorkerGlobal)
+             .Add("home_slot", t.WorkshopSlot).Add("home_global", (long)t.WorkshopGlobal)
+             .Add("armory_slot", t.ArmorySlot).Add("armory_global", (long)t.ArmoryGlobal)
+             .Add("option_base", probe.Yield).Add("yield", expectedYield).Add("baseline", baseline)
+             .Add("control_baseline", controlBaseline)
+             .Add("control_commits", control == null ? new List<object>() : control.Commits.Select(c => (object)new S5Obj().Add("tick_before", c.TickBefore).Add("tick_after", c.TickAfter).Add("delta", c.Delta).Add("quantity", c.Quantity)).ToList())
+             .Add("checkpoint", checkpointPath == null ? null : Path.GetFileName(checkpointPath)).Add("checkpoint_sha256", checkpointSha)
+             .Add("final", finalPath == null ? null : Path.GetFileName(finalPath)).Add("final_sha256", finalSha)
+             .Add("home_after_removal", homeAfterRemoval).Add("home_after_load", homeAfterLoad).Add("home_at_final", homeAtFinal)
+             .Add("commits", credits == null ? new List<object>() : credits.Commits.Select(c => (object)new S5Obj().Add("tick_before", c.TickBefore).Add("tick_after", c.TickAfter).Add("delta", c.Delta).Add("quantity", c.Quantity)).ToList())
+             .Add("notes", notes.Cast<object>().ToList())
+             .Add("probe", probe.Identity);
+            string path = Path.Combine(run.Decision.RunDir, "s3-cargo.json");
+            File.WriteAllText(path + ".tmp", S5JsonOut.Write(o));
+            if (File.Exists(path)) File.Delete(path);
+            File.Move(path + ".tmp", path);
+        }
+
+        private void Pass(string check, string detail) { run.Ev.Pass(check, detail); checksDone++; }
+
+        private void Fail(string check, string detail) { run.Ev.Fail(check, detail); Stop(check, "FAIL"); }
+
+        private void Skip(string check, string detail) { run.Ev.Skip(check, detail); Stop(check, "SKIP"); }
+
+        private void Stop(string at, string status)
+        {
+            foreach (string c in S3CargoRules.Checks.SkipWhile(c => c != at).Skip(1))
+                run.Ev.Skip(c, $"not reached: the stage '{at}' ended {status}");
+            ResumeIfPaused();
+            phase = Phase.Done;
+        }
+
+        private static void ResumeIfPaused()
+        {
+            try { var d = global::Director.instance; if (d != null && d.Paused) d.SetPausedState(false); } catch (Exception) { }
+        }
+
+        /// <summary>A bounded stop: the current stage's check fails with this reason and the rest are SKIP.</summary>
+        internal void Refuse(string detail)
+        {
+            if (phase == Phase.Done) return;
+            string current = CurrentCheck();
+            run.Ev.Fail(current, detail);
+            Stop(current, "FAIL");
+        }
+
+        private string CurrentCheck()
+        {
+            switch (phase)
+            {
+                case Phase.Register: return S3CargoRules.CheckRegistered;
+                case Phase.Select: case Phase.WaitSelected: return S3CargoRules.CheckSelected;
+                case Phase.ControlDeliver: return S3CargoRules.CheckControl;
+                case Phase.WaitCargo: return S3CargoRules.CheckIssued;
+                case Phase.Demolish: case Phase.WaitReceipt: return S3CargoRules.CheckRemoved;
+                case Phase.Pause: case Phase.CheckpointSave: return S3CargoRules.CheckCheckpointSave;
+                case Phase.Load: case Phase.PostLoad: return S3CargoRules.CheckReload;
+                case Phase.Credit: return S3CargoRules.CheckCredited;
+                default: return S3CargoRules.CheckFinalSave;
+            }
+        }
+
+        private sealed class S3CargoStop : Exception { internal S3CargoStop(string m) : base(m) { } }
+    }
+}

@@ -917,5 +917,114 @@ $exits = & $named 'Exit-RunnerLock'
 $afterwards = & $named 'Invoke-Afterwards'
 T 'runner: the runner lock is released only after the restore and the verdict (run and -Recover)' ($exits.Count -ge 3 -and $afterwards.Count -ge 2 -and @($exits | Where-Object { $_.Extent.StartOffset -gt ($afterwards | ForEach-Object { $_.Extent.StartOffset } | Measure-Object -Maximum).Maximum }).Count -ge 1) "$($exits.Count) release(s)"
 
+# ---- S3 retained cargo (0.1.35): timeout, fixture references, preflight, archive verdict, runner wiring
+T 'timeout default S3 with -S3RetainedCargo 2100 s (control batch + retained batch)' ((Get-ScenarioTimeout 'S3' 0 $true) -eq 2100)
+T 'timeout default S3 without cargo stays 900 s' ((Get-ScenarioTimeout 'S3' 0 $false) -eq 900)
+T 'explicit timeout still wins with cargo' ((Get-ScenarioTimeout 'S3' 1200 $true) -eq 1200)
+T 'the cargo flag does not change other scenarios' ((Get-ScenarioTimeout 'S1' 0 $true) -eq 480)
+$cargoDir = Join-Path $WorkDir 's3cargo'
+$cargoGame = Join-Path $cargoDir 'game'
+New-Item -ItemType Directory -Path (Join-Path $cargoGame 'BepInEx\plugins\APIShared_Serp') -Force | Out-Null
+$apiDll = Join-Path $cargoGame 'BepInEx\plugins\APIShared_Serp\APIShared.dll'
+[IO.File]::WriteAllBytes($apiDll, [Text.Encoding]::ASCII.GetBytes('fake apishared rc'))
+$apiSha = Get-FileSha256 $apiDll
+$harnessSha = 'ab' * 32
+function New-FakeFixture([string]$path, [string]$api, [string]$harness, [int]$copies = 1) {
+    $blob = New-Object System.Collections.Generic.List[byte]
+    $blob.AddRange([byte[]](0x4D, 0x5A, 0x90, 0x00))
+    for ($i = 0; $i -lt $copies; $i++) {
+        foreach ($kv in @(@('ApiSharedReferenceSha256', $api), @('HarnessReferenceSha256', $harness))) {
+            if (-not $kv[1]) { continue }
+            $blob.AddRange([byte[]](0x01, 0x00, 0x18)); $blob.AddRange([Text.Encoding]::ASCII.GetBytes($kv[0]))
+            $blob.Add(0x40); $blob.AddRange([Text.Encoding]::ASCII.GetBytes($kv[1])); $blob.AddRange([byte[]](0x00, 0x00))
+        }
+    }
+    [IO.File]::WriteAllBytes($path, $blob.ToArray())
+}
+$fx = Join-Path $cargoDir 'fixture.dll'
+New-FakeFixture $fx $apiSha $harnessSha
+$refs = Get-S3CargoFixtureReferences $fx
+T 'fixture references: both embedded hashes are read' (-not $refs.Problem -and $refs.ApiShared -ceq $apiSha -and $refs.Harness -ceq $harnessSha) "$($refs.Problem)"
+T 'fixture references: a missing DLL is a problem' ((Get-S3CargoFixtureReferences (Join-Path $cargoDir 'none.dll')).Problem -like '*not built*')
+$fx2 = Join-Path $cargoDir 'fixture-dup.dll'; New-FakeFixture $fx2 $apiSha $harnessSha 2
+T 'fixture references: a duplicated attribute is refused' ((Get-S3CargoFixtureReferences $fx2).Problem -like '*exactly one*')
+$fx3 = Join-Path $cargoDir 'fixture-noapi.dll'; New-FakeFixture $fx3 $null $harnessSha
+T 'fixture references: a missing APIShared reference is refused' ((Get-S3CargoFixtureReferences $fx3).Problem -like '*exactly one*')
+T 'cargo preflight: matching APIShared and harness, no ArmorerUI: no problem' (@(Get-S3CargoPreflightProblems $cargoGame $fx $harnessSha).Count -eq 0)
+$probs = @(Get-S3CargoPreflightProblems $cargoGame $fx ('cd' * 32))
+T 'cargo preflight: another harness build is named' ($probs.Count -eq 1 -and $probs[0] -like '*built against harness*')
+[IO.File]::WriteAllBytes($apiDll, [Text.Encoding]::ASCII.GetBytes('official apishared'))
+$probs = @(Get-S3CargoPreflightProblems $cargoGame $fx $harnessSha)
+T 'cargo preflight: another installed APIShared is refused with both hashes' ($probs.Count -eq 1 -and $probs[0] -like "*$apiSha*" -and $probs[0] -like '*not the one the fixture was built against*')
+Remove-Item -LiteralPath $apiDll
+T 'cargo preflight: APIShared missing is refused' (@(Get-S3CargoPreflightProblems $cargoGame $fx $harnessSha | Where-Object { $_ -like '*APIShared is not installed*' }).Count -eq 1)
+[IO.File]::WriteAllBytes($apiDll, [Text.Encoding]::ASCII.GetBytes('fake apishared rc'))
+New-Item -ItemType Directory -Path (Join-Path $cargoGame 'BepInEx\plugins\ByzantineArmorerUI') -Force | Out-Null
+[IO.File]::WriteAllBytes((Join-Path $cargoGame 'BepInEx\plugins\ByzantineArmorerUI\ByzantineArmorerUI.dll'), [byte[]](1, 2, 3))
+$probs = @(Get-S3CargoPreflightProblems $cargoGame $fx $harnessSha)
+T 'cargo preflight: an installed ByzantineArmorerUI is refused' ($probs.Count -eq 1 -and $probs[0] -like '*ByzantineArmorerUI is installed*')
+Remove-Item -LiteralPath (Join-Path $cargoGame 'BepInEx\plugins\ByzantineArmorerUI') -Recurse
+New-Item -ItemType Directory -Path (Join-Path $cargoGame 'BepInEx\plugins_archive\ByzantineArmorerUI') -Force | Out-Null
+[IO.File]::WriteAllBytes((Join-Path $cargoGame 'BepInEx\plugins_archive\ByzantineArmorerUI\ByzantineArmorerUI.dll'), [byte[]](1, 2, 3))
+T 'cargo preflight: an archived (parked) ByzantineArmorerUI is not installed' (@(Get-S3CargoPreflightProblems $cargoGame $fx $harnessSha).Count -eq 0)
+T 'cargo preflight: unknown harness hash is a problem' (@(Get-S3CargoPreflightProblems $cargoGame $fx $null | Where-Object { $_ -like '*harness DLL hash is unknown*' }).Count -eq 1)
+# Archive verdict: the reader's exit code and JSON status must agree; a fake reader stands in for s3cargo_archive.py.
+$fakeReader = Join-Path $cargoDir 'fake_reader.py'
+Set-Content -LiteralPath $fakeReader -Encoding utf8 -Value @'
+import json, os, sys
+mode = open(os.path.join(sys.argv[2], "mode.txt"), encoding="utf-8").read().strip()
+code, body = {"pass": (0, {"status": "PASS", "checkpoint": {"recordVersion": 3, "minimumReader": 3, "catalogue": "AA"}, "final": {"recordVersion": 2, "minimumReader": 2, "workerRows": 0, "catalogue": None}, "worker": {"slot": 41, "gid": 9041, "home_slot": 12, "home_gid": 3012}, "custody": {"issuing_player": 1}}),
+              "fail": (1, {"status": "FAIL", "reason": "final save still has a row for slot 41"}),
+              "skip": (2, {"status": "SKIP", "reason": "no s3-cargo.json"}),
+              "liar": (0, {"status": "FAIL", "reason": "x"})}[mode]
+print(json.dumps(body)); sys.exit(code)
+'@
+$fakeRun = Join-Path $cargoDir 'run'; New-Item -ItemType Directory -Path $fakeRun -Force | Out-Null
+foreach ($case in @(@('pass', 'PASS', '*worker 41/9041 of home 12/3012*'), @('fail', 'FAIL', '*still has a row*'), @('skip', 'SKIP', '*no s3-cargo.json*'), @('liar', 'FAIL', '*unexpected output*'))) {
+    Set-Content -LiteralPath (Join-Path $fakeRun 'mode.txt') -Value $case[0] -Encoding ascii
+    $v = Get-S3CargoArchiveVerdict $fakeRun $fakeReader
+    T "cargo archive verdict: reader '$($case[0])' -> $($case[1])" ($v.Status -eq $case[1] -and $v.Detail -like $case[2]) "$($v.Status): $($v.Detail)"
+}
+$v = Get-S3CargoArchiveVerdict $fakeRun (Join-Path $cargoDir 'missing.py')
+T 'cargo archive verdict: a missing reader is FAIL' ($v.Status -eq 'FAIL' -and $v.Detail -like '*reader missing*')
+# Wiring: flags, environment tokens, install and post-run check exist in the maintained runner.
+$cargoText = $runnerText
+T 'runner: -S3Stage KeepProbe is the default and -S3RetainedCargo implies Full' ($cargoText -match "\[ValidateSet\('KeepProbe', 'Full'\)\]\[string\]\`$S3Stage = 'KeepProbe'" -and $cargoText -match "if \(\`$S3RetainedCargo\) \{ \`$S3Stage = 'Full' \}")
+T 'runner: both S3 child tokens are set only for their flags and removed otherwise' ($cargoText -match "BYZ_SELFTEST_S3_FULL_RUN'\] = \`$\(if \(\`$Scenario -eq 'S3' -and \`$S3Stage -eq 'Full'\) \{ \`$runId \} else \{ \`$null \}\)" -and $cargoText -match "BYZ_SELFTEST_S3_CARGO_RUN'\] = \`$\(if \(\`$S3RetainedCargo\) \{ \`$runId \} else \{ \`$null \}\)")
+T 'runner: the cargo preflight, the fixture install check and the post-run archive check are wired' ((& $named 'Get-S3CargoPreflightProblems').Count -eq 1 -and (& $named 'Get-S3CargoArchiveVerdict').Count -eq 1 -and $cargoText -like '*Installed S3 cargo fixture differs from the preflight-qualified DLL*')
+T 'runner: the detached run preserves the S3 stage and the cargo flag' ($cargoText.Contains("`$params['S3Stage'] = `$S3Stage") -and $cargoText.Contains("`$params['S3RetainedCargo'] = [bool]`$S3RetainedCargo"))
+
+# ---- modal dialog fail-fast and the SE compatibility check (lead 2026-12-04, N1 run A run-20261204-015313)
+$seen = @{}
+$t0 = [datetime]'2026-12-04T01:54:30'
+$dlg = '0x1a2b|pid 35936|Script Extender'
+T 'modal watch: a new dialog is not yet blocking' ($null -eq (Update-ModalDialogWatch $seen @($dlg) $t0 20) -and $seen.Count -eq 1)
+T 'modal watch: 19.9 s is not yet blocking' ($null -eq (Update-ModalDialogWatch $seen @($dlg) $t0.AddSeconds(19.9) 20))
+T 'modal watch: 20 s visible blocks and names the dialog' ((Update-ModalDialogWatch $seen @($dlg) $t0.AddSeconds(20) 20) -eq $dlg)
+$seen = @{}
+[void](Update-ModalDialogWatch $seen @($dlg) $t0 20)
+[void](Update-ModalDialogWatch $seen @() $t0.AddSeconds(10) 20)
+T 'modal watch: a dialog that closes is forgotten (a later one starts its own 20 s)' ($seen.Count -eq 0 -and $null -eq (Update-ModalDialogWatch $seen @($dlg) $t0.AddSeconds(25) 20))
+$seen = @{}
+[void](Update-ModalDialogWatch $seen @($dlg) $t0 20)
+$second = '0x3c4d|pid 35936|Other'
+[void](Update-ModalDialogWatch $seen @($dlg, $second) $t0.AddSeconds(5) 20)
+T 'modal watch: two dialogs are timed separately' ((Update-ModalDialogWatch $seen @($dlg, $second) $t0.AddSeconds(21) 20) -eq $dlg -and $null -eq (Update-ModalDialogWatch @{ $second = $t0.AddSeconds(5) } @($second) $t0.AddSeconds(21) 20))
+T 'modal watch: no dialogs, nothing blocks' ($null -eq (Update-ModalDialogWatch @{} @() $t0 20))
+$seLog = Join-Path $WorkDir 'se-compat-LogOutput.log'
+Set-Content -LiteralPath $seLog -Encoding utf8 -Value @(
+    '[Info   :  SHCDE-SE] [T1-01:54:22.900] [GameAssetModManager] [PrepareAllAndCheckCompatibility] Checking 43 mod(s)',
+    '[Warning:  SHCDE-SE] [T1-01:54:22.930] [GameAssetModManager] [PrepareAllAndCheckCompatibility] Mod [Bugfixes and QoL] has an unmet dependency: installed mod [APIShared] (APIShared_Serp) is version [0.85.0], but [0.86.0] or newer is required',
+    '[Info   :  SHCDE-SE] [T1-01:54:22.931] [GameAssetModManager] [PrepareAllAndCheckCompatibility] Mod compatibility check completed (43 active mod(s), 1 issue(s)).')
+$unmet = @(Get-SeUnmetDependencies $seLog)
+T 'SE compatibility: the unmet dependency of N1 run A is read without the log prefix' ($unmet.Count -eq 1 -and $unmet[0] -eq 'Mod [Bugfixes and QoL] has an unmet dependency: installed mod [APIShared] (APIShared_Serp) is version [0.85.0], but [0.86.0] or newer is required') "$unmet"
+T 'SE compatibility: a missing log has no finding' (@(Get-SeUnmetDependencies (Join-Path $WorkDir 'none.log')).Count -eq 0)
+Set-Content -LiteralPath $seLog -Encoding utf8 -Value '[Info   :  SHCDE-SE] [GameAssetModManager] [PrepareAllAndCheckCompatibility] Mod compatibility check completed (43 active mod(s), 0 issue(s)).'
+T 'SE compatibility: a clean check has no finding' (@(Get-SeUnmetDependencies $seLog).Count -eq 0)
+T 'runner: the watch loop fails fast on a modal dialog (20 s, its text into modal-dialog.json) and the SE check becomes a FAIL line' (
+    (& $named 'Update-ModalDialogWatch').Count -eq 1 -and $runnerText.Contains("blocked by a modal dialog: '") -and
+    $runnerText.Contains("modal-dialog.json") -and (& $named 'Get-SeUnmetDependencies').Count -eq 1 -and
+    $runnerText.Contains("'Script Extender mod compatibility check: no unmet dependency'"))
+
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

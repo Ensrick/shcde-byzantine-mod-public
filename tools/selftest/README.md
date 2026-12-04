@@ -150,6 +150,13 @@ editor button not reachable, or the roster config unreadable. A run is PASS only
 PASSed. Optional SKIPs are marked `SKIP (optional)` (S1's travel speed, which S2 measures). `MEASURE` lines carry
 numbers (S2's speeds) and never change the verdict. Runner exit codes: 0 PASS, 1 FAIL, 4 INCOMPLETE, 3 refused.
 
+Modal dialogs (2026-12-04, N1 run A run-20261204-015313): a visible standard dialog (class `#32770`) owned by the
+run's processes on the private desktop for 20 s ends the run at once as FAIL `The run ended normally: blocked by a
+modal dialog: '<title>': <its static text>`; the text and window go to `<run>\modal-dialog.json`, and the restore runs
+as usual. Before this the game waited for a button nobody can press until the timeout. Separately, every Script
+Extender mod-compatibility line `[PrepareAllAndCheckCompatibility] ... unmet dependency ...` in the run's
+`LogOutput.log` is a runner FAIL `Script Extender mod compatibility check: no unmet dependency` with the messages.
+
 Known issues: an Error/Fatal record listed in committed `known_issues.json` (ordinal source/level and the tracked cause's full identifying text, bounded by `max_lines`) is reported `KNOWN <row>`. Distinct observed records in either disk or listener still exhaust that budget; unapproved or over-budget records FAIL. Equal source/level/text across disk and listener is not occurrence identity. If that overlap is otherwise covered but cannot be correlated, its check is required SKIP/INCOMPLETE; a definite error takes precedence. This includes old pre-listener events, deferred disk flushes and delayed callbacks beyond the census read. Capture and raw evidence remain unchanged. Each known entry names a tracked open row; the runner copies the list into the run folder and records its hash. See the [occurrence-accounting incident](../../runtime/selftest/KNOWN_OCCURRENCE_20261112.md) for actual regression results and remaining runtime limits.
 
 ## Scenarios
@@ -626,6 +633,42 @@ Ordinary S5 does not opt into this purchase. The role requires the normal proven
 
     pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 2 -S5MaxUnits 2000 -S5ExtremeTroops -S5PaidRecruitment Purchase -DryRun
 
+### S3 stages and the APIShared #170 retained-cargo acceptance (0.1.35, 2026-12-04)
+
+S3 has two stages. `-S3Stage KeepProbe` (the default) is the single diagnostic Keep call described above. `-S3Stage Full`
+places the complete fixture and runs the employment probe. Both admit the exact Script Extender builds exact5cb (2.14.3),
+904f (2.14.6, the live reference) and e4e4 (2.15.0, the D: rig); the exact5cb-only token observations report "not
+qualified on this SE" on 904f and e4e4. Qualify Full on an SE build only after its KeepProbe has a bounded first-call
+result. Order for the #170 acceptance (lead, 2026-12-04): KeepProbe, Full on 904f (live); KeepProbe, Full on e4e4 (rig);
+then the cargo stages on the rig. If Full reproduces the 2026-10-21 access violation, stop and preserve the logs.
+
+`-S3RetainedCargo` (implies Full; default timeout 2100 s) is the live acceptance of APIShared #170's retained workshop
+cargo. It runs on a rig profile that carries the #170 package with ByzantineArmorerUI parked, never on the live install:
+
+    dotnet build runtime\selftest\ByzantineSelfTest.csproj -c Release
+    dotnet build runtime\selftest-s3cargo\ByzantineSelfTest.S3Cargo.csproj -c Release -p:ApiSharedDll=<the rig's APIShared.dll> -p:GameDir=<rig game>
+    pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S3 -S3RetainedCargo -GamePath <rig game> -WorkLogClaim "<claim>" -Detach
+
+- Preflight: the fixture DLL embeds the SHA-256 of the APIShared.dll and harness DLL it compiled against; both must equal
+  the rig's `BepInEx\plugins\APIShared_Serp\APIShared.dll` and the harness being installed. ByzantineArmorerUI must be
+  absent from `BepInEx\plugins` (an archived copy is fine), and the fixture must be built from committed source.
+- The fixture (`runtime/selftest-s3cargo`, plugin byzantine.selftest.s3cargo) is the only code that references APIShared.
+  It registers one Armory good, one Armourer option (base 2, 60 work ticks, 1 iron, stored output, delivery after
+  workshop removal) and a BuildingRemoval observer, and implements `IS3CargoProbe` (`runtime/selftest/src/S3CargoContract.cs`).
+- Stages after the employment PASS, each a required check: registered; selected; a control batch delivered without
+  demolition (its Armory credit N is the expected yield); issued (the next batch in phase Cargo); removed by
+  the stock demolish with the matching removal receipt, then the stock pause; checkpoint save before any credit; reload
+  (S5's stock route; same worker identity, home link kept or cleared, never a new home; same Armory); credited (every
+  frame: the Armory gains exactly N, the first credit leaving a remainder; the whole yield between
+  samples several ticks apart is SKIP, not PASS); final save with the worker alive. Saves: `<run>\s3-saves\`.
+  `<run>\s3-cargo.json` records the identities, both saves' SHA-256 and the credit commits.
+- After the game: `py -3 -I tools\selftest\s3cargo_archive.py run <run>` (runner check `S3 cargo archive rows`). The
+  checkpoint must name the carrier (phase Cargo) with custody issued by player 1, home removed, not quarantined; the
+  final save must have no row for that slot. The check may be SKIP only while the driver's final-save check did not pass.
+- Why a control batch: the option's base (2) passes through the worker yield pipeline (SE yield events, the shared
+  production-bonus base/fixed/fear rules) and fractional credits stay with the worker (APIShared docs/WEAPON_PRODUCTION.md
+  lines 33-39), so 2 is not guaranteed. A control N other than 2 is a NOTE; the retained batch is held to N.
+
 ### N1 naval movement fixture handoff (2026-12-03, source and offline tests only)
 
 N1 is the compliant launch path for ByzantineNaval's own native movement fixture. It is the acceptance check for
@@ -828,6 +871,7 @@ kill-on-close), releases the lock and writes `overall.txt`. Each step is idempot
 | `known_issues.json` | known Error/Fatal lines of tracked open rows, reported KNOWN and not counted (read by `runtime/selftest/src/KnownIssues.cs`) |
 | `run_headless.ps1`, `RunnerLib.ps1` | the runner (preflight, detach, run, recover, verdict) and its file-level helpers |
 | `HiddenDesktopProcess.cs` | private desktop + kill-on-close job + memory cap + the runner's own desktop (provenance header: hc/support 56c9488) |
+| `s3cargo_archive.py`, `test_s3cargo_archive.py` | 0.1.35 S3 retained cargo: the runner's post-run readback of the two run-folder saves' APIShared #170 Workshop rows (`run <run>`; exit 0 PASS, 1 FAIL, 2 cannot check), and its offline tests on synthetic saves |
 | `summarize.py` | run folder -> `summary.md` (verdict, SHA header, FAIL/SKIP and unmeasured checks, PERF-02 line, stall table, batch-mode scope, readback mismatches, profile, S2 section: a warning when no Byzantine unit was measured, probe, area, legs run and keys not measured, the speed table with unit ids and the axis/diagonal split, legs not paced, contradictions of tagged units apart from other S2 FAIL lines, MEASURE lines; Unity exceptions, BZSTAT counts) |
 | `GuardTests/`, `BindingCheck/`, `test_runner_lib.ps1`, `test_summarize.py`, `test_recover.ps1` | offline tests (`GuardTests`: the guard and S2's rules on synthetic samples, including a writer fight, stalls, detours, nudges, stepwise motion, dropped ticks, the before/after pair, the coverage checks and Evidence replays of a stock-only and a leg-less run, with the 2026-10-13 review's A1-A13 as regressions, the known-issue matcher against the shipped list and the R0 line, and the placement-preview verdict (`GhostVerdictTests.cs`); `test_summarize.py`: S1, an S2 writer-fight run, an S2 probe-INCOMPLETE run, an S2 PASS run, the review's SA1-SA5 and a known-issue run; `test_recover.ps1`: `-Recover` end to end on a fixture game folder) |
 
