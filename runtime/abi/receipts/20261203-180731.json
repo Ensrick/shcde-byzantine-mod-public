@@ -1,0 +1,65 @@
+{
+  "schema": "byzantine_abi_migration_install/1",
+  "installedAt": "2026-12-03T18:08:16.598803-06:00",
+  "toolsCommit": "c62a84d7450e38859bc4e95da005adb06504275f",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "seVersion": null,
+  "seSha256": "904F735ABAE1843D2FAA2C0229F060C129F0C4C455DB0EB5E9503019DAA3F61D",
+  "backup": "BepInEx/plugins_archive/abi-migration-20261203-180731",
+  "items": [],
+  "newFiles": [
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+      "sha256": "0B9AC789FF950AEF849F566029159B1A46DD6A7EEB6A99818BC9695ABD724C1F",
+      "inputSha256": "993CDCF6AC952BB18E08B9279563A2723CE37E5D94299D700D6A3F71A78EA015",
+      "sourceCommit": "a647ec09d747350cd6239283e8442ee944b92801",
+      "version": "0.1.77.10",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.6.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/info.json",
+      "sha256": "23AF1657FB0D766408B5B6E368CC2926510817327F0A6B464FA4705646160E97",
+      "inputSha256": "155D2A41ED9FF72BCBCAF4DE9C3C863ACBE97F096AD39BEF474775540FFCB3F8",
+      "sourceCommit": "a647ec09d747350cd6239283e8442ee944b92801",
+      "version": "0.1.77.10",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+      "sha256": "8DA4C5B2DD58E8999ADA7435DCA939E13354318BCC9C28923A0A9281D438E2B4",
+      "inputSha256": "89E86DFFCE15AEFD2A474B8F89AAAF89668774EF4FF94D9BB0933A16F42D114B",
+      "sourceCommit": "1de5abb0ab9aefc08d4bbbf2946fb7475e0b905c",
+      "version": "0.1.18.12",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.6.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/info.json",
+      "sha256": "B0937C3E43DFBFC9DC0E37E96788F83BBB8B031E87F6B26B437B5961E576E483",
+      "inputSha256": "1D3D25AFB606C347D501F2C4975BEFCF0FD970D00036F950A8E654F367E85C19",
+      "sourceCommit": "1de5abb0ab9aefc08d4bbbf2946fb7475e0b905c",
+      "version": "0.1.18.12",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineCataphractTest/ByzantineCataphractTest.dll",
+      "sha256": "32B94A2F9EDA101C6ED02F18C23DDB650E3118BC77C17CC5427786E3CDD09A71",
+      "inputSha256": "FABAA886327244A84BF8CC2AA9718C3FB1E305FEF5D5E722E9BC6031CD740DB3",
+      "sourceCommit": "d86ac3c22b4b22d171be39c88bd5630c263d16dc",
+      "version": "0.1.1.11",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.6.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineCataphractTest/info.json",
+      "sha256": "7A0979383085AF4D5D343F811F1C956C82CB60BF21719DB075564D0CC81267F1",
+      "inputSha256": "D8278B2FDA15F8AD5CC13AACFC0564C5EC78F21524E9235AD78DFD4D309F0E9E",
+      "sourceCommit": "d86ac3c22b4b22d171be39c88bd5630c263d16dc",
+      "version": "0.1.1.11",
+      "abicheck": null
+    }
+  ],
+  "otherFilesPreserved": 5422,
+  "abicheckAfterExit": 0,
+  "abicheckAfter": "PASS: 34 assemblies link against SE 2.14.6.0; 34 warnings.",
+  "gameStarted": false,
+  "liveAcceptance": "pending: agent must verify actual silent graphics/batch launch before author visual/feel review; no launch by this installer"
+}
