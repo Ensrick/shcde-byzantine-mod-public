@@ -17,16 +17,23 @@ namespace ByzantineSelfTest
         private S3EconomicReadyTicks readyTicks;
         private ScenarioS3 fixture;
         private ScenarioS3Cargo cargo;
+        private S3FixtureMapMaker maker;   // 0.1.36: -S3Stage MakeMap replaces the Free Build route
         private bool tokenObservationsQualified;
         private bool mapPassed;
         private string mapPath;
-        internal string Progress => cargo != null ? cargo.Progress : fixture != null ? fixture.Progress : "S3 economic " + phase;
+        internal string Progress => maker != null ? maker.Progress : cargo != null ? cargo.Progress : fixture != null ? fixture.Progress : "S3 economic " + phase;
 
         internal S3EconomicFixture(SelfTestRun owner) { run = owner; }
 
         internal bool Tick(float now)
         {
             if (phase == Phase.Done) return true;
+            if (run.Decision.S3MakeMap)
+            {
+                if (maker == null) maker = new S3FixtureMapMaker(run);
+                if (maker.Tick(now)) phase = Phase.Done;
+                return phase == Phase.Done;
+            }
             try
             {
                 switch (phase)

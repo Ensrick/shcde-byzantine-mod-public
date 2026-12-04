@@ -642,6 +642,13 @@ qualified on this SE" on 904f and e4e4. Qualify Full on an SE build only after i
 result. Order for the #170 acceptance (lead, 2026-12-04): KeepProbe, Full on 904f (live); KeepProbe, Full on e4e4 (rig);
 then the cargo stages on the rig. If Full reproduces the 2026-10-21 access violation, stop and preserve the logs.
 
+`-S3Stage MakeMap` (0.1.36) generates S3's fixture map instead of running the Free Build route: a new 200 BUILD editor map,
+the player-1 Keep through the native editor tool (placeBuildingInteraction, then PlaceMapperItem under threadLock),
+the stock editor map save into `<run>\s3-fixture\S3 Free Build Fixture.map` and the stock header readback. Why: live
+KeepProbe run-20261204-024743 showed the game's own validator refusing MAPPER_KEEP1 through the ordinary build route, and
+no stock Free Build map gives player 1 a Keep at load. The generated map is committed with its SHA-256 and run id and
+pinned in S3, whose reuse-existing-Keep path then places only the Hovel, Granary, Armory and Armourer.
+
 `-S3RetainedCargo` (implies Full; default timeout 2100 s) is the live acceptance of APIShared #170's retained workshop
 cargo. It runs on a rig profile that carries the #170 package with ByzantineArmorerUI parked, never on the live install:
 

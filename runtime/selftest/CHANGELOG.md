@@ -1,5 +1,25 @@
 # Selftest changelog
 
+## 0.1.36 S3 fixture map generator (2026-12-04)
+
+Lead decision (option a, no editor GUI, nothing written outside the run folder) after live S3 KeepProbe
+run-20261204-024743: the game's own placement validator refuses MAPPER_KEEP1 through the ordinary build route on Cactus
+Valley, and no stock Free Build map gives player 1 a Keep at load (offline header census of all 257 builtin maps: the
+23 Free Build maps have no estates; WORK_LOG 8f80c39b4).
+
+- Runner `-S3Stage MakeMap` (batch S3 only, excludes `-S3RetainedCargo`; child token `BYZ_SELFTEST_S3_MAKE_MAP_RUN`;
+  the guard refuses it together with the Full token). Instead of the Free Build route, `S3FixtureMapMaker` makes a new
+  200 BUILD editor map (the harness's existing editor route), places the player-1 Keep through the native editor tool as
+  S1/S2 place stock items (placeBuildingInteraction, then PlaceMapperItem under threadLock), verifies it in the native
+  player record, pauses, and saves with the stock editor map save (GameAction Set_AI_Patrolling, SaveSaveGameOrMap with
+  mapSave) into `<run>\s3-fixture\S3 Free Build Fixture.map`, then reads the header back with the stock parser.
+  Three required checks. The map is then committed with its SHA-256 and the run id and pinned in S3 (next version).
+- Runner (lead): the author's user Maps folder (persistentDataPath\Maps, where the stock editor map save writes) is
+  listed before the launch (`before\maps.txt`) and compared after: FAIL `The game's user Maps folder is untouched` on
+  any difference, next to the existing Saves check (`Get-UserSubfolderListing`). A run started by an older runner gets
+  a NOTE instead.
+- Offline: GuardTests +7 (make-map guard); test_runner_lib +5 (wiring, user subfolder listing).
+
 ## 0.1.35 S3: full setup stage and the APIShared #170 retained-cargo acceptance (2026-12-04)
 
 Lead go 2026-12-04 on framework-stack's proposal (APIShared #170 needs live evidence: a stored Armourer batch whose worker

@@ -989,7 +989,7 @@ $v = Get-S3CargoArchiveVerdict $fakeRun (Join-Path $cargoDir 'missing.py')
 T 'cargo archive verdict: a missing reader is FAIL' ($v.Status -eq 'FAIL' -and $v.Detail -like '*reader missing*')
 # Wiring: flags, environment tokens, install and post-run check exist in the maintained runner.
 $cargoText = $runnerText
-T 'runner: -S3Stage KeepProbe is the default and -S3RetainedCargo implies Full' ($cargoText -match "\[ValidateSet\('KeepProbe', 'Full'\)\]\[string\]\`$S3Stage = 'KeepProbe'" -and $cargoText -match "if \(\`$S3RetainedCargo\) \{ \`$S3Stage = 'Full' \}")
+T 'runner: -S3Stage KeepProbe is the default and -S3RetainedCargo implies Full' ($cargoText -match "\[ValidateSet\('KeepProbe', 'Full', 'MakeMap'\)\]\[string\]\`$S3Stage = 'KeepProbe'" -and $cargoText -match "if \(\`$S3RetainedCargo\) \{ \`$S3Stage = 'Full' \}")
 T 'runner: both S3 child tokens are set only for their flags and removed otherwise' ($cargoText -match "BYZ_SELFTEST_S3_FULL_RUN'\] = \`$\(if \(\`$Scenario -eq 'S3' -and \`$S3Stage -eq 'Full'\) \{ \`$runId \} else \{ \`$null \}\)" -and $cargoText -match "BYZ_SELFTEST_S3_CARGO_RUN'\] = \`$\(if \(\`$S3RetainedCargo\) \{ \`$runId \} else \{ \`$null \}\)")
 T 'runner: the cargo preflight, the fixture install check and the post-run archive check are wired' ((& $named 'Get-S3CargoPreflightProblems').Count -eq 1 -and (& $named 'Get-S3CargoArchiveVerdict').Count -eq 1 -and $cargoText -like '*Installed S3 cargo fixture differs from the preflight-qualified DLL*')
 T 'runner: the detached run preserves the S3 stage and the cargo flag' ($cargoText.Contains("`$params['S3Stage'] = `$S3Stage") -and $cargoText.Contains("`$params['S3RetainedCargo'] = [bool]`$S3RetainedCargo"))
@@ -1025,6 +1025,28 @@ T 'runner: the watch loop fails fast on a modal dialog (20 s, its text into moda
     (& $named 'Update-ModalDialogWatch').Count -eq 1 -and $runnerText.Contains("blocked by a modal dialog: '") -and
     $runnerText.Contains("modal-dialog.json") -and (& $named 'Get-SeUnmetDependencies').Count -eq 1 -and
     $runnerText.Contains("'Script Extender mod compatibility check: no unmet dependency'"))
+
+# ---- 0.1.36: -S3Stage MakeMap (headless fixture-map generator)
+T 'runner: -S3Stage accepts MakeMap, which sets only its own child token and excludes the cargo flag' (
+    $runnerText -match "\[ValidateSet\('KeepProbe', 'Full', 'MakeMap'\)\]" -and
+    $runnerText.Contains("`$envOverrides['BYZ_SELFTEST_S3_MAKE_MAP_RUN'] = `$(if (`$Scenario -eq 'S3' -and `$S3Stage -eq 'MakeMap') { `$runId } else { `$null })") -and
+    $runnerText.Contains("throw '-S3Stage MakeMap excludes -S3RetainedCargo.'") -and
+    $runnerText.Contains("`$envOverrides['BYZ_SELFTEST_S3_FULL_RUN'] = `$(if (`$Scenario -eq 'S3' -and `$S3Stage -eq 'Full') { `$runId } else { `$null })"))
+
+# ---- 0.1.36: the user Maps folder is listed before the launch and compared after (lead)
+$ud = Join-Path $WorkDir 'userdata'
+New-Item -ItemType Directory -Path (Join-Path $ud 'Maps\sub') -Force | Out-Null
+T 'user subfolder listing: a missing folder lists empty' ((Get-UserSubfolderListing $ud 'Saves') -eq '')
+Set-Content -LiteralPath (Join-Path $ud 'Maps\a.map') -Value 'x' -Encoding ascii
+Set-Content -LiteralPath (Join-Path $ud 'Maps\sub\b.map') -Value 'yy' -Encoding ascii
+$m1 = Get-UserSubfolderListing $ud 'Maps'
+T 'user subfolder listing: recursive, relative, sorted, with size and time' ((($m1 -split "`n").Count -eq 2) -and $m1.StartsWith('\Maps\a.map|') -and $m1.Contains('\Maps\sub\b.map|'))
+Set-Content -LiteralPath (Join-Path $ud 'Maps\S3 Free Build Fixture.map') -Value 'new' -Encoding ascii
+T 'user subfolder listing: a new map file changes the listing' ((Get-UserSubfolderListing $ud 'Maps') -ne $m1)
+T 'runner: maps.txt before the launch, the Maps comparison after, the Saves check unchanged' (
+    $runnerText.Contains("Set-Content -LiteralPath (Join-Path `$beforeDir 'maps.txt') -Value (Get-MapsListing `$userData)") -and
+    $runnerText.Contains("'The game''s user Maps folder is untouched'") -and $runnerText.Contains("'The game''s Saves folder is untouched'") -and
+    $runnerText.Contains("function Get-SavesListing([string]`$dir) { Get-UserSubfolderListing `$dir 'Saves' }"))
 
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

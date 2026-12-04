@@ -38,11 +38,12 @@ namespace ByzantineSelfTest.GuardTests
                 p => string.Equals(p, Dir, StringComparison.OrdinalIgnoreCase), null);
         }
 
-        private static Dictionary<string, string> Env(string full = null, string cargo = null)
+        private static Dictionary<string, string> Env(string full = null, string cargo = null, string makeMap = null)
         {
             var env = new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id };
             if (full != null) env[SelfTestGuard.EnvS3FullRun] = full;
             if (cargo != null) env[SelfTestGuard.EnvS3CargoRun] = cargo;
+            if (makeMap != null) env[SelfTestGuard.EnvS3MakeMapRun] = makeMap;
             return env;
         }
 
@@ -64,6 +65,14 @@ namespace ByzantineSelfTest.GuardTests
             T("cargo tokens on S2 refuse", Decide("S2", Env(full: Id, cargo: Id)).Mode == GuardMode.RefuseAndQuit);
             T("full token without batch mode refuses", Decide("S3", Env(full: Id), batch: false).Mode == GuardMode.RefuseAndQuit);
             T("whitespace full token is not off", Decide("S3", Env(full: " ")).Mode == GuardMode.RefuseAndQuit);
+            d = Decide("S3", Env(makeMap: Id));
+            T("exact-run S3 make-map token (0.1.36)", d.Mode == GuardMode.Active && d.S3MakeMap && !d.S3Full && !d.S3RetainedCargo);
+            T("make-map with full refuses", Decide("S3", Env(full: Id, makeMap: Id)).Mode == GuardMode.RefuseAndQuit);
+            T("make-map with full and cargo refuses", Decide("S3", Env(full: Id, cargo: Id, makeMap: Id)).Mode == GuardMode.RefuseAndQuit);
+            T("make-map token with another run id refuses", Decide("S3", Env(makeMap: Id + "x")).Mode == GuardMode.RefuseAndQuit);
+            T("make-map token on S0 refuses", Decide("S0", Env(makeMap: Id)).Mode == GuardMode.RefuseAndQuit);
+            T("make-map without batch mode refuses", Decide("S3", Env(makeMap: Id), batch: false).Mode == GuardMode.RefuseAndQuit);
+            T("S3 without the make-map token is not make-map", !Decide("S3", Env()).S3MakeMap);
             var inactive = SelfTestGuard.Decide(new[] { "game.exe" }, true, _ => throw new InvalidOperationException("read"), _ => true, null);
             T("an inactive harness does not read the S3 tokens", inactive.Mode == GuardMode.Inactive);
         }

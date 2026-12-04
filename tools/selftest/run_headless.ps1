@@ -117,7 +117,7 @@ param(
     [ValidateRange(0, 2000)][int]$S1ColdReadDelayMs = 0,   # default 0 (off); batch S1 only: page-file read delay in the child
     [switch]$S3PrepareOnly,         # default off; boot-only typed prepare identity, no capture/calls/Enable
     [switch]$S3StorageSnapshot,     # separate default-off S0 raw7cells diagnostic; excludes S3PrepareOnly
-    [ValidateSet('KeepProbe', 'Full')][string]$S3Stage = 'KeepProbe',   # 0.1.35, batch S3 only: KeepProbe = the single diagnostic Keep call (default); Full = setup + employment
+    [ValidateSet('KeepProbe', 'Full', 'MakeMap')][string]$S3Stage = 'KeepProbe',   # batch S3 only: KeepProbe = the single diagnostic Keep call (default); Full = setup + employment (0.1.35); MakeMap = generate the fixture map in the editor (0.1.36)
     [switch]$S3RetainedCargo,       # 0.1.35, batch S3 only (implies -S3Stage Full): APIShared #170 retained-cargo stages; rig profile only
     [string]$S3CargoFixture = '',   # 0.1.35: built fixture DLL; default runtime\selftest-s3cargo\bin\Release\net481\ByzantineSelfTest.S3Cargo.dll
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
@@ -169,6 +169,7 @@ if (($S3Stage -ne 'KeepProbe' -or $S3RetainedCargo -or $S3CargoFixture) -and ($R
     throw '-S3Stage Full, -S3RetainedCargo and -S3CargoFixture permit only batch scenario S3 without -GraphicsStartup or -Recover.'
 }
 if ($S3CargoFixture -and -not $S3RetainedCargo) { throw '-S3CargoFixture requires -S3RetainedCargo.' }
+if ($S3Stage -eq 'MakeMap' -and $S3RetainedCargo) { throw '-S3Stage MakeMap excludes -S3RetainedCargo.' }
 if ($S2CadenceObserver -and ($Recover -or $Scenario -ne 'S2' -or $GraphicsStartup)) {
     throw '-S2CadenceObserver permits only batch scenario S2 without -GraphicsStartup or -Recover.'
 }
@@ -256,10 +257,10 @@ function Get-UserDataDir {
 }
 function Get-GameListing { Get-ZoneSignatures -Root $GamePath -Sub @('') -Mode Listing -Exclude $listingExclude }
 function Get-UserListing([string]$dir) { Get-ZoneSignatures -Root $dir -Sub @('') -Mode Listing -TopOnly }
-function Get-SavesListing([string]$dir) {
-    (Get-ChildItem -LiteralPath (Join-Path $dir 'Saves') -File -Recurse -ErrorAction SilentlyContinue | Sort-Object FullName |
-        ForEach-Object { "$($_.FullName.Substring($dir.Length))|$($_.Length)|$($_.LastWriteTimeUtc.Ticks)" }) -join "`n"
-}
+function Get-SavesListing([string]$dir) { Get-UserSubfolderListing $dir 'Saves' }
+# 0.1.36 (lead): the author's user maps folder (ConfigSettings.GetUserMapsPath = persistentDataPath\Maps), where the stock
+# editor map save writes; S3 MakeMap saves into the run folder instead, and this listing proves nothing landed here.
+function Get-MapsListing([string]$dir) { Get-UserSubfolderListing $dir 'Maps' }
 function Get-ForeignGames { @(Get-Process -Name $processName -ErrorAction SilentlyContinue) }
 
 # The public native helpers return zero on a failed OS read. Zero headroom also
@@ -459,6 +460,9 @@ function Write-Verdict {
     $userData = Get-UserDataDir
     $savesNow = Get-SavesListing $userData
     $savesBefore = if (Test-Path -LiteralPath (Join-Path $before 'saves.txt')) { (Get-Content -LiteralPath (Join-Path $before 'saves.txt') -Raw).TrimEnd("`r", "`n") } else { $null }
+    $mapsNow = Get-MapsListing $userData
+    $mapsBeforePath = Join-Path $before 'maps.txt'
+    $mapsBefore = if (Test-Path -LiteralPath $mapsBeforePath) { (Get-Content -LiteralPath $mapsBeforePath -Raw).TrimEnd("`r", "`n") } else { $null }
     $resultSnapshot = Read-DriverResult $result
     $driverDone = $resultSnapshot.Complete
     if ($ctx.Contains('PaidRecruitmentSpecSha') -and $ctx.PaidRecruitmentSpecSha -and $driverDone -and -not $ctx.MemoryFloor) {
@@ -536,6 +540,8 @@ function Write-Verdict {
             Add-RunnerLine $(if ($ctx.ListDiff.Count -eq 0) { 'PASS' } else { 'FAIL' }) 'Other game files equal to the before-state (length and time)' $(if ($ctx.ListDiff.Count -eq 0) { "$($ctx.ListCount) files compared; outside changes excluded" } else { "$($ctx.ListDiff.Count) difference(s): $((@($ctx.ListDiff) | Select-Object -First 30) -join '; ')" })
         }
         else { Add-RunnerLine 'FAIL' 'plugins/** and config/** hash equal to the before-state' 'not verified (the verify step did not run)' }
+        if ($null -eq $mapsBefore) { Add-RunnerLine 'NOTE' "the user Maps folder was not listed before the launch (a runner before 0.1.36 started this run)" }
+        else { Add-RunnerLine $(if ($mapsNow -eq $mapsBefore) { 'PASS' } else { 'FAIL' }) 'The game''s user Maps folder is untouched' "files listed before and after (name, size, time)$(if ($mapsNow -ne $mapsBefore) { ': before [' + ($mapsBefore -replace "`n", '; ') + '] after [' + ($mapsNow -replace "`n", '; ') + ']' })" }
         Add-RunnerLine $(if ($null -ne $savesBefore -and $savesNow -eq $savesBefore) { 'PASS' } else { 'FAIL' }) 'The game''s Saves folder is untouched' 'files listed before and after (name, size, time)'
     }
     if ($ctx.Token) { Add-RunnerLine $(if ($ctx.LockReleased) { 'PASS' } else { 'FAIL' }) 'Install lock released' "$($ctx.LockReleaseDetail)" }
@@ -1093,6 +1099,7 @@ try {
     $userTop = @(Get-ChildItem -LiteralPath $userData -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Length -le 64MB -or $_.Name -like 'Player*.log' })
     foreach ($f in $userTop) { Copy-Item -LiteralPath $f.FullName -Destination $userBackup -Force }
     Set-Content -LiteralPath (Join-Path $beforeDir 'saves.txt') -Value (Get-SavesListing $userData) -Encoding utf8
+    Set-Content -LiteralPath (Join-Path $beforeDir 'maps.txt') -Value (Get-MapsListing $userData) -Encoding utf8
     $l1 = Get-GameListing
     $resynced = Sync-BeforeCopies $GamePath $copies $filesDir $l1   # a file changed between its copy and this listing is copied again
     Save-JsonAtomic (Join-Path $beforeDir 'listing-launch.json') $l1
@@ -1112,6 +1119,7 @@ try {
     $envOverrides['BYZ_SELFTEST_S3_PREPARE_COHORT_SHA'] = $(if ($S3PrepareOnly -or $S3StorageSnapshot) { $s3PrepareCohortSha } else { $null })
     $envOverrides['BYZ_SELFTEST_S3_FULL_RUN'] = $(if ($Scenario -eq 'S3' -and $S3Stage -eq 'Full') { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_S3_CARGO_RUN'] = $(if ($S3RetainedCargo) { $runId } else { $null })
+    $envOverrides['BYZ_SELFTEST_S3_MAKE_MAP_RUN'] = $(if ($Scenario -eq 'S3' -and $S3Stage -eq 'MakeMap') { $runId } else { $null })
     if ($GraphicsStartup) { $envOverrides['BYZ_SELFTEST_GRAPHICS'] = '1' }
     # Right before the launch (RIG_COINSTALL finding 4: the previous last check, after the lock, was about 70 s earlier).
     $foreignNow = @(Get-ForeignGames)

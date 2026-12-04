@@ -1057,6 +1057,15 @@ function Test-ByteSequence([byte[]]$Bytes, [byte[]]$Needle) {
 }
 
 <#
+  One user-data subfolder (Saves, Maps), recursive: "<relative path>|<length>|<last write ticks>" per file, sorted, joined
+  by newlines; empty when the folder is missing. The runner compares the listing before the launch with the one after.
+#>
+function Get-UserSubfolderListing([string]$Dir, [string]$Sub) {
+    (Get-ChildItem -LiteralPath (Join-Path $Dir $Sub) -File -Recurse -Force -ErrorAction SilentlyContinue | Sort-Object FullName |
+        ForEach-Object { "$($_.FullName.Substring($Dir.Length))|$($_.Length)|$($_.LastWriteTimeUtc.Ticks)" }) -join "`n"
+}
+
+<#
   Fail-fast for a modal dialog nobody can see (lead, 2026-12-04, N1 run A run-20261204-015313: SE 2.15's mod
   compatibility check showed a '#32770' "Script Extender" dialog on the private desktop and the game waited for the
   900 s timeout). $Seen maps a dialog key (HiddenDesktopProcess.VisibleDialogsOfRun: "0x<hwnd>|pid <pid>|<title>") to
