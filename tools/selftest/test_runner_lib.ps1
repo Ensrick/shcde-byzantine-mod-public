@@ -1290,6 +1290,12 @@ T 'T1 edits: team colours, apothecary, starting troops, army size, building limi
     $g.Contains("[`"Team Colors`"]`r`nBlue = `"#FF00FF`"`r`nRed = [0, 255, 0]`r`n") -and $g.Contains('UnitLimit = 4000') -and $g.Contains("[`"Building Limit`"]`r`nBuildingLimit = 32000") -and
     $g.Contains("[`"Skirmish Starting Troops`".Normal]`r`nKnight = 2`r`nSpearman = 0`r`nArcher = 3") -and $g.Contains('ImprovedSpearman = true') -and $g.Contains('AdvancedSkirmishOptionsEnabled = false') -and
     $g.Contains('NeedsWorker = false') -and $m.Contains('BedouinHealMultiplier = 0') -and $s.Contains("[STRUCT_GOODS_YARD]`r`nWoodCost = 5`r`nGoldCost = 20"))
+T 'T1 edits (0.1.67): Engineer Speed 8 only for -TweakerOnly speed, which needs its section' ($u -notmatch 'CHIMP_TYPE_ENGINEER' -and (@(Get-TweakerProblems $cdtGame 'speed') -join ';') -like '*Section `[CHIMP_TYPE_ENGINEER`] not found*')
+[IO.File]::WriteAllText((Join-Path $cdtDir 'CrusaderDETweaker_Units.toml'), $cdtUnits + "`r`n[CHIMP_TYPE_ENGINEER]`r`nSpeed = -1`r`n", [Text.UTF8Encoding]::new($false))
+$uSpeed = (Get-TweakerTestConfigs $cdtGame 'speed')['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml']
+$uPlain = (Get-TweakerTestConfigs $cdtGame 'economy')['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml']
+T 'T1 edits (0.1.67): -TweakerOnly speed writes [CHIMP_TYPE_ENGINEER] Speed = 8, other stages leave it' ($uSpeed -match '(?ms)^\[CHIMP_TYPE_ENGINEER\]\r\nSpeed = 8\r$' -and $uPlain -match '(?ms)^\[CHIMP_TYPE_ENGINEER\]\r\nSpeed = -1\r$' -and
+    $runnerText.Contains("[ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed')][string]`$TweakerOnly = ''") -and $runnerText.Contains('Get-TweakerTestConfigs $GamePath $TweakerOnly'))
 [IO.File]::WriteAllText((Join-Path $cdtDir 'CrusaderDETweaker_Units.toml'), $cdtUnits.Replace("[CHIMP_TYPE_XBOWMAN]`r`nEngageRange = -1`r`n`r`n", ''), [Text.UTF8Encoding]::new($false))
 T 'T1 preflight: a Units file without a needed section is named' (@(Get-TweakerProblems $cdtGame) -join ';' -like '*Section `[CHIMP_TYPE_XBOWMAN`] not found*')
 [IO.File]::WriteAllText((Join-Path $cdtDir 'CrusaderDETweaker_Units.toml'), $cdtUnits, [Text.UTF8Encoding]::new($false))

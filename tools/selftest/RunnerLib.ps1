@@ -1451,7 +1451,7 @@ function Get-NativeCrashCompletion([string]$Text, [byte[]]$DumpPrefix, [long]$Du
 # H1 runs Crusader DE Handicap's test-only driver (CrusaderDEHandicap tests/CrusaderDEHandicap.SelfTest) against the
 # installed Handicap; T1 runs the installed Crusader DE Tweaker's built-in self-test. Both drivers are used unchanged:
 # the runner writes their test configs right before the launch (the values of their own scripts/test_headless.ps1:
-# CrusaderDEHandicap 0024732, crusader-de-tweaker c5886d1) and puts the author's files back afterwards; the harness
+# CrusaderDEHandicap 0024732, crusader-de-tweaker v2.11.3) and puts the author's files back afterwards; the harness
 # holds their Application.Quit until it has mapped their END line.
 
 function Get-CompanionFixtureArguments([string]$Scenario, [string]$RunDir, [string]$TweakerOnly = '', [bool]$TweakerQuick = $false) {
@@ -1519,13 +1519,14 @@ function Get-HandicapTestConfigs([string]$Dir, [bool]$ApiSharedLifecycle = $fals
   (the Tweaker writes them at its first start); every section the edits need must exist (Get-TweakerTestConfigs).
 #>
 function Get-TweakerProblems([string]$GamePath, [string]$Only = '', [bool]$Quick = $false) {
+    # (0.1.67: -Only speed also needs a [CHIMP_TYPE_ENGINEER] section; the edits are tried with the selected stage.)
     $p = New-Object System.Collections.Generic.List[string]
     $dll = Join-Path $GamePath 'BepInEx\plugins\CrusaderDETweaker\CrusaderDETweaker.dll'
     if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) { $p.Add("the Crusader DE Tweaker is not installed ($dll missing); the runner does not deploy it (installing it needs the author's go)"); return $p.ToArray() }
     try { $bytes = [IO.File]::ReadAllBytes($dll) } catch { $p.Add("CrusaderDETweaker.dll is unreadable: $($_.Exception.Message)"); return $p.ToArray() }
     $flags = @('-cdt-selftest') + $(if ($Only) { @('-cdt-selftest-only') } else { @() }) + $(if ($Quick) { @('-cdt-selftest-quick') } else { @() })
     foreach ($f in $flags) { if (-not (Test-ByteSequence $bytes ([Text.Encoding]::Unicode.GetBytes($f)))) { $p.Add("the installed CrusaderDETweaker.dll has no $f flag") } }
-    try { $null = Get-TweakerTestConfigs $GamePath } catch { $p.Add($_.Exception.Message) }
+    try { $null = Get-TweakerTestConfigs $GamePath $Only } catch { $p.Add($_.Exception.Message) }
     return $p.ToArray()
 }
 
@@ -1550,10 +1551,12 @@ function Add-CdtTomlSection([string]$text, [string]$header) {
 
 <#
   The Tweaker's test values applied to its four config texts, in that script's order (keep in sync with crusader-de-tweaker
-  Tests/HeadlessSelfTest*.cs; c5886d1). $Texts: Units, Globals, Multipliers, Structures. Returns the same keys, edited.
+  Tests/HeadlessSelfTest*.cs; c5886d1, plus v2.11.3's -Only speed: Engineer Speed 8 in that stage only, 98fc9fe).
+  $Texts: Units, Globals, Multipliers, Structures. Returns the same keys, edited.
 #>
-function Get-TweakerTestEdits($Texts) {
+function Get-TweakerTestEdits($Texts, [string]$Only = '') {
     $unitSpeeds = [ordered]@{ 'CHIMP_TYPE_CATAPULT' = 8; 'CHIMP_TYPE_SIEGE_TOWER' = 1; 'CHIMP_TYPE_ARCHER' = 8 }
+    if ($Only -eq 'speed') { $unitSpeeds['CHIMP_TYPE_ENGINEER'] = 8 }   # HeadlessSelfTest.EngineerSpeed (the engines stage crews its engines with Engineers)
     $teamColors = [ordered]@{ 'Red' = '[0, 255, 0]'; 'Blue' = '"#FF00FF"' }
     $xbowRanges = [ordered]@{ 'AttackRange' = 80; 'EngageRange' = 80 }
     $apothecaryHealing = [ordered]@{ 'HealPercent' = '10'; 'HealHitPoints' = '-1'; 'RadiusTiles' = '8'; 'IntervalTicks' = '50'; 'OutOfCombatTicks' = '200'; 'NeedsWorker' = 'false' }
@@ -1591,7 +1594,7 @@ function Get-TweakerTestEdits($Texts) {
 }
 
 # The Tweaker's four config files as they are now, with the test values applied, keyed by their path under the game folder.
-function Get-TweakerTestConfigs([string]$GamePath) {
+function Get-TweakerTestConfigs([string]$GamePath, [string]$Only = '') {
     $files = [ordered]@{ Units = 'CrusaderDETweaker_Units.toml'; Globals = 'CrusaderDETweaker_GameplaySettings.toml'; Multipliers = 'CrusaderDETweaker_GlobalMultipliers.cfg'; Structures = 'CrusaderDETweaker_Structures.toml' }
     $texts = [ordered]@{}
     foreach ($k in $files.Keys) {
@@ -1599,7 +1602,7 @@ function Get-TweakerTestConfigs([string]$GamePath) {
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "BepInEx\config\CrusaderDETweaker\$($files[$k]) is missing (the Tweaker writes it at its first start)" }
         $texts[$k] = [IO.File]::ReadAllText($path)
     }
-    $edited = Get-TweakerTestEdits $texts
+    $edited = Get-TweakerTestEdits $texts $Only
     $out = [ordered]@{}
     foreach ($k in $files.Keys) { $out["BepInEx/config/CrusaderDETweaker/$($files[$k])"] = $edited[$k] }
     return $out

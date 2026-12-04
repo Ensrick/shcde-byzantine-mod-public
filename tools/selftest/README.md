@@ -803,8 +803,11 @@ their owners to retire or delegate.
   rewritten` compares the file's SHA-256 at the end of the run with the one written.
 - T1 tests the INSTALLED Crusader DE Tweaker's built-in `-cdt-selftest`; the runner never deploys the Tweaker (the
   preflight names it when absent: it is not installed in the live game as of 2026-12-04). The test values are those of
-  crusader-de-tweaker c5886d1 `scripts/test_headless.ps1`, applied by `Get-TweakerTestEdits` (its Set-TomlKey /
-  Add-TomlSection, ported) to its four config files; a missing file or section is a preflight refusal.
+  crusader-de-tweaker v2.11.3 `scripts/test_headless.ps1`, applied by `Get-TweakerTestEdits` (its Set-TomlKey /
+  Add-TomlSection, ported) to its four config files; a missing file or section is a preflight refusal. Since 0.1.67
+  `-TweakerOnly speed` (Tweaker 2.11.3+) also writes `[CHIMP_TYPE_ENGINEER] Speed = 8`, as its runner does in that stage
+  only. Not wrapped: the unreleased `recruit` stage (2.11.12+, branch fwp/tweaker-fixes), which launches the game twice
+  (`[Compatibility] GameActionHook` Auto, then Own) and compares the two results' OUTCOME lines.
 - Config writes (both): after the before-copies and the launch listings, before the foreign and memory rechecks
   (`Get-CompanionWritePlan` refuses a file without a before-copy; `Write-CompanionConfigs` keeps a copy in
   `<run>\companion-written`). Afterwards `Restore-CompanionWrites` runs whatever happened to the launch: the end state of

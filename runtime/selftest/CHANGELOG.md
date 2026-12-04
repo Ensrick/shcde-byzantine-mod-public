@@ -1,5 +1,15 @@
 # Selftest changelog
 
+## 0.1.67 T1: the Tweaker's speed stage (2026-12-04)
+
+- tweaker: since c5886d1 the Tweaker's runner has `-Only speed` (2.11.3, 98fc9fe): in that stage only it also writes
+  `[CHIMP_TYPE_ENGINEER] Speed = 8` (HeadlessSelfTest.EngineerSpeed). `-TweakerOnly speed` now does the same
+  (`Get-TweakerTestEdits` / `Get-TweakerTestConfigs` take the stage; a Units file without the Engineer section is a
+  preflight refusal for that stage). Everything else matches v2.11.3. The unreleased `recruit` stage (two launches with
+  GameActionHook Auto and Own, OUTCOME lines compared) is not wrapped.
+- Fixtures rebuilt against this harness (#170 0.1.59, #204 0.1.13; no behaviour change).
+- Offline: GuardTests 1653, test_runner_lib 399 (+2).
+
 ## 0.1.66 Scenarios H1 and T1: the Handicap and Tweaker self-tests through the runner (2026-12-04)
 
 Lead's request (ISSUES SELFTEST-OWNLAUNCH-01 items 3 and 4): CrusaderDEHandicap and crusader-de-tweaker launch the game

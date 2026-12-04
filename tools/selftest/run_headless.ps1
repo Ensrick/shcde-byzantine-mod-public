@@ -115,7 +115,7 @@ param(
     [switch]$L1AcceptedCells,        # L1 only (APIShared #203 profile): require the accepted-cell broker line, refuse an already-modified site
     [string]$HandicapDriver = '',    # 0.1.66, H1: the Handicap self-test driver DLL; default <repos>\CrusaderDEHandicap\tests\CrusaderDEHandicap.SelfTest\bin\Release\CrusaderDEHandicap.SelfTest.dll
     [switch]$HandicapApiSharedLifecycle,   # H1 only: UseApiSharedLifecycle = true in the run's Handicap settings (Handicap 1.3.10+)
-    [ValidateSet('', 'economy', 'pools', 'engines', 'engage')][string]$TweakerOnly = '',   # T1 only: -cdt-selftest-only <stage>
+    [ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed')][string]$TweakerOnly = '',   # T1 only: -cdt-selftest-only <stage> (speed: Tweaker 2.11.3+)
     [switch]$TweakerQuick,           # T1 only: -cdt-selftest-quick (unit limit and gameplay options stages)
     [ValidateRange(0, 7)][int]$S5Opponents = 0,   # S5 only and required there: computer opponents of the skirmish (1-7)
     [ValidateRange(0, 20000)][int]$S5MaxUnits = 0, # S5 only: run only the plan steps at or below this many military units (0: every step)
@@ -1009,7 +1009,7 @@ if ($Scenario -eq 'H1') {
 }
 if ($Scenario -eq 'T1') {
     $cdtProblems = @(Get-TweakerProblems $GamePath $TweakerOnly ([bool]$TweakerQuick))
-    Pre 'T1: Crusader DE Tweaker installed with its -cdt-selftest and its four config files' ($cdtProblems.Count -eq 0) $(if ($cdtProblems.Count) { $cdtProblems -join '; ' } else { "Tweaker $(Get-InstalledPluginVersion $GamePath 'CrusaderDETweaker'); $(if ($TweakerOnly) { "-cdt-selftest-only $TweakerOnly" } elseif ($TweakerQuick) { '-cdt-selftest-quick' } else { 'full run' }); test values from crusader-de-tweaker c5886d1 scripts/test_headless.ps1" })
+    Pre 'T1: Crusader DE Tweaker installed with its -cdt-selftest and its four config files' ($cdtProblems.Count -eq 0) $(if ($cdtProblems.Count) { $cdtProblems -join '; ' } else { "Tweaker $(Get-InstalledPluginVersion $GamePath 'CrusaderDETweaker'); $(if ($TweakerOnly) { "-cdt-selftest-only $TweakerOnly" } elseif ($TweakerQuick) { '-cdt-selftest-quick' } else { 'full run' }); test values from crusader-de-tweaker v2.11.3 scripts/test_headless.ps1" })
 }
 if ($paidSpecRel) {
     $st = Test-InputCommitted $repo $paidSpecRel
@@ -1304,7 +1304,7 @@ try {
     # 0.1.66 H1/T1: the companion's test configs are written after the before-copies and the launch listings (before the
     # foreign and memory rechecks, which must stay last), so the author's versions are what Restore-CompanionWrites puts back (also when the launch itself fails).
     if ($Scenario -in @('H1', 'T1')) {
-        $companionTexts = if ($Scenario -eq 'H1') { Get-HandicapTestConfigs (Join-Path $run 'h1-configs') ([bool]$HandicapApiSharedLifecycle) } else { Get-TweakerTestConfigs $GamePath }
+        $companionTexts = if ($Scenario -eq 'H1') { Get-HandicapTestConfigs (Join-Path $run 'h1-configs') ([bool]$HandicapApiSharedLifecycle) } else { Get-TweakerTestConfigs $GamePath $TweakerOnly }
         $ctx.CompanionWrites = @(Get-CompanionWritePlan $GamePath $companionTexts $filesDir)
         Save-State 'companion-configs'
         Write-CompanionConfigs $GamePath $companionTexts (Join-Path $run 'companion-written')
