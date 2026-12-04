@@ -824,8 +824,10 @@ their owners to retire or delegate.
   harness answers Unity's `Application.wantsToQuit` with false for any quit it did not ask for (`CompanionQuitHold`;
   counted in the verdict detail) and lets its own Finish through.
 - Timeouts: H1 1200 s, a T1 stage 1200 s, a full T1 3690 s (the runner's maximum; the Tweaker's own runner allowed 5400 s,
-  so a longer run has to be split into `-TweakerOnly` stages). Memory: unmeasured, the M1 skirmish floors (16 GiB commit,
-  6 resident, 4 reserve).
+  so a longer run has to be split into `-TweakerOnly` stages). Memory: unmeasured; since 2026-12-04 (lead, after rig2's
+  first T1 was refused at 9.98 of 10.00 GiB) S1's measured profile (12 GiB commit, 5.5 resident, 4 reserve: 9.5 GiB
+  available), as for N1 and S3, until their first completed runs record peaks. A runner-only change: the harness DLL and
+  its provenance are unchanged.
 
 ### L1 Landscape Framework editor self-test (0.1.50, 2026-12-04, source and offline tests only)
 

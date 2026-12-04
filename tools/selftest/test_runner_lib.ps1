@@ -1216,7 +1216,7 @@ T 'H1/T1 arguments: the result file in the run folder, T1 stage flags, nothing f
     (Get-CompanionFixtureArguments 'L1' 'C:\r\run-1') -eq '')
 T 'H1/T1 timeouts: H1 1200 s, a T1 stage 1200 s, a full T1 3690 s' ((Get-ScenarioTimeout 'H1' 0) -eq 1200 -and (Get-ScenarioTimeout 'T1' 0 $false $true) -eq 1200 -and (Get-ScenarioTimeout 'T1' 0) -eq 3690 -and (Get-ScenarioTimeout 'T1' 900) -eq 900)
 $mH1 = Get-ScenarioMemoryNeed 'H1'; $mT1 = Get-ScenarioMemoryNeed 'T1'
-T 'H1/T1 memory: the unmeasured M1 skirmish floors (16 / 6 / 4 GiB)' ($mH1.JobGB -eq 16 -and $mH1.WorkingSetGB -eq 6 -and $mH1.ReserveGB -eq 4 -and $mH1.Basis -like 'H1 unmeasured*' -and $mT1.JobGB -eq 16 -and $mT1.Basis -like 'T1 unmeasured*')
+T 'H1/T1 memory: S1''s measured profile until measured (12 / 5.5 / 4 GiB, 9.5 GiB available)' ($mH1.JobGB -eq 12 -and $mH1.WorkingSetGB -eq 5.5 -and $mH1.ReserveGB -eq 4 -and $mH1.Basis -like 'H1 unmeasured: S1*' -and $mT1.JobGB -eq 12 -and $mT1.WorkingSetGB -eq 5.5 -and $mT1.Basis -like 'T1 unmeasured: S1*')
 
 $hcGame = Join-Path $WorkDir 'hcgame'
 $hcDriver = Join-Path $WorkDir 'hcdriver\CrusaderDEHandicap.SelfTest.dll'
