@@ -7,8 +7,8 @@
 **Version collisions (recorded 2026-12-03, startup-perf):** 0.1.18.8 names two builds (PRV-05 `d6115c35` and the first,
 never-staged cold build `28869000`); 0.1.18.9 names both the installed cold build `1f75953b` and Codex's private RC
 `e3f374f4`; 0.1.18.10 names both the installed engine-reads build `7c3cde96` and Codex's never-installed
-`codex/preview-prv05-hoplite-performance-20261202` `3f512cacc`. The staged 0.1.18.11 (`693de15f`) is superseded by the
-combined 0.1.18.12 before install. Every later Preview takes a new number (0.1.18.12 or higher).
+`codex/preview-prv05-hoplite-performance-20261202` `3f512cacc`. 0.1.18.11 (`693de15f`) was installed after all (17:36,
+receipt 20261203-173531); 0.1.18.12 is the Codex fold. Every later Preview takes a new number (0.1.18.12 or higher).
 ## 0.1.19 clock/frame interval diagnostics (2026-10-22, source candidate)
 
 - Add the shared art-operation raw clock and thread endpoints without changing page loading, appearance, hash integrity or elapsed-time boundaries.
@@ -22,7 +22,20 @@ combined 0.1.18.12 before install. Every later Preview takes a new number (0.1.1
   actual Unity callback ordering and a cause of slow frames are not established.
 
 
-## 0.1.18.11 non-blocking Lord and Hoplite combat reads (2026-12-03, STAGED from a side branch, not installed)
+## 0.1.18.12 Codex fold: Hoplite metadata reuse, narrower cursor prefetch, HUD matchers, ghost pump (2026-12-03, STAGED from a side branch, not installed)
+
+- Built from `claude/preview-011812-codex-fold-20261203` (`1de5abb0`, DLL `8DA4C5B2`) on 0.1.18.11 (`693de15f`,
+  installed 17:36, receipt 20261203-173531); carries 0.1.18.1 to 0.1.18.11 (PRV-05 included).
+- Codex 817459f3b: the Hoplite appearance bank reuses validated metadata instead of preflighting every track again, the
+  editor menu prefetches only the default Hoplite's Main track for the cursor (armed or placed Hoplites still prefetch all
+  tracks), and art rows carry raw clock and thread endpoints. The 0.1.18.8 editor-open file warm stays.
+- Codex 0a035b217 (Preview part): saved-tag matchers for ByzantineUnits' optional shared troop groups (default off).
+- The editor-ghost pump change (Codex editor-ghost-pump-source-1), as in ByzantineUnits 0.1.77.10.
+- Not included: Codex's FrameSpec reuse 9ff2755 + 99172531 (reviewed and tested as picks `21078f68` + `7a5f5841` on
+  `claude/preview-framespec-picks-for-011813`, waiting for preserve-codex's manifest); they ride 0.1.18.13.
+- Record: `runtime/units/recipes/0.1.77.10-codex-fold/README.md`. 0.1.19 must carry 0.1.18.1 to 0.1.18.12.
+
+## 0.1.18.11 non-blocking Lord and Hoplite combat reads (2026-12-03, installed 17:36, receipt 20261203-173531)
 
 - Built from `claude/preview-011811-engine-reads-20261203` (693de15f on 0.1.18.10 7c3cde96). Record:
   `runtime/units/recipes/0.1.77.9-engine-reads/FOLLOW_UP.md`. 0.1.19 must carry 0.1.18.1 to 0.1.18.11.

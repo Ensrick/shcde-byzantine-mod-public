@@ -1,0 +1,5 @@
+Codex editor-ghost-pump-source-1 fixture (EditorGhostPumpChecks, 28 checks) run against our DeferredArt, 2026-12-03; scratch copy, one stub added (DdsTexture.ApplyReadDelay no-op)
+control (693de15f DeferredArt, unpatched) [green]: exit 1: SAME_FRAME_GHOST_PUMP_UPLOADED
+candidate (0.1.77.10 / 0.1.18.12 DeferredArt) [green]: exit 0: PASS_EDITOR_GHOST_PUMP 28
+candidate red mode [red]: exit 3: 
+red mode exit 3 = the first check (same-frame speculative queue does not upload) passed and red mode stops there by design; control exits 1 on that same check.

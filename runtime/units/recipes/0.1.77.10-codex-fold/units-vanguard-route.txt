@@ -1,0 +1,19 @@
+PASS VanguardLog.FixedLimitAndEmptyState
+PASS VanguardLog.NativeCategoryBoundaries
+PASS VanguardLog.GaitCategoryBoundaries
+PASS VanguardLog.ExactSlotsCoalesceByCategories
+PASS VanguardLog.FullSignedOwnerDomain
+PASS VanguardLog.IndependentFlags
+PASS VanguardLog.ActionAndGaitIndependence
+PASS VanguardLog.EqualHashDistinctKeys
+PASS VanguardLog.StateInstanceIndependence
+PASS VanguardLog.First63AndDuplicateKeepCap
+PASS VanguardLog.SixtyFourthAcceptedWithLabels
+PASS VanguardLog.CappedDistinctAndDuplicateSilent
+PASS VanguardLog.LegacyFirstObservationAndCapAgreement
+PASS VanguardLog.AllocationCounterPositiveControl
+PASS VanguardLog.DuplicateLoopCount
+PASS VanguardLog.DuplicateLoopAllocatesZero
+PASS VanguardLog.CappedLoopCount
+PASS VanguardLog.CappedLoopAllocatesZero
+{"schema":"units-vanguard-route-log-checks/1","rawExit":0,"totalCases":18,"failedNames":[],"observations":{"AllocationCounter.PositiveBytes":56,"Duplicate.Calls":100000,"Duplicate.Rejected":100000,"Duplicate.AllocatedBytes":0,"Capped.Calls":100000,"Capped.Rejected":100000,"Capped.AllocatedBytes":0},"scope":"Actual BCL Vanguard route-log state only; no VanguardGait/real logger/Unity hook/native/render/full SDK/installed/game-performance acceptance"}

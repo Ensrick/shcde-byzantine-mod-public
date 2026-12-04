@@ -1,0 +1,31 @@
+{
+  "schema": "cat-dds-managed-boundary-checks/1",
+  "complete": true,
+  "checks": 2305,
+  "cases": [
+    "required-marker-and-closed-inventory-paths",
+    "full-parser-lazy-load-and-owner-lifecycle",
+    "proof-source-completeness-and-missing-page-refusals",
+    "lazy-corruption-and-transactional-retry",
+    "actual-compressed-payload-whole-track-LRU",
+    "warm-trim-snapshot-demand",
+    "CAT_DDS-shipping-build-marker-absent-PNG",
+    "typed-single-root-selection-and-format-change-refusals",
+    "actual-qualified-small-DDS-reader-and-upload-boundary",
+    "shared-budget-background-pending-partial-pair-and-cleanup",
+    "pooled-logical-extent-and-nonblocking-verified-handoff"
+  ],
+  "assemblySha256": "fc43aa843a4dc1a23e8ca49a2683512508a18c22787df4de160e6eca0345818c",
+  "runtimeVersion": "9.0.13",
+  "trimDemand": {
+    "count": 8192,
+    "eagerAllocated": 2228224,
+    "demandAllocated": 0
+  },
+  "actual_game_or_Unity_executed": false,
+  "converted_art_pixels_verified": false,
+  "complete_bank_page_Io": "controlled tiny headers; not real DDS payload qualification",
+  "qualified_helpers": "actual byte reader/hash/upload and pool; additive ready-only handoff; controlled Unity boundary",
+  "bytes_written": 29753341,
+  "failure": null
+}

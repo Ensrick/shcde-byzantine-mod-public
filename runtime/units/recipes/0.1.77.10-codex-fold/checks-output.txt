@@ -1,0 +1,18 @@
+Offline checks, 2026-12-03 (startup-perf). Shared-source checks ran on exports of b17f0f6c5 (Units) and 0d7f4d573
+(Preview); the final commits a647ec09 / 1de5abb0 differ from them only in UnitIdentities (c112a6c13) and CHANGELOGs.
+
+units core (first-use) checks: BUILD FAIL CS0246 (fixture stubs lack ByzantineTroopDds; see last line)
+units engine-read-checks: exit 0; PASS outside a batch-mode self-test launch: no delay, one acknowledgement with gate=off (BZSTAT schema=1 kind=counter plugin=EngineReadChecks utc=2026-12-03T23:52:22.1373039Z event=read-delay delay_ms=0 gate=off) / PASS 
+units prefetch-checks: exit 0; store: requested 173, completed 167, hits 160 (waited 20, max 27.7 ms), misses 176, unstarted 3, dropped 3, expired 6, errors 1, worker 2058 ms / PASS 27 checks passed, 0 failed
+preview core (first-use) checks: BUILD FAIL CS0246 (fixture stubs lack ByzantineTroopDds; see last line)
+preview engine-read-checks: exit 0; PASS outside a batch-mode self-test launch: no delay, one acknowledgement with gate=off (BZSTAT schema=1 kind=counter plugin=EngineReadChecks utc=2026-12-03T23:53:14.0763512Z event=read-delay delay_ms=0 gate=off) / PASS 
+preview prefetch-checks: exit 0; store: requested 173, completed 167, hits 160 (waited 21, max 19.4 ms), misses 176, unstarted 3, dropped 3, expired 6, errors 1, worker 2421 ms / PASS 27 checks passed, 0 failed
+preview spear-audio-checks: exit 0; PASS: 16,000 impact selections cover every clip without adjacent repeats; 30,000 kill choices have exact shuffled 2:1 groups; both native spear death banks and special victim branch; other 325 banks unchanged by mapping.
+core (tests/CoreChecks.csproj) build failure predates the fold: its stubs lack ByzantineTroopDds, used by DeferredArt since 289770db and earlier (fixture last changed 2026-10-12); not a gate.
+first-use-checks (--game, --units 0.1.77.10 DLL, --preview 0.1.18.12 DLL): exit 0; PASS 43 checks passed, 0 failed
+CataphractTest 0.1.1.11 BindingChecks (--new Units 0.1.77.10 0b9ac789, --also units-0.1.77.9): PASS 26 checks passed, 0 failed
+CataphractTest 0.1.1.11 BindingChecks (--new Units 0.1.77.10 0b9ac789, --also units-0.1.77.1): PASS 26 checks passed, 0 failed
+CataphractTest dds-checks (85b5aa75 sources = final d86ac3c2 sources): complete=True trimDemand={'count': 8192, 'eagerAllocated': 2228224, 'demandAllocated': 0}
+Units UnitsChecks --identities-only (a647ec09): PASS, 16 original + 5 codec cases (units-identities-only.txt)
+Units UnitsChecks --vanguard-route-logs-only (a647ec09): PASS 18 (units-vanguard-route.txt)
+Ghost-pump fixture (Codex editor-ghost-pump-source-1): control FAIL SAME_FRAME_GHOST_PUMP_UPLOADED, candidate PASS 28 (ghost-pump-checks.txt)

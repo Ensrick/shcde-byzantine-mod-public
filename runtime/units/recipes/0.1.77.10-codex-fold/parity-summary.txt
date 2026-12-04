@@ -1,0 +1,10 @@
+ParityGate (differences by kind; full reports in _work/codex-fold-20261203/parity-*.json)
+units vs Units 0.1.77.9 289770db (installed): 218 - assembly-identity=1 custom-attribute=2 field-added=20 field-metadata=1 field-removed=2 method-added=16 method-body=44 method-removed=7 property-added=2 string-literal-added=109 string-literal-removed=1 type-added=12 type-shape=1
+  types added: ByzantineUnits.EditorPanel/<TryGetTroopHudIconLoader>c__DisplayClass#+0, ByzantineUnits.OwnedTroopHudCategories, ByzantineUnits.OwnedTroopHudCategories/<CreateMatcher>c__DisplayClass#+0, ByzantineUnits.OwnedTroopHudCategories/<TryRegister>c__DisplayClass#+0, ByzantineUnits.OwnedTroopHudCategories/<TryRegister>c__DisplayClass#+1, ByzantineUnits.OwnedTroopHudCategories/LoadedIcon, ByzantineUnits.SelectionKind, ByzantineUnits.SharedTroopHudSession, ByzantineUnits.SharedTroopHudStartup, ByzantineUnits.UnitSelectionKinds, ByzantineUnits.UnitsPlugin/<>O, ByzantineUnits.UnitsPlugin/<Start>c__DisplayClass#+0
+  assembly references changed: none
+preview vs Preview 0.1.18.11 693de15f (installed): 70 - assembly-identity=1 custom-attribute=2 field-added=11 field-metadata=1 method-added=18 method-body=14 method-removed=5 property-added=2 string-literal-added=9 string-literal-removed=4 type-added=3
+  types added: ByzantinePreview.PreviewPlugin/<>O, ByzantinePreview.PreviewPlugin/<CoversTroop>c__DisplayClass#+0, ByzantineStartupArt.DemandLoader/PreparedAppearance
+  assembly references changed: none
+cat vs CataphractTest 0.1.1.10 44bdd559 (installed): 34 - assembly-identity=1 assembly-reference-changed=1 custom-attribute=2 field-added=4 field-metadata=1 field-removed=4 method-added=6 method-body=6 method-removed=4 string-literal-added=2 string-literal-removed=1 type-added=1 type-removed=1
+  types added: ByzantineCataphractTest.ArtBank/<TrimInactive>c__DisplayClass#+0
+  assembly references changed: R:ByzantineUnits

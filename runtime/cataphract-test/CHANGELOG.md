@@ -10,6 +10,17 @@ gameplay, sound and first-test fallback. Full export, guarded upgrade, actual
 native launch and author acceptance are required before this becomes a release.
 
 
+## 0.1.1.11 (2026-12-03, Codex trim-snapshot fold and Units 0.1.77.10 binding, STAGED, not installed)
+
+- Built from `claude/cataphract-011111-codex-fold-20261203` (`d86ac3c2`, DLL `32B94A2F`) on 0.1.1.10 (`44bdd559`).
+- Codex 737bf99a7 (made on 0.1.1.7), ported onto 0.1.1.8's deferred pages: the bank builds the active-action snapshot only
+  when resident plus pending bytes exceed the 384 MiB budget; the eviction itself is unchanged, and the active set still
+  includes each binding's pending action. Its WarmTrimDemand check is in dds-checks. The resident and pending byte totals
+  are plain checked loops: the first port kept 0.1.1.8's LINQ `Sum`, whose boxed enumerator failed that check.
+- `UnitsBridge` accepts, under the unchanged 0.1.77 file pin, exactly Units 0.1.77.1 to 0.1.77.10 (`0b9ac789`).
+- Not folded: 398ce0477 (the same change on the main base), 165297d4f (full-variants-v1 only, not in this DLL),
+  6413fca09 (admits a Codex Units build never staged). Record: `runtime/units/recipes/0.1.77.10-codex-fold/README.md`.
+
 ## 0.1.1.10 (2026-12-03, Units 0.1.77.9 dependency binding, installed 17:17, receipt 20261203-171738)
 
 Requalify 0.1.1.9 (c61935e5) for ByzantineUnits 0.1.77.9 (`993cdcf6`), built on side branch

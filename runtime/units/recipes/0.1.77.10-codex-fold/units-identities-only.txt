@@ -1,0 +1,22 @@
+PASS Identities mark exact global IDs only; a global ID never changes unit
+PASS Identities round-trip with Varangian loadouts and replace the previous map's tags on load
+PASS An empty identity set still saves a full 12-byte payload that clears stale tags
+PASS Every truncation of a saved payload (0-107 bytes) and a trailing byte are rejected
+PASS A payload with another mod's magic (ByzantinePreview HPLT) is rejected
+PASS An unknown format version is rejected
+PASS An unknown unit key is rejected
+PASS A Varangian without a loadout is rejected
+PASS An unknown Varangian loadout is rejected
+PASS A loadout on a unit other than the Varangian is rejected
+PASS A duplicate global ID is rejected
+PASS Zero and negative global IDs are rejected
+PASS Negative and oversized counts are rejected
+PASS Keys are case-sensitive
+PASS A hand-written valid payload is accepted
+PASS A rejected load leaves live tags unchanged; delete and map unload remove tags
+PASS UnitCodec.Historical100001RoundTrip
+PASS UnitCodec.OldReaderMaximumCatalogRowRoundTrip
+PASS UnitCodec.AllCatalogWireAndReferenceIdentity
+PASS UnitCodec.MalformedLoadsPreserveStateAndAccounting
+PASS UnitCodec.FullBudgetAccountingAndRefusal
+{"schema":"units-identity-codec-checks/1","rawExit":0,"originalIdentityChecksInvoked":true,"additionalCases":5,"failedAdditionalNames":[],"scope":"Actual UnitIdentities and UnitCatalog BCL codec only; no game/media/native, pre-effect reservation, archive atomicity, production build or installation acceptance"}
