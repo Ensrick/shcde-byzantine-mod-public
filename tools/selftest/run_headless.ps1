@@ -455,6 +455,27 @@ function Invoke-Afterwards {
                 $ctx.RestoreActions += @($created | ForEach-Object { [ordered]@{ Text = "created <user folder>/$($_.Rel) -> left in place (user folder)"; Ok = $true; Outside = $false } })
                 $ctx.Outside += @($acts | Where-Object Outside | ForEach-Object { "$($_.Kind) <user folder>/$($_.Rel) ($($_.Action))" })
             }
+            # 0.1.69: APIShared's data folder (Documents\SHCDE); only what changed inside the game's lifetime is the run's.
+            $sharedDir = if ($ctx.Contains('SharedDataDir')) { [string]$ctx.SharedDataDir } else { '' }
+            if ($sharedDir) {
+                Invoke-Step 'APIShared data folder (Documents\SHCDE): put back what the run changed' {
+                    $s1 = Read-SignatureFile (Join-Path $before 'shared-launch.json')
+                    if ($null -eq $s1) { throw 'no launch listing of the APIShared data folder (shared-launch.json)' }
+                    $exit = Read-JsonFile (Join-Path $runDir 'game-exit.json')
+                    $s2 = if ($exit -and $null -ne $exit['shared']) { $m = [ordered]@{}; foreach ($k in $exit['shared'].Keys) { $m[$k] = [string]$exit['shared'][$k] }; $m } else { $null }
+                    $now = Get-SharedListing $sharedDir
+                    $plan = @(Get-RestorePlan -AtLaunch $s1 -AtExit $s2 -Now $now -WindowStartUtc (ConvertTo-UtcDate $ctx.LaunchAtUtc) -WindowEndUtc $script:windowEndUtc)
+                    $acts = @(Invoke-RestorePlan -Root $sharedDir -Plan $plan -BackupDir (Join-Path $before 'shared-data') -AfterDir (Join-Path $runDir 'apishared-after') -CreatedDir (Join-Path $runDir 'apishared-created'))
+                    $ctx.RestoreActions += @($acts | ForEach-Object { [ordered]@{ Text = "$($_.Kind) <Documents\SHCDE>/$($_.Rel) -> $($_.Action)"; Ok = $_.Ok; Outside = $_.Outside } })
+                    $ctx.Outside += @($acts | Where-Object Outside | ForEach-Object { "$($_.Kind) <Documents\SHCDE>/$($_.Rel) ($($_.Action))" })
+                    $sharedOutside = @($acts | Where-Object Outside | ForEach-Object Rel)
+                    $ctx.SharedDiff = @(Compare-Signatures $s1 (Get-SharedListing $sharedDir) | Where-Object { $sharedOutside -notcontains $_.Rel } | ForEach-Object { "$($_.Kind) $($_.Rel)" })
+                    $ctx.SharedCount = $s1.Count
+                    $ctx.SharedMoved = @($acts | Where-Object { $_.Kind -eq 'created' -and $_.Ok -and -not $_.Outside }).Count
+                    $ctx.SharedPutBack = @($acts | Where-Object { $_.Kind -ne 'created' -and $_.Ok -and -not $_.Outside }).Count
+                    if ($acts.Count) { Lock-Record "self-test run $($ctx.RunId) APIShared data folder $sharedDir`: $(@($acts | Where-Object { -not $_.Outside }).Count) file action(s), $(@($acts | Where-Object Outside).Count) outside change(s) left in place" }
+                }
+            }
         }
         if ($ctx.Installed) { Invoke-Step 'verify' {
             $h0 = Read-SignatureFile (Join-Path $before 'hashes.json')
@@ -639,6 +660,11 @@ function Write-Verdict {
         if ($null -eq $mapsBefore) { Add-RunnerLine 'NOTE' "the user Maps folder was not listed before the launch (a runner before 0.1.36 started this run)" }
         else { Add-RunnerLine $(if ($mapsNow -eq $mapsBefore) { 'PASS' } else { 'FAIL' }) 'The game''s user Maps folder is untouched' "files listed before and after (name, size, time)$(if ($mapsNow -ne $mapsBefore) { ': before [' + ($mapsBefore -replace "`n", '; ') + '] after [' + ($mapsNow -replace "`n", '; ') + ']' })" }
         Add-RunnerLine $(if ($null -ne $savesBefore -and $savesNow -eq $savesBefore) { 'PASS' } else { 'FAIL' }) 'The game''s Saves folder is untouched' 'files listed before and after (name, size, time)'
+        # 0.1.69: APIShared's data folder (Documents\SHCDE), compared with its launch listing after the restore.
+        $sharedDirV = if ($ctx.Contains('SharedDataDir')) { [string]$ctx.SharedDataDir } else { '' }
+        if (-not $sharedDirV) { Add-RunnerLine 'NOTE' 'APIShared data folder (Documents\SHCDE): not present at the launch (or a runner before 0.1.69 started this run)' }
+        elseif (-not $ctx.Contains('SharedDiff')) { Add-RunnerLine 'FAIL' 'APIShared data folder (Documents\SHCDE) equals its launch state' 'not verified (its restore step did not run)' }
+        else { Add-RunnerLine $(if (@($ctx.SharedDiff).Count -eq 0) { 'PASS' } else { 'FAIL' }) 'APIShared data folder (Documents\SHCDE) equals its launch state' $(if (@($ctx.SharedDiff).Count -eq 0) { "$($ctx.SharedCount) files listed at the launch; $($ctx.SharedMoved) run-created file(s) moved to <run>\apishared-created, $($ctx.SharedPutBack) changed file(s) put back from their before-copies; changes outside the game's lifetime left in place; empty folders left" } else { "$(@($ctx.SharedDiff).Count) difference(s): $((@($ctx.SharedDiff) | Select-Object -First 10) -join '; ')" }) }
     }
     if ($ctx.Token) { Add-RunnerLine $(if ($ctx.LockReleased) { 'PASS' } else { 'FAIL' }) 'Install lock released' "$($ctx.LockReleaseDetail)" }
     # BepInEx load order: the run must boot the author's plugin order (the harness adds itself, nothing moves).
@@ -1061,6 +1087,7 @@ $plan = @(
     $(if ($Scenario -in @('S1', 'S5')) { 'Page cache label: system uptime and the Byzantine page files'' newest last access (metadata only) -> <run>\page-cache-state.json and a NOTE in overall.txt, taken before the before-state hash' } else { 'Page cache label: not recorded (S1 and S5 only)' }),
     "S1 DDS factory profiling: $([bool]$S1DdsFactoryProfile); child BYZ_SELFTEST_DDS_PHASE_RUN $(if ($S1DdsFactoryProfile) { '= exact generated run id (batch S1 only)' } else { 'explicitly removed, including any inherited value' }); independent of metadata-only preflight; the parent environment is unchanged",
     "Watch every 250 ms: user-desktop windows of the job and its descendants, MainWindowHandle, foreign '$processName' process, available RAM < $RamKillFloorGB GB, commit headroom < $CommitKillFloorGB GB (a memory-floor kill is an environment abort: INCOMPLETE), timeout $TimeoutSeconds s; peak job memory, game and job-wide working sets; end the run 60 s after the driver's END line; await the exit on the process handle; exit listings",
+    "APIShared data folder (0.1.69): $(Get-SharedDataDir) listed with before-copies of its small files right before the launch and at exit; afterwards run-created files move to <run>\apishared-created and changed ones come back from their before-copies (only changes inside the game's lifetime; empty folders stay)",
     "Afterwards, each step on its own (a foreign Stronghold process stops the rest): keep the run's logs; move $testPlugin to $archive\ByzantineSelfTest.bak.<stamp>; crash dumps (run's own to the run folder, SE-trimmed ones put back); put back ONLY what changed during the game's lifetime, report anything else (left in place); verify plugins/** and config/** hashes (allowlist: $(if ($HashAllowlist.Count) { $HashAllowlist -join ', ' } else { 'none' })); release the lock (inner finally); AbiCheck --native again; load-order and unity.log checks; overall.txt",
     "Real runs take longer than an agent's 10-minute foreground call: use -Detach and watch $runPlan\runner.log; if a runner dies, finish it with -Recover <run folder>",
     "Summary afterwards: py -3 -I tools\selftest\summarize.py <run folder>"
@@ -1299,6 +1326,18 @@ try {
     $resynced = Sync-BeforeCopies $GamePath $copies $filesDir $l1   # a file changed between its copy and this listing is copied again
     Save-JsonAtomic (Join-Path $beforeDir 'listing-launch.json') $l1
     Save-JsonAtomic (Join-Path $beforeDir 'user-launch.json') (Get-UserListing $userData)
+    # 0.1.69: APIShared's data folder (Documents\SHCDE): before-copies of its small files, then its launch listing.
+    $sharedData = Get-SharedDataDir
+    if ($sharedData -and (Test-Path -LiteralPath $sharedData -PathType Container)) {
+        $sharedBackup = Join-Path $beforeDir 'shared-data'
+        $sharedCopies = @(Get-SmallListedFiles (Get-SharedListing $sharedData))
+        $sharedCopied = Backup-Files $sharedData $sharedCopies $sharedBackup
+        $s1 = Get-SharedListing $sharedData
+        $null = Sync-BeforeCopies $sharedData $sharedCopies $sharedBackup $s1
+        Save-JsonAtomic (Join-Path $beforeDir 'shared-launch.json') $s1
+        $ctx.SharedDataDir = $sharedData
+        Say "APIShared data folder $sharedData`: $($s1.Count) listed files, $sharedCopied before-copies"
+    }
     Say "Before-state: $($h0.Count) hashed files, $($l0.Count) listed files, $copied before-copies ($resynced re-copied), $($userTop.Count) user files, $($kept.Count) crash dumps kept ($(@($kept.Values | ForEach-Object { $_.How }) | Group-Object | ForEach-Object { "$($_.Count) $($_.Name)" }))"
 
     # 0.1.66 H1/T1: the companion's test configs are written after the before-copies and the launch listings (before the
@@ -1439,7 +1478,7 @@ try {
     $ctx.GameExitCode = $game.ExitCode
     if ($ctx.EndReason -eq 'not launched') { $ctx.EndReason = "the game exited by itself (exit code $($game.ExitCode))" }
     $ctx.ExitAtUtc = (Get-Date).ToUniversalTime().ToString('o')
-    Save-JsonAtomic (Join-Path $run 'game-exit.json') ([ordered]@{ at = $ctx.ExitAtUtc; game = (Get-GameListing); user = (Get-UserListing $userData) })
+    Save-JsonAtomic (Join-Path $run 'game-exit.json') ([ordered]@{ at = $ctx.ExitAtUtc; game = (Get-GameListing); user = (Get-UserListing $userData); shared = $(if ($ctx.SharedDataDir) { Get-SharedListing $ctx.SharedDataDir } else { $null }) })
     Save-State 'exited'
     Say "Run ended: $($ctx.EndReason) after $([int]((Get-Date) - $launchAt).TotalSeconds) s"
 }
@@ -1451,7 +1490,7 @@ catch {
     if ($game) { try { $game.Kill(); [void]$game.WaitForExit(15000) } catch { } }
     if ($ctx.Launched -and -not $ctx.ExitAtUtc) {
         $ctx.ExitAtUtc = (Get-Date).ToUniversalTime().ToString('o')
-        try { Save-JsonAtomic (Join-Path $run 'game-exit.json') ([ordered]@{ at = $ctx.ExitAtUtc; game = (Get-GameListing); user = (Get-UserListing $userData) }) } catch { Say "exit listing not saved: $($_.Exception.Message)" }
+        try { Save-JsonAtomic (Join-Path $run 'game-exit.json') ([ordered]@{ at = $ctx.ExitAtUtc; game = (Get-GameListing); user = (Get-UserListing $userData); shared = $(if ($ctx.SharedDataDir) { Get-SharedListing $ctx.SharedDataDir } else { $null }) }) } catch { Say "exit listing not saved: $($_.Exception.Message)" }
     }
 }
 finally {

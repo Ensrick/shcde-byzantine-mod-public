@@ -1688,3 +1688,32 @@ function Restore-CompanionWrites([string]$GamePath, $Writes, [string]$FilesDir, 
     }
     return $out.ToArray()
 }
+
+# ---- 0.1.69: APIShared's data folder (Documents\SHCDE) ---------------------------------------------------------------
+# APIShared and the Serp mods keep their data outside the game and user folders: every launch creates
+# Documents\SHCDE\APIShared\Inst\<id>\RestartPreparation.json.migration.json and may rewrite <mod>_Serp\settings.msgpack
+# (rig2, 2026-12-04; twelve Inst files since 2026-12-03). The runner lists that folder right before the launch, before-copies
+# its small files, lists it again at exit, and with the attributed restore (Get-RestorePlan: only changes inside the
+# game's lifetime are the run's) moves run-created files into <run>\apishared-created and puts changed ones back. A file
+# the author's own session wrote before the launch or after the exit is never touched. Empty folders stay.
+
+function Get-SharedDataDir([string]$Documents = [Environment]::GetFolderPath('MyDocuments')) {
+    if ([string]::IsNullOrWhiteSpace($Documents)) { return $null }
+    return (Join-Path $Documents 'SHCDE')
+}
+
+function Get-SharedListing([string]$Dir) {
+    if (-not $Dir -or -not (Test-Path -LiteralPath $Dir -PathType Container)) { return [ordered]@{} }
+    return (Get-ZoneSignatures -Root $Dir -Sub @('') -Mode Listing)
+}
+
+# The relative paths of a listing ("<length>|<ticks>") whose files are at most $MaxBytes: the ones that get a before-copy.
+function Get-SmallListedFiles($Listing, [long]$MaxBytes = 64MB) {
+    $out = New-Object System.Collections.Generic.List[string]
+    if ($null -eq $Listing) { return $out.ToArray() }
+    foreach ($k in @($Listing.Keys)) {
+        $len = [long]-1
+        if ([long]::TryParse("$($Listing[$k])".Split('|')[0], [ref]$len) -and $len -ge 0 -and $len -le $MaxBytes) { $out.Add([string]$k) }
+    }
+    return $out.ToArray()
+}
