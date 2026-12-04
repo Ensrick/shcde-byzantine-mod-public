@@ -25,7 +25,7 @@ namespace ByzantineSelfTest.MapperStartFixture
     {
         public const string Guid = "byzantine.selftest.mapperstart";
         public const string Name = "Byzantine self-test #204 mapper-start fixture (never shipped)";
-        public const string Version = "0.1.1";   // 0.1.1: rebuilt against harness 0.1.55 (no behaviour change)
+        public const string Version = "0.1.2";   // 0.1.1/0.1.2: rebuilt against harness 0.1.55/0.1.56 (no behaviour change)
         private const int Order = 1000;   // after the SDK's own observer (default order), so its OnStarted precedes our completed
 
         private void Awake()

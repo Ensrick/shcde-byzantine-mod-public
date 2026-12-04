@@ -51,7 +51,9 @@ namespace ByzantineSelfTest.GuardTests
             var ed = Seq((M1Kinds.Start, 80, 0, false), (M1Kinds.Sdk, 80, 1, false), (M1Kinds.Done, 80, 1, false));
             T("editor: starting < completed and SDK with one result passes without camera events", M1Rules.CheckInvocation(ed, 80, false, false, out int er) == null && er == 1);
             var edCam = Seq((M1Kinds.Start, 80, 0, false), (M1Kinds.CamPre, 80, 0, false), (M1Kinds.CamPost, 80, 1, false), (M1Kinds.Sdk, 80, 1, false), (M1Kinds.Done, 80, 1, false));
-            T("editor: camera events fail (the broker skips editor starts)", M1Rules.CheckInvocation(edCam, 80, false, false, out _)?.Contains("camera events in the editor") == true);
+            T("editor (0.1.56): a camera pair in the in-game order passes (run-20261204-091603)", M1Rules.CheckInvocation(edCam, 80, false, false, out int ecr) == null && ecr == 1);
+            var edCamBad = Seq((M1Kinds.Start, 80, 0, false), (M1Kinds.CamPre, 80, 0, false), (M1Kinds.Sdk, 80, 1, false), (M1Kinds.CamPost, 80, 1, false), (M1Kinds.Done, 80, 1, false));
+            T("editor: a camera pair out of order fails", M1Rules.CheckInvocation(edCamBad, 80, false, false, out _) != null);
             T("editor: no SDK OnStarted fails", M1Rules.CheckInvocation(Seq((M1Kinds.Start, 80, 0, false), (M1Kinds.Done, 80, 1, false)), 80, false, false, out _)?.Contains("0 sdk") == true);
 
             T("view moved: more than 8 tiles", M1Rules.Moved(100, 100, 109, 100) && !M1Rules.Moved(100, 100, 108, 92));

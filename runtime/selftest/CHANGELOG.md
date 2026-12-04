@@ -1,5 +1,17 @@
 # Selftest changelog
 
+## 0.1.56 M2: the camera broker notifies in the editor (2026-12-04)
+
+- Rig run-20261204-091603 (M2 on 0.1.54): startup proof PASS, fixture PASS; "M2 editor mapper start" FAILed on my
+  rule only: the editor start gave start < camera Pre < camera Post < SDK OnStarted < completed for MAPPER_GRANARY
+  (result 80), but 0.1.51 expected no camera events in the editor. APIShared #204's broker notifies whenever a native
+  world and mission session exist (MapperSelectionCameraEvents.cs at ba0caa58: calls outside a current native
+  world/mission bypass notifications), which the editor map has; "missionless" starts are the ones it skips.
+- `M1Rules.CheckInvocation` (editor): a camera Pre/Post pair, when present, is held to the in-game order and flags;
+  without it, start < completed, start < SDK and equal results as before. On 091603's events this passes.
+- Fixtures rebuilt against this harness (#170 0.1.48, #204 0.1.2; no behaviour change).
+- Offline: GuardTests 1606 (+1).
+
 ## 0.1.55 M1 camera: the stockpile is STRUCT_GOODS_YARD (2026-12-04)
 
 - Rig run-20261204-091258 (M1 on 0.1.52, OVERALL INCOMPLETE): startup proof PASS (SDK observing line; StartMapperItem

@@ -17,7 +17,8 @@
 //         PASS = one centred without the policy and none moved with it; SKIP when none centred (batch rendering may
 //         not move the view); FAIL when one moved with SuppressCamera or an invocation's order is wrong.
 //   M2  the harness editor map, then one editor start (placeBuildingInteraction(MAPPER_GRANARY)): starting <
-//       completed and the SDK OnStarted with the same result, no camera events (the broker skips the editor).
+//       completed and the SDK OnStarted with the same result; the camera broker notifies in the editor too (it needs
+//       only a native world and mission session), so a camera Pre/Post pair, when present, keeps the in-game order.
 //   The runner checks the SDK's startup line and that the rig hook-chain probe shows no ByzantineSdk owner on
 //   StartMapperItem.
 //

@@ -757,7 +757,9 @@ the #204 RC plus the SDK candidate. Rally flags wait for Serpens's answer and ar
   centred (batch rendering may not move the view) or the view does not follow setMapRotation, FAIL when the camera moved
   with SuppressCamera or an invocation's order is wrong. Every started placement is cancelled; nothing is placed or saved.
 - M2 (S0 census, the disposable editor map, one `placeBuildingInteraction(MAPPER_GRANARY)`): `M2 editor mapper start`:
-  starting < completed and the SDK OnStarted with the same result, and no camera events (the broker skips the editor).
+  starting < completed and the SDK OnStarted with the same result. APIShared's camera broker also notifies in the
+  editor (it needs only a native world and mission session; rig run-20261204-091603), so a camera Pre/Post pair there
+  is allowed and held to the in-game order (0.1.56).
 - Memory: M1 the cargo world's unmeasured floors (16 GiB commit, 6 resident, 4 reserve), M2 S1's editor profile.
   Timeouts M1 900 s, M2 480 s.
 
