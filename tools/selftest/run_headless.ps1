@@ -70,8 +70,10 @@
          into the run folder before the launch); S5 skirmish AI/unit stress (-S5Opponents 1-7 computer lords; staged
          military spawns, mass move/attack, save + load into the run folder; reads tools\selftest\s5_stress_plan.json,
          copied into the run folder; -S5MaxUnits <n> runs only the plan steps at or below n; explicit -S5ExtremeTroops
-         selects the stock Extreme Troops setup with pre-staging native readback). Default -TimeoutSeconds:
-         480 s for S0/S1/S4, 900 s for S2/S3, 2400 s for S5.
+         selects the stock Extreme Troops setup with pre-staging native readback); N1 the S0 census, then
+         ByzantineNaval's own movement fixture (0.2.9.4+, armed by -naval-movement-test -naval-test-result
+         <run>\naval-result.txt; its editor map, units, clicks and save stay in the fixture and the run folder), mapped
+         into checks by ScenarioN1Naval. Default -TimeoutSeconds: 480 s for S0/S1/S4, 900 s for S2/S3/N1, 2400 s for S5.
       7. overall.txt: OVERALL PASS / FAIL / INCOMPLETE (the driver's verdict: INCOMPLETE when a required check was
          SKIP or a memory floor ended the run), runner checks (window hits, restore steps, crash dumps, outside changes,
          hashes, load order, Unity exceptions in unity.log, AbiCheck before/after, peak job memory and working sets,
@@ -103,7 +105,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('S0', 'S1', 'S2', 'S3', 'S4', 'S5')][string]$Scenario = 'S0',
+    [ValidateSet('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1')][string]$Scenario = 'S0',
     [ValidateRange(0, 7)][int]$S5Opponents = 0,   # S5 only and required there: computer opponents of the skirmish (1-7)
     [ValidateRange(0, 20000)][int]$S5MaxUnits = 0, # S5 only: run only the plan steps at or below this many military units (0: every step)
     [switch]$S5ExtremeTroops,      # default off; batch S5 only: stock setup option, with native readback before staging
@@ -816,6 +818,10 @@ if ($Scenario -eq 'S5') {
     $s5Problems = @(Test-S5Plan (Join-Path $repo 'tools/selftest/s5_stress_plan.json') $S5Opponents $RamKillFloorGB $CommitKillFloorGB $S5MaxUnits ([ref]$s5PlanSha256) ([ref]$admittedS5Plan))
     Pre 'S5 plan: lords, steps and soft memory floors' ($s5Problems.Count -eq 0) $(if ($s5Problems.Count) { $s5Problems -join '; ' } else { "-S5Opponents $S5Opponents, -S5MaxUnits $(if ($S5MaxUnits -gt 0) { $S5MaxUnits } else { '0 (every plan step)' }), -S5ExtremeTroops $([bool]$S5ExtremeTroops); the plan's soft floors end a step at least 1 GiB above the runtime kill floors ($RamKillFloorGB GiB RAM / $CommitKillFloorGB GiB commit); every step is admitted in the game only by its memory projection (stopped-by-headroom otherwise)" })
 }
+if ($Scenario -eq 'N1') {
+    $navalProblem = Get-NavalFixtureProblem $GamePath
+    Pre 'N1: ByzantineNaval with the 0.2.9.4 movement fixture installed' (-not $navalProblem) $(if ($navalProblem) { $navalProblem } else { 'BepInEx\plugins\ByzantineNaval\ByzantineNaval.dll carries the SPEECH-SHIP-ORDER verdict line' })
+}
 if ($paidSpecRel) {
     $st = Test-InputCommitted $repo $paidSpecRel
     Pre 'S5 paid recruitment spec committed' $st.Ok "$($st.Detail); admitted sha256 $paidSpecSha"
@@ -856,7 +862,7 @@ $plan = @(
     $(if ($Scenario -eq 'S5') { "Run folder input: tools\selftest\s5_stress_plan.json -> <run>\s5-stress-plan.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there); S5 writes its saves into <run>\s5-saves\ (never the game's Saves folder, which the runner still compares) and <run>\s5-result.json; their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" }
       elseif ($Scenario -eq 'S2') { "Run folder input: tools\selftest\s2_speed_targets.json -> <run>\s2-speed-targets.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there; nothing else is written); their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" } else { "Run folder input: tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads it there; nothing else is written); its commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and the copy's sha256 and state is a NOTE in overall.txt" }),
     "Right before the launch: before-copies (config/**, cache/**, diagnostics/**, small text files of plugins/**, game-root and BepInEx top-level files <= 8 MB, LogOutput.log, abi-guard.txt, the web view's <data>/Plugins/x86_64/VuplexWebViewChromium/**/*.log <= 64 MB); hard links of every crash dump; user-folder top-level copies; Saves listing; launch listings",
-    "Launch on a private desktop (job: kill on close, no WER dialog, memory cap $([Math]::Round($cap / $gib, 1)) GB, native memory watchdog every 100 ms (available RAM < $RamKillFloorGB GB or commit headroom < $CommitKillFloorGB GB ends the job), below-normal priority; graphics startup $([bool]$GraphicsStartup)): `"$exe`" $launchFlags -byz-selftest `"$runPlan`" -byz-run <run id> -byz-scenario $Scenario$scenarioArgsText -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$runPlan\unity.log`"",
+    "Launch on a private desktop (job: kill on close, no WER dialog, memory cap $([Math]::Round($cap / $gib, 1)) GB, native memory watchdog every 100 ms (available RAM < $RamKillFloorGB GB or commit headroom < $CommitKillFloorGB GB ends the job), below-normal priority; graphics startup $([bool]$GraphicsStartup)): `"$exe`" $launchFlags -byz-selftest `"$runPlan`" -byz-run <run id> -byz-scenario $Scenario$scenarioArgsText$(Get-NavalFixtureArguments $Scenario $runPlan) -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$runPlan\unity.log`"",
     "Child environment only: SteamAppId=3024040 SteamGameId=3024040 BYZ_SELFTEST_RUN=<run id>",
     "S2 cadence observer: $([bool]$S2CadenceObserver); child BYZ_SELFTEST_S2_CADENCE_RUN $(if ($S2CadenceObserver) { '= exact generated run id (batch S2 only)' } else { 'explicitly removed, including any inherited value' }); the parent environment is unchanged",
     "S1 DDS body preflight: $([bool]$S1DdsBodyPreflight); child BYZ_SELFTEST_S1_DDS_BODY_RUN $(if ($S1DdsBodyPreflight) { '= exact generated run id (batch S1 only)' } else { 'explicitly removed, including any inherited value' }); metadata only, no Hook construction/application or target invocation",
@@ -1053,7 +1059,7 @@ try {
     Say "Before-state: $($h0.Count) hashed files, $($l0.Count) listed files, $copied before-copies ($resynced re-copied), $($userTop.Count) user files, $($kept.Count) crash dumps kept ($(@($kept.Values | ForEach-Object { $_.How }) | Group-Object | ForEach-Object { "$($_.Count) $($_.Name)" }))"
 
     # ---- launch on a private desktop
-    $arguments = "$launchFlags -byz-selftest `"$run`" -byz-run $runId -byz-scenario $Scenario$scenarioArgsText -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$(Join-Path $run 'unity.log')`""
+    $arguments = "$launchFlags -byz-selftest `"$run`" -byz-run $runId -byz-scenario $Scenario$scenarioArgsText$(Get-NavalFixtureArguments $Scenario $run) -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$(Join-Path $run 'unity.log')`""
     $envOverrides = @{ SteamAppId = '3024040'; SteamGameId = '3024040'; BYZ_SELFTEST_RUN = $runId }
     # A null override removes an inherited token from the copied child environment block.
     $envOverrides['BYZ_SELFTEST_S2_CADENCE_RUN'] = $(if ($S2CadenceObserver) { $runId } else { $null })

@@ -626,6 +626,33 @@ Ordinary S5 does not opt into this purchase. The role requires the normal proven
 
     pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S5 -S5Opponents 2 -S5MaxUnits 2000 -S5ExtremeTroops -S5PaidRecruitment Purchase -DryRun
 
+### N1 naval movement fixture handoff (2026-12-03, source and offline tests only)
+
+N1 is the compliant launch path for ByzantineNaval's own native movement fixture. It is the acceptance check for
+FWP-COINST-01 and APIShared #200: a valid ship order gets the acknowledgment, not refusal speech. Naval's
+`runtime/test-headless.ps1` used to start the game itself with a hidden window on the user's desktop, without a private
+desktop or the install lock. Since Naval 0.2.9.4 it delegates here (`-Scenario N1 -GamePath <GameDir>`).
+
+- The runner adds `-naval-movement-test -naval-test-result "<run>\naval-result.txt"` (`Get-NavalFixtureArguments`).
+  The preflight refuses when the installed `ByzantineNaval.dll` lacks the 0.2.9.4 fixture (`Get-NavalFixtureProblem`:
+  no `SPEECH-SHIP-ORDER` user string). The check is by capability, not version: 0.2.9.3 and naval main's 0.2.10 line
+  carry the stale fixture.
+- The driver runs the S0 census at the main menu, then `ScenarioN1Naval`. It creates no editor map, units or input of its
+  own. The fixture creates its disposable editor map and spawns three ships plus two stock speech controls (an Archer and
+  a Catapult). It clicks through the real input path and writes its result, trace and disposable save into the run
+  folder. Under `-byz-selftest` the fixture leaves the exit to the driver.
+- The checks come from the fixture's machine-readable trace lines (`NavalFixtureReport`):
+  - `N1 naval movement fixture verdict`: the fixture's PASS or FAIL.
+  - `N1 unit speech observable (stock Archer/Catapult controls)`: SKIP when no unit speech reached APIShared's
+    UnitVoiceEvents in this launch mode.
+  - `N1 valid ship order acknowledged by speech`: SKIP when the speech was unobservable.
+  - `N1 move stager input at 0x195F4B on the valid ship order`: the APIShared broker observer. SKIP when not reached.
+    SKIP and not required on a stack without the broker (the legacy 0xE2610 route).
+  A fixture that never writes a trace within 90 s is FAIL.
+- Memory profile: unmeasured, 12 GiB commit, 5.5 GiB resident, the legacy 7 GiB reserve. Default timeout 900 s.
+
+    pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario N1 -GamePath "<game>" -DryRun
+
 ## Evidence (`_work/selftest/run-<stamp>/`, git-ignored)
 
 | File | Content |
@@ -784,7 +811,7 @@ kill-on-close), releases the lock and writes `overall.txt`. Each step is idempot
 
 | File | Role |
 |---|---|
-| `runtime/selftest/` | the test-only plugin (`ByzantineSelfTest.csproj`, `info.json`, `src/`: `ScenarioS1.cs`, `ScenarioS2.cs`, the native employment probe `ScenarioS3.cs`, the skirmish stress driver `ScenarioS5Stress.cs` and its pure rules `S5StressContract.cs`, the shared editor route `EditorPlacement.cs`, S2's pure rules `S2Analysis.cs`, S1's placement-preview probe `EditorGhostProbe.cs` and its pure verdict `GhostVerdict.cs`) |
+| `runtime/selftest/` | the test-only plugin (`ByzantineSelfTest.csproj`, `info.json`, `src/`: `ScenarioS1.cs`, `ScenarioS2.cs`, the native employment probe `ScenarioS3.cs`, the skirmish stress driver `ScenarioS5Stress.cs` and its pure rules `S5StressContract.cs`, the naval fixture handoff `ScenarioN1Naval.cs` and its pure reader `NavalFixtureReport.cs`, the shared editor route `EditorPlacement.cs`, S2's pure rules `S2Analysis.cs`, S1's placement-preview probe `EditorGhostProbe.cs` and its pure verdict `GhostVerdict.cs`) |
 | `s5_stress_plan.json` | S5's plan (steps, save/load steps, lords, map candidates, unit mix, military allowlist, windows, soft floors); a verdict input, committed before a real run |
 | `s2_speed_targets.json` | S2's target table; eight targets and 10 % tolerance confirmed by the author on 2026-10-16. Future targets remain unconfirmed until his ruling. |
 | `known_issues.json` | known Error/Fatal lines of tracked open rows, reported KNOWN and not counted (read by `runtime/selftest/src/KnownIssues.cs`) |

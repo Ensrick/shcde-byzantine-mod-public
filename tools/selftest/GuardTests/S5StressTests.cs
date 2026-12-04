@@ -791,7 +791,21 @@ namespace ByzantineSelfTest.GuardTests
             var alive = new HashSet<uint> { 1 }; var other = new Dictionary<uint, int> { [2] = 4 }; var deleted = new HashSet<uint> { 3, 2 };
             T("non-alive follow: IsAlive again / still not IsAlive (state wins over a later delete record) / deleted / gone",
                 S5NonAliveDiagnostic.Follow(1, alive, other, deleted) == "IsAlive again" && S5NonAliveDiagnostic.Follow(2, alive, other, deleted) == "still not IsAlive (state 4, Unknown)"
-                && S5NonAliveDiagnostic.Follow(3, alive, other, deleted) == "deleted (OnUnitDelete observed)" && S5NonAliveDiagnostic.Follow(4, alive, other, deleted) == "gone without an observed delete event");
+                && S5NonAliveDiagnostic.Follow(3, alive, other, deleted) == "deleted (OnUnitDelete observed since the save read)" && S5NonAliveDiagnostic.Follow(4, alive, other, deleted) == "gone without an observed delete event");
+            // se215's review of 0.1.33 (0.1.34): run-20261203-214536 step 10000 had a record MarkedForDeletion at the save read,
+            // deleted while paused (deleted_while_paused 1; its global was not recorded then, 388001 stands for it), plus 393545 in
+            // state 4 after the load. Deletions count from the save read, so the paused delete is "deleted", not a gap.
+            var deleteLog = new List<uint> { 100, 200, 300, 400, 388001, 500 };
+            int atSaveRead = 4, afterLoad = 5;
+            var followed = new[] { 388001u, 393545u };
+            var stillFour = new Dictionary<uint, int> { [393545] = 4 };
+            var fixedRows = S5NonAliveDiagnostic.FollowAll(followed, new HashSet<uint>(), stillFour, deleteLog, atSaveRead);
+            var oldRows = S5NonAliveDiagnostic.FollowAll(followed, new HashSet<uint>(), stillFour, deleteLog, afterLoad);
+            T("non-alive follow (0.1.34): a record MarkedForDeletion at the save and deleted while paused reads as deleted, counting from the save read",
+                fixedRows[0].Key == 388001 && fixedRows[0].Value == "deleted (OnUnitDelete observed since the save read)" && fixedRows[1].Value == "still not IsAlive (state 4, Unknown)",
+                string.Join("; ", fixedRows.Select(r => r.Key + " " + r.Value)));
+            T("non-alive follow (0.1.34): counted from after the load (0.1.33) the same record read as gone without a delete event",
+                oldRows[0].Value == "gone without an observed delete event", oldRows[0].Value);
             T("non-alive: SE 2.14.6 AliveState names", S5NonAliveDiagnostic.StateName(1) == "NeedsInit" && S5NonAliveDiagnostic.StateName(3) == "MarkedForDeletion"
                 && S5NonAliveDiagnostic.StateName(5) == "Unknown5" && S5NonAliveDiagnostic.StateName(6) == "Paused" && S5NonAliveDiagnostic.StateName(9) == "state 9");
             string src = null;
@@ -801,6 +815,8 @@ namespace ByzantineSelfTest.GuardTests
             T("driver: both save/load reads list non-IsAlive records and the census after the battle follows them",
                 src.Contains("if (g->r_AliveState != AliveState.IsAlive) c.NonAlive.Add(new S5NonAliveRecord(global, g->r_ControllableForPlayerId, (int)g->r_UnitChimp, state));")
                 && src.Contains("_cycle.Add(\"before_non_alive\", NonAliveObj(c.NonAlive));") && src.Contains("NonAliveAfterLoad(c);") && src.Contains("NonAliveFollowUp(c);"));
+            T("driver: the follow-up counts deletions from the save read", src.Contains("_deleteIndexAtFollow = _deleteIndexAtBeforeSave;")
+                && src.Contains("S5NonAliveDiagnostic.FollowAll(_nonAliveFollow.Keys, alive, other, _deleteLog, _deleteIndexAtFollow)"));
         }
 
         // 0.1.24: the direct-route probe pooled across steps (lead, 2026-11-28; run-20261128-123321, 7 lords: 6, 9 and 18).

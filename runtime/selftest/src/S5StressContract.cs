@@ -886,8 +886,21 @@ namespace ByzantineSelfTest
         {
             if (nextAlive != null && nextAlive.Contains(global)) return "IsAlive again";
             if (nextNonAliveState != null && nextNonAliveState.TryGetValue(global, out int s)) return $"still not IsAlive (state {s}, {StateName(s)})";
-            if (deletedSince != null && deletedSince.Contains(global)) return "deleted (OnUnitDelete observed)";
+            if (deletedSince != null && deletedSince.Contains(global)) return "deleted (OnUnitDelete observed since the save read)";
             return "gone without an observed delete event";
+        }
+
+        /// <summary>
+        /// Every followed global at the census after the battle. Deletions count from <paramref name="fromDeleteIndex"/>,
+        /// which the driver sets to the delete-log index at the BEFORE-SAVE read (se215's review of 0.1.33): a record already
+        /// MarkedForDeletion at the save and deleted while the game was paused (run-20261203-214536 step 10000,
+        /// deleted_while_paused 1) is "deleted", not "gone without an observed delete event".
+        /// </summary>
+        public static List<KeyValuePair<uint, string>> FollowAll(IEnumerable<uint> followed, ICollection<uint> nextAlive, IDictionary<uint, int> nextNonAliveState,
+            IList<uint> deleteLog, int fromDeleteIndex)
+        {
+            var deleted = new HashSet<uint>((deleteLog ?? new List<uint>()).Skip(Math.Max(0, fromDeleteIndex)));
+            return (followed ?? Enumerable.Empty<uint>()).OrderBy(g => g).Select(g => new KeyValuePair<uint, string>(g, Follow(g, nextAlive, nextNonAliveState, deleted))).ToList();
         }
     }
 

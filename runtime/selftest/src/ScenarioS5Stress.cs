@@ -1766,7 +1766,7 @@ namespace ByzantineSelfTest
             foreach (var r in c.NonAlive) follow[r.Global] = (follow.TryGetValue(r.Global, out string was) ? was + "; " : "") + $"after the load: state {r.State} ({S5NonAliveDiagnostic.StateName(r.State)}), owner {r.Owner} {ChimpName(r.Chimp)}";
             foreach (var m in missing.Where(m => m.State < 0)) follow[m.Global] = $"IsAlive before the save, absent after the load: owner {m.Owner} {ChimpName(m.Chimp)}";
             _nonAliveFollow = follow;
-            lock (_sync) _deleteIndexAtFollow = _deleteLog.Count;
+            _deleteIndexAtFollow = _deleteIndexAtBeforeSave;   // deletions since the save read (se215): deleted while paused counts
         }
 
         /// <summary>The census after the battle: where each followed global stands now.</summary>
@@ -1776,9 +1776,9 @@ namespace ByzantineSelfTest
             var alive = new HashSet<uint>(c.Keys.Select(k => k.Global));
             var other = new Dictionary<uint, int>();
             foreach (var r in c.NonAlive) if (!other.ContainsKey(r.Global)) other[r.Global] = r.State;
-            HashSet<uint> deleted;
-            lock (_sync) deleted = new HashSet<uint>(_deleteLog.Skip(_deleteIndexAtFollow));
-            var rows = _nonAliveFollow.OrderBy(kv => kv.Key).Select(kv => new { Global = kv.Key, Origin = kv.Value, Now = S5NonAliveDiagnostic.Follow(kv.Key, alive, other, deleted) }).ToList();
+            List<KeyValuePair<uint, string>> now;
+            lock (_sync) now = S5NonAliveDiagnostic.FollowAll(_nonAliveFollow.Keys, alive, other, _deleteLog, _deleteIndexAtFollow);
+            var rows = now.Select(kv => new { Global = kv.Key, Origin = _nonAliveFollow[kv.Key], Now = kv.Value }).ToList();
             _step.Record.Add("non_alive_follow", new S5Obj().Add("followed", rows.Count)
                 .Add("records", rows.Take(50).Select(r => (object)new S5Obj().Add("global", (long)r.Global).Add("at_reads", r.Origin).Add("after_battle", r.Now)).ToList()));
             Ev.Note($"S5 step {_step.Target} records not IsAlive at the save/load reads, at the census after the battle ({rows.Count} followed): "

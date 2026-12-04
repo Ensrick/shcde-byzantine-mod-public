@@ -485,7 +485,7 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
             throw 'Scenario commitment and physical budgets must be finite and nonnegative (0 selects the profile).'
         }
     }
-    if ($Scenario -notin @('S0', 'S1', 'S2', 'S3', 'S4', 'S5')) { throw "Unknown memory scenario '$Scenario'." }
+    if ($Scenario -notin @('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1')) { throw "Unknown memory scenario '$Scenario'." }
     if ($GraphicsStartup -and $Scenario -ne 'S0') { throw 'Graphics startup memory profile requires scenario S0.' }
     $job = 12; $ws = 4; $reserve = 7; $measured = $false
     if ($Scenario -in @('S2', 'S3')) { $job = 16; $ws = 6 }
@@ -496,6 +496,9 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     # commit under a 12 GiB cap; current-cohort S1 runs on 2026-11-27 peak at 4.57-4.75 GiB / 9.93-10.55 GiB. The former
     # 7 GiB reserve was the H0 blanket author reserve (8a2d2b6dc, -RamFloorGB 7), kept for then-unmeasured S4 by 8ee1ab6f8.
     if ($Scenario -eq 'S4') { $ws = 5.5; $reserve = 4; $measured = $true }
+    # N1 (2026-12-03, naval-broker): ByzantineNaval's movement fixture on its own editor map (seven units). Unmeasured:
+    # the S1/S4 resident budget with the legacy 7 GiB reserve until a run records its peaks.
+    if ($Scenario -eq 'N1') { $ws = 5.5 }
     if ($GraphicsStartup) { $ws = 4.5; $reserve = 4; $measured = $true }
     if ($JobGB -gt 0) { $job = $JobGB }
     if ($WorkingSetGB -gt 0) { $ws = $WorkingSetGB }
@@ -744,7 +747,7 @@ function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0) {
         if ($Explicit -lt 150 -or $Explicit -gt 3690) { throw "-TimeoutSeconds $Explicit is outside 150-3690" }
         return $Explicit
     }
-    switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } 'S5' { return 2400 } default { return 480 } }
+    switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } 'N1' { return 900 } 'S5' { return 2400 } default { return 480 } }
 }
 
 <#
@@ -1004,6 +1007,41 @@ function Get-PageCacheState([string]$GamePath, [datetime]$NowUtc, [datetime]$Boo
         Folders = $folders; Label = $label.Label; Detail = $label.Detail
         Scope = 'taken before the runner''s before-state hash, which then reads every file under BepInEx/plugins (the page files included) a few seconds before the launch'
     }
+}
+
+# N1 only: the arguments that arm ByzantineNaval's movement fixture (0.2.9.4+). Its result and trace go into the run
+# folder, where the harness driver (ScenarioN1Naval) reads them; the fixture's disposable save goes there too.
+function Get-NavalFixtureArguments([string]$Scenario, [string]$RunDir) {
+    if ($Scenario -ne 'N1') { return '' }
+    if ([string]::IsNullOrWhiteSpace($RunDir)) { throw 'N1 needs the run folder.' }
+    return " -naval-movement-test -naval-test-result `"$(Join-Path $RunDir 'naval-result.txt')`""
+}
+
+# N1 preflight: the installed ByzantineNaval must carry the 0.2.9.4 fixture. Checked by capability, not by version: an
+# older fixture (0.2.9.3 and earlier, and naval main's 0.2.10 line) has the stale Preview speech hook. The 0.2.9.4
+# fixture's verdict line text is a UTF-16 user string in the assembly; its absence names the stale fixture.
+function Get-NavalFixtureProblem([string]$GamePath, [string]$Marker = 'SPEECH-SHIP-ORDER') {
+    $dll = Join-Path $GamePath 'BepInEx\plugins\ByzantineNaval\ByzantineNaval.dll'
+    if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) { return "ByzantineNaval is not installed ($dll missing)" }
+    try { $bytes = [IO.File]::ReadAllBytes($dll) } catch { return "ByzantineNaval.dll is unreadable: $($_.Exception.Message)" }
+    $needle = [Text.Encoding]::Unicode.GetBytes($Marker)
+    if (Test-ByteSequence $bytes $needle) { return $null }
+    return "the installed ByzantineNaval.dll has no 0.2.9.4 movement fixture (no '$Marker' verdict line; 0.2.9.4 or a later build containing it is required)"
+}
+
+# Plain byte search (Windows PowerShell 5.1 and pwsh 7): candidate positions of the first byte, then the rest compared.
+function Test-ByteSequence([byte[]]$Bytes, [byte[]]$Needle) {
+    if (-not $Needle.Length -or $Bytes.Length -lt $Needle.Length) { return $false }
+    $last = $Bytes.Length - $Needle.Length
+    $i = [Array]::IndexOf($Bytes, $Needle[0], 0)
+    while ($i -ge 0 -and $i -le $last) {
+        $j = 1
+        while ($j -lt $Needle.Length -and $Bytes[$i + $j] -eq $Needle[$j]) { $j++ }
+        if ($j -eq $Needle.Length) { return $true }
+        if ($i -ge $last) { break }
+        $i = [Array]::IndexOf($Bytes, $Needle[0], $i + 1)
+    }
+    return $false
 }
 
 function Get-ScenarioArguments([string]$Scenario, [int]$S5Opponents = 0, [int]$S5MaxUnits = 0, [bool]$S5ExtremeTroops = $false) {

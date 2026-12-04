@@ -97,7 +97,7 @@ namespace ByzantineSelfTest
         public const string EnvS3PrepareRun = "BYZ_SELFTEST_S3_PREPARE_RUN";
         public const string EnvS3StorageSnapshotRun = "BYZ_SELFTEST_S3_STORAGE_SNAPSHOT_RUN";
         public const string EnvS3PrepareCohortSha = "BYZ_SELFTEST_S3_PREPARE_COHORT_SHA";
-        public static readonly string[] Scenarios = { "S0", "S1", "S2", "S3", "S4", "S5" };
+        public static readonly string[] Scenarios = { "S0", "S1", "S2", "S3", "S4", "S5", "N1" };
 
         private static readonly Regex RunIdPattern = new Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$", RegexOptions.CultureInvariant);
         private static readonly Regex QualifiedPath = new Regex(@"^(?:[A-Za-z]:[\\/]|\\\\[^\\/]+[\\/][^\\/]+)", RegexOptions.CultureInvariant);

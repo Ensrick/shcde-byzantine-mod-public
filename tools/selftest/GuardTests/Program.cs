@@ -94,6 +94,13 @@ namespace ByzantineSelfTest.GuardTests
             Case("scenario s2 letter case normalised", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "s2" }, true, env, GuardMode.Active, expectScenario: "S2");
             Case("stall limit set", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-stall-ms", "250" }, true, env, GuardMode.Active, expectScenario: "S0", expectDefaulted: true, expectStallMs: 250);
             Case("scenario defaults to S0", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id }, true, env, GuardMode.Active, expectScenario: "S0", expectDefaulted: true);
+            // N1 (naval movement fixture handoff): batch only, no S5 or graphics options.
+            Case("N1 batch", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "N1", "-naval-movement-test", "-naval-test-result", Dir + @"\naval-result.txt" }, true, env, GuardMode.Active, expectScenario: "N1");
+            Case("scenario n1 normalized", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "n1" }, true, env, GuardMode.Active, expectScenario: "N1");
+            Case("N1 without batch", new[] { exe, "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "N1" }, false, env, GuardMode.RefuseAndQuit);
+            Case("N1 with S5 opponents", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "N1", "-byz-s5-opponents", "2" }, true, env, GuardMode.RefuseAndQuit);
+            Case("N1 graphics startup", new[] { exe, "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "N1", "-byz-graphics-startup" }, false, env, GuardMode.RefuseAndQuit);
+            Case("N1 wrong run token", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "N1" }, true, otherEnv, GuardMode.RefuseAndQuit);
             Case("scenario letter case normalised", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "s0" }, true, env, GuardMode.Active, expectScenario: "S0");
             Case("UNC run folder", new[] { exe, "-batchmode", "-byz-selftest", @"\\server\share\run", "-byz-run", Id }, true, env, GuardMode.Active, expectScenario: "S0", expectDefaulted: true, dirExists: _ => true);
             Case("forward-slash run folder", new[] { exe, "-batchmode", "-byz-selftest", "C:/work/run-1", "-byz-run", Id }, true, env, GuardMode.Active, expectScenario: "S0", expectDefaulted: true, dirExists: _ => true);
@@ -139,6 +146,8 @@ namespace ByzantineSelfTest.GuardTests
             _passed += s5Passed; _failed += s5Failed;
             var (perfPassed, perfFailed) = Perf02GcTests.Run();
             _passed += perfPassed; _failed += perfFailed;
+            var (navalPassed, navalFailed) = NavalFixtureReportTests.Run();
+            _passed += navalPassed; _failed += navalFailed;
             Console.WriteLine($"All: {_passed + s2Passed + knownPassed + ghostPassed + graphicsGuardPassed + graphicsPassed + viewModelPassed + rolloverPassed + s3Passed + preparedPassed + cadencePassed} PASS, {_failed + s2Failed + knownFailed + ghostFailed + graphicsGuardFailed + graphicsFailed + viewModelFailed + rolloverFailed + s3Failed + preparedFailed + cadenceFailed} FAIL");
             return _failed == 0 && s2Failed == 0 && knownFailed == 0 && ghostFailed == 0 && graphicsGuardFailed == 0 && graphicsFailed == 0 && viewModelFailed == 0 && rolloverFailed == 0 && s3Failed == 0 && preparedFailed == 0 && cadenceFailed == 0 ? 0 : 1;
         }

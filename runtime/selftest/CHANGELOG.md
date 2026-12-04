@@ -1,5 +1,32 @@
 # Selftest changelog
 
+## 0.1.34 N1: ByzantineNaval movement fixture handoff (2026-12-03)
+
+- New scenario N1 (naval-broker, FWP-COINST-01 / APIShared #200 acceptance). ByzantineNaval's native movement fixture
+  now runs only through this runner, with the private desktop, install lock, runner lock, memory floors and restore.
+  Naval 0.2.9.4's `test-headless.ps1` delegates to `-Scenario N1 -GamePath <GameDir>`, and its old direct launch broke
+  CONVENTIONS.md section 10.
+- Runner: `N1` in the ValidateSet. `Get-NavalFixtureArguments` adds `-naval-movement-test -naval-test-result
+  "<run>\naval-result.txt"`. `Get-NavalFixtureProblem` is a preflight that refuses an installed ByzantineNaval.dll without
+  the 0.2.9.4 fixture (capability marker `SPEECH-SHIP-ORDER`). Timeout 900 s. Memory: unmeasured, 12/5.5 GiB, 7 GiB
+  reserve.
+- Driver: S0 census, then `ScenarioN1Naval` at the main menu (no harness editor map). It reads `<run>\naval-result.txt`
+  and its `.trace`, and maps the fixture verdict and its SPEECH-/BROKER- lines into four checks
+  (`NavalFixtureReport`). Unobservable speech or an unreached 0x195F4B is SKIP (INCOMPLETE), never PASS. A fixture
+  that never starts is FAIL after 90 s.
+- Guard: `N1` accepted (batch only; S5 and graphics options refused).
+- Review (stress-harness): the preflight searches the DLL bytes directly (`Test-ByteSequence`, no 3x hex string); a
+  malformed `-naval-test-result` value fails `N1 naval movement fixture verdict` with its reason instead of throwing
+  out of the Census stage. First-run check to make: the fixture's save stays in the run folder (the runner FAILs any
+  change to the game's Saves folder).
+- Offline: GuardTests 1443 PASS (+6 guard cases, +24 NavalFixtureReport cases); test_runner_lib 286 PASS (+12 N1 cases).
+  No game run yet.
+- S5 save/load diagnostic follow-up (se215's review of 0.1.33, diagnostics only): the census after the battle counts
+  deletions from the BEFORE-SAVE read, not from after the load, so a record already MarkedForDeletion at the save and
+  deleted while the game was paused (run-20261203-214536 step 10000, deleted_while_paused 1) reads "deleted (OnUnitDelete
+  observed since the save read)" instead of "gone without an observed delete event" (`S5NonAliveDiagnostic.FollowAll`).
+  Read any "gone without an observed delete event" note from a 0.1.33 run with that caveat. GuardTests +3.
+
 ## 0.1.33 S5 save/load: non-IsAlive records listed and followed (diagnostics only) (2026-12-03)
 
 - se215, from rig run-20261203-214536 (SE 2.15 cohort) step 10000: "missing global 393545 owner 2 CHIMP_TYPE_PEASANT,

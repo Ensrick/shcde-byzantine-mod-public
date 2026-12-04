@@ -59,6 +59,8 @@
     <Compile Include="S5StressTests.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\Perf02GcAcceptance.cs" Link="Perf02GcAcceptance.cs" />
     <Compile Include="Perf02GcTests.cs" />
+    <Compile Include="..\..\..\runtime\selftest\src\NavalFixtureReport.cs" Link="NavalFixtureReport.cs" />
+    <Compile Include="NavalFixtureReportTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Iced"><HintPath>$(ExtenderDir)\Iced.dll</HintPath><Private>true</Private></Reference>
