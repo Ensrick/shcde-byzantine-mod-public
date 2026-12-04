@@ -1,7 +1,7 @@
 # Byzantine mod: current in-game status
 
 **Decisions waiting for the author (2026-12-03, Claude; default applies until you answer):**
-1. Install SE 2.15.0 + APIShared 0.84.0 + LandscapeAnimals 0.2.3.4 (one command, staged by se215). Rig (D: copy, cohort applied 16:24): G0 run-20261203-191019 PASS, S1 run-20261203-214147 PASS 110/0 (no regressions vs 2.14.6 rig S1), S5 run-20261203-214536 FAIL 24/1 then repeat run-20261203-221124 PASS 25/0. The one FAIL: after a save/load one stock AI peasant came back in AliveState 4 (SE "Unknown"; record count conserved, no unit lost), never seen in 21 S5 runs on 2.14.6 and not repeated: S5d run-20261204-004216 on harness 0.1.33 (which lists every non-alive record) PASS 25/0 with 0 such records at every read. Tally on 2.15: S5 1 FAIL, 2 PASS. Earlier S1/S5 attempts never launched (free RAM short). Default: not installed. Not covered by the gate because they are not installed here: Crusader DE Tweaker 2.11.3 breaks on SE 2.15.x (item 9), so players who use it need the rebuilt Tweaker release before or with any SE 2.15 rollout. Handicap: live 1.3.9 passed the gate, and the staged 1.3.10 (`B9045CE3`) links against SE 2.14.6, 2.15.0 and 2.15.2 (AbiCheck 0 errors, 0 warnings; calls neither changed API). LandscapeAnimals 0.2.3.4 admits only the 2.15.0 hash, so the 2.15.2 restage (item 10) needs a new Animals build.
+1. Install **SE 2.15.2** + APIShared 0.84.0 + LandscapeAnimals 0.2.3.5 (one command, staged by se215; restaged from 2.15.0 after SE 2.15.1/2.15.2 came out on 12-04). 2.15.0 to 2.15.2 only adds an API overload and two small fixes; Animals 0.2.3.5 only adds the 2.15.2 hash. Rig on 2.15.2 (SerpsMods out): G0 run-20261204-113631 PASS, S1 run-20261204-115617 PASS 111/0 (no regressions vs the 2.15.0 and 2.14.6 rig runs), S5 run-20261204-133811 PASS 25/0 (save/load after 2000: 3 missing, all killed before the save; after 10000: identical ids, owners and types). Earlier S5 run-20261204-122554 stopped at the RAM floor (environment, not a verdict). On 2.15.0 the rig had one unclassified peasant state change in one of three S5 runs (no record lost), not seen since. Live dry run PASS 13 checks (12-04 13:52). Not covered by the gate because they are not installed here: Crusader DE Tweaker 2.11.3 breaks on SE 2.15.x (item 9), so players who use it need the rebuilt release (2.11.13 links against 2.14.6 and 2.15.2) before or with any SE 2.15 rollout. Handicap: live 1.3.9 and the staged 1.3.10 (`B9045CE3`) both link against 2.15.2. Your go must name SE 2.15.2 and APIShared 0.84.0. Default: not installed.
 2. Release Handicap 1.3.10 (APIShared lifecycle adapter, default off; staged). Latest evidence 12-04: the staged build, installed by receipt into your game and rolled back afterwards (your 1.3.9 is back, hash 5204ED90), passed its self-test with the adapter on, 37 PASS / 0 FAIL, on APIShared 0.73.4 (run-20261204-131947). Default: not released.
 3. Public `codex/` names on SE-related public repos (Ensrick/shcdese-contributions draft PRs #1-#3, four codex/* branches on the public ensrick7/shcde-script-extender fork, Ensrick/redbird-contributions #1/#2) versus your 12-02 rule that Rawra must not learn AI is involved. Default: left as they are (no public deletes), no new SE upstream issues or MRs.
 4. Offsite backup of shcde-byzantine-mod (nothing offsite since 10-07; GitLab storage limit). Default: local bundles on D: only (preserve-codex is writing them now).
@@ -10,7 +10,7 @@
 7. Balance rule when the Tweaker's health multiplier meets Byzantine profiles (ISSUES FWP-D1-08 options). Default: unchanged.
 8. Whether an already-drawn unit may keep its last frame while a new art page loads (avoids the last read-delay stall). Default: unchanged (loads at once). Write-up: runtime/units/recipes/0.1.77.9-engine-reads/FOLLOW_UP.md section 3. #38 (Vanguard page 1) is prefetched since Units 0.1.77.10 (installed 18:07). Second case #42 (read-delay S1 run-20261203-181405, Sentinel 121.3 ms): page 21 was already prefetched at placement but still being read under the 50 ms per-file stress delay when the drawn unit needed it; on this NVMe nothing waits; recorded, no change.
 9. URGENT, public mod: Crusader DE Tweaker 2.11.3 (Workshop/Nexus) breaks on Script Extender 2.15.x (SE changed GamePlayerManagerAPI.SetAutoTrade from void to bool; the Tweaker's settings loader then throws at session start). SE 2.15.0 is the official release since 12-01, with 2.15.1/2.15.2 out on 12-04, so players who update SE hit it. The staged Tweaker 2.11.13 (fwp/tweaker-fixes, DLL 4D700F5F) no longer calls SetAutoTrade and links against both 2.14.6 and 2.15.2; GitLab issue #29. In-game evidence on the rig (SE 2.15.2, APIShared 0.84.0, 12-04): full self-test 108 PASS / 3 FAIL / 2 SKIP in 16 min (run-20261204-120854), speed stage 7/7; no MissingMethodException. Two of the 3 FAILs are test faults, not mod faults: a stale Ballista engage check (clamp since 2.11.2) and an economy test fixture that fails only in full-run order (GitLab #31). The third is not explained yet: the lobby tab's two MaxCount lists showed 0 items in the hidden test window while the 10 lobby cap checks passed; SE's lobby view code is identical in 2.14.6 and 2.15.2; please look at the lobby tab in your two-PC check. Separate known limit since 11-27: with APIShared installed, the Miller GoodYieldMultiplier has no effect (APIShared owns that code; GitLab #30); Tweaker 2.11.14 (staged, not released) routes it through APIShared. Needs your two-PC check and your go naming the version to publish. Default: not released.
-10. SE 2.15.1 and 2.15.2 were released on 12-04: the staged cohort (item 1) is being restaged on 2.15.2 and re-tested on the rig; your go for item 1 should name the final version.
+10. SE 2.15.1 and 2.15.2 were released on 12-04: the cohort (item 1) is restaged on 2.15.2 and rig-tested (G0/S1/S5 PASS); the 2.15.0 stage is superseded and is not the one to install.
 11. For your eyes/ears after installs: first-use stock frames, the engine-read cache (units at most 30 frames stale, normally 1-2), CombatAudio bow-only build (#38) when staged, animals, ships' arrow immunity, Fire Siphoner Garrison recruitment, voices; Garrison 0.5.5.5 (installed 22:00, G0/S1 PASS): offer details now show on hover only, and clicking a Ruin you already own no longer captures it.
 **Overnight 2026-12-03/04 (Claude, nothing new installed after 22:00 except Garrison 0.5.5.5):** Garrison 0.5.5.5 `6B9DE1B4` installed 22:00 (receipt 20261203-220043; G0/S1/S4/S5 PASS on the live game). Self-test harness 0.1.31 to 0.1.43 landed (S5 save/load census, N1 naval scenario, S3 full Armorer setup with a fixture map, #170 cargo stages, modal-dialog fail-fast, Maps-folder check); S3 Full passes for the first time (live run-20261204-034850, rig run-20261204-035728). APIShared: #194 merged into develop (bd27ff1); our drafts #99, #170, #202, #203, #204 open, Serpens wants them finished before 0.85.0 (#201). #202 (Naval broker route) has its acceptance evidence posted: post-reload ship order refused on develop, acknowledged only with the new scope; 96,817 unrelated reachability calls unchanged in an AI-lord skirmish. Naval co-installs with Serpens's Pathfinding develop on the rig (run-20261204-063038). All of that is rig-only; the live game is unchanged apart from Garrison. Open: #170 cargo rerun on a stock map, #204 acceptance (rally flags await Serpens), Landscape Framework 0.3.10 on #203, own-launcher scripts in companion repos (ISSUES SELFTEST-OWNLAUNCH-01).
 **Morning 2026-12-04 (Claude, rig-only; live game unchanged since Garrison 0.5.5.5):** APIShared PRs, evidence on the D: rig: #202 (Naval broker scope) post-reload pair posted, 96,817 unrelated calls unchanged; #203 (terrain broker) Landscape Framework side proven (LF 0.3.11, editor self-test 35/35, a readiness bug in our LF 0.3.9-0.3.10 found and fixed); #204 (mapper start) SDK 1.0.0.4 on the shared hook, Garrison and editor starts in the approved order, camera suppression shown, rally flags await Serpens; #170 (retained workshop cargo): the stock game itself turns any carrier whose workshop is demolished back into a peasant, so the feature has no native basis; options posted to Serpens, PR stays draft. Co-install fixes staged, not installed: Landscape themes 0.4.2.3 (shares 0xD90D0 with Serpens's Pathfinding through APIShared; needs your look at tiles/trees before any live install) and Naval 0.2.11.x (needs a released APIShared 0.85+ with #202; live stays on Naval 0.2.9.1). Self-test harness now at 0.1.63-0.1.64 with naval, Landscape Framework, mapper-start and #170 cargo scenarios.
@@ -19,38 +19,37 @@
 
 The author to Codex on 2026-12-02 at 17:59Z (Codex root thread 01a0fa84): "It doesn't matter as long as we DO NOT let Rawra know AI is involved. If that's an issue, then don't submit issues to SE". AI involvement already shows on the SE GitLab (MR !28 ends with the Claude Code attribution line, MR !29's description says Codex assisted, and the !29/!30 source branches are named codex/*), so the second half applies: no agent files Script Extender issues, merge requests or comments, and none go to Rawra's RedBird either (inferred; the author's confirmation is decision 3 above). Findings stay in our records: shcde-framework-plan/evidence/SE_REQUESTS_2026-11-27.md and PLAN.md section 12. State on 2026-12-03: Rawra closed issues #200-#207 at 11:21Z labelled addressed / in-for-next-update, closed MR !28 on 12-01, and rejected MR !30 (12-02 09:05Z: the #202 event-argument pooling is deliberate) and MR !29 (12-02 09:16Z: no real mod needs it, weak guarantees, hot-path cost). Neither MR will land. Ensrick/redbird-contributions PR #1 is superseded by #2; both stay as they are under this rule (no public writes).
 
-## Ready for the author's go: Script Extender 2.15.0 + APIShared 0.84.0 (staged 2026-12-03, NOT installed)
+## Ready for the author's go: Script Extender 2.15.2 + APIShared 0.84.0 (staged 2026-12-04, NOT installed)
 
-Nothing below is in the game yet. Installing needs your go naming **SE 2.15.0 and APIShared 0.84.0**.
+Nothing below is in the game yet. Installing needs your go naming **SE 2.15.2 and APIShared 0.84.0**.
 
 | Change | Now | After |
 | --- | --- | --- |
-| Script Extender (official package, hash checked against GitLab) | 2.14.6 `904F735A` | 2.15.0 `E4E4694D` |
-| APIShared (official release, hash checked against GitHub; same 82 files) | 0.73.4 `788B066D` | 0.84.0 `7F487860` (handles 2.15's reused event arguments) |
-| LandscapeAnimals (built from landscape `fbf64600`) | 0.2.3.3 `E6B8E4F1` (refuses SE 2.15) | 0.2.3.4 `D62AD0C9` (admits 2.15; no behavior change) |
+| Script Extender (official package 79262103, hash checked against GitLab) | 2.14.6 `904F735A` | 2.15.2 `56C2C172` |
+| APIShared (official release, hash checked against GitHub; same 82 files; still the latest) | 0.73.4 `788B066D` | 0.84.0 `7F487860` (handles 2.15's reused event arguments) |
+| LandscapeAnimals (built from landscape `5a03e53a`) | 0.2.3.3 `E6B8E4F1` (refuses SE 2.15) | 0.2.3.5 `9FBD4E5D` (admits 2.15.0 and 2.15.2; no behavior change) |
 
-No other plugin changes: the compatibility gate passes all 34 installed assemblies against the new pair with
-the same warnings as today (native patterns 370/370, SDK contracts 11/11).
+No other installed plugin changes: the compatibility gate passes all 34 installed assemblies against the new
+pair with the same warnings as today (native patterns 370/370, SDK contracts 11/11).
 
-**Not installed here, so not in the gate (2026-12-04):** Crusader DE Tweaker 2.11.3 (public) breaks on SE 2.15.x
-(its settings loader calls `SetAutoTrade`, which changed from void to bool); its rebuilt release must ship before or
-with any SE 2.15 rollout for players who use it (decision 9). Handicap 1.3.9 (live) and the staged 1.3.10 both link
-against SE 2.15.0 and 2.15.2. SE 2.15.1/2.15.2 came out on 12-04: this 2.15.0 stage is superseded (decision 10), and
-its Animals 0.2.3.4 admits only the 2.15.0 hash.
+**Not installed here, so not in the gate:** Crusader DE Tweaker 2.11.3 (public) breaks on SE 2.15.x (its settings
+loader calls `SetAutoTrade`, which changed from void to bool); the staged 2.11.13 links against 2.14.6 and 2.15.2
+and must ship before or with any SE 2.15 rollout for players who use it (decision 9). Handicap 1.3.9 (live) and the
+staged 1.3.10 both link against SE 2.15.2.
 
 **One command** (game closed; it holds the install lock across both updates):
 
 ```powershell
-pwsh -NoProfile -File tools\dependencies\apply_dependency_cohort.ps1 -Manifest C:\Users\danjo\source\repos\shcde-framework-plan\.local\se215-api084-txn-20261203\COHORT_MANIFEST.json -OutputRoot <fresh folder on C:>
+pwsh -NoProfile -File tools\dependencies\apply_dependency_cohort.ps1 -Manifest C:\Users\danjo\source\repos\shcde-framework-plan\.local\se2152-api084-txn-20261204\COHORT_MANIFEST.json -OutputRoot <fresh folder on C:>
 ```
 
-Add `-DryRun` to check everything without writing. **Evidence:** dry runs PASS on the live game and on the
-D: rig; on a reduced copy of the live install an injected failure restored every file, a full apply
-installed in 148 s, and its rollback restored every file exactly. **Rollback:** the same script with
-`-Rollback -CohortReceipt <apply folder>\COHORT_RECEIPT.json -OutputRoot <fresh folder>`; any failure during
-the apply restores the previous set by itself. **Still pending:** the rig G0/S1/S5 runs (running now), then
-a silent G0 on the live game after the install, then your look in game. Record:
-shcde-framework-plan/.local/se215-api084-txn-20261203/README.md and RIG_RECIPE.md.
+Add `-DryRun` to check everything without writing. **Evidence:** dry runs PASS on the live game (twice on 12-04)
+and on the D: rig; on a reduced copy of the live install an injected failure restored every file, a full apply
+installed in 120 s, and its rollback restored every file exactly. Rig on 2.15.2: G0, S1 and S5 PASS (decision 1).
+**Rollback:** the same script with `-Rollback -CohortReceipt <apply folder>\COHORT_RECEIPT.json -OutputRoot <fresh
+folder>`; any failure during the apply restores the previous set by itself. **After the install:** a silent G0 on
+the live game, then your look in game. Record: shcde-framework-plan/.local/se2152-api084-txn-20261204/README.md and
+RIG_RECIPE.md (the superseded 2.15.0 stage is in se215-api084-txn-20261203).
 
 **2026-11-28 morning (Claude):** PERF-02 (first-placement stutter) now passes its accepted rule in two
 consecutive silent S1 runs (run-20261128-094538, -094844; worst Byzantine first placement 63-66 ms, was
