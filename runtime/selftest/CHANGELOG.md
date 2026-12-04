@@ -1,5 +1,20 @@
 # Selftest changelog
 
+## 0.1.33 S5 save/load: non-IsAlive records listed and followed (diagnostics only) (2026-12-03)
+
+- se215, from rig run-20261203-214536 (SE 2.15 cohort) step 10000: "missing global 393545 owner 2 CHIMP_TYPE_PEASANT,
+  unexplained 1" was a record still occupied after the load in AliveState 4 (SE "Unknown"); before the save one record
+  read MarkedForDeletion. The IsAlive-only comparison could not say so. Now TakeCensus keeps every occupied record that
+  is not IsAlive (global, owner, chimp, r_AliveState); both save/load reads write them (`before_non_alive`,
+  `after_non_alive`: count, by state, first 50); each global missing from the IsAlive records after the load is
+  classified (`missing_after_load_state`), and one still occupied in a non-IsAlive state N gets its own NOTE ("present
+  after load in non-IsAlive state N ... still counted missing/unexplained") and a BZSTAT `topic=s5-load-non-alive` row.
+  Those globals (non-IsAlive at either read, or absent after the load) are followed to the census after the battle:
+  IsAlive again, still not IsAlive (state), deleted with an observed OnUnitDelete, or gone without one
+  (`non_alive_follow`, one NOTE). The conservation verdict and every PASS/FAIL rule are unchanged.
+- GuardTests 1413 -> 1421 (the run's counts reproduced: global 393545 classified as present in state 4, verdict still
+  Mismatch with unexplained 1; follow outcomes; state names; driver wiring).
+
 ## 0.1.32 S4/S5 re-pinned to Garrison 0.5.5.5 and Units 0.1.77.11; S3 prepare cohort refreshed (2026-12-03)
 
 - Garrison (StrongholdStaticPreview) 0.5.5.5, sha256 6b9de1b4..., MVID eeb8bc75-e6b2-4f2f-8129-1a23c4cab9e4 (receipt

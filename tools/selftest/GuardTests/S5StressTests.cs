@@ -601,6 +601,7 @@ namespace ByzantineSelfTest.GuardTests
             T("move judge: fewer than the minimum unengaged units are not judged (SKIP)", S5MoveJudge.Status(S5MoveJudge.MinUnengaged - 1, S5MoveJudge.MinUnengaged - 1, 0.5, out _) == "SKIP");
             T("move judge: no unengaged unit reads fraction -1", S5MoveJudge.Status(0, 0, 0.5, out double f0) == "SKIP" && f0 == -1);
             MovePool();
+            NonAlive();
             // 0.1.20 early probe. run-20261127-153650: 0 unengaged arrivals in every step; the probe judges the direct route early.
             T("move probe: arrived or probe_tiles closer progressed", S5MoveJudge.Progressed(10, 0, 2) && S5MoveJudge.Progressed(10, 8, 2) && !S5MoveJudge.Progressed(10, 9, 2));
             T("move probe: reasons, in order of evidence",
@@ -763,6 +764,43 @@ namespace ByzantineSelfTest.GuardTests
                 && src.Contains("_movePool.Add(_step.Target, _probeUnengaged, _probeProgressed, _probeEngaged, _plan.MovePassFraction)") && src.Contains("_moveCheckStatus = _movePool.Status")
                 && src.Contains("Go(Phase.Move, now, (float)_plan.MoveProbeSeconds)"));
             T("driver: tribe lookups are guarded (no SE error line for an invalid id)", src.Contains("tribes.IsValidId(o.Tribe) && tribes.TryGetTribeById(o.Tribe, out tr)"));
+        }
+
+        // 0.1.33: the save/load non-IsAlive diagnostic (se215; run-20261203-214536 step 10000: global 393545, owner 2 peasant,
+        // IsAlive before the save and AliveState 4 after the load, reported only as "missing, unexplained 1").
+        private static void NonAlive()
+        {
+            var before = Enumerable.Range(1, 2541).Select(i => new S5UnitKey((uint)(390000 + i), 3, 23)).ToList();
+            before.Add(new S5UnitKey(393545, 2, (int)1));
+            var after = before.Where(k => k.Global != 393545).ToList();
+            var beforeOther = new List<S5NonAliveRecord> { new S5NonAliveRecord(388001, 3, 23, 3) };
+            var afterOther = new List<S5NonAliveRecord> { new S5NonAliveRecord(393545, 2, 1, 4) };
+            T("non-alive: the scenario's counts (2542 IsAlive + 1 MarkedForDeletion before, 2541 + 1 in state 4 after)",
+                before.Count + beforeOther.Count == 2543 && after.Count + afterOther.Count == 2542);
+            var missing = S5NonAliveDiagnostic.ClassifyMissing(before, after, afterOther);
+            T("non-alive: the missing global is found present after the load in state 4 (Unknown)", missing.Count == 1 && missing[0].Global == 393545 && missing[0].State == 4 && missing[0].Owner == 2,
+                string.Join(", ", missing.Select(m => m.Global + "/" + m.State)));
+            string line = S5NonAliveDiagnostic.Describe(missing[0], c => c == 1 ? "CHIMP_TYPE_PEASANT" : "chimp " + c);
+            T("non-alive: its own line names global, owner, chimp and state, and keeps it missing/unexplained",
+                line == "global 393545 owner 2 CHIMP_TYPE_PEASANT: present after load in non-IsAlive state 4 (Unknown), not an IsAlive record; still counted missing/unexplained", line);
+            var cons = S5Conservation.Compare(before, after, k => null, k => null, (a, b) => null);
+            T("non-alive: the conservation verdict is unchanged (still Mismatch, unexplained 1)", cons.Verdict == S5ConservationVerdict.Mismatch && cons.Missing == 1 && cons.Unexplained == 1, cons.Verdict + " " + cons.Unexplained);
+            var gone = S5NonAliveDiagnostic.ClassifyMissing(before, after, new List<S5NonAliveRecord>());
+            T("non-alive: a global absent from every occupied record after the load is reported as absent (state -1)", gone.Count == 1 && gone[0].State == -1
+                && S5NonAliveDiagnostic.Describe(gone[0], c => "peasant").EndsWith("absent from every occupied record after the load"));
+            var alive = new HashSet<uint> { 1 }; var other = new Dictionary<uint, int> { [2] = 4 }; var deleted = new HashSet<uint> { 3, 2 };
+            T("non-alive follow: IsAlive again / still not IsAlive (state wins over a later delete record) / deleted / gone",
+                S5NonAliveDiagnostic.Follow(1, alive, other, deleted) == "IsAlive again" && S5NonAliveDiagnostic.Follow(2, alive, other, deleted) == "still not IsAlive (state 4, Unknown)"
+                && S5NonAliveDiagnostic.Follow(3, alive, other, deleted) == "deleted (OnUnitDelete observed)" && S5NonAliveDiagnostic.Follow(4, alive, other, deleted) == "gone without an observed delete event");
+            T("non-alive: SE 2.14.6 AliveState names", S5NonAliveDiagnostic.StateName(1) == "NeedsInit" && S5NonAliveDiagnostic.StateName(3) == "MarkedForDeletion"
+                && S5NonAliveDiagnostic.StateName(5) == "Unknown5" && S5NonAliveDiagnostic.StateName(6) == "Paused" && S5NonAliveDiagnostic.StateName(9) == "state 9");
+            string src = null;
+            for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir != null && src == null; dir = dir.Parent)
+                if (File.Exists(Path.Combine(dir.FullName, "runtime", "selftest", "src", "ScenarioS5Stress.cs"))) src = File.ReadAllText(Path.Combine(dir.FullName, "runtime", "selftest", "src", "ScenarioS5Stress.cs"));
+            src = src ?? "";
+            T("driver: both save/load reads list non-IsAlive records and the census after the battle follows them",
+                src.Contains("if (g->r_AliveState != AliveState.IsAlive) c.NonAlive.Add(new S5NonAliveRecord(global, g->r_ControllableForPlayerId, (int)g->r_UnitChimp, state));")
+                && src.Contains("_cycle.Add(\"before_non_alive\", NonAliveObj(c.NonAlive));") && src.Contains("NonAliveAfterLoad(c);") && src.Contains("NonAliveFollowUp(c);"));
         }
 
         // 0.1.24: the direct-route probe pooled across steps (lead, 2026-11-28; run-20261128-123321, 7 lords: 6, 9 and 18).

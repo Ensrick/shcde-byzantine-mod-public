@@ -123,6 +123,7 @@ namespace ByzantineSelfTest
             public readonly Dictionary<uint, int> IdByGlobal = new Dictionary<uint, int>();
             public readonly HashSet<uint> Pending = new HashSet<uint>(), OtherState = new HashSet<uint>();
             public readonly HashSet<uint> ZeroHealth = new HashSet<uint>();   // IsAlive records whose r_CurrentHealth reads 0
+            public readonly List<S5NonAliveRecord> NonAlive = new List<S5NonAliveRecord>();   // occupied records not IsAlive (0.1.33)
             public uint MaxGlobal;                                           // over every occupied record
             public readonly List<S5UnitKey> Keys = new List<S5UnitKey>();
             public S5Obj ToObj(IList<int> players)
@@ -235,6 +236,10 @@ namespace ByzantineSelfTest
         private int _savePauseEvents;
         private float _savePauseQuietSince;
         private List<S5UnitKey> _beforeSave;
+        // Save/load diagnostic (se215, 0.1.33): non-IsAlive records at both reads, followed to the census after the battle.
+        private List<S5NonAliveRecord> _nonAliveBeforeSave;
+        private Dictionary<uint, string> _nonAliveFollow;
+        private int _deleteIndexAtFollow;
         private int _killsAtBeforeSave;
         private int _killIndexAtBeforeSave, _deleteIndexAtBeforeSave;
         private uint _maxGlobalAtBeforeSave;
@@ -839,6 +844,7 @@ namespace ByzantineSelfTest
 
         private void DoStepBegin(float now)
         {
+            _nonAliveFollow = null; _nonAliveBeforeSave = null;   // the save/load diagnostic belongs to one step
             _stepIndex++;
             if (_stepIndex >= _plan.Steps.Length) { Go(Phase.Final, now); return; }
             int target = _plan.Steps[_stepIndex];
@@ -1271,6 +1277,8 @@ namespace ByzantineSelfTest
             if (PaidReloadForThisStep) _paidRecruitment.BeforeSave();
             var c = TakeCensus();
             _beforeSave = new List<S5UnitKey>(c.Keys);
+            _nonAliveBeforeSave = new List<S5NonAliveRecord>(c.NonAlive);
+            _cycle.Add("before_non_alive", NonAliveObj(c.NonAlive));
             _maxGlobalAtBeforeSave = c.MaxGlobal;
             _zeroHealthAtBeforeSave = new HashSet<uint>(c.ZeroHealth);
             _harnessAtBeforeSave = new HashSet<uint>(c.Keys.Where(k => _harness.ContainsKey(k.Global)).Select(k => k.Global));
@@ -1409,6 +1417,7 @@ namespace ByzantineSelfTest
             }
             else
                 comparison = cons.Examples[0];
+            NonAliveAfterLoad(c);
             string problem = ReadyProblemIgnoringPause(out string detail);
             _cycle.Add("after", c.ToObj(_players)).Add("economy_after", EconomyObj(_players.ToDictionary(p => p, p => Economy(p, c))))
                 .Add("kills_between_reads", deaths).Add("conservation", cons.ToObj()).Add("readiness_after_load", problem ?? "ready").Add("ready_detail", detail);
@@ -1724,11 +1733,66 @@ namespace ByzantineSelfTest
             Ev.Measure($"S5 step {_step.Target} move probe", _moveProbeDetail);
         }
 
+        // ---- save/load non-IsAlive diagnostic (se215, 0.1.33; diagnostics only, the conservation verdict is unchanged)
+
+        private static string ChimpName(int chimp) => ((eChimps)chimp).ToString();
+
+        private static S5Obj NonAliveObj(List<S5NonAliveRecord> list)
+        {
+            var byState = new S5Obj();
+            foreach (var g in list.GroupBy(r => r.State).OrderBy(g => g.Key)) byState.Add(g.Key + " " + S5NonAliveDiagnostic.StateName(g.Key), g.Count());
+            return new S5Obj().Add("count", list.Count).Add("by_state", byState)
+                .Add("records", list.Take(50).Select(r => (object)new S5Obj().Add("global", (long)r.Global).Add("owner", r.Owner).Add("chimp", ChimpName(r.Chimp))
+                    .Add("state", r.State).Add("state_name", S5NonAliveDiagnostic.StateName(r.State))).ToList())
+                .Add("records_listed", Math.Min(50, list.Count));
+        }
+
+        /// <summary>After the load: the non-IsAlive records, which globals missing from the IsAlive comparison are still
+        /// occupied in another state (each on its own line), and the set followed to the census after the battle.</summary>
+        private void NonAliveAfterLoad(Census c)
+        {
+            var missing = S5NonAliveDiagnostic.ClassifyMissing(_beforeSave, c.Keys, c.NonAlive);
+            _cycle.Add("after_non_alive", NonAliveObj(c.NonAlive))
+                .Add("missing_after_load_state", missing.Take(50).Select(m => (object)new S5Obj().Add("global", (long)m.Global).Add("owner", m.Owner)
+                    .Add("chimp", ChimpName(m.Chimp)).Add("state_after_load", m.State).Add("state_name", m.State >= 0 ? S5NonAliveDiagnostic.StateName(m.State) : "absent")).ToList());
+            foreach (var m in missing.Where(m => m.State >= 0).Take(20))
+            {
+                Ev.Note($"S5 step {_step.Target} load: " + S5NonAliveDiagnostic.Describe(m, ChimpName));
+                Ev.Bz("counter", false, "topic", "s5-load-non-alive", "step", _step.Target, "global", (long)m.Global, "owner", m.Owner, "chimp", ChimpName(m.Chimp),
+                    "state_after_load", m.State, "state_name", S5NonAliveDiagnostic.StateName(m.State));
+            }
+            var follow = new Dictionary<uint, string>();
+            foreach (var r in _nonAliveBeforeSave ?? new List<S5NonAliveRecord>()) follow[r.Global] = $"before the save: state {r.State} ({S5NonAliveDiagnostic.StateName(r.State)}), owner {r.Owner} {ChimpName(r.Chimp)}";
+            foreach (var r in c.NonAlive) follow[r.Global] = (follow.TryGetValue(r.Global, out string was) ? was + "; " : "") + $"after the load: state {r.State} ({S5NonAliveDiagnostic.StateName(r.State)}), owner {r.Owner} {ChimpName(r.Chimp)}";
+            foreach (var m in missing.Where(m => m.State < 0)) follow[m.Global] = $"IsAlive before the save, absent after the load: owner {m.Owner} {ChimpName(m.Chimp)}";
+            _nonAliveFollow = follow;
+            lock (_sync) _deleteIndexAtFollow = _deleteLog.Count;
+        }
+
+        /// <summary>The census after the battle: where each followed global stands now.</summary>
+        private void NonAliveFollowUp(Census c)
+        {
+            if (_nonAliveFollow == null || _nonAliveFollow.Count == 0) { _nonAliveFollow = null; return; }
+            var alive = new HashSet<uint>(c.Keys.Select(k => k.Global));
+            var other = new Dictionary<uint, int>();
+            foreach (var r in c.NonAlive) if (!other.ContainsKey(r.Global)) other[r.Global] = r.State;
+            HashSet<uint> deleted;
+            lock (_sync) deleted = new HashSet<uint>(_deleteLog.Skip(_deleteIndexAtFollow));
+            var rows = _nonAliveFollow.OrderBy(kv => kv.Key).Select(kv => new { Global = kv.Key, Origin = kv.Value, Now = S5NonAliveDiagnostic.Follow(kv.Key, alive, other, deleted) }).ToList();
+            _step.Record.Add("non_alive_follow", new S5Obj().Add("followed", rows.Count)
+                .Add("records", rows.Take(50).Select(r => (object)new S5Obj().Add("global", (long)r.Global).Add("at_reads", r.Origin).Add("after_battle", r.Now)).ToList()));
+            Ev.Note($"S5 step {_step.Target} records not IsAlive at the save/load reads, at the census after the battle ({rows.Count} followed): "
+                + string.Join("; ", rows.GroupBy(r => r.Now).OrderBy(g => g.Key, StringComparer.Ordinal).Select(g => $"{g.Count()} {g.Key}"))
+                + (rows.Count > 0 ? " | " + string.Join(" | ", rows.Take(10).Select(r => $"global {r.Global} ({r.Origin}): {r.Now}")) : ""));
+            _nonAliveFollow = null;
+        }
+
         private void DoBattle(float now)
         {
             var c = TakeCensus();
             EndWindow(now, c, null);
             _step.Record.Add("census_after_battle", c.ToObj(_players));
+            NonAliveFollowUp(c);
             Go(Phase.StepEnd, now);
         }
 
@@ -2054,6 +2118,7 @@ namespace ByzantineSelfTest
                     c.ByState[Math.Min(7, Math.Max(0, state))]++;
                     uint global = g->r_GlobalId;
                     if (global > c.MaxGlobal) c.MaxGlobal = global;
+                    if (g->r_AliveState != AliveState.IsAlive) c.NonAlive.Add(new S5NonAliveRecord(global, g->r_ControllableForPlayerId, (int)g->r_UnitChimp, state));
                     if (g->r_AliveState == AliveState.NeedsInit) { c.Pending.Add(global); continue; }
                     if (g->r_AliveState != AliveState.IsAlive) { c.OtherState.Add(global); continue; }
                     c.Alive++;

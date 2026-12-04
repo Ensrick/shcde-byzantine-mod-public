@@ -828,6 +828,69 @@ namespace ByzantineSelfTest
 
     internal enum S5ConservationVerdict { Exact, WithinObservedDeaths, Explained, Mismatch }
 
+    /// <summary>An occupied unit record whose r_AliveState is not IsAlive (SE 2.14.6 AliveState: 1 NeedsInit,
+    /// 3 MarkedForDeletion, 4 Unknown, 5 Unknown5, 6 Paused).</summary>
+    internal struct S5NonAliveRecord
+    {
+        public uint Global;
+        public int Owner, Chimp, State;
+        public S5NonAliveRecord(uint global, int owner, int chimp, int state) { Global = global; Owner = owner; Chimp = chimp; State = state; }
+    }
+
+    /// <summary>
+    /// S5 save/load diagnostic (se215, 2026-12-03; run-20261203-214536 step 10000: one record MarkedForDeletion before the
+    /// save and one in AliveState 4 after the load, while the IsAlive-only comparison reported "missing global 393545,
+    /// unexplained 1" without saying where it was). Diagnostics only: S5Conservation and its verdict are unchanged.
+    /// </summary>
+    internal static class S5NonAliveDiagnostic
+    {
+        public static string StateName(int state)
+        {
+            switch (state)
+            {
+                case 0: return "None"; case 1: return "NeedsInit"; case 2: return "IsAlive"; case 3: return "MarkedForDeletion";
+                case 4: return "Unknown"; case 5: return "Unknown5"; case 6: return "Paused"; default: return "state " + state;
+            }
+        }
+
+        /// <summary>One IsAlive record before the save that is not IsAlive after the load: still occupied in a
+        /// non-IsAlive state (State &gt;= 0) or absent from every occupied record (State -1).</summary>
+        public sealed class Missing { public uint Global; public int Owner, Chimp, State = -1; }
+
+        /// <summary>Each global missing from the IsAlive records after the load, with its after-load state when the
+        /// record is still occupied.</summary>
+        public static List<Missing> ClassifyMissing(IList<S5UnitKey> beforeAlive, IList<S5UnitKey> afterAlive, IList<S5NonAliveRecord> afterNonAlive)
+        {
+            var alive = new HashSet<uint>((afterAlive ?? new List<S5UnitKey>()).Select(k => k.Global));
+            var other = new Dictionary<uint, S5NonAliveRecord>();
+            foreach (var r in afterNonAlive ?? new List<S5NonAliveRecord>()) if (!other.ContainsKey(r.Global)) other[r.Global] = r;
+            var list = new List<Missing>();
+            foreach (var k in beforeAlive ?? new List<S5UnitKey>())
+            {
+                if (alive.Contains(k.Global)) continue;
+                var m = new Missing { Global = k.Global, Owner = k.Owner, Chimp = k.Chimp };
+                if (other.TryGetValue(k.Global, out S5NonAliveRecord r)) m.State = r.State;
+                list.Add(m);
+            }
+            return list;
+        }
+
+        public static string Describe(Missing m, Func<int, string> chimpName) =>
+            m.State >= 0
+                ? $"global {m.Global} owner {m.Owner} {chimpName(m.Chimp)}: present after load in non-IsAlive state {m.State} ({StateName(m.State)}), not an IsAlive record; still counted missing/unexplained"
+                : $"global {m.Global} owner {m.Owner} {chimpName(m.Chimp)}: absent from every occupied record after the load";
+
+        /// <summary>Where a followed global stands at the next census: IsAlive again, still in a non-IsAlive state,
+        /// deleted with an observed OnUnitDelete since the follow started, or gone without a delete event.</summary>
+        public static string Follow(uint global, ICollection<uint> nextAlive, IDictionary<uint, int> nextNonAliveState, ICollection<uint> deletedSince)
+        {
+            if (nextAlive != null && nextAlive.Contains(global)) return "IsAlive again";
+            if (nextNonAliveState != null && nextNonAliveState.TryGetValue(global, out int s)) return $"still not IsAlive (state {s}, {StateName(s)})";
+            if (deletedSince != null && deletedSince.Contains(global)) return "deleted (OnUnitDelete observed)";
+            return "gone without an observed delete event";
+        }
+    }
+
     internal sealed class S5Conservation
     {
         public int Before, After, Missing, Extra, Changed, Unexplained = -1;
