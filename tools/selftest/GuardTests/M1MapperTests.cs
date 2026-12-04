@@ -77,6 +77,9 @@ namespace ByzantineSelfTest.GuardTests
             T("native camera: round-trip plain starts and still suppressed starts are PASS", M1Rules.NativeCameraVerdict(new List<M1CameraStep> { still, roundTrip, still }, out np, out ns) == null && np && !ns);
             var leak = still; leak.Changes = 3; leak.FarX = 45; leak.FarY = 340;
             T("native camera: a suppressed start that moves and returns is FAIL", M1Rules.NativeCameraVerdict(new List<M1CameraStep> { leak, roundTrip }, out np, out ns)?.Contains("with SuppressCamera") == true && !np && !ns);
+            T("native camera (0.1.65): the first trajectory sample is due", M1Rules.TrajectorySampleDue(0, 0, null, 40, 8) && M1Rules.TrajectorySampleDue(0, 1, null, 40, 8));
+            T("native camera (0.1.65): samples follow every 8 ticks, not sooner", !M1Rules.TrajectorySampleDue(1, 7, 0, 40, 8) && M1Rules.TrajectorySampleDue(1, 8, 0, 40, 8));
+            T("native camera (0.1.65): no sample past the cap", !M1Rules.TrajectorySampleDue(40, 500, 0, 40, 8));
             T("native camera: the row names changes and the farthest point", roundTrip.ToString().Contains("170 change(s), farthest 45,132 (219 from the start)") && !still.ToString().Contains("change(s)") && !still.Moved);
             const string Id = "byz-20261204-090000-abcdef";
             var env = new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id };

@@ -143,6 +143,12 @@ namespace ByzantineSelfTest.M1Mapper
 
         internal static string Describe(IEnumerable<M1Event> events) => string.Join(" | ", events.Select(e => e.ToString()));
 
+        /// <summary>0.1.65: whether a camera trajectory sample is due: fewer than <paramref name="max"/> taken and either
+        /// none yet (<paramref name="lastTick"/> null) or at least <paramref name="every"/> ticks since the last one.
+        /// (0.1.64 started from int.MinValue, whose difference overflowed, so no sample was ever taken.)</summary>
+        internal static bool TrajectorySampleDue(int count, int tick, int? lastTick, int max, int every)
+            => count < max && (lastTick == null || (long)tick - lastTick.Value >= every);
+
         /// <summary>The view centre moved when it is more than <paramref name="tiles"/> tiles (Chebyshev) from where it was.</summary>
         internal static bool Moved(int x0, int y0, int x1, int y1, int tiles = 8) => Math.Max(Math.Abs(x1 - x0), Math.Abs(y1 - y0)) > tiles;
 

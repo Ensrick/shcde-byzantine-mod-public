@@ -374,7 +374,8 @@ namespace ByzantineSelfTest
         private const int TrajectoryPoints = 40, TrajectoryEvery = 8;
         private (uint X, uint Y) trackLast, trackFar;
         private long trackFarDistance;
-        private int trackChanges, trackStartTick, trajectoryLastTick;
+        private int trackChanges, trackStartTick;
+        private int? trajectoryLastTick;
         private readonly List<string> trajectory = new List<string>();
         private float tailUntil;
         private int tailStartTick;
@@ -385,7 +386,7 @@ namespace ByzantineSelfTest
         private void TrackReset((uint X, uint Y) from)
         {
             trackLast = from; trackFar = from; trackFarDistance = 0; trackChanges = 0; trackStartTick = SelfTestDriver.Ticks;
-            trajectoryLastTick = int.MinValue; trajectory.Clear();
+            trajectoryLastTick = null; trajectory.Clear();
         }
 
         /// <summary>Counts a change of the native centre against the previous read and keeps the farthest value from the
@@ -398,7 +399,7 @@ namespace ByzantineSelfTest
             long d = Chebyshev(value, from);
             if (d > trackFarDistance) { trackFarDistance = d; trackFar = value; }
             int dt = SelfTestDriver.Ticks - trackStartTick;
-            if (trajectory.Count < TrajectoryPoints && dt - trajectoryLastTick >= TrajectoryEvery) { trajectory.Add($"{dt}:{value.X},{value.Y}"); trajectoryLastTick = dt; }
+            if (M1Rules.TrajectorySampleDue(trajectory.Count, dt, trajectoryLastTick, TrajectoryPoints, TrajectoryEvery)) { trajectory.Add($"{dt}:{value.X},{value.Y}"); trajectoryLastTick = dt; }
         }
 
         /// <summary>True once the native centre has not changed for StableTicks; false while it moves; throws on timeout.</summary>

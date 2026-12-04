@@ -1,5 +1,17 @@
 # Selftest changelog
 
+## 0.1.65 M1 camera: the trajectory sampler takes samples (2026-12-04)
+
+- Rig run-20261204-100408 (M1 on 0.1.64): OVERALL PASS, the family-building camera check included. The six suppressed
+  starts (two each for 52, 80, 81) never changed the native centre; the plain starts changed it 169, 162 and 150 times,
+  farthest at 68,89, 45,101 and 63,120 (262, 250 and 231 from 45,351), and settled back at 45,351 after 201, 193 and
+  181 ticks; the 3 s tail windows (119 ticks) and the 60-tick control had no change.
+- Bug: the `trajectory` field of `m1-camera-view` and `m1-camera-tail` was always empty. 0.1.64 started the last sample
+  tick at int.MinValue, so the difference overflowed and no sample was ever due. The decision is now
+  `M1Rules.TrajectorySampleDue` (first sample at once, then every 8 ticks, at most 40). The verdict did not use it.
+- Fixtures rebuilt against this harness (#170 0.1.57, #204 0.1.11; no behaviour change).
+- Offline: GuardTests 1624.
+
 ## 0.1.64 M1 camera: judged by the excursion, with a tail window (2026-12-04)
 
 - Rig run-20261204-095646 (M1 on 0.1.63, INCOMPLETE, camera SKIP): every start began and settled at native 45,351, so
