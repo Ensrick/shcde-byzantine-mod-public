@@ -649,7 +649,10 @@ desktop or the install lock. Since Naval 0.2.9.4 it delegates here (`-Scenario N
   - `N1 move stager input at 0x195F4B on the valid ship order`: the APIShared broker observer. SKIP when not reached.
     SKIP and not required on a stack without the broker (the legacy 0xE2610 route).
   A fixture that never writes a trace within 90 s is FAIL.
-- Memory profile: unmeasured, 12 GiB commit, 5.5 GiB resident, the legacy 7 GiB reserve. Default timeout 900 s.
+- Memory profile (2026-12-04, until N1's own peaks are recorded): S1's measured profile, 12 GiB commit, 5.5 GiB
+  resident, 4 GiB reserve (9.5 GiB available). N1's workload (one editor map, seven units) is a subset of S1's; the legacy
+  7 GiB reserve (12.5 GiB) refused it on this PC, which idles at 9-11.6 GiB free. The runtime kill floors are unchanged.
+  Default timeout 900 s.
 
     pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario N1 -GamePath "<game>" -DryRun
 
@@ -780,6 +783,7 @@ Physical admission profiles (GiB; 1 GiB = 2^30 bytes):
 | S3 | unmeasured | 6 | 7 | 13 | 16 |
 | S4 | 4.63 (six runs, 2026-10-21) | 5.5 | 4 | 9.5 | 12 |
 | S5 (G0-based entry; larger steps by in-run projection) | G0's 3.907 | 5.5 | 4 | 9.5 | 12 |
+| N1 (S1's profile until N1 is measured, 2026-12-04) | unmeasured (S1's 4.555) | 5.5 | 4 | 9.5 | 12 |
 
 S4 (calibrated 2026-11-27, lead): its 7 GiB reserve was the H0 blanket author reserve (`-RamFloorGB 7`, 8a2d2b6dc,
 2026-10-12), kept for the then-unmeasured S4 by 8ee1ab6f8 (2026-10-26); no S4 measurement or S4 incident set it (the

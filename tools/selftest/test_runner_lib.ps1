@@ -545,7 +545,8 @@ T 'timeout default S3 900 s' ((Get-ScenarioTimeout 'S3' 0) -eq 900)
 T 'timeout default N1 900 s' ((Get-ScenarioTimeout 'N1' 0) -eq 900)
 # ---- N1 (naval movement fixture handoff, 0.1.34)
 $mN1 = Get-ScenarioMemoryNeed 'N1'
-T 'N1 memory profile: 12 GiB commit, S1-sized 5.5 GiB resident, unmeasured 7 GiB reserve' ($mN1.JobGB -eq 12 -and $mN1.WorkingSetGB -eq 5.5 -and $mN1.ReserveGB -eq 7 -and $mN1.Profile -eq 'N1' -and $mN1.Basis -like 'unmeasured*')
+T 'N1 memory profile: S1''s measured profile until N1 is measured (12 GiB commit, 5.5 GiB resident, 4 GiB reserve = 9.5 GiB available)' ($mN1.JobGB -eq 12 -and $mN1.WorkingSetGB -eq 5.5 -and $mN1.ReserveGB -eq 4 -and $mN1.Profile -eq 'N1' -and $mN1.Basis -like 'S1''s measured profile*')
+T 'N1 admits 9.5 GiB available physical RAM, refuses 9.4' ((Get-PhysicalMemoryAdmission ([UInt64](9.5GB)) $mN1).Ok -and -not (Get-PhysicalMemoryAdmission ([UInt64](9.4GB)) $mN1).Ok)
 $refused = $false; try { Get-SelfTestLaunchFlags $true 'N1' | Out-Null } catch { $refused = $true }
 T 'N1 graphics refused' $refused
 T 'N1 scenario has no S5 arguments' ((Get-ScenarioArguments 'N1') -eq '')
