@@ -1,5 +1,20 @@
 # Selftest changelog
 
+## 0.1.58 S3 cargo: the no-reload variant (-S3CargoNoReload) (2026-12-04)
+
+- Rig run-20261204-092526 (0.1.57) got furthest yet: wildlife clear (6 lions removed), control batch (credited 3),
+  issued with the carrier outside (314,413, AI 8), stock demolish with the worker alive and its home link retained,
+  checkpoint save, reload (world 1/4 -> 2/8, same worker, link 24/1004, Armory 3). The checkpoint's #170 record,
+  decoded offline, holds the carrier row (slot 1, gid 981, home 24/1004, phase Cargo) and custody (player 1,
+  home_removed, not quarantined). 13 ticks after the unpause the worker read AliveState 4 with link 0, full health, on
+  the same tile, worker state timer 50 (39 before the save); no delete or kill hook, no APIShared line, no credit.
+- Whether the native removes a homeless delivering carrier at that timer in any world, or only after the load, is not
+  separable from that run (the world paused at the receipt). `-S3CargoNoReload` (opt-in; guard token
+  BYZ_SELFTEST_S3_CARGO_NORELOAD_RUN, requires the cargo token, excludes the faded variant) keeps the world running after
+  the receipt straight to the credit and the final save; seven checks (`S3CargoRules.NoReloadChecks`).
+- Fixtures rebuilt against this harness (#170 0.1.50, #204 0.1.4; no behaviour change).
+- Offline: GuardTests 1609 (+3), test_runner_lib 371 (+1).
+
 ## 0.1.57 Wildlife census and check; M2 requires the editor camera pair; M1 family buildings (2026-12-04)
 
 - Wildlife (lead): the guard records a census before and after its first sweep (`s3-wildlife-census`: hostile wild

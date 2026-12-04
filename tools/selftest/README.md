@@ -705,6 +705,10 @@ cargo. It runs on a rig profile that carries the #170 package with ByzantineArmo
   OnUnitKilledByMelee and OnUnitKilledByProjectile hooks are filtered to its slot (`s3-cargo-worker-event`, with the
   attacker's identity and owner or the projectile id). A lost worker adds `s3-cargo-worker-loss` (last samples, the
   last hook event, every unit within 16 tiles) and the stop text names the hook event and the last samples.
+- No-reload variant (0.1.58, opt-in): `-S3CargoNoReload` (requires `-S3RetainedCargo`, excludes the faded variant) keeps
+  the same world running after the removal receipt, with no checkpoint save and no reload, until the credit, then
+  takes the final save (seven checks). It separates in-world custody from post-load custody (rig run-20261204-092526
+  lost the carrier 13 ticks after the reload).
 - Faded-carrier variant (0.1.49, opt-in, after the outside-carrier verdict): `-S3CargoDemolishFaded` demolishes at the
   first phase-Cargo read while the carrier is still faded inside the workshop (AI 109) and watches the worker slot for
   120 ticks. FAIL when the worker returns to IsAlive as a carrier (its global id, still an Armourer, AI 7 or 8: #170

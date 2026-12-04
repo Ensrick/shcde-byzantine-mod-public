@@ -357,6 +357,7 @@ namespace ByzantineSelfTest
         // ---- 0.1.49: the faded-carrier variant (-S3CargoDemolishFaded)
 
         private bool Faded => run.Decision.S3CargoDemolishFaded;
+        private bool NoReload => run.Decision.S3CargoNoReload;
         private string IssuedCheck => Faded ? S3CargoRules.CheckFadedIssued : S3CargoRules.CheckIssued;
         private int fadedWatchStart = -1, fadedReturnTick = -1, fadedReturnAi = -1, fadedArmoryFirst = -1, fadedArmoryLast = -1;
         private string fadedReturn, fadedReturnChimp;
@@ -475,6 +476,17 @@ namespace ByzantineSelfTest
                 return;
             }
             if (receipt.HasValue && !WorkerSettledAfterRemoval()) return;
+            if (receipt.HasValue && NoReload)
+            {
+                // 0.1.58: the same world keeps running to the credit (no checkpoint save, no reload).
+                string worker; int armory;
+                lock (run.EngineLock) { worker = RequireWorker("after the removal", out homeAfterRemoval); armory = ReadArmory("after the removal"); }
+                if (armory != baseline) { Fail(S3CargoRules.CheckRemoved, $"the Armory was already credited ({baseline} -> {armory}) when the removal receipt arrived"); return; }
+                Pass(S3CargoRules.CheckRemoved, $"{S3CargoRules.Describe(receipt.Value)} after {demolishTries} demolish call(s), {TicksIn} ticks; {worker}; {homeAfterRemoval}; no-reload variant: the world keeps running to the credit");
+                credits = new S3CargoCredits(baseline, expectedYield, SelfTestDriver.Ticks);
+                Go(Phase.Credit, now);
+                return;
+            }
             if (receipt.HasValue)
             {
                 // Hold the world still at once: the checkpoint must precede the first credit.
@@ -786,7 +798,7 @@ namespace ByzantineSelfTest
 
         private void Stop(string at, string status)
         {
-            foreach (string c in S3CargoRules.ChecksFor(Faded).SkipWhile(c => c != at).Skip(1))
+            foreach (string c in S3CargoRules.ChecksFor(Faded, NoReload).SkipWhile(c => c != at).Skip(1))
                 run.Ev.Skip(c, $"not reached: the stage '{at}' ended {status}");
             ResumeIfPaused();
             phase = Phase.Done;

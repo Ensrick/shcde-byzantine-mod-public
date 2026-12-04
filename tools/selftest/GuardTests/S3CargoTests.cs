@@ -38,9 +38,10 @@ namespace ByzantineSelfTest.GuardTests
                 p => string.Equals(p, Dir, StringComparison.OrdinalIgnoreCase), null);
         }
 
-        private static Dictionary<string, string> Env(string full = null, string cargo = null, string makeMap = null, string makeSkirmish = null, string faded = null)
+        private static Dictionary<string, string> Env(string full = null, string cargo = null, string makeMap = null, string makeSkirmish = null, string faded = null, string noReload = null)
         {
             var env = new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id };
+            if (noReload != null) env[SelfTestGuard.EnvS3CargoNoReloadRun] = noReload;
             if (faded != null) env[SelfTestGuard.EnvS3CargoFadedRun] = faded;
             if (full != null) env[SelfTestGuard.EnvS3FullRun] = full;
             if (cargo != null) env[SelfTestGuard.EnvS3CargoRun] = cargo;
@@ -65,6 +66,15 @@ namespace ByzantineSelfTest.GuardTests
             T("exact-run S3 full + cargo + faded tokens (0.1.49)", d.Mode == GuardMode.Active && d.S3RetainedCargo && d.S3CargoDemolishFaded);
             T("cargo without the faded token is not the faded variant", !Decide("S3", Env(full: Id, cargo: Id)).S3CargoDemolishFaded);
             T("faded without cargo refuses", Decide("S3", Env(full: Id, faded: Id)).Mode == GuardMode.RefuseAndQuit);
+            // 0.1.58: the no-reload variant
+            d = Decide("S3", Env(full: Id, cargo: Id, noReload: Id));
+            T("exact-run S3 full + cargo + no-reload tokens (0.1.58)", d.Mode == GuardMode.Active && d.S3RetainedCargo && d.S3CargoNoReload && !d.S3CargoDemolishFaded);
+            T("no-reload without cargo refuses; with faded refuses", Decide("S3", Env(full: Id, noReload: Id)).Mode == GuardMode.RefuseAndQuit &&
+                Decide("S3", Env(full: Id, cargo: Id, faded: Id, noReload: Id)).Mode == GuardMode.RefuseAndQuit);
+            T("no-reload checks: no checkpoint or reload stage, credit and final save kept",
+                S3CargoRules.ChecksFor(false, true).Length == 7 && Array.IndexOf(S3CargoRules.ChecksFor(false, true), S3CargoRules.CheckCheckpointSave) < 0 &&
+                Array.IndexOf(S3CargoRules.ChecksFor(false, true), S3CargoRules.CheckReload) < 0 && S3CargoRules.ChecksFor(false, true)[5] == S3CargoRules.CheckCredited &&
+                S3CargoRules.ChecksFor(false, false) == S3CargoRules.Checks);
             T("faded token with another run id refuses", Decide("S3", Env(full: Id, cargo: Id, faded: Id + "x")).Mode == GuardMode.RefuseAndQuit);
             T("faded tokens on S5 refuse", Decide("S5", Env(full: Id, cargo: Id, faded: Id)).Mode == GuardMode.RefuseAndQuit);
             T("faded checks: registered, selected, control, faded issued, removed, faded outcome; distinct; no save stages",

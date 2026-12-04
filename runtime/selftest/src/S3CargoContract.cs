@@ -123,7 +123,15 @@ namespace ByzantineSelfTest.S3Cargo
             CheckRegistered, CheckSelected, CheckControl, CheckFadedIssued, CheckRemoved, CheckFadedOutcome,
         };
 
-        internal static string[] ChecksFor(bool faded) => faded ? FadedChecks : Checks;
+        // 0.1.58: -S3CargoNoReload keeps the world running after the removal receipt (no checkpoint save, no reload) until
+        // the credit, then the final save: in-world custody versus post-load custody (rig run-20261204-092526 lost the
+        // carrier 13 ticks after the reload, at the worker state timer 50, link cleared, no hook).
+        internal static readonly string[] NoReloadChecks =
+        {
+            CheckRegistered, CheckSelected, CheckControl, CheckIssued, CheckRemoved, CheckCredited, CheckFinalSave,
+        };
+
+        internal static string[] ChecksFor(bool faded, bool noReload = false) => faded ? FadedChecks : noReload ? NoReloadChecks : Checks;
 
         /// <summary>The faded variant demolishes at phase Cargo while the carrier is still faded in (AI 109).</summary>
         internal static bool CarrierFadedInside(int aiState) => aiState == FadeAiState;

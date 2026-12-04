@@ -988,6 +988,10 @@ T 'runner (0.1.49): -S3CargoDemolishFaded requires -S3RetainedCargo, sets its ow
     $runnerText.Contains("`$envOverrides['BYZ_SELFTEST_S3_CARGO_FADED_RUN'] = `$(if (`$S3CargoDemolishFaded) { `$runId } else { `$null })") -and
     $runnerText.Contains("`$params['S3CargoDemolishFaded'] = [bool]`$S3CargoDemolishFaded") -and
     $runnerText.Contains("S3 cargo archive rows: not read in the faded-carrier variant"))
+T 'runner (0.1.58): -S3CargoNoReload requires -S3RetainedCargo, excludes the faded variant, sets its exact-run token and rides into detach' (
+    $runnerText.Contains("throw '-S3CargoNoReload requires -S3RetainedCargo.'") -and $runnerText.Contains("throw '-S3CargoNoReload and -S3CargoDemolishFaded are mutually exclusive.'") -and
+    $runnerText.Contains("`$envOverrides['BYZ_SELFTEST_S3_CARGO_NORELOAD_RUN'] = `$(if (`$S3CargoNoReload) { `$runId } else { `$null })") -and
+    $runnerText.Contains("`$params['S3CargoNoReload'] = [bool]`$S3CargoNoReload"))
 $pfLog = Join-Path $cargoDir 'prodfault-LogOutput.log'
 Set-Content -LiteralPath $pfLog -Encoding utf8 -Value @('[Info   : APIShared] fine', '[Error  : APIShared] Weapon production adapter failed: InvalidOperationException x')
 T 'cargo (0.1.47): an APIShared production fault line is found; a quiet log has none' (@(Get-ApiSharedProductionFaults $pfLog).Count -eq 1 -and
