@@ -94,6 +94,26 @@ namespace ByzantineSelfTest.GuardTests
             T("missing SE refuses", S3EconomicContract.ValidateInputs(n, m, map, null, out _)?.Contains("Script Extender differs") == true);
             T("native file identity still gates first", S3EconomicContract.ValidateInputs("bad", m, map, S3EconomicContract.Se2146Sha256, out _)?.Contains("native file differs") == true);
             T("the single diagnostic Keep call stays the default", S3EconomicContract.PrefabDiagnosticSingleCall);
+            // 0.1.38: the fixture map (S3 Full)
+            string fx = S3EconomicContract.FixtureMapSha256, se = S3EconomicContract.Se2146Sha256;
+            T("fixture map: the pinned map with the pinned game files is admitted", S3EconomicContract.ValidateInputs(n, m, fx, se, true, out _) == null);
+            T("fixture map: Cactus Valley's bytes are not the fixture", S3EconomicContract.ValidateInputs(n, m, map, se, true, out _)?.Contains("fixture map differs") == true);
+            T("fixture map: another map file is refused", S3EconomicContract.ValidateInputs(n, m, "00" + fx.Substring(2), se, true, out _)?.Contains("fixture map differs") == true);
+            T("fixture map: the native file still gates first", S3EconomicContract.ValidateInputs("bad", m, fx, se, true, out _)?.Contains("native file differs") == true);
+            T("fixture map: the SE gate still applies", S3EconomicContract.ValidateInputs(n, m, fx, "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175", true, out _)?.Contains("Script Extender differs") == true);
+            T("KeepProbe keeps Cactus Valley: the fixture's bytes are refused there", S3EconomicContract.ValidateInputs(n, m, fx, se, false, out _) != null);
+            T("header: the fixture as a user map passes", S3EconomicContract.HeaderProblem(true, -2, false, true, false, false, 0, 3, 0, 200) == null);
+            T("header: Cactus Valley as a builtin map passes", S3EconomicContract.HeaderProblem(false, -2, true, false, false, false, 0, 3, 0, 200) == null);
+            T("header: the fixture parsed as builtin is refused", S3EconomicContract.HeaderProblem(true, -2, true, false, false, false, 0, 3, 0, 200) != null);
+            T("header: Cactus Valley parsed as a user map is refused", S3EconomicContract.HeaderProblem(false, -2, false, true, false, false, 0, 3, 0, 200) != null);
+            T("header: a scenario-type map is refused", S3EconomicContract.HeaderProblem(true, -2, false, true, false, false, 1, 3, 0, 200) != null);
+            T("header: another mode, a lock, another world size or a mission/workshop map is refused",
+                S3EconomicContract.HeaderProblem(true, -2, false, true, false, false, 0, 1, 0, 200) != null &&
+                S3EconomicContract.HeaderProblem(true, -2, false, true, false, false, 0, 3, 1, 200) != null &&
+                S3EconomicContract.HeaderProblem(true, -2, false, true, false, false, 0, 3, 0, 160) != null &&
+                S3EconomicContract.HeaderProblem(true, -2, false, true, false, true, 0, 3, 0, 200) != null &&
+                S3EconomicContract.HeaderProblem(true, -2, false, true, true, false, 0, 3, 0, 200) != null &&
+                S3EconomicContract.HeaderProblem(true, -1, false, true, false, false, 0, 3, 0, 200) != null);
         }
 
         private static void Home()

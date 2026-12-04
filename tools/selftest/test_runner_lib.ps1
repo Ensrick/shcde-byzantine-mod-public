@@ -1048,5 +1048,15 @@ T 'runner: maps.txt before the launch, the Maps comparison after, the Saves chec
     $runnerText.Contains("'The game''s user Maps folder is untouched'") -and $runnerText.Contains("'The game''s Saves folder is untouched'") -and
     $runnerText.Contains("function Get-SavesListing([string]`$dir) { Get-UserSubfolderListing `$dir 'Saves' }"))
 
+# ---- 0.1.38: the committed S3 fixture map equals the harness pin and its manifest
+$fxMap = Join-Path $PSScriptRoot 's3_fixture\S3 Free Build Fixture.map'
+$fxSha = if (Test-Path -LiteralPath $fxMap) { Get-FileSha256 $fxMap } else { $null }
+$contract = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '..\..\runtime\selftest\src\S3EconomicContract.cs'))
+$fxManifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 's3_fixture\fixture.json') -Raw | ConvertFrom-Json
+T 'S3 fixture map: the committed file, the harness pin and fixture.json agree' ($fxSha -and $contract.Contains("FixtureMapSha256 = `"$fxSha`"") -and $fxManifest.sha256 -ceq $fxSha -and $fxManifest.bytes -eq (Get-Item -LiteralPath $fxMap).Length -and $fxManifest.generated_by.run -eq 'run-20261204-030806') "$fxSha"
+T 'runner: S3 Full copies the committed fixture map into <run>\s3-map\ as a run input' (
+    $runnerText.Contains("if (`$Scenario -eq 'S3' -and `$S3Stage -eq 'Full') {") -and $runnerText.Contains("Add-RunInput 'tools/selftest/s3_fixture/S3 Free Build Fixture.map'") -and
+    $runnerText.Contains("Rel = 'tools/selftest/s3_fixture/S3 Free Build Fixture.map'"))
+
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

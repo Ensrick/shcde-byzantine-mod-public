@@ -833,6 +833,10 @@ else { Pre 'Name-bound installed members and harness metadata (BindingCheck)' $f
 # open). A missing file fails closed (every Error/Fatal line counts; every S2 target SKIP), so it is only a NOTE.
 $runInputs = @([pscustomobject]@{ Name = 'Known-issue list'; Rel = 'tools/selftest/known_issues.json'; As = 'known-issues.json'
         Use = 'a listed Error/Fatal line is reported KNOWN <row> and does not fail the run'; Missing = 'every Byzantine Error/Fatal line fails the run' })
+if ($Scenario -eq 'S3' -and $S3Stage -eq 'Full') {
+    $runInputs += [pscustomobject]@{ Name = 'S3 fixture map'; Rel = 'tools/selftest/s3_fixture/S3 Free Build Fixture.map'; As = 's3-map\S3 Free Build Fixture.map'
+        Use = 'S3 Full loads it as a user map by the stock Free Build route and reuses its player-1 Keep (the harness checks its pinned SHA-256)'; Missing = 'S3 Full refuses before the map load' }
+}
 if ($Scenario -eq 'S2') {
     $runInputs += [pscustomobject]@{ Name = 'S2 target table'; Rel = 'tools/selftest/s2_speed_targets.json'; As = 's2-speed-targets.json'
         Use = 'unconfirmed targets are SKIP (INCOMPLETE)'; Missing = 'every S2 target would be SKIP' }
@@ -1016,6 +1020,14 @@ try {
         }
     }
     Add-RunInput 'tools/selftest/known_issues.json' 'known-issues.json' 'every Byzantine Error/Fatal line counts' { Copy-KnownIssues $PSScriptRoot $run }
+    if ($Scenario -eq 'S3' -and $S3Stage -eq 'Full') {
+        Add-RunInput 'tools/selftest/s3_fixture/S3 Free Build Fixture.map' 's3-map\S3 Free Build Fixture.map' 'S3 Full refuses before the map load' {
+            $target = Join-Path $run 's3-map\S3 Free Build Fixture.map'
+            New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
+            Copy-Item -LiteralPath (Join-Path $repo 'tools/selftest/s3_fixture/S3 Free Build Fixture.map') -Destination $target
+            Get-FileSha256 $target
+        }
+    }
     if ($S3PrepareOnly -or $S3StorageSnapshot) {
         Add-RunInput 'tools/selftest/s3_prepare_cohort.txt' 's3-prepare-cohort.txt' 'prepare-only refuses without cohort authority' {
             $target = Join-Path $run 's3-prepare-cohort.txt'

@@ -52,11 +52,22 @@ namespace ByzantineSelfTest
         internal const string Se2146Sha256 = "904f735abae1843d2faa2c0229f060c129f0c4c455db0eb5e9503019daa3f61d";
         internal const string Se2150Sha256 = "e4e4694d948eee7b6704cf9ed7a45c52239d03b63fdde5924e4a111279c5f132";
 
+        // 0.1.38: S3 Full and the cargo stages load the committed fixture map (tools/selftest/s3_fixture, generated headless
+        // by -S3Stage MakeMap run-20261204-030806) instead of Cactus Valley, whose Keep the game's validator refuses
+        // through the ordinary build route (run-20261204-024743). KeepProbe keeps Cactus Valley.
+        internal const string FixtureMapFileName = "S3 Free Build Fixture.map";
+        internal const string FixtureMapSha256 = "155f97093cbeb98d5650714275185c4f231199166571d3716f0511323e75a799";
+
         internal static string ValidateInputs(string native, string managed, string map, string se, out bool tokenObservationsQualified)
+            => ValidateInputs(native, managed, map, se, false, out tokenObservationsQualified);
+
+        internal static string ValidateInputs(string native, string managed, string map, string se, bool fixtureMap, out bool tokenObservationsQualified)
         {
             tokenObservationsQualified = false;
-            string prior = ValidateHashes(native, managed, map);
+            string prior = fixtureMap ? ValidateHashes(native, managed, MapSha256) : ValidateHashes(native, managed, map);
             if (prior != null) return prior;
+            if (fixtureMap && !string.Equals(map, FixtureMapSha256, StringComparison.OrdinalIgnoreCase))
+                return "the S3 fixture map differs from the committed pin " + FixtureMapSha256;
             if (string.Equals(se, DiagnosticSeSha256, StringComparison.OrdinalIgnoreCase))
             {
                 if (!PrefabDiagnosticBindingsQualified) return "exact5cb diagnostic metadata/producer IL/native guard qualification is pending; no header/native use admitted";
@@ -66,6 +77,17 @@ namespace ByzantineSelfTest
             if (string.Equals(se, Se2146Sha256, StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(se, Se2150Sha256, StringComparison.OrdinalIgnoreCase)) return null;
             return "Script Extender differs from every admitted S3 build (exact5cb 2.14.3, 904f 2.14.6, e4e4 2.15.0)";
+        }
+
+        /// <summary>Header expectations of the stock parser's readback: Cactus Valley as a builtin catalog map (folder 1),
+        /// the fixture as a user map (folder 0). Both: headerID -2, BUILD (mapType 0), mode 3, unlocked, world 200.</summary>
+        internal static string HeaderProblem(bool fixtureMap, int headerId, bool builtin, bool user, bool workshop, bool mission,
+            int mapType, int mode, int lockType, int worldSize)
+        {
+            if (headerId != -2 || workshop || mission || mapType != 0 || mode != 3 || lockType != 0 || worldSize != WorldSize)
+                return $"header {headerId}/type {mapType}/mode {mode}/lock {lockType}/world {worldSize}/workshop {workshop}/mission {mission} is not a normal unlocked BUILD map of world {WorldSize}";
+            if (fixtureMap ? (!user || builtin) : (!builtin || user)) return fixtureMap ? "the fixture is not parsed as a user map" : "Cactus Valley is not parsed as a builtin map";
+            return null;
         }
 
         internal static bool IdenticalDiagnosticRequest(int index, int x, int y, int scale, bool newKeep)

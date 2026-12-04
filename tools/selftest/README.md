@@ -649,6 +649,11 @@ KeepProbe run-20261204-024743 showed the game's own validator refusing MAPPER_KE
 no stock Free Build map gives player 1 a Keep at load. The generated map is committed with its SHA-256 and run id and
 pinned in S3, whose reuse-existing-Keep path then places only the Hovel, Granary, Armory and Armourer.
 
+Since 0.1.38 `-S3Stage Full` (and `-S3RetainedCargo`) loads that committed map,
+`tools/selftest/s3_fixture/S3 Free Build Fixture.map` (provenance in `fixture.json`: run-20261204-030806, harness
+0.1.37, sha256 155f9709...a799), copied into `<run>\s3-map\` as a committed run input and loaded by the stock Free Build
+route as a user map; the harness pins its SHA-256 and header. KeepProbe keeps Cactus Valley.
+
 `-S3RetainedCargo` (implies Full; default timeout 2100 s) is the live acceptance of APIShared #170's retained workshop
 cargo. It runs on a rig profile that carries the #170 package with ByzantineArmorerUI parked, never on the live install:
 

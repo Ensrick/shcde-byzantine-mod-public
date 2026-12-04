@@ -21,6 +21,7 @@ namespace ByzantineSelfTest
         private bool tokenObservationsQualified;
         private bool mapPassed;
         private string mapPath;
+        private bool fixtureMap;
         internal string Progress => maker != null ? maker.Progress : cargo != null ? cargo.Progress : fixture != null ? fixture.Progress : "S3 economic " + phase;
 
         internal S3EconomicFixture(SelfTestRun owner) { run = owner; }
@@ -108,14 +109,19 @@ namespace ByzantineSelfTest
             string data = Path.Combine(run.GameRoot, "Stronghold Crusader Definitive Edition_Data");
             string native = Evidence.Sha256File(Path.Combine(data, "Plugins", "x86_64", "CrusaderDE.dll"));
             string managed = Evidence.Sha256File(Path.Combine(data, "Managed", "Assembly-CSharp.dll"));
-            mapPath = Path.GetFullPath(Path.Combine(data, "StreamingAssets", "Maps", S3EconomicContract.MapFileName));
+            // 0.1.38: Full (and the cargo stages) load the committed fixture map the runner copied into <run>\s3-map\.
+            fixtureMap = run.Decision.S3Full;
+            mapPath = fixtureMap
+                ? Path.GetFullPath(Path.Combine(run.Decision.RunDir, "s3-map", S3EconomicContract.FixtureMapFileName))
+                : Path.GetFullPath(Path.Combine(data, "StreamingAssets", "Maps", S3EconomicContract.MapFileName));
             string map = Evidence.Sha256File(mapPath);
             string se = Evidence.Sha256File(Path.Combine(run.GameRoot, "BepInEx", "plugins", "000shcdese", "SHCDESE.dll"));
             run.Ev.Json("type", "s3-input-contract", "scope", "setup file identities only, before header/native calls",
                 "native", native, "managed", managed, "map", map, "mapPath", mapPath, "se", se,
                 "diagnosticBindingsQualified", S3EconomicContract.PrefabDiagnosticBindingsQualified,
-                "stage", run.Decision.S3Full ? "full setup and employment" : "single diagnostic Keep call", "retainedCargo", run.Decision.S3RetainedCargo);
-            string problem = S3EconomicContract.ValidateInputs(native, managed, map, se, out tokenObservationsQualified);
+                "stage", run.Decision.S3Full ? "full setup and employment" : "single diagnostic Keep call", "retainedCargo", run.Decision.S3RetainedCargo,
+                "fixtureMap", fixtureMap);
+            string problem = S3EconomicContract.ValidateInputs(native, managed, map, se, fixtureMap, out tokenObservationsQualified);
             if (problem != null) throw new InvalidOperationException("S3 ordinary map refused: " + problem);
         }
 
@@ -135,14 +141,15 @@ namespace ByzantineSelfTest
             // Exact stock catalog call: lowercase/slash-normalized absolute key,
             // original absolute real path, builtin folder1. The parser assigns
             // fileName from GetFileNameWithoutExtension(realPath), not the key.
+            // Folder type 1 = the builtin catalog (Cactus Valley), 0 = a user map (the fixture), as the stock catalog calls it.
             var header = global::MapFileManager.Instance.GetFileInfoFromFileName(
-                mapPath.ToLower().Replace('/', '\\'), mapPath, 1, false);
-            if (header == null || header.headerID != -2 || !header.builtinMap || header.workshopMap ||
-                header.missionMap || header.mapType != 0 || header.scnMissionSiegeOrInvasion != 3 ||
-                header.missionLockType != 0 || header.world_size != S3EconomicContract.WorldSize ||
+                mapPath.ToLower().Replace('/', '\\'), mapPath, fixtureMap ? 0 : 1, false);
+            string headerProblem = header == null ? "no header" : S3EconomicContract.HeaderProblem(fixtureMap, header.headerID, header.builtinMap, header.userMap,
+                header.workshopMap, header.missionMap, header.mapType, header.scnMissionSiegeOrInvasion, header.missionLockType, header.world_size);
+            if (headerProblem != null ||
                 !string.Equals(Path.GetFullPath(header.filePath), mapPath, StringComparison.OrdinalIgnoreCase) ||
                 !string.Equals(header.fileName, Path.GetFileNameWithoutExtension(mapPath), StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("The real builtin header parser did not return the pinned normal/unlocked BUILD map and exact filename/path/size.");
+                throw new InvalidOperationException("The real header parser did not return the pinned normal/unlocked BUILD map and exact filename/path/size: " + (headerProblem ?? "path or file name differs"));
             var info = new global::CrusaderDE.HUD_IngameMenu.RestartMapInfo
             {
                 missionType = global::Enums.StartUpUIPanels.FreeBuild,

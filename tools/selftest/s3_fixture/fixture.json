@@ -1,0 +1,27 @@
+{
+  "schema": "byz-selftest-s3-fixture-map/1",
+  "file": "S3 Free Build Fixture.map",
+  "sha256": "155f97093cbeb98d5650714275185c4f231199166571d3716f0511323e75a799",
+  "bytes": 3440462,
+  "generated_by": {
+    "run": "run-20261204-030806",
+    "run_id": "byz-20261204-030811-359061",
+    "command": "run_headless.ps1 -Scenario S3 -S3Stage MakeMap",
+    "harness": "0.1.37+6bb301fa1d3c29b0437ec965bb92f39f6f2a3312",
+    "harness_sha256": "0aac7e21164378bab1101857a85e517f8c93bfa4c41b3fa537506cad96092324",
+    "script_extender": "2.14.6 (904f735abae1843d2faa2c0229f060c129f0c4c455db0eb5e9503019daa3f61d)",
+    "verdict": "OVERALL PASS, END PASS 11/0/0; runner user Maps and Saves folder checks PASS"
+  },
+  "content": "new editor map createNewMap(200, BUILD); player-1 Keep placed through the editor building route (placeBuildingInteraction(MAPPER_KEEP1) -> action 5, mouse-press PlaceMapperItem at 393,393): Keep slot 1, global 1, STRUCT_KEEP_ONE, footprint 390,390 size 7; nothing else placed",
+  "header": {
+    "headerID": -2,
+    "mapType": 0,
+    "scnMissionType": 0,
+    "scnMissionSiegeOrInvasion": 3,
+    "missionLockType": 0,
+    "world_size": 200,
+    "maxPlayers": 0,
+    "skirmishMap": false
+  },
+  "used_by": "S3 -S3Stage Full and -S3RetainedCargo (harness 0.1.38): copied into <run>\\s3-map\\ as a committed run input, loaded by the stock Free Build route as a user map, the Keep reused"
+}

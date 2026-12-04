@@ -1,5 +1,17 @@
 # Selftest changelog
 
+## 0.1.38 S3 Full loads the committed fixture map (2026-12-04)
+
+- `tools/selftest/s3_fixture/S3 Free Build Fixture.map` (3440462 bytes, sha256 155f9709...a799), generated headless by
+  0.1.37's `-S3Stage MakeMap` in run-20261204-030806 (byz-20261204-030811-359061, OVERALL PASS; user Maps and Saves folder
+  checks PASS): a new 200 BUILD editor map with only the player-1 Keep (slot 1, footprint 390,390 size 7). Provenance in
+  `fixture.json`; `.gitattributes` there keeps it binary.
+- `-S3Stage Full` (and so `-S3RetainedCargo`) copies it into `<run>\s3-map\` as a committed run input (refused when
+  uncommitted) and loads it through the stock Free Build route as a user map (catalog folder 0). The harness pins its
+  SHA-256 (`S3EconomicContract.FixtureMapSha256`) and checks the header (`HeaderProblem`: -2, BUILD, mode 3, unlocked,
+  world 200, user map). S3's existing reuse-existing-Keep path then places only Hovel, Granary, Armory and Armourer.
+  KeepProbe keeps Cactus Valley and its single Keep call.
+
 ## 0.1.37 S3 MakeMap: the editor's building route (2026-12-04)
 
 - 0.1.36's first live MakeMap (run-20261204-030335) made the 200 BUILD editor map (PASS) and then refused at its own arm
