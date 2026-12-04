@@ -830,14 +830,15 @@ their owners to retire or delegate.
   first T1 was refused at 9.98 of 10.00 GiB) S1's measured profile (12 GiB commit, 5.5 resident, 4 reserve: 9.5 GiB
   available), as for N1 and S3, until their first completed runs record peaks. A runner-only change: the harness DLL and
   its provenance are unchanged.
-- T1 full is not run on our rigs (lead, 2026-12-04): a full Tweaker run (limits and gameplay options, pools, Knight,
-  Apothecary healing, Bedouin heal, lobby caps, crossbow guard, ranges, engines of about 25 minutes, economy;
-  crusader-de-tweaker Tests/HeadlessSelfTest.cs:300-390) is not measured and is expected to exceed the one-hour harness
-  guard (driver deadline 3600 s; its own runner allowed 5400 s; tweaker expects a cut around economy), and the guard is
-  not lifted for it. T1 runs the stages instead: `-TweakerOnly`
-  speed, economy, pools, engines, engage and `-TweakerQuick` (limits and gameplay options). Not covered by any stage
-  until the Tweaker gains one (tweaker offered a Tests-only `-Only skirmish`): Knight, Apothecary healing, Bedouin heal,
-  lobby caps, crossbow guard and ranges.
+- T1 full (lead, 2026-12-04): Knight, Apothecary healing, Bedouin heal, lobby caps, crossbow guard and ranges run only
+  in a full Tweaker run (no stage covers them; crusader-de-tweaker Tests/HeadlessSelfTest.cs:300-390), and the full run
+  takes them first: limits and gameplay options, pools, Knight, healing, Bedouin heal, lobby caps (180 s), crossbow guard,
+  ranges, then engines (about 25 minutes) and economy. Its length is not measured (its own runner allowed 5400 s), and the
+  one-hour guard is not lifted for it. So a full T1 runs once per Tweaker build at the 3690 s cap (driver deadline 3600 s)
+  and may end on the deadline during engines or economy: then the T1 verdict is FAIL (no final result), and the evidence
+  for the six checks is the Tweaker's own `[SelfTest] PASS|FAIL|SKIP` lines for the stages it finished, read from the run's
+  LogOutput.log (its 30 s progress notes name the stage it reached). Engines and economy have their own stage runs. From
+  Tweaker 2.11.14 on, its test-only `-Only skirmish` stage (approved) with a small runner change replaces the full run.
 
 ### L1 Landscape Framework editor self-test (0.1.50, 2026-12-04, source and offline tests only)
 
