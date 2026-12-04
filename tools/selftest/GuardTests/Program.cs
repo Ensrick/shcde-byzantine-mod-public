@@ -20,6 +20,12 @@ namespace ByzantineSelfTest.GuardTests
 
         private static int Main()
         {
+            if (Environment.GetEnvironmentVariable("S5_ACCOUNT_ONLY") == "true")
+            {
+                var result = S5StressTests.RunAccount();
+                Console.WriteLine($"Targeted S5Account: {result.Passed} PASS, {result.Failed} FAIL");
+                return result.Failed == 0 ? 0 : 1;
+            }
             // Optional focused entry; ordinary runs continue through every existing suite.
             if(Environment.GetEnvironmentVariable("ART_FRAME_DRIVER_ONLY")=="true")
             {

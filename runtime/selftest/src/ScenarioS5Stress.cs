@@ -1009,10 +1009,10 @@ namespace ByzantineSelfTest
                     int id = ret > 0 && ret <= _recordSpan ? (int)ret : 0;
                     if (id > 0 && units.TryGetUnitById(id, out GameUnit* g) && g != null && g->r_AliveState != AliveState.None)
                     {
-                        if (g->r_ControllableForPlayerId != q.Player || (int)g->r_UnitChimp != chimp)
+                        if (g->r_ControllableForPlayerId != q.Player || (int)g->r_UnitChimp != chimp || _harness.ContainsKey(g->r_GlobalId))
                         {
                             _step.SpawnContradictions++;
-                            if (_step.SpawnContradictions <= 5) Ev.Note($"S5 spawn contradiction: CreateUnitLocal returned {ret} but the record reads owner {g->r_ControllableForPlayerId} chimp {g->r_UnitChimp} (asked player {q.Player} {(eChimps)chimp})");
+                            if (_step.SpawnContradictions <= 5) Ev.Note($"S5 spawn contradiction: CreateUnitLocal returned {ret} but the record reads owner {g->r_ControllableForPlayerId} chimp {g->r_UnitChimp} (asked player {q.Player} {(eChimps)chimp}); global {g->r_GlobalId} already confirmed by this harness: {_harness.ContainsKey(g->r_GlobalId)}");
                             q.ConsecutiveFailures++;
                         }
                         else
@@ -1084,7 +1084,8 @@ namespace ByzantineSelfTest
             var a = Account(_step.Spawned, c);
             _step.Record.Add("harness_account_after_init", a.ToObj());
             string detail = $"this step's units, {initSeconds:0.0} s after the last spawn call: {a.Describe()}; military alive {c.MilitaryAlive} (plan allowlist, all players), capped target {_step.Capped}{(_step.CapReason != null ? " (" + _step.CapReason + ")" : "")}, deficit {_step.Deficit}; spawn calls {_step.SpawnCalls}, confirmed {_step.SpawnConfirmed}, refused {_step.SpawnFailed}, no tile {_step.NoTile}; occupied records {c.Occupied}";
-            if (_step.SpawnContradictions > 0) Ev.Fail(name, $"{_step.SpawnContradictions} spawn call(s) returned a record with another owner or type; " + detail);
+            if (_step.SpawnContradictions > 0) Ev.Fail(name, $"{_step.SpawnContradictions} spawn call(s) returned another owner/type or an already confirmed global identity; " + detail);
+            else if (a.DuplicateIdentities > 0) Ev.Fail(name, "spawn accounting contains repeated global identities; " + detail);
             else if (a.Pending > 0) Ev.Fail(name, $"spawned units still AliveState NeedsInit after {_plan.SpawnInitSeconds:0} s; " + detail);
             else if (a.Missing > 0) Ev.Fail(name, "spawned units left their records without an observed delete event (global ids " + string.Join(",", a.MissingExamples) + "); " + detail);
             else if (_step.SpawnConfirmed >= _step.Deficit) Ev.Pass(name, detail);

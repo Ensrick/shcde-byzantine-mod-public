@@ -625,6 +625,13 @@ namespace ByzantineSelfTest.GuardTests
             T("init wait: still pending at the timeout fails", S5SpawnInit.State(3, 30, 30) == S5AdmitKind.Fail);
         }
 
+        // Focused entry uses the same maintained account cases, not a copied model.
+        internal static (int Passed, int Failed) RunAccount()
+        {
+            Account();
+            return (_passed, _failed);
+        }
+
         private static void Account()
         {
             var spawned = Enumerable.Range(1, 464).Select(i => (uint)i).ToList();
@@ -641,6 +648,15 @@ namespace ByzantineSelfTest.GuardTests
             T("account: a unit gone without a delete event is missing and fails", lost.Missing == 2 && !lost.Holds && lost.MissingExamples.SequenceEqual(new uint[] { 1, 2 }), lost.Describe());
             var alivePrecedence = S5HarnessAccount.Of(new uint[] { 9 }, g => true, g => false, g => false, g => true, g => "melee");
             T("account: a live record wins over an earlier delete (save/load restores identities)", alivePrecedence.Alive == 1 && alivePrecedence.Deleted == 0);
+            // Same matching native record returned twice is not two distinct units.
+            // This was accepted by Of before the producer/ledger correction.
+            int reads = 0;
+            var repeated = S5HarnessAccount.Of(new uint[] { 42, 42 }, g => { reads++; return true; }, g => false, g => false, g => false, g => null);
+            T("account: repeated global identity cannot earn two-unit credit", repeated.Spawned == 2 && repeated.Alive == 1 && !repeated.Holds, repeated.Describe() + "; diagnostic predicate reads " + reads);
+            var distinct = S5HarnessAccount.Of(new uint[] { 42, 43 }, g => true, g => false, g => false, g => false, g => null);
+            T("account: distinct global identities retain two-unit credit", distinct.Spawned == 2 && distinct.Alive == 2 && distinct.Holds, distinct.Describe());
+            var repeatedDeleted = S5HarnessAccount.Of(new uint[] { 42, 42 }, g => false, g => false, g => false, g => true, g => "melee");
+            T("account: one observed deletion cannot explain repeated confirmations", repeatedDeleted.Deleted == 1 && repeatedDeleted.DeletedAfterMelee == 1 && !repeatedDeleted.Holds, repeatedDeleted.Describe());
             var o = S5JsonOut.Write(fight.ToObj());
             T("account: result object names every bucket", o.Contains("\"deleted_after_melee_kill\": 1") && o.Contains("\"deleted_without_kill_event\": 1") && o.Contains("\"missing\": 0") && o.Contains("\"holds\": true"), o);
         }

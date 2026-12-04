@@ -1,5 +1,22 @@
 # Selftest changelog
 
+## 0.1.31 S5 spawn accounting refuses repeated global identities; preserved Codex harness commits reviewed (2026-12-03)
+
+- From the preserved Codex commit c843b47cf (refs/preserve/codex/a20261130/s5-unique-spawn-private-commit-1; manifest
+  shcde-framework-plan/evidence/CODEX_PRESERVATION_2026-12-03.md): a spawn call whose returned record carries a global id
+  this harness already confirmed is a spawn contradiction, and `S5HarnessAccount` counts a repeated global identity once
+  (`duplicate_identity_entries`; `holds` false), so one native record can no longer earn credit for two spawned units
+  and the step check FAILs naming it. Cherry-picked without conflicts; GuardTests +3 account cases (and the focused
+  `S5_ACCOUNT_ONLY=true` entry).
+- Reviewed and not landed: the private-profile/D-rig runner family waits on the author's decision on isolated test
+  profiles (Codex audit workstream 7, step 5): 242bcf609 (S5 0.1.29 bound to the private Windows profile and recovery
+  path, D first-500 extras trial), 2b7fa5489 (S5 Steam profile launch bound to the c843 package; builds on 242bcf609),
+  603834c22 and 5411469f7 (isolated D first-500 extras role, profile verification before D rig startup), 113faee89,
+  f662ba13b, ca091196b (first-500 D runner isolation and Steam-session admission) and db7bef774 (the second "0.1.29":
+  private D bounded stock wave). They stay preserved under refs/preserve/codex/; anything landed from them later gets
+  0.1.32 or higher. Retired: db7bef774's own copy of the paid Garrison probe and provider pinning, superseded by the
+  reviewed ec9cfb4e6/b4d3cad42 already in 0.1.30.
+
 ## 0.1.30 Harness lines reconciled: main 0.1.27 plus Codex's 0.1.25-0.1.29 line (2026-12-03)
 
 - Version collision (Codex audit, 2026-12-03): harness versions 0.1.25-0.1.29 exist twice. On main, 0.1.25-0.1.27 are

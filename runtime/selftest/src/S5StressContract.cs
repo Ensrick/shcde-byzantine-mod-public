@@ -408,17 +408,20 @@ namespace ByzantineSelfTest
     /// </summary>
     internal sealed class S5HarnessAccount
     {
-        public int Spawned, Alive, Pending, OtherState, Deleted, DeletedAfterMelee, DeletedAfterProjectile, DeletedWithoutKill, Missing;
+        public int Spawned, Alive, Pending, OtherState, Deleted, DeletedAfterMelee, DeletedAfterProjectile, DeletedWithoutKill, Missing, DuplicateIdentities;
         public readonly List<uint> MissingExamples = new List<uint>(), NoKillExamples = new List<uint>();
-        public bool Holds => Pending == 0 && Missing == 0;
+        // One observed global identity cannot represent multiple successful spawns.
+        public bool Holds => Pending == 0 && Missing == 0 && DuplicateIdentities == 0;
 
         public static S5HarnessAccount Of(IEnumerable<uint> spawned, Func<uint, bool> alive, Func<uint, bool> pending, Func<uint, bool> otherState,
             Func<uint, bool> deleted, Func<uint, string> killedBy)
         {
             var a = new S5HarnessAccount();
+            var seen = new HashSet<uint>();
             foreach (uint g in spawned ?? Enumerable.Empty<uint>())
             {
                 a.Spawned++;
+                if (!seen.Add(g)) { a.DuplicateIdentities++; continue; }
                 if (alive(g)) a.Alive++;
                 else if (pending(g)) a.Pending++;
                 else if (deleted(g))
@@ -435,11 +438,11 @@ namespace ByzantineSelfTest
             return a;
         }
 
-        public string Describe() => $"{Spawned} spawned: {Alive} alive, {Pending} still NeedsInit, {OtherState} in another record state, {Deleted} deleted ({DeletedAfterMelee} after a melee kill, {DeletedAfterProjectile} after a projectile kill, {DeletedWithoutKill} without a kill event), {Missing} gone without a delete event";
+        public string Describe() => $"{Spawned} spawned: {Alive} alive, {Pending} still NeedsInit, {OtherState} in another record state, {Deleted} deleted ({DeletedAfterMelee} after a melee kill, {DeletedAfterProjectile} after a projectile kill, {DeletedWithoutKill} without a kill event), {Missing} gone without a delete event, {DuplicateIdentities} repeated identity entries";
 
         public S5Obj ToObj() => new S5Obj().Add("spawned", Spawned).Add("alive", Alive).Add("pending_init", Pending).Add("other_state", OtherState).Add("deleted", Deleted)
             .Add("deleted_after_melee_kill", DeletedAfterMelee).Add("deleted_after_projectile_kill", DeletedAfterProjectile).Add("deleted_without_kill_event", DeletedWithoutKill)
-            .Add("missing", Missing).Add("holds", Holds)
+            .Add("missing", Missing).Add("duplicate_identity_entries", DuplicateIdentities).Add("holds", Holds)
             .Add("missing_examples", MissingExamples.Select(v => (object)(long)v).ToList()).Add("no_kill_examples", NoKillExamples.Select(v => (object)(long)v).ToList());
     }
 
