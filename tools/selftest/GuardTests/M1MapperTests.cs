@@ -63,6 +63,13 @@ namespace ByzantineSelfTest.GuardTests
             T("camera verdict: no plain centring is SKIP", M1Rules.CameraVerdict(new List<(int, bool, bool)> { (80, false, false) }, out pass, out skip) != null && skip && !pass);
             T("camera verdict: nothing tested is SKIP", M1Rules.CameraVerdict(new List<(int, bool, bool)>(), out pass, out skip) != null && skip);
 
+            // 0.1.60: the native camera verdict
+            M1CameraStep St(int m, bool s, uint b, uint a) => new M1CameraStep { Mapper = m, Suppressed = s, BeforeX = b, BeforeY = b, ImmediateX = b, ImmediateY = b, AfterX = a, AfterY = a };
+            T("native camera: plain moves, suppressed stays is PASS", M1Rules.NativeCameraVerdict(new List<M1CameraStep> { St(52, true, 10, 10), St(52, false, 10, 20), St(80, true, 20, 20), St(80, false, 20, 30) }, out bool np, out bool ns) == null && np && !ns);
+            T("native camera: a suppressed move is FAIL", M1Rules.NativeCameraVerdict(new List<M1CameraStep> { St(52, true, 10, 11), St(52, false, 11, 20) }, out np, out ns)?.Contains("with SuppressCamera") == true && !np && !ns);
+            T("native camera: no plain move is SKIP", M1Rules.NativeCameraVerdict(new List<M1CameraStep> { St(52, true, 10, 10), St(52, false, 10, 10) }, out np, out ns) != null && ns && !np);
+            var imm = new M1CameraStep { Mapper = 80, Suppressed = true, BeforeX = 1, BeforeY = 1, ImmediateX = 5, ImmediateY = 1, AfterX = 1, AfterY = 1 };
+            T("native camera: a move seen only at the call counts as a move", imm.Moved);
             const string Id = "byz-20261204-090000-abcdef";
             var env = new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id };
             Func<string, string> getEnv = k => env.TryGetValue(k, out string v) ? v : null;

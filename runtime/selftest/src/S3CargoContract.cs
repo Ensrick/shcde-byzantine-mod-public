@@ -131,7 +131,17 @@ namespace ByzantineSelfTest.S3Cargo
             CheckRegistered, CheckSelected, CheckControl, CheckIssued, CheckRemoved, CheckCredited, CheckFinalSave,
         };
 
-        internal static string[] ChecksFor(bool faded, bool noReload = false) => faded ? FadedChecks : noReload ? NoReloadChecks : Checks;
+        // 0.1.61 (framework-stack, lead): -S3CargoVanilla (with -S3CargoNoReload) is the vanilla twin: the stock
+        // STORED_METAL_ARMOUR recipe (no #170 selection), demolished with its worker delivering outside, no save. Rig
+        // run-20261204-093635 lost the #170 carrier in-world (no reload) about 40 ticks after the removal, link cleared,
+        // no hook; if the stock carrier vanishes the same way, every homeless carrier is removed natively.
+        internal static readonly string[] VanillaChecks =
+        {
+            CheckRegistered, CheckControl, CheckIssued, CheckRemoved, CheckCredited, CheckFinalSave,
+        };
+
+        internal static string[] ChecksFor(bool faded, bool noReload = false, bool vanilla = false) =>
+            faded ? FadedChecks : vanilla ? VanillaChecks : noReload ? NoReloadChecks : Checks;
 
         /// <summary>The faded variant demolishes at phase Cargo while the carrier is still faded in (AI 109).</summary>
         internal static bool CarrierFadedInside(int aiState) => aiState == FadeAiState;

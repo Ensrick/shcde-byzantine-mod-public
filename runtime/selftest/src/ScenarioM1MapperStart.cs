@@ -50,7 +50,7 @@ namespace ByzantineSelfTest
         private const float SkirmishStartSeconds = 120f, SettleSeconds = 0.75f;
         private const int SettleTicks = 6, FarTiles = 40;
 
-        private enum Phase { Probe, Begin, WaitSkirmish, Arm, CameraNext, CameraMoved, CameraStarted, EditorStart, Done }
+        private enum Phase { Probe, Begin, WaitSkirmish, Arm, CameraBuildings, CameraNext, CameraMoved, CameraStarted, EditorStart, Done }
 
         private readonly SelfTestRun run;
         private readonly bool editor;
@@ -67,8 +67,8 @@ namespace ByzantineSelfTest
         private readonly Queue<int> cameraQueue = new Queue<int>();
         private readonly List<(int Mapper, bool MovedPlain, bool MovedSuppressed)> cameraRows = new List<(int, bool, bool)>();
         private readonly List<string> cameraNotes = new List<string>();
-        private int cameraMapper, farX, farY, keepX = -1, keepY = -1, eventMark;
-        private bool cameraSuppressed, cameraPlainMoved;
+        private int cameraMapper, keepX = -1, keepY = -1, eventMark;
+        private bool cameraSuppressed;
         private string cameraFailure;
         private List<string> ownedTypes = new List<string>();
 
@@ -94,6 +94,7 @@ namespace ByzantineSelfTest
                     case Phase.Begin: BeginSkirmish(now); break;
                     case Phase.WaitSkirmish: WaitSkirmish(now); break;
                     case Phase.Arm: DoArm(); break;
+                    case Phase.CameraBuildings: CameraBuildings(now); break;
                     case Phase.CameraNext: CameraNext(now); break;
                     case Phase.CameraMoved: CameraMoved(now); break;
                     case Phase.CameraStarted: CameraStarted(now); break;
@@ -255,7 +256,11 @@ namespace ByzantineSelfTest
             if (problem != null) { Fail(CheckArming, problem); return; }
             if (result < 0 || action != 5) { Fail(CheckArming, $"native result {result}, MainControls action {action} (expected a result >= 0 and action 5); {M1Rules.Describe(evs)}"); return; }
             run.Ev.Pass(CheckArming, $"MAPPER_BARRACKS_STONE: native result {result}, action 5 (sub {sub}); {M1Rules.Describe(evs)}; cancelled afterwards");
-            PrepareCamera();
+            // 0.1.59: rig run-20261204-092926's CreatePrefab calls returned 5 but the scan ran in the same frame, before the
+            // new buildings were alive; place them now and scan once they had time to initialize.
+            PlaceFamilyBuildings();
+            waitUntil = Time() + SettleSeconds; waitTicks = SelfTestDriver.Ticks + 30;
+            phase = Phase.CameraBuildings;
         }
 
         // ---- family-building camera
@@ -286,9 +291,16 @@ namespace ByzantineSelfTest
             }
         }
 
+        private static float Time() => UnityEngine.Time.realtimeSinceStartup;
+
+        private void CameraBuildings(float now)
+        {
+            if (now < waitUntil || SelfTestDriver.Ticks < waitTicks) return;
+            PrepareCamera();
+        }
+
         private void PrepareCamera()
         {
-            PlaceFamilyBuildings();
             lock (run.EngineLock)
             {
                 if (GamePlayerManagerAPI.Instance.TryGetPlayerResourcesById(Owner, out GamePlayerResources* p) && p != null &&
@@ -319,68 +331,76 @@ namespace ByzantineSelfTest
             return set;
         }
 
+        // 0.1.60 (framework-stack, lead): the camera is measured on the native view centre the SE exposes by name,
+        // GamePlayerManagerAPI.GetCursorManager() -> GameCursorManager.r_ScreenCenterPosX/Y: #204's bridge skips only the
+        // native family-building camera function (0x45F20 from StartMapperItem's native path), so a native read applies in
+        // batch where the Unity view does not move (rig run-20261204-092926). No "move away" is needed: the starts alternate
+        // suppressed / plain across the owned family buildings (S(b0), P(b0), S(b1), P(b1), ...), so every suppressed start
+        // begins from a centre that differs from its own building; the plain start of the same building must move it.
+        private readonly List<(int Mapper, bool Suppressed)> cameraSteps = new List<(int, bool)>();
+        private readonly List<M1CameraStep> cameraResults = new List<M1CameraStep>();
+        private int cameraIndex;
+        private (uint X, uint Y) cameraBefore, cameraImmediate;
+
+        private (uint X, uint Y) NativeCentre()
+        {
+            lock (run.EngineLock)
+            {
+                var cm = GamePlayerManagerAPI.Instance.GetCursorManager();
+                if (cm.Pointer == null) return (0, 0);
+                return (cm.Pointer->r_ScreenCenterPosX, cm.Pointer->r_ScreenCenterPosY);
+            }
+        }
+
         private void CameraNext(float now)
         {
             if (cameraFailure != null) { Fail(CheckCamera, cameraFailure); return; }
-            if (!cameraSuppressedPending && cameraQueue.Count == 0)
+            if (cameraIndex == 0 && cameraSteps.Count == 0)
             {
-                string verdict = M1Rules.CameraVerdict(cameraRows, out bool pass, out bool skip);
-                string rows = string.Join("; ", cameraRows.Select(r => $"mapper {r.Mapper}: plain {(r.MovedPlain ? "centred" : "no move")}, suppressed {(r.MovedSuppressed ? "MOVED" : "no move")}"));
+                foreach (int m in cameraQueue) { cameraSteps.Add((m, true)); cameraSteps.Add((m, false)); }
+                cameraQueue.Clear();
+            }
+            if (cameraIndex >= cameraSteps.Count)
+            {
+                string verdict = M1Rules.NativeCameraVerdict(cameraResults, out bool pass, out bool skip);
+                string rows = string.Join("; ", cameraResults.Select(r => r.ToString()));
                 string notes = string.Join("; ", cameraNotes);
-                if (pass) run.Ev.Pass(CheckCamera, $"{rows}; {notes}");
+                if (pass) run.Ev.Pass(CheckCamera, $"native view centre (GameCursorManager.r_ScreenCenterPos): {rows}; {notes}");
                 else if (skip) run.Ev.Skip(CheckCamera, $"{verdict}; {rows}; {notes}");
                 else run.Ev.Fail(CheckCamera, $"{verdict}; {rows}; {notes}");
                 phase = Phase.Done;
                 return;
             }
-            if (!cameraSuppressedPending) { cameraMapper = cameraQueue.Dequeue(); cameraSuppressed = false; }
-            else cameraSuppressed = true;
-            cameraSuppressedPending = false;
-            // move the view away from the base with the stock rotation/centre call, then let it settle
-            farX = keepX; farY = keepY - FarTiles;
-            if (!GameTileManagerAPI.Instance.IsTileInsideMapBounds(farX, farY)) farY = keepY + FarTiles;
-            var map = global::GameMap.instance;
-            if (map == null || keepX < 0) { Fail(CheckCamera, "GameMap or the player's Keep is unavailable"); return; }
-            map.setMapRotation(map.CurrentRotation(), farX, farY, true);
-            waitUntil = now + SettleSeconds; waitTicks = SelfTestDriver.Ticks + SettleTicks;
-            phase = Phase.CameraMoved;
-        }
-
-        private bool cameraSuppressedPending;
-
-        private void CameraMoved(float now)
-        {
-            if (now < waitUntil || SelfTestDriver.Ticks < waitTicks) return;
-            var map = global::GameMap.instance;
-            int cx = map.ScreenCentreTileX, cy = map.ScreenCentreTileY;
-            if (M1Rules.Moved(farX, farY, cx, cy))
-            {
-                run.Ev.Skip(CheckCamera, $"the view centre does not follow the stock setMapRotation in this run (asked {farX},{farY}, read {cx},{cy}); camera behaviour needs the graphics startup; {string.Join("; ", cameraNotes)}");
-                phase = Phase.Done;
-                return;
-            }
+            (cameraMapper, cameraSuppressed) = cameraSteps[cameraIndex];
+            cameraBefore = NativeCentre();
             eventMark = probe.Count;
             probe.SuppressCamera = cameraSuppressed;
             global::EditorDirector.instance.placeBuildingInteraction((global::Enums.eMappers)cameraMapper);
             probe.SuppressCamera = false;
+            cameraImmediate = NativeCentre();
             var evs = Events(eventMark);
             string problem = M1Rules.CheckInvocation(evs, cameraMapper, inGame: true, suppress: cameraSuppressed, out int result);
-            run.Ev.Json("type", "m1-camera-start", "mapper", cameraMapper, "suppressed", cameraSuppressed, "result", result, "events", M1Rules.Describe(evs));
-            if (problem != null) { Cancel(); cameraFailure = $"mapper {cameraMapper} {(cameraSuppressed ? "with" : "without")} SuppressCamera: {problem}"; phase = Phase.CameraNext; return; }
+            run.Ev.Json("type", "m1-camera-start", "mapper", cameraMapper, "suppressed", cameraSuppressed, "result", result, "events", M1Rules.Describe(evs),
+                "beforeX", (long)cameraBefore.X, "beforeY", (long)cameraBefore.Y, "immediateX", (long)cameraImmediate.X, "immediateY", (long)cameraImmediate.Y);
+            if (problem != null) { Cancel(); cameraFailure = $"mapper {cameraMapper} {(cameraSuppressed ? "with" : "without")} SuppressCamera: {problem}"; return; }
             waitUntil = now + SettleSeconds; waitTicks = SelfTestDriver.Ticks + SettleTicks;
             phase = Phase.CameraStarted;
         }
 
+        private void CameraMoved(float now) { phase = Phase.CameraNext; }   // 0.1.60: no separate move-away step
+
         private void CameraStarted(float now)
         {
             if (now < waitUntil || SelfTestDriver.Ticks < waitTicks) return;
+            var after = NativeCentre();
             var map = global::GameMap.instance;
-            int cx = map.ScreenCentreTileX, cy = map.ScreenCentreTileY;
-            bool moved = M1Rules.Moved(farX, farY, cx, cy);
-            run.Ev.Json("type", "m1-camera-view", "mapper", cameraMapper, "suppressed", cameraSuppressed, "farX", farX, "farY", farY, "x", cx, "y", cy, "moved", moved);
+            var step = new M1CameraStep { Mapper = cameraMapper, Suppressed = cameraSuppressed, BeforeX = cameraBefore.X, BeforeY = cameraBefore.Y,
+                ImmediateX = cameraImmediate.X, ImmediateY = cameraImmediate.Y, AfterX = after.X, AfterY = after.Y };
+            cameraResults.Add(step);
+            run.Ev.Json("type", "m1-camera-view", "mapper", cameraMapper, "suppressed", cameraSuppressed, "native", step.ToString(),
+                "unityTileX", map?.ScreenCentreTileX ?? -1, "unityTileY", map?.ScreenCentreTileY ?? -1);
             Cancel();
-            if (!cameraSuppressed) { cameraPlainMoved = moved; cameraSuppressedPending = true; }
-            else cameraRows.Add((cameraMapper, cameraPlainMoved, moved));
+            cameraIndex++;
             phase = Phase.CameraNext;
         }
 

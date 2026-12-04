@@ -110,7 +110,7 @@ namespace ByzantineSelfTest
                         if (!run.Decision.S3RetainedCargo) { phase = Phase.Done; break; }
                         if (!fixture.EmploymentPassed)
                         {
-                            foreach (string c in S3Cargo.S3CargoRules.ChecksFor(run.Decision.S3CargoDemolishFaded, run.Decision.S3CargoNoReload))
+                            foreach (string c in S3Cargo.S3CargoRules.ChecksFor(run.Decision.S3CargoDemolishFaded, run.Decision.S3CargoNoReload, run.Decision.S3CargoVanilla))
                                 run.Ev.Skip(c, "S3 setup and natural Armourer employment did not both pass; the #170 cargo stages need an employed worker");
                             phase = Phase.Done;
                             break;
@@ -153,7 +153,7 @@ namespace ByzantineSelfTest
                     run.Ev.Skip(ScenarioS3.CheckEmployment, "Native fixture could not be created; no hiring conclusion.");
                 }
                 if (run.Decision.S3RetainedCargo && cargo == null)
-                    foreach (string c in S3Cargo.S3CargoRules.ChecksFor(run.Decision.S3CargoDemolishFaded, run.Decision.S3CargoNoReload))
+                    foreach (string c in S3Cargo.S3CargoRules.ChecksFor(run.Decision.S3CargoDemolishFaded, run.Decision.S3CargoNoReload, run.Decision.S3CargoVanilla))
                         run.Ev.Skip(c, "S3 ended before an employed worker existed: " + ex.GetType().Name);
                 phase = Phase.Done;
             }

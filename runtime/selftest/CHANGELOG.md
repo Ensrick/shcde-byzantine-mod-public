@@ -1,5 +1,47 @@
 # Selftest changelog
 
+## 0.1.61 S3 cargo: the vanilla twin (-S3CargoVanilla) (2026-12-04)
+
+- Rig run-20261204-093635 (-S3CargoNoReload on 0.1.58): the #170 carrier was lost in the same world, no save or reload:
+  alive with link 24 at t5250 (after the removal receipt), then at t5262 AliveState 4, link 0, full health, same tile,
+  no hook, no credit. So the loss is in-world, about 40 ticks after the removal (framework-stack: #170 holds no carrier
+  through a native check during the walk).
+- framework-stack's vanilla twin, approved by the lead's decision table: `-S3CargoVanilla` (guard token
+  BYZ_SELFTEST_S3_CARGO_VANILLA_RUN, requires the no-reload token) skips the #170 selection, keeps the stock
+  STORED_METAL_ARMOUR recipe, counts the player's stock metal armour (GamePlayerManagerAPI.GetGoodAmount) as the Armory
+  credit, demolishes when the worker is on the delivery walk (AI 8) 3 tiles from the workshop with its target at the
+  Armory (within 2 tiles of its footprint; TryGetWorkerBatch has no observation of vanilla-only workers, by contract),
+  and runs to the credit without a save; six checks (`S3CargoRules.VanillaChecks`). Every demolish now records the
+  Armory count right before the DeleteBuilding call (`s3-cargo-armory-before-demolish`) and stops if it already moved. A stock carrier that vanishes the same way means every
+  homeless carrier is removed natively.
+- Fixtures rebuilt against this harness (#170 0.1.53, #204 0.1.7; no behaviour change).
+- Offline: GuardTests 1616 (+3), test_runner_lib 372 (+1).
+
+## 0.1.60 M1 camera on the native view centre; #170 delivery loss watch and arrival records (2026-12-04)
+
+- M1 camera (framework-stack, lead): measured on the native view centre the SE exposes by name,
+  GamePlayerManagerAPI.GetCursorManager() -> GameCursorManager.r_ScreenCenterPosX/Y, read before the start, right after
+  the call and after settling. #204's bridge skips only the native family-building camera function, and in batch the
+  Unity view does not move (rig run-20261204-092926). The starts alternate suppressed / plain over the owned family
+  buildings (S(b0), P(b0), S(b1), P(b1), ...), so each suppressed start begins away from its own building; no move-away.
+  `M1Rules.NativeCameraVerdict`: PASS when a plain start moved the centre and no suppressed start did, FAIL when a
+  suppressed start moved it, SKIP when no plain start moved it (then the graphics startup is the lead's fallback).
+- #170 delivery (framework-stack, lead): a worker that leaves IsAlive during the credit stage is watched unpaused for
+  120 ticks, sampled every frame, before the stop (`s3-cargo-loss-watch` with stage Credit); every Armory credit records
+  the carrier's AI state, tile and the delta (`s3-cargo-credit-commit`).
+- Fixtures rebuilt against this harness (#170 0.1.52, #204 0.1.6; no behaviour change).
+- Offline: GuardTests 1613 (+4).
+
+## 0.1.59 M1: scan the family buildings after they initialize (2026-12-04)
+
+- Rig run-20261204-092926 (M1 on 0.1.57, INCOMPLETE): startup proof, fixture, skirmish and the Garrison start PASS
+  again; the granary and armoury CreatePrefab calls returned 5 (accepted) but the owned-building scan ran in the same
+  frame, before they were IsAlive, so only the stockpile counted. M1 now waits 0.75 s and 30 ticks after placing them
+  before the scan. The same run showed that in batch GameMap's view centre does not follow even the stock
+  setMapRotation (asked 276,370, read 290,409), so the camera stage still SKIPs headless; measuring it needs the
+  private-desktop graphics startup (pending the lead's decision).
+- Fixtures rebuilt against this harness (#170 0.1.51, #204 0.1.5; no behaviour change).
+
 ## 0.1.58 S3 cargo: the no-reload variant (-S3CargoNoReload) (2026-12-04)
 
 - Rig run-20261204-092526 (0.1.57) got furthest yet: wildlife clear (6 lions removed), control batch (credited 3),

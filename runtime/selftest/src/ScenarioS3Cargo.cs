@@ -236,6 +236,15 @@ namespace ByzantineSelfTest
             if (probe.Yield <= 0) { Fail(S3CargoRules.CheckRegistered, "the registered option reports no positive yield; " + probe.Identity); return; }
             if (run.SecondsLeft < RequiredSeconds) { Fail(S3CargoRules.CheckRegistered, $"insufficient run time for the bounded cargo stages: {run.SecondsLeft:0} s left, {RequiredSeconds:0} s needed (runner -TimeoutSeconds)"); return; }
             Pass(S3CargoRules.CheckRegistered, detail + "; " + probe.Identity + $"; yield {probe.Yield}");
+            if (Vanilla)
+            {
+                // 0.1.61: the vanilla twin keeps the stock recipe: no selection; the Armory count is the stock metal armour.
+                lock (run.EngineLock) controlBaseline = ReadArmory("baseline");
+                run.Ev.Json("type", "s3-cargo-baseline", "armory", t.ArmorySlot, "global", t.ArmoryGlobal, "quantity", controlBaseline, "stage", "control batch (vanilla, stock metal armour)");
+                control = S3CargoCredits.Recorder(controlBaseline, SelfTestDriver.Ticks);
+                Go(Phase.ControlDeliver, now);
+                return;
+            }
             Go(Phase.Select, now);
         }
 
@@ -307,13 +316,16 @@ namespace ByzantineSelfTest
         private void DoWaitCargo(float now)
         {
             next = now + 0.25f;
-            bool ok; S3CargoBatch batch; string detail; int armory, wx = -1, wy = -1, ai = -1;
+            bool ok; S3CargoBatch batch; string detail; int armory, wx = -1, wy = -1, ai = -1, tx = -1, ty = -1, armoryAway = int.MaxValue;
             lock (run.EngineLock)
             {
                 RequireWorkshopAndWorker("while waiting for the cargo");
                 ok = probe.TryReadWorkerBatch(t.WorkerSlot, t.WorkerGlobal, out batch, out detail);
                 armory = ReadArmory("while waiting for the cargo");
-                if (GameUnitManagerAPI.Instance.TryGetUnitById(t.WorkerSlot, out GameUnit* w) && w != null) { wx = w->r_CurrentTilePositionX; wy = w->r_CurrentTilePositionY; ai = w->r_AIState; }
+                if (GameUnitManagerAPI.Instance.TryGetUnitById(t.WorkerSlot, out GameUnit* w) && w != null) { wx = w->r_CurrentTilePositionX; wy = w->r_CurrentTilePositionY; ai = w->r_AIState; tx = w->r_TargetTilePositionX; ty = w->r_TargetTilePositionY; }
+                // 0.1.61 (framework-stack): the vanilla twin's walk must target the Armory (its footprint or the tile at its door).
+                if (GameBuildingManagerAPI.Instance.TryGetBuildingById(t.ArmorySlot, out GameBuilding* arm) && arm != null && tx >= 0)
+                    armoryAway = S3CargoRules.DistanceToFootprint(tx, ty, arm->r_TilePositionXBegin, arm->r_TilePositionYBegin, (int)arm->r_OccupyTileGridSize, (int)arm->r_OccupyTileGridSize);
             }
             var fp = t.WorkshopFootprint;
             int away = wx < 0 ? -1 : S3CargoRules.DistanceToFootprint(wx, wy, fp.X, fp.Y, fp.Width, fp.Height);
@@ -324,6 +336,9 @@ namespace ByzantineSelfTest
             }
             bool carrying = ok && batch.Phase == S3CargoRules.PhaseCargo && batch.FixtureOption && batch.FixtureOutput &&
                 batch.HomeBuildingId == t.WorkshopSlot && batch.HomeGlobalId == t.WorkshopGlobal;
+            // 0.1.61: the vanilla twin carries stock armour: TryGetWorkerBatch has no observation of vanilla-only workers (by
+            // contract), so the gate is the delivery walk (AI 8) toward the Armory (target within 2 tiles of its footprint).
+            if (Vanilla) carrying = ai == S3CargoRules.DeliveryAiState && armoryAway <= 2;
             if (carrying && cargoSeenTick < 0)
             {
                 cargoSeenTick = SelfTestDriver.Ticks;
@@ -358,6 +373,7 @@ namespace ByzantineSelfTest
 
         private bool Faded => run.Decision.S3CargoDemolishFaded;
         private bool NoReload => run.Decision.S3CargoNoReload;
+        private bool Vanilla => run.Decision.S3CargoVanilla;
         private string IssuedCheck => Faded ? S3CargoRules.CheckFadedIssued : S3CargoRules.CheckIssued;
         private int fadedWatchStart = -1, fadedReturnTick = -1, fadedReturnAi = -1, fadedArmoryFirst = -1, fadedArmoryLast = -1;
         private string fadedReturn, fadedReturnChimp;
@@ -449,6 +465,10 @@ namespace ByzantineSelfTest
             int x = t.WorkshopFootprint.X + 1, y = t.WorkshopFootprint.Y + 1;
             int mouseState = demolishTries == 0 ? 1 : 2;   // the demolish tool's press, then held (CrusaderDEHandicap self-test, measured 2026-10-12)
             removalsSeen = probe.CopyRemovals(0, new List<S3CargoRemoval>());
+            int armoryBefore;
+            lock (run.EngineLock) armoryBefore = ReadArmory("right before the demolish");
+            run.Ev.Json("type", "s3-cargo-armory-before-demolish", "tick", SelfTestDriver.Ticks, "armory", armoryBefore, "baseline", baseline, "vanilla", Vanilla);
+            if (armoryBefore != baseline) { Fail(IssuedCheck, $"the Armory changed ({baseline} -> {armoryBefore}) right before the demolish; the window was missed"); return; }
             global::EngineInterface.DeleteBuilding(x, y, Owner, inGameNotEditor: true, mouseState: mouseState);
             demolishTries++;
             run.Ev.Json("type", "s3-cargo-demolish", "workshop", t.WorkshopSlot, "global", t.WorkshopGlobal, "x", x, "y", y,
@@ -635,11 +655,48 @@ namespace ByzantineSelfTest
 
         // ---- credits
 
+        // 0.1.60 (framework-stack, lead): during delivery a worker that leaves IsAlive is watched unpaused for LossWatchTicks
+        // (every frame sampled) before the stop, and each Armory credit records the carrier's AI state and tile (arrival).
+        private int creditLossStart = -1, creditCommitsSeen;
+
         private void DoCredit(float now)
         {
             int armory; string worker, home;
+            AliveState alive = AliveState.None; uint global = 0; int ai = -1, wx = -1, wy = -1;
+            lock (run.EngineLock)
+            {
+                if (GameUnitManagerAPI.Instance.TryGetUnitById(t.WorkerSlot, out GameUnit* u) && u != null)
+                { alive = u->r_AliveState; global = u->r_GlobalId; ai = u->r_AIState; wx = u->r_CurrentTilePositionX; wy = u->r_CurrentTilePositionY; }
+            }
+            if (global == t.WorkerGlobal && alive != AliveState.IsAlive)
+            {
+                if (creditLossStart < 0)
+                {
+                    creditLossStart = SelfTestDriver.Ticks;
+                    lossWatchStart = creditLossStart;   // samples continue whatever the slot holds
+                    run.Ev.Json("type", "s3-cargo-loss-watch", "result", "watching", "stage", "Credit", "tick", creditLossStart, "state", alive.ToString(), "stateValue", (int)alive,
+                        "note", "worker not IsAlive during delivery; unpaused and sampled every frame for " + LossWatchTicks + " ticks before the verdict");
+                }
+                if (SelfTestDriver.Ticks - creditLossStart < LossWatchTicks) return;
+                int armoryNow;
+                lock (run.EngineLock) armoryNow = ReadArmory("after the delivery loss watch");
+                run.Ev.Json("type", "s3-cargo-loss-watch", "result", "still not IsAlive", "stage", "Credit", "ticks", SelfTestDriver.Ticks - creditLossStart,
+                    "state", alive.ToString(), "stateValue", (int)alive, "armory", armoryNow, "baseline", baseline);
+            }
+            else if (creditLossStart >= 0 && global == t.WorkerGlobal && alive == AliveState.IsAlive)
+            {
+                run.Ev.Json("type", "s3-cargo-loss-watch", "result", "returned to IsAlive", "stage", "Credit", "ticks", SelfTestDriver.Ticks - creditLossStart, "ai", ai);
+                creditLossStart = -1; lossWatchStart = -1;
+            }
             lock (run.EngineLock) { worker = RequireWorker("during delivery", out home); armory = ReadArmory("during delivery"); }
             credits.Observe(SelfTestDriver.Ticks, armory);
+            if (credits.Commits.Count > creditCommitsSeen)
+            {
+                for (int i = creditCommitsSeen; i < credits.Commits.Count; i++)
+                    run.Ev.Json("type", "s3-cargo-credit-commit", "tick", SelfTestDriver.Ticks, "delta", credits.Commits[i].Delta, "carrierAi", ai, "carrierX", wx, "carrierY", wy,
+                        "armory", armory, "baseline", baseline);
+                creditCommitsSeen = credits.Commits.Count;
+            }
             var state = credits.Verdict(out string detail);
             if (state == S3CreditState.Waiting)
             {
@@ -761,6 +818,7 @@ namespace ByzantineSelfTest
 
         private int ReadArmory(string when)
         {
+            if (Vanilla) return (int)GamePlayerManagerAPI.Instance.GetGoodAmount(Owner, eGoods.STORED_METAL_ARMOUR);   // 0.1.61: the vanilla twin
             if (!probe.TryReadArmoryQuantity(t.ArmorySlot, out int quantity, out string detail))
                 throw new S3CargoStop($"the Armory's registered good is unreadable {when}: {detail}");
             return quantity;
@@ -798,7 +856,7 @@ namespace ByzantineSelfTest
 
         private void Stop(string at, string status)
         {
-            foreach (string c in S3CargoRules.ChecksFor(Faded, NoReload).SkipWhile(c => c != at).Skip(1))
+            foreach (string c in S3CargoRules.ChecksFor(Faded, NoReload, Vanilla).SkipWhile(c => c != at).Skip(1))
                 run.Ev.Skip(c, $"not reached: the stage '{at}' ended {status}");
             ResumeIfPaused();
             phase = Phase.Done;

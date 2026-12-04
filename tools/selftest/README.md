@@ -709,6 +709,11 @@ cargo. It runs on a rig profile that carries the #170 package with ByzantineArmo
   the same world running after the removal receipt, with no checkpoint save and no reload, until the credit, then
   takes the final save (seven checks). It separates in-world custody from post-load custody (rig run-20261204-092526
   lost the carrier 13 ticks after the reload).
+- Vanilla twin (0.1.61, opt-in): `-S3CargoVanilla` (requires `-S3CargoNoReload`) keeps the stock STORED_METAL_ARMOUR
+  recipe (no #170 selection), counts the player's stock metal armour as the Armory credit, demolishes once its worker is
+  on the delivery walk (AI 8) 3 tiles out with its target at the Armory, and runs to the credit without a save (six
+  checks). It shows whether the
+  native removes every homeless carrier, as it removed the #170 carrier in run-20261204-093635.
 - Faded-carrier variant (0.1.49, opt-in, after the outside-carrier verdict): `-S3CargoDemolishFaded` demolishes at the
   first phase-Cargo read while the carrier is still faded inside the workshop (AI 109) and watches the worker slot for
   120 ticks. FAIL when the worker returns to IsAlive as a carrier (its global id, still an Armourer, AI 7 or 8: #170
@@ -759,10 +764,12 @@ the #204 RC plus the SDK candidate. Rally flags wait for Serpens's answer and ar
   result, and arm placement (action 5). Garrison's own Begin() lives in a closure of StonePreviewPlugin.Start and is not
   reachable, so its "Garrison cursor start" lines are not asserted. `M1 family-building camera`: the stockpile is the
   skirmish's own STRUCT_GOODS_YARD; a granary and an armoury are created first with S3's native CreatePrefab at the
-  estate-0 cargo sites (Keep footprint + (0,20), + (20,20); 0.1.57). For each of stockpile, granary and armoury the player owns, the view is moved 40 tiles away (GameMap.setMapRotation) and the mapper started
-  without and with SuppressCamera; PASS when one centred without the policy and none moved with it, SKIP when none
-  centred (batch rendering may not move the view) or the view does not follow setMapRotation, FAIL when the camera moved
-  with SuppressCamera or an invocation's order is wrong. Every started placement is cancelled; nothing is placed or saved.
+  estate-0 cargo sites (Keep footprint + (0,20), + (20,20); 0.1.57). Since 0.1.60 the view is the native centre the SE
+  exposes by name (GameCursorManager.r_ScreenCenterPosX/Y; the Unity view does not move in batch), and the starts
+  alternate suppressed / plain over the owned family buildings, so no move-away step is needed; PASS when a plain start
+  moved the native centre and no suppressed start did, FAIL when a suppressed start moved it or an invocation's order
+  is wrong, SKIP when no plain start moved it (then the private-desktop graphics startup is the fallback). Every
+  started placement is cancelled; nothing is placed or saved.
 - M2 (S0 census, the disposable editor map, one `placeBuildingInteraction(MAPPER_GRANARY)`): `M2 editor mapper start`:
   the in-game order (starting < camera Pre < camera Post < completed, SDK OnStarted after the camera Post, one
   result). APIShared's camera broker notifies in the editor too (it needs only a native world and mission session;

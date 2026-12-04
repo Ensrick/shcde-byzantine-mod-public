@@ -74,6 +74,16 @@ namespace ByzantineSelfTest.M1Mapper
         public const string Start = "start", CamPre = "camPre", CamPost = "camPost", Done = "done", Sdk = "sdk";
     }
 
+    /// <summary>0.1.60: one camera start measured on the native view centre (GameCursorManager.r_ScreenCenterPosX/Y).</summary>
+    internal struct M1CameraStep
+    {
+        internal int Mapper;
+        internal bool Suppressed;
+        internal uint BeforeX, BeforeY, ImmediateX, ImmediateY, AfterX, AfterY;
+        internal bool Moved => AfterX != BeforeX || AfterY != BeforeY || ImmediateX != BeforeX || ImmediateY != BeforeY;
+        public override string ToString() => $"mapper {Mapper} {(Suppressed ? "suppressed" : "plain")}: {BeforeX},{BeforeY} -> {ImmediateX},{ImmediateY} (call) -> {AfterX},{AfterY} (settled){(Moved ? " MOVED" : "")}";
+    }
+
     internal static class M1Rules
     {
         internal const string Start = M1Kinds.Start, CamPre = M1Kinds.CamPre, CamPost = M1Kinds.CamPost, Done = M1Kinds.Done, Sdk = M1Kinds.Sdk;
@@ -131,6 +141,19 @@ namespace ByzantineSelfTest.M1Mapper
         /// <summary>The camera verdict over the tested family mappers: PASS (null, pass=true) when one centred without the
         /// policy and none moved with it; FAIL when any moved with SuppressCamera; SKIP (pass=false, skip=true) when no
         /// candidate centred without the policy (nothing to suppress).</summary>
+        /// <summary>0.1.60: PASS (null, pass) when a plain start moved the native centre and no suppressed start did; FAIL
+        /// when a suppressed start moved it; SKIP when no plain start moved it (the native centre does not centre here).</summary>
+        internal static string NativeCameraVerdict(IList<M1CameraStep> steps, out bool pass, out bool skip)
+        {
+            pass = false; skip = false;
+            if (steps == null || steps.Count == 0) { skip = true; return "no family-building start was measured"; }
+            var leaked = steps.Where(s => s.Suppressed && s.Moved).Select(s => s.Mapper).ToList();
+            if (leaked.Count > 0) return "the native view centre moved with SuppressCamera for mapper(s) " + string.Join(", ", leaked);
+            if (!steps.Any(s => !s.Suppressed && s.Moved)) { skip = true; return "no plain start moved the native view centre, so suppression could not be shown"; }
+            pass = true;
+            return null;
+        }
+
         internal static string CameraVerdict(IList<(int Mapper, bool MovedPlain, bool MovedSuppressed)> rows, out bool pass, out bool skip)
         {
             pass = false; skip = false;

@@ -38,9 +38,10 @@ namespace ByzantineSelfTest.GuardTests
                 p => string.Equals(p, Dir, StringComparison.OrdinalIgnoreCase), null);
         }
 
-        private static Dictionary<string, string> Env(string full = null, string cargo = null, string makeMap = null, string makeSkirmish = null, string faded = null, string noReload = null)
+        private static Dictionary<string, string> Env(string full = null, string cargo = null, string makeMap = null, string makeSkirmish = null, string faded = null, string noReload = null, string vanilla = null)
         {
             var env = new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id };
+            if (vanilla != null) env[SelfTestGuard.EnvS3CargoVanillaRun] = vanilla;
             if (noReload != null) env[SelfTestGuard.EnvS3CargoNoReloadRun] = noReload;
             if (faded != null) env[SelfTestGuard.EnvS3CargoFadedRun] = faded;
             if (full != null) env[SelfTestGuard.EnvS3FullRun] = full;
@@ -71,6 +72,12 @@ namespace ByzantineSelfTest.GuardTests
             T("exact-run S3 full + cargo + no-reload tokens (0.1.58)", d.Mode == GuardMode.Active && d.S3RetainedCargo && d.S3CargoNoReload && !d.S3CargoDemolishFaded);
             T("no-reload without cargo refuses; with faded refuses", Decide("S3", Env(full: Id, noReload: Id)).Mode == GuardMode.RefuseAndQuit &&
                 Decide("S3", Env(full: Id, cargo: Id, faded: Id, noReload: Id)).Mode == GuardMode.RefuseAndQuit);
+            d = Decide("S3", Env(full: Id, cargo: Id, noReload: Id, vanilla: Id));
+            T("exact-run vanilla twin tokens (0.1.61)", d.Mode == GuardMode.Active && d.S3CargoVanilla && d.S3CargoNoReload);
+            T("vanilla without no-reload refuses", Decide("S3", Env(full: Id, cargo: Id, vanilla: Id)).Mode == GuardMode.RefuseAndQuit);
+            T("vanilla checks: no selection, no checkpoint or reload; credit and final save kept",
+                S3CargoRules.ChecksFor(false, true, true).Length == 6 && Array.IndexOf(S3CargoRules.ChecksFor(false, true, true), S3CargoRules.CheckSelected) < 0 &&
+                Array.IndexOf(S3CargoRules.ChecksFor(false, true, true), S3CargoRules.CheckCredited) == 4);
             T("no-reload checks: no checkpoint or reload stage, credit and final save kept",
                 S3CargoRules.ChecksFor(false, true).Length == 7 && Array.IndexOf(S3CargoRules.ChecksFor(false, true), S3CargoRules.CheckCheckpointSave) < 0 &&
                 Array.IndexOf(S3CargoRules.ChecksFor(false, true), S3CargoRules.CheckReload) < 0 && S3CargoRules.ChecksFor(false, true)[5] == S3CargoRules.CheckCredited &&

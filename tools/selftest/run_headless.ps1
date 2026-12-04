@@ -124,6 +124,7 @@ param(
     [switch]$S3RetainedCargo,       # 0.1.35, batch S3 only (implies -S3Stage Full): APIShared #170 retained-cargo stages; rig profile only
     [switch]$S3CargoDemolishFaded,  # 0.1.49, requires -S3RetainedCargo: demolish while the carrier is still faded inside (AI 109), watch 120 ticks
     [switch]$S3CargoNoReload,       # 0.1.58, requires -S3RetainedCargo: no checkpoint save or reload; the same world runs to the credit
+    [switch]$S3CargoVanilla,        # 0.1.61, requires -S3CargoNoReload: the vanilla twin (stock metal armour recipe, no #170 selection)
     [string]$S3CargoFixture = '',   # 0.1.35: built fixture DLL; default runtime\selftest-s3cargo\bin\Release\net481\ByzantineSelfTest.S3Cargo.dll
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
     [string]$PluginBuild = '',
@@ -180,6 +181,7 @@ if ($S3CargoFixture -and -not $S3RetainedCargo) { throw '-S3CargoFixture require
 if ($S3CargoDemolishFaded -and -not $S3RetainedCargo) { throw '-S3CargoDemolishFaded requires -S3RetainedCargo.' }
 if ($S3CargoNoReload -and -not $S3RetainedCargo) { throw '-S3CargoNoReload requires -S3RetainedCargo.' }
 if ($S3CargoNoReload -and $S3CargoDemolishFaded) { throw '-S3CargoNoReload and -S3CargoDemolishFaded are mutually exclusive.' }
+if ($S3CargoVanilla -and -not $S3CargoNoReload) { throw '-S3CargoVanilla requires -S3CargoNoReload.' }
 if ($S3Stage -in @('MakeMap', 'MakeSkirmishMap') -and $S3RetainedCargo) { throw "-S3Stage $S3Stage excludes -S3RetainedCargo." }
 if ($L1AcceptedCells -and ($Recover -or $Scenario -ne 'L1')) { throw '-L1AcceptedCells permits only -Scenario L1.' }
 if ($Scenario -eq 'L1' -and $GraphicsStartup) { throw '-Scenario L1 is batch only (Landscape Framework''s self-test requires -batchmode).' }
@@ -1027,6 +1029,7 @@ if ($Detach) {
     $params['S3RetainedCargo'] = [bool]$S3RetainedCargo
     $params['S3CargoDemolishFaded'] = [bool]$S3CargoDemolishFaded
     $params['S3CargoNoReload'] = [bool]$S3CargoNoReload
+    $params['S3CargoVanilla'] = [bool]$S3CargoVanilla
     $params['L1AcceptedCells'] = [bool]$L1AcceptedCells
     $params['S5ExtremeTroops'] = [bool]$S5ExtremeTroops
     $params['NavalReachabilityCensus'] = [bool]$NavalReachabilityCensus
@@ -1221,6 +1224,7 @@ try {
     $envOverrides['BYZ_SELFTEST_S3_CARGO_RUN'] = $(if ($S3RetainedCargo) { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_S3_CARGO_FADED_RUN'] = $(if ($S3CargoDemolishFaded) { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_S3_CARGO_NORELOAD_RUN'] = $(if ($S3CargoNoReload) { $runId } else { $null })
+    $envOverrides['BYZ_SELFTEST_S3_CARGO_VANILLA_RUN'] = $(if ($S3CargoVanilla) { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_S3_MAKE_MAP_RUN'] = $(if ($Scenario -eq 'S3' -and $S3Stage -eq 'MakeMap') { $runId } else { $null })
     $envOverrides['BYZ_SELFTEST_S3_MAKE_SKIRMISH_MAP_RUN'] = $(if ($Scenario -eq 'S3' -and $S3Stage -eq 'MakeSkirmishMap') { $runId } else { $null })
     if ($GraphicsStartup) { $envOverrides['BYZ_SELFTEST_GRAPHICS'] = '1' }
