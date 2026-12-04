@@ -486,7 +486,7 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
             throw 'Scenario commitment and physical budgets must be finite and nonnegative (0 selects the profile).'
         }
     }
-    if ($Scenario -notin @('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1')) { throw "Unknown memory scenario '$Scenario'." }
+    if ($Scenario -notin @('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1', 'M1', 'M2')) { throw "Unknown memory scenario '$Scenario'." }
     if ($GraphicsStartup -and $Scenario -ne 'S0') { throw 'Graphics startup memory profile requires scenario S0.' }
     if ($S3RetainedCargo -and $Scenario -ne 'S3') { throw 'The retained-cargo memory profile requires scenario S3.' }
     $job = 12; $ws = 4; $reserve = 7; $measured = $false
@@ -515,6 +515,14 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     # (full voyage, 4.57 / 9.63); 5.5 = 1.14 x the highest working set, 12 = 1.19 x the highest commit. The runtime kill
     # floors are unchanged.
     if ($Scenario -eq 'N1') { $ws = 5.5; $reserve = 4; $measured = $true }
+    # L1 (2026-12-04): Landscape Framework's editor self-test on its own 160 editor map. Unmeasured: N1's measured profile
+    # (also one small editor map, painted instead of sailed) until an L1 run records its peaks. Kill floors unchanged.
+    if ($Scenario -eq 'L1') { $ws = 5.5; $reserve = 4 }
+    # M1/M2 (0.1.51, APIShared #204): M1 runs the S3 cargo world's skirmish on The Killing Plains (world 400, two lords),
+    # unmeasured: the retained-cargo floors (16 GiB commit, 6 GiB resident, 4 GiB reserve). M2 is the harness editor map
+    # plus one mapper start: S1's measured editor profile. Kill floors unchanged.
+    if ($Scenario -eq 'M1') { $job = 16; $ws = 6; $reserve = 4 }
+    if ($Scenario -eq 'M2') { $ws = 5.5; $reserve = 4 }
     if ($GraphicsStartup) { $ws = 4.5; $reserve = 4; $measured = $true }
     if ($JobGB -gt 0) { $job = $JobGB }
     if ($WorkingSetGB -gt 0) { $ws = $WorkingSetGB }
@@ -524,7 +532,7 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     return [pscustomobject]@{
         JobGB = [double]$job; WorkingSetGB = [double]$ws; ReserveGB = [double]$reserve
         Profile = $(if ($GraphicsStartup) { 'G0' } elseif ($S3RetainedCargo) { 'S3-cargo' } else { $Scenario })
-        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($Scenario -eq 'S3' -and $S3RetainedCargo) { 'S3 retained cargo: unmeasured 16 / 6 GiB floors with the 4 GiB reserve (two batches, save, reload, save)' } elseif ($Scenario -eq 'S3') { 'S3 Full run-20261204-034850: resident peak 4.80 GiB, job commit 9.81 GiB; budget 5.5 = 1.15 x, commit 12 = 1.22 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'N1') { 'N1 measured 2026-12-04: nine runs incl. the full voyages run-20261204-051517 and -050938 peaked at 4.82 GiB resident and 10.06 GiB commit; budget 5.5 = 1.14 x, commit 12 = 1.19 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'S4' -and -not $GraphicsStartup) { 'six 2026-10-21 S4 runs: resident peak 4.63 GiB, job commit 9.63 GiB; budget 5.5 = 1.19 x that peak (1.16 x the current-cohort S1 peak 4.75 GiB); reserve = the 4 GiB kill floor' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
+        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($Scenario -eq 'S3' -and $S3RetainedCargo) { 'S3 retained cargo: unmeasured 16 / 6 GiB floors with the 4 GiB reserve (two batches, save, reload, save)' } elseif ($Scenario -eq 'S3') { 'S3 Full run-20261204-034850: resident peak 4.80 GiB, job commit 9.81 GiB; budget 5.5 = 1.15 x, commit 12 = 1.22 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'L1') { 'L1 unmeasured: N1''s measured profile (one small editor map) until an L1 run records its peaks' } elseif ($Scenario -eq 'N1') { 'N1 measured 2026-12-04: nine runs incl. the full voyages run-20261204-051517 and -050938 peaked at 4.82 GiB resident and 10.06 GiB commit; budget 5.5 = 1.14 x, commit 12 = 1.19 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'S4' -and -not $GraphicsStartup) { 'six 2026-10-21 S4 runs: resident peak 4.63 GiB, job commit 9.63 GiB; budget 5.5 = 1.19 x that peak (1.16 x the current-cohort S1 peak 4.75 GiB); reserve = the 4 GiB kill floor' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
     }
 }
 
@@ -767,7 +775,9 @@ function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0, [bool]$S3Ret
     # 0.1.35: S3's setup and employment (about 170 s with the map) plus the bounded cargo stages (at most 1220 s,
     # ScenarioS3Cargo.RequiredSeconds, including the control batch), plus the 90 s driver margin.
     if ($Scenario -eq 'S3' -and $S3RetainedCargo) { return 2100 }
-    switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } 'N1' { return 900 } 'S5' { return 2400 } default { return 480 } }
+    # L1: Landscape Framework caps its own editor self-test at 900 s; plus boot, census and the restore margin.
+    # M1: census, skirmish start (up to 120 s), arming and up to six camera starts; M2: the editor map and one start.
+    switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } 'N1' { return 900 } 'L1' { return 1200 } 'M1' { return 900 } 'S5' { return 2400 } default { return 480 } }
 }
 
 <#
@@ -1062,6 +1072,43 @@ function Get-NavalCensusVerdict([string]$LogPath) {
     return [pscustomobject]@{ Pass = $pass; Detail = "last of $count summary line(s): $last; control: $(if ($control) { $control } else { 'none' }); route: $(if ($route) { $route } else { 'none' })" }
 }
 
+# L1 (2026-12-04): Landscape Framework's own editor self-test, armed with an absolute, not yet existing output folder in
+# the run folder (LF creates it and refuses a non-empty one). LF 0.3.10+ leaves the exit to the harness under -byz-selftest.
+function Get-LandscapeFixtureArguments([string]$Scenario, [string]$RunDir) {
+    if ($Scenario -ne 'L1') { return '' }
+    if ([string]::IsNullOrWhiteSpace($RunDir)) { throw 'L1 needs the run folder.' }
+    return " --landscape-verify-editor `"$(Join-Path $RunDir 'lf-out')`""
+}
+
+# L1 preflight by capability: LF 0.3.10 added "LF_TEST stage=refused reason=" (UTF-16 user string) with the no-quit
+# switch; 0.3.9 has the bare "LF_TEST" marker but quits by itself, which would race the harness (framework-stack).
+function Get-LandscapeFixtureProblem([string]$GamePath, [string]$Marker = 'LF_TEST stage=refused reason=') {
+    $dll = Join-Path $GamePath 'BepInEx\plugins\LandscapeFramework\LandscapeFramework.Game.dll'
+    if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) { return "Landscape Framework is not installed ($dll missing)" }
+    try { $bytes = [IO.File]::ReadAllBytes($dll) } catch { return "LandscapeFramework.Game.dll is unreadable: $($_.Exception.Message)" }
+    if (Test-ByteSequence $bytes ([Text.Encoding]::Unicode.GetBytes($Marker))) { return $null }
+    # The lead's second accepted marker: a file version of 0.3.10.0 or later.
+    $fv = $null
+    try { $fv = [Diagnostics.FileVersionInfo]::GetVersionInfo($dll).FileVersion } catch { }
+    $parsed = $null
+    if ($fv -and [version]::TryParse(($fv -split '[ +]')[0], [ref]$parsed) -and $parsed -ge [version]'0.3.10.0') { return $null }
+    return "the installed LandscapeFramework.Game.dll has no 0.3.10 editor self-test exit switch (no '$Marker' line; 0.3.9 and earlier quit the game themselves and race the harness)"
+}
+
+# After an L1 run: the LF self-test lines in the run's LogOutput.log. A refusal is a FAIL reason; with -L1AcceptedCells
+# (the #203 profile) the APIShared accepted-cell broker line is required and an already-modified site is a FAIL.
+function Get-LandscapeLogFindings([string]$LogPath) {
+    $r = [ordered]@{ Scheduled = $null; Refused = @(); BrokerReady = $false; SiteModified = @() }
+    if (-not $LogPath -or -not (Test-Path -LiteralPath $LogPath -PathType Leaf)) { return [pscustomobject]$r }
+    foreach ($line in [IO.File]::ReadLines($LogPath)) {
+        if ($line -match 'LF_TEST stage=scheduled (.*)$') { $r.Scheduled = $Matches[1].Trim() }
+        elseif ($line -match 'LF_TEST stage=refused reason=(.*)$') { $r.Refused += $Matches[1].Trim() }
+        if ($line.Contains('Landscape accepted-cell observation ready through APIShared TerrainCellEditBroker; no private patch.')) { $r.BrokerReady = $true }
+        if ($line.Contains('Accepted-cell site is already modified') -and $r.SiteModified.Count -lt 5) { $r.SiteModified += $line.Trim() }
+    }
+    return [pscustomobject]$r
+}
+
 function Get-NavalFixtureArguments([string]$Scenario, [string]$RunDir) {
     if ($Scenario -ne 'N1') { return '' }
     if ([string]::IsNullOrWhiteSpace($RunDir)) { throw 'N1 needs the run folder.' }
@@ -1158,6 +1205,57 @@ function Get-S3CargoFixtureReferences([string]$Dll) {
 
 # Installed ByzantineArmorerUI anywhere under BepInEx\plugins (plugins_archive is a sibling, not scanned).
 function Find-InstalledArmorerUi([string]$GamePath) { Find-InstalledPluginFile $GamePath 'ByzantineArmorerUI.dll' }
+
+<#
+  0.1.51 (APIShared #204, scenarios M1/M2): the mapper-start fixture (runtime/selftest-mapperstart) embeds the SHA-256 of
+  the APIShared.dll, ByzantineSdk.dll and harness DLL it compiled against; each must equal what the game will load.
+#>
+function Get-MapperFixtureReferences([string]$Dll) {
+    $keys = @('ApiSharedReferenceSha256', 'SdkReferenceSha256', 'HarnessReferenceSha256')
+    if (-not (Test-Path -LiteralPath $Dll -PathType Leaf)) { return [pscustomobject]@{ ApiShared = $null; Sdk = $null; Harness = $null; Problem = "the #204 mapper fixture DLL is not built: $Dll" } }
+    $text = [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes($Dll))
+    $found = @{}
+    foreach ($key in $keys) {
+        $m = [regex]::Matches($text, [regex]::Escape($key) + '\x40([0-9a-f]{64})')
+        $found[$key] = if ($m.Count -eq 1) { $m[0].Groups[1].Value } else { $null }
+    }
+    $problem = if (@($keys | Where-Object { -not $found[$_] }).Count) { 'the #204 mapper fixture DLL does not carry exactly one ApiSharedReferenceSha256, SdkReferenceSha256 and HarnessReferenceSha256 (build runtime/selftest-mapperstart/ByzantineSelfTest.MapperStart.csproj)' } else { $null }
+    return [pscustomobject]@{ ApiShared = $found['ApiSharedReferenceSha256']; Sdk = $found['SdkReferenceSha256']; Harness = $found['HarnessReferenceSha256']; Problem = $problem }
+}
+
+function Get-MapperFixtureProblems([string]$GamePath, [string]$FixtureDll, [string]$HarnessSha) {
+    $refs = Get-MapperFixtureReferences $FixtureDll
+    if ($refs.Problem) { return @($refs.Problem) }
+    $problems = @()
+    foreach ($pair in @(@('APIShared', 'BepInEx\plugins\APIShared_Serp\APIShared.dll', $refs.ApiShared, 'the #204 RC'),
+                        @('ByzantineSdk', 'BepInEx\plugins\ByzantineSdk\ByzantineSdk.dll', $refs.Sdk, 'the SDK 1.0.0.4 candidate'))) {
+        $path = Join-Path $GamePath $pair[1]
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { $problems += "$($pair[0]) is not installed ($path missing)"; continue }
+        $sha = Get-FileSha256 $path
+        if ($sha -cne $pair[2]) { $problems += "the game's $($pair[0]) (sha256 $sha) is not the one the fixture was built against ($($pair[2])): install $($pair[3]) on the rig profile or rebuild the fixture" }
+    }
+    if (-not $HarnessSha) { $problems += 'the harness DLL hash is unknown (harness not built)' }
+    elseif ($refs.Harness -cne $HarnessSha) { $problems += "the fixture was built against harness sha256 $($refs.Harness), not this harness ($HarnessSha): rebuild the fixture after the harness" }
+    return $problems
+}
+
+# After an M1/M2 run: the SDK's startup line and the rig hook-chain probe's StartMapperItem owners (APIShared #204 step 1).
+function Get-MapperStartupFindings([string]$LogPath) {
+    $r = [ordered]@{ Observing = $false; Detour = $false; ProbeSeen = $false; SdkHooks = @(); Owners = @() }
+    if (-not $LogPath -or -not (Test-Path -LiteralPath $LogPath -PathType Leaf)) { return [pscustomobject]$r }
+    foreach ($line in [IO.File]::ReadLines($LogPath)) {
+        if ($line.Contains("Mapper start: observing APIShared's shared StartMapperItem hook (no SDK detour)")) { $r.Observing = $true }
+        if ($line.Contains('Mapper start: SDK StartMapperItem detour')) { $r.Detour = $true }
+        if ($line.Contains('RIG_HOOK_CREATE')) {
+            $r.ProbeSeen = $true
+            if ($line.Contains('method=EngineInterface.StartMapperItem(Int32)') -and $line -match 'owner=(\S+)') {
+                if ($r.Owners -notcontains $Matches[1]) { $r.Owners += $Matches[1] }
+                if ($Matches[1] -eq 'ByzantineSdk') { $r.SdkHooks += $line.Trim() }
+            }
+        }
+    }
+    return [pscustomobject]$r
+}
 # 0.1.39: ByzantineGoodsIntegration (plugin ByzantineMediumGoods) hard-depends on ByzantineArmorerUI, so parking only
 # ArmorerUI makes BepInEx refuse it (rig run-20261204-050606: two runner FAILs); the #170 profile parks both.
 function Find-InstalledGoodsIntegration([string]$GamePath) { Find-InstalledPluginFile $GamePath 'ByzantineGoodsIntegration.dll' }

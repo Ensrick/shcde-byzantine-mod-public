@@ -1,0 +1,147 @@
+// runtime/selftest/src/M1MapperContract.cs
+//
+// PURPOSE: The harness side of the APIShared #204 mapper-start acceptance (scenarios M1 and M2, harness 0.1.51;
+// framework-stack's request, lead approval). The fixture plugin byzantine.selftest.mapperstart
+// (runtime/selftest-mapperstart; it alone references APIShared #204 and the ByzantineSdk candidate) observes every
+// EngineInterface.StartMapperItem invocation through APIShared's public MapperStartEvents (starting/completed) and
+// MapperSelectionCameraEvents (Pre/Post) and the SDK's public GameMapperAPI.OnStarted, and hands the harness an
+// IM1MapperProbe. The pure rules below judge one invocation's event order; GuardTests compile this file.
+//
+// IMPORTANT FOR AI AGENTS: keep this file free of Unity, BepInEx, APIShared and game references.
+//
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace ByzantineSelfTest.M1Mapper
+{
+    /// <summary>One observed event. Kind is one of M1Rules' kinds; Flag is the camera Pre's suppression request or the
+    /// camera Post's SuppressionActive.</summary>
+    public struct M1Event
+    {
+        public int Seq;
+        public string Kind;
+        public int Mapper;
+        public int Result;
+        public bool Flag;
+        public override string ToString() => $"#{Seq} {Kind} mapper {Mapper}" + (Kind == M1Kinds.Start || Kind == M1Kinds.CamPre ? "" : $" result {Result}") +
+            (Kind == M1Kinds.CamPre ? $" suppress {Flag}" : Kind == M1Kinds.CamPost ? $" suppressionActive {Flag}" : "");
+    }
+
+    public interface IM1MapperProbe
+    {
+        string Identity { get; }
+        /// <summary>Registers the observers; call on the initialized Unity thread (main menu or later).</summary>
+        bool EnsureRegistered(out string detail);
+        /// <summary>Read by the fixture's camera Pre: request SuppressCamera for the next invocations.</summary>
+        bool SuppressCamera { get; set; }
+        int Count { get; }
+        void CopyEvents(int from, List<M1Event> into);
+    }
+
+    public static class M1MapperHost
+    {
+        private static readonly object Sync = new object();
+        private static volatile bool _requested;
+        private static IM1MapperProbe _probe;
+        private static string _refusal;
+
+        public static bool Requested => _requested;
+        internal static void Request() => _requested = true;
+
+        public static void Register(IM1MapperProbe probe)
+        {
+            if (probe == null) throw new ArgumentNullException(nameof(probe));
+            lock (Sync)
+            {
+                if (_probe != null || _refusal != null) throw new InvalidOperationException("The M1 mapper fixture registers once.");
+                _probe = probe;
+            }
+        }
+
+        public static void Refuse(string reason)
+        {
+            lock (Sync) { if (_probe == null && _refusal == null) _refusal = string.IsNullOrEmpty(reason) ? "unspecified" : reason; }
+        }
+
+        internal static IM1MapperProbe Probe { get { lock (Sync) return _probe; } }
+        internal static string Refusal { get { lock (Sync) return _refusal; } }
+    }
+
+    /// <summary>The event kinds the fixture records (public: the fixture assembly writes them).</summary>
+    public static class M1Kinds
+    {
+        public const string Start = "start", CamPre = "camPre", CamPost = "camPost", Done = "done", Sdk = "sdk";
+    }
+
+    internal static class M1Rules
+    {
+        internal const string Start = M1Kinds.Start, CamPre = M1Kinds.CamPre, CamPost = M1Kinds.CamPost, Done = M1Kinds.Done, Sdk = M1Kinds.Sdk;
+
+        /// <summary>One StartMapperItem invocation (all events since it began). In game: one each of start, camPre,
+        /// camPost, done and sdk for the mapper, ordered start &lt; camPre &lt; camPost &lt; done and camPost &lt; sdk
+        /// (the SDK raises OnStarted from its own completed observer, after the camera scope), done and sdk carrying
+        /// camPost's original result, and the suppression request/active flags equal to <paramref name="suppress"/>.
+        /// In the editor the camera broker is skipped: no camera events; start &lt; done, start &lt; sdk, equal results.
+        /// Null when it holds; <paramref name="result"/> is the native result (or int.MinValue).</summary>
+        internal static string CheckInvocation(IList<M1Event> events, int mapper, bool inGame, bool suppress, out int result)
+        {
+            result = int.MinValue;
+            if (events == null) return "no events";
+            var mine = events.Where(e => e.Mapper == mapper).ToList();
+            var others = events.Where(e => e.Mapper != mapper).Select(e => e.ToString()).ToList();
+            if (others.Count > 0) return "events for another mapper during the invocation: " + string.Join(", ", others);
+            M1Event? One(string kind, out string why)
+            {
+                var k = mine.Where(e => e.Kind == kind).ToList();
+                why = k.Count == 1 ? null : $"{k.Count} {kind} event(s), expected 1";
+                return k.Count == 1 ? k[0] : (M1Event?)null;
+            }
+            var start = One(Start, out string w1);
+            var done = One(Done, out string w2);
+            var sdk = One(Sdk, out string w3);
+            string missing = w1 ?? w2 ?? w3;
+            if (missing != null) return missing + "; seen: " + Describe(mine);
+            if (inGame)
+            {
+                var pre = One(CamPre, out string w4);
+                var post = One(CamPost, out string w5);
+                if (w4 != null || w5 != null) return (w4 ?? w5) + "; seen: " + Describe(mine);
+                if (!(start.Value.Seq < pre.Value.Seq && pre.Value.Seq < post.Value.Seq && post.Value.Seq < done.Value.Seq))
+                    return "order is not starting < camera Pre < camera Post < completed: " + Describe(mine);
+                if (!(post.Value.Seq < sdk.Value.Seq)) return "SDK OnStarted came before the camera Post: " + Describe(mine);
+                if (done.Value.Result != post.Value.Result || sdk.Value.Result != post.Value.Result)
+                    return $"results differ: camera Post {post.Value.Result}, completed {done.Value.Result}, SDK OnStarted {sdk.Value.Result}";
+                if (pre.Value.Flag != suppress) return $"camera Pre suppression request {pre.Value.Flag}, expected {suppress}";
+                if (post.Value.Flag != suppress) return $"camera Post SuppressionActive {post.Value.Flag}, expected {suppress}";
+                result = post.Value.Result;
+                return null;
+            }
+            if (mine.Any(e => e.Kind == CamPre || e.Kind == CamPost)) return "camera events in the editor (the camera broker skips editor starts): " + Describe(mine);
+            if (!(start.Value.Seq < done.Value.Seq && start.Value.Seq < sdk.Value.Seq)) return "order is not starting < completed and starting < SDK OnStarted: " + Describe(mine);
+            if (done.Value.Result != sdk.Value.Result) return $"results differ: completed {done.Value.Result}, SDK OnStarted {sdk.Value.Result}";
+            result = done.Value.Result;
+            return null;
+        }
+
+        internal static string Describe(IEnumerable<M1Event> events) => string.Join(" | ", events.Select(e => e.ToString()));
+
+        /// <summary>The view centre moved when it is more than <paramref name="tiles"/> tiles (Chebyshev) from where it was.</summary>
+        internal static bool Moved(int x0, int y0, int x1, int y1, int tiles = 8) => Math.Max(Math.Abs(x1 - x0), Math.Abs(y1 - y0)) > tiles;
+
+        /// <summary>The camera verdict over the tested family mappers: PASS (null, pass=true) when one centred without the
+        /// policy and none moved with it; FAIL when any moved with SuppressCamera; SKIP (pass=false, skip=true) when no
+        /// candidate centred without the policy (nothing to suppress).</summary>
+        internal static string CameraVerdict(IList<(int Mapper, bool MovedPlain, bool MovedSuppressed)> rows, out bool pass, out bool skip)
+        {
+            pass = false; skip = false;
+            if (rows == null || rows.Count == 0) { skip = true; return "no family-building candidate was tested"; }
+            var leaked = rows.Where(r => r.MovedSuppressed).Select(r => r.Mapper).ToList();
+            if (leaked.Count > 0) return "the camera moved with SuppressCamera for mapper(s) " + string.Join(", ", leaked);
+            var centred = rows.Where(r => r.MovedPlain).Select(r => r.Mapper).ToList();
+            if (centred.Count == 0) { skip = true; return "no candidate centred the camera without the policy, so suppression could not be shown"; }
+            pass = true;
+            return null;
+        }
+    }
+}

@@ -983,6 +983,11 @@ New-Item -ItemType Directory -Path (Join-Path $cargoGame 'BepInEx\plugins\Landsc
 $probs = @(Get-S3CargoPreflightProblems $cargoGame $fx $harnessSha)
 T 'cargo preflight (0.1.47): an installed LandscapeAnimals is refused (wild animals can kill the fixture worker)' ($probs.Count -eq 1 -and $probs[0] -like '*LandscapeAnimals is installed*park it in the #170 profile*')
 Remove-Item -LiteralPath (Join-Path $cargoGame 'BepInEx\plugins\LandscapeAnimals') -Recurse
+T 'runner (0.1.49): -S3CargoDemolishFaded requires -S3RetainedCargo, sets its own exact-run token, rides into detach and skips the archive read' (
+    $runnerText.Contains("throw '-S3CargoDemolishFaded requires -S3RetainedCargo.'") -and
+    $runnerText.Contains("`$envOverrides['BYZ_SELFTEST_S3_CARGO_FADED_RUN'] = `$(if (`$S3CargoDemolishFaded) { `$runId } else { `$null })") -and
+    $runnerText.Contains("`$params['S3CargoDemolishFaded'] = [bool]`$S3CargoDemolishFaded") -and
+    $runnerText.Contains("S3 cargo archive rows: not read in the faded-carrier variant"))
 $pfLog = Join-Path $cargoDir 'prodfault-LogOutput.log'
 Set-Content -LiteralPath $pfLog -Encoding utf8 -Value @('[Info   : APIShared] fine', '[Error  : APIShared] Weapon production adapter failed: InvalidOperationException x')
 T 'cargo (0.1.47): an APIShared production fault line is found; a quiet log has none' (@(Get-ApiSharedProductionFaults $pfLog).Count -eq 1 -and
@@ -1123,6 +1128,76 @@ $skMap = Join-Path $PSScriptRoot 's3_fixture\S3 Skirmish Fixture.map'
 $skSha = if (Test-Path -LiteralPath $skMap) { Get-FileSha256 $skMap } else { $null }
 $skManifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 's3_fixture\skirmish-fixture.json') -Raw | ConvertFrom-Json
 T 'S3 skirmish fixture: the committed file, the harness pin and skirmish-fixture.json agree' ($skSha -and $contract.Contains("FixtureSkirmishMapSha256 = `"$skSha`"") -and $skManifest.sha256 -ceq $skSha -and $skManifest.bytes -eq (Get-Item -LiteralPath $skMap).Length -and $skManifest.generated_by.run -eq 'run-20261204-061013' -and $skManifest.header.maxPlayers -eq 2) "$skSha"
+
+# ---- 0.1.42: scenario L1 (Landscape Framework's editor self-test through the runner)
+T 'L1 arguments: --landscape-verify-editor <run>\lf-out, only for L1' ((Get-LandscapeFixtureArguments 'L1' 'C:\r\run-1') -eq ' --landscape-verify-editor "C:\r\run-1\lf-out"' -and (Get-LandscapeFixtureArguments 'N1' 'C:\r\run-1') -eq '')
+T 'L1 timeout default 1200 s (LF caps its own run at 900 s)' ((Get-ScenarioTimeout 'L1' 0) -eq 1200)
+$mL1 = Get-ScenarioMemoryNeed 'L1'
+T 'L1 memory: N1''s measured profile until L1 is measured (12 / 5.5 / 4 GiB)' ($mL1.JobGB -eq 12 -and $mL1.WorkingSetGB -eq 5.5 -and $mL1.ReserveGB -eq 4 -and $mL1.Basis -like 'L1 unmeasured*')
+$lfGame = Join-Path $WorkDir 'lfgame'
+New-Item -ItemType Directory -Path (Join-Path $lfGame 'BepInEx\plugins\LandscapeFramework') -Force | Out-Null
+$lfDll = Join-Path $lfGame 'BepInEx\plugins\LandscapeFramework\LandscapeFramework.Game.dll'
+T 'L1 preflight: Landscape Framework missing is named' ((Get-LandscapeFixtureProblem $lfGame) -like '*not installed*')
+[IO.File]::WriteAllBytes($lfDll, ([byte[]](1, 2) + [Text.Encoding]::Unicode.GetBytes('LF_TEST stage=scheduled output=') + [byte[]](3)))
+T 'L1 preflight: a 0.3.9-style DLL (bare LF_TEST, no refusal line) is refused' ((Get-LandscapeFixtureProblem $lfGame) -like '*no 0.3.10 editor self-test exit switch*')
+[IO.File]::WriteAllBytes($lfDll, ([byte[]](1, 2) + [Text.Encoding]::Unicode.GetBytes('LF_TEST stage=refused reason=') + [byte[]](3)))
+T 'L1 preflight: the 0.3.10 refusal line passes' ($null -eq (Get-LandscapeFixtureProblem $lfGame))
+$lfLog = Join-Path $WorkDir 'lf-LogOutput.log'
+Set-Content -LiteralPath $lfLog -Encoding utf8 -Value @(
+    '[Info   :Landscape Framework] LF_TEST stage=scheduled output=C:\r\run-1\lf-out exit=runner',
+    '[Info   :Landscape Framework] Landscape accepted-cell observation ready through APIShared TerrainCellEditBroker; no private patch.',
+    '[Info   :Landscape Framework] LF_TEST stage=finished success=True passes=35 failures=0')
+$f = Get-LandscapeLogFindings $lfLog
+T 'L1 log: scheduled with exit=runner, broker ready, no refusal, no modified site' ($f.Scheduled -like '*exit=runner*' -and $f.BrokerReady -and $f.Refused.Count -eq 0 -and $f.SiteModified.Count -eq 0)
+Set-Content -LiteralPath $lfLog -Encoding utf8 -Value @('[Error  :Landscape Framework] LF_TEST stage=refused reason=output folder is not empty', '[Warning:Landscape Framework] Accepted-cell site is already modified at 0x7082E')
+$f = Get-LandscapeLogFindings $lfLog
+T 'L1 log: a refusal and an already-modified site are read' ($f.Refused.Count -eq 1 -and $f.Refused[0] -eq 'output folder is not empty' -and $f.SiteModified.Count -eq 1 -and -not $f.BrokerReady -and $null -eq $f.Scheduled)
+T 'runner: L1 in the ValidateSet, armed in the launch line, preflight and post-run log checks wired, -L1AcceptedCells L1-only' (
+    $runnerText -match "\[ValidateSet\('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1'[,)]" -and
+    $runnerText.Contains("`$(Get-LandscapeFixtureArguments `$Scenario `$run) -byz-deadline") -and
+    (& $named 'Get-LandscapeFixtureProblem').Count -eq 1 -and (& $named 'Get-LandscapeLogFindings').Count -eq 1 -and
+    $runnerText.Contains("throw '-L1AcceptedCells permits only -Scenario L1.'"))
+
+# ---- 0.1.51: scenarios M1/M2 (APIShared #204 mapper start)
+T 'M1/M2: in the ValidateSet, batch only, -MapperFixture M1/M2 only' (
+    $runnerText -match "\[ValidateSet\('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1', 'M1', 'M2'\)\]" -and
+    $runnerText.Contains("throw '-Scenario M1/M2 are batch only.'") -and $runnerText.Contains("throw '-MapperFixture permits only -Scenario M1 or M2.'"))
+$m1Mem = Get-ScenarioMemoryNeed 'M1'; $m2Mem = Get-ScenarioMemoryNeed 'M2'
+T 'M1 memory: the skirmish floors (16 / 6 / 4); M2: the editor profile (12 / 5.5 / 4); M1 timeout 900 s' (
+    $m1Mem.JobGB -eq 16 -and $m1Mem.WorkingSetGB -eq 6 -and $m1Mem.ReserveGB -eq 4 -and $m2Mem.JobGB -eq 12 -and $m2Mem.WorkingSetGB -eq 5.5 -and $m2Mem.ReserveGB -eq 4 -and
+    (Get-ScenarioTimeout 'M1' 0) -eq 900 -and (Get-ScenarioTimeout 'M2' 0) -eq 480)
+$mfDir = Join-Path $WorkDir 'mapperfx'
+New-Item -ItemType Directory -Path $mfDir -Force | Out-Null
+$mfApi = 'a' * 64; $mfSdk = 'b' * 64; $mfHar = 'c' * 64
+$mfDll = Join-Path $mfDir 'ByzantineSelfTest.MapperStart.dll'
+[IO.File]::WriteAllBytes($mfDll, [Text.Encoding]::GetEncoding(28591).GetBytes("xxApiSharedReferenceSha256@$mfApi yySdkReferenceSha256@$mfSdk zzHarnessReferenceSha256@$mfHar"))
+$mfRefs = Get-MapperFixtureReferences $mfDll
+T 'M1/M2 fixture references: the three embedded hashes are read' ($mfRefs.ApiShared -ceq $mfApi -and $mfRefs.Sdk -ceq $mfSdk -and $mfRefs.Harness -ceq $mfHar -and -not $mfRefs.Problem)
+T 'M1/M2 fixture references: an unbuilt fixture is named' ((Get-MapperFixtureReferences (Join-Path $mfDir 'none.dll')).Problem -like '*not built*')
+$mfGame = Join-Path $mfDir 'game'
+New-Item -ItemType Directory -Path (Join-Path $mfGame 'BepInEx\plugins\APIShared_Serp'), (Join-Path $mfGame 'BepInEx\plugins\ByzantineSdk') -Force | Out-Null
+[IO.File]::WriteAllBytes((Join-Path $mfGame 'BepInEx\plugins\APIShared_Serp\APIShared.dll'), [byte[]](1))
+[IO.File]::WriteAllBytes((Join-Path $mfGame 'BepInEx\plugins\ByzantineSdk\ByzantineSdk.dll'), [byte[]](2))
+$mfProbs = @(Get-MapperFixtureProblems $mfGame $mfDll $mfHar)
+T 'M1/M2 fixture preflight: an installed APIShared and SDK other than the references are both named' ($mfProbs.Count -eq 2 -and $mfProbs[0] -like '*APIShared*#204 RC*' -and $mfProbs[1] -like '*ByzantineSdk*1.0.0.4*')
+$apiSha = Get-FileSha256 (Join-Path $mfGame 'BepInEx\plugins\APIShared_Serp\APIShared.dll'); $sdkSha = Get-FileSha256 (Join-Path $mfGame 'BepInEx\plugins\ByzantineSdk\ByzantineSdk.dll')
+[IO.File]::WriteAllBytes($mfDll, [Text.Encoding]::GetEncoding(28591).GetBytes("ApiSharedReferenceSha256@$apiSha SdkReferenceSha256@$sdkSha HarnessReferenceSha256@$mfHar"))
+T 'M1/M2 fixture preflight: matching references pass; another harness is named' (@(Get-MapperFixtureProblems $mfGame $mfDll $mfHar).Count -eq 0 -and
+    @(Get-MapperFixtureProblems $mfGame $mfDll ('d' * 64)) -join ' ' -like '*rebuild the fixture after the harness*')
+$msLog = Join-Path $mfDir 'mapper-LogOutput.log'
+Set-Content -LiteralPath $msLog -Encoding utf8 -Value @(
+    "[Info   :Byzantine SDK] Mapper start: observing APIShared's shared StartMapperItem hook (no SDK detour).",
+    '[Info   :Rig hook chain probe (rig only)] RIG_HOOK_CREATE t=9257 kind=Hook seq=327 method=EngineInterface.StartMapperItem(Int32) owner=APIShared via=APIShared target=x',
+    '[Info   :Rig hook chain probe (rig only)] RIG_HOOK_CREATE t=12045 kind=Hook seq=453 method=EngineInterface.StartMapperItem(Int32) owner=ByzantinePreview via=ByzantinePreview target=y')
+$ms = Get-MapperStartupFindings $msLog
+T 'M1/M2 startup: observing line, probe seen, owners APIShared and ByzantinePreview, no SDK hook' ($ms.Observing -and -not $ms.Detour -and $ms.ProbeSeen -and $ms.SdkHooks.Count -eq 0 -and ($ms.Owners -join ',') -eq 'APIShared,ByzantinePreview')
+Add-Content -LiteralPath $msLog -Encoding utf8 -Value '[Info   :Rig hook chain probe (rig only)] RIG_HOOK_CREATE t=11529 kind=Hook seq=439 method=EngineInterface.StartMapperItem(Int32) owner=ByzantineSdk via=SHCDESE target=ByzantineSdk.ManagedHooks.StartMapperHook'
+T 'M1/M2 startup: an SDK StartMapperItem hook is found' ((Get-MapperStartupFindings $msLog).SdkHooks.Count -eq 1)
+T 'runner: M1/M2 preflight, install and post-run startup checks are wired' (
+    $runnerText.Contains("Pre 'M1/M2: #204 fixture built against this harness, the installed APIShared and the installed ByzantineSdk'") -and
+    $runnerText.Contains("Copy-Item -LiteralPath `$mapperDll -Destination `$testPlugin") -and
+    $runnerText.Contains("'M1/M2 SDK observes APIShared''s shared StartMapperItem hook (startup proof)'") -and
+    $runnerText.Contains("Test-BuildProvenance `$repo `$mapperDll 'runtime/selftest-mapperstart'"))
 
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

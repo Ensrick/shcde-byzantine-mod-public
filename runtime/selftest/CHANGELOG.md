@@ -1,5 +1,78 @@
 # Selftest changelog
 
+## 0.1.52 S3 cargo and M1 skirmish: the human's estate is pinned (2026-12-04)
+
+- Rig run-20261204-085440 (0.1.48): the skirmish started, but the native setup failed: CreatePrefab MAPPER_ARMOURER
+  returned -4 with no accepted spawn; the native validator's blocked getter turned 1 at validation for that site, which
+  the harness's tile checks (inside the map, valid, free, walkable, one height) had accepted. The human had the Keep at
+  388,526 this time; in run-20261204-084155 it was at 273,407, where all four placements and the cargo stages ran.
+  The native estate order was left at its default (-10, random).
+- Mapping the two Keeps to the header's radar keep locations with the transform measured on the world-200 fixture
+  (radar x = tx - ty + 98, radar y = tx + ty - c) gives estate 0 (31,41) for 084155 and estate 3 (29,158) for 085440.
+  `S3EconomicContract.SkirmishKeepOrder` = 0,1,-10,... now sets MultiplayerSetupData.start_keep_location_order before
+  the stock start (S3 cargo world and M1): the human on estate 0, the AI on estate 1, the rest native. The identity
+  entries mean the same whether the array maps estate -> player (getKeepShield) or the reverse. The start record
+  carries `keepOrder`, and s3-native-baseline the Keep position, so a different estate shows at once.
+- Why the native validator blocks a site the tile checks accept is not known [unverified]; the harness still places
+  only once per building (no alternate site after a native refusal).
+- Offline: GuardTests 1600 (+1).
+
+## 0.1.51 Scenarios M1/M2: APIShared #204 mapper start (2026-12-04)
+
+framework-stack's request, lead approval (rally flags wait for Serpens): live acceptance of #204's MapperStartEvents
+with the ByzantineSdk 1.0.0.4 candidate. Rig only (#204 RC ba0caa58, SDK candidate 87dc889a3).
+
+- New test-only fixture plugin `runtime/selftest-mapperstart` (byzantine.selftest.mapperstart 0.1.0; references
+  APIShared #204 and the SDK candidate, public APIs only): MapperStartEvents observer, MapperSelectionCameraEvents
+  policy (SuppressCamera on request), SDK GameMapperAPI.OnStarted subscription; events in arrival order through
+  `IM1MapperProbe` (`runtime/selftest/src/M1MapperContract.cs`, with the pure `M1Rules` GuardTests compile).
+- `ScenarioM1MapperStart`: M1 = skirmish on The Killing Plains (the S3 cargo world's route), Garrison mapper start
+  (stock placeBuildingInteraction(MAPPER_BARRACKS_STONE), the SDK BeginPlacement route; one OnStarted after the camera
+  scope with the native result, action 5), family-building camera (stockpile/granary/armoury owned: view moved away,
+  start without and with SuppressCamera, view centre compared; SKIP when nothing centres in batch). M2 = one editor
+  start (starting < completed, SDK OnStarted, no camera events). Every started placement is cancelled.
+- Runner: ValidateSet M1/M2 (batch only), `-MapperFixture`, preflight of the fixture's three embedded references
+  against the game's APIShared, ByzantineSdk and this harness, provenance, the pinned stock map for M1, install and
+  archive with the test plugin folder, and post-run startup proof (`Get-MapperStartupFindings`: the SDK's
+  "observing APIShared's shared StartMapperItem hook" line, no detour fallback, no ByzantineSdk owner on
+  StartMapperItem in the rig hook-chain probe).
+- Offline: GuardTests 1599 (+22 M1MapperTests), test_runner_lib 370 (+9).
+
+## 0.1.50 Scenario L1: Landscape Framework's editor self-test through the runner (2026-12-04)
+
+framework-stack's request, lead approval (written as the local 0.1.42, then 0.1.44 and 0.1.46, none landed or installed; renumbered after 0.1.49): LF's own launcher (lf tools/verify_editor_ingame.ps1) does not meet
+CONVENTIONS section 10 (no claim, no runner lock, no commit headroom or job cap; ISSUES SELFTEST-OWNLAUNCH-01).
+
+- New scenario L1 (guard: batch only, like N1). The runner adds `--landscape-verify-editor <run>\lf-out`; the driver
+  runs the S0 census, then `ScenarioL1Landscape` reads `lf-outesult.json` (schema 1) and `result.txt` and maps them
+  to `L1 Landscape Framework editor self-test verdict` (`L1Report`: PASS only for success with passes > 0 and failures
+  0). It waits up to 3 s for the screenshots result.json names. No lf-out after 120 s or no result after LF's 900 s cap
+  is FAIL. Needs LF 0.3.10+, which leaves the exit to the harness under -byz-selftest (framework-stack staged it, commit
+  aa7e9e1); preflight accepts its `LF_TEST stage=refused reason=` line (UTF-16) or a file version of 0.3.10.0 or later.
+- Runner: ValidateSet L1, timeout 1200 s, memory as N1 until measured; post-run LogOutput.log checks (no LF refusal,
+  scheduled with exit=runner) and, with `-L1AcceptedCells` for the #203 profile, the APIShared TerrainCellEditBroker
+  line and no already-modified accepted-cell site (`Get-LandscapeLogFindings`).
+- Offline: GuardTests 1577 (+18 L1ReportTests); test_runner_lib 361 (+9).
+
+## 0.1.49 S3 cargo: the faded-carrier variant (-S3CargoDemolishFaded) (2026-12-04)
+
+framework-stack and the lead: #170 rules a carrier still at its workshop at removal out of scope only once a run shows
+that its worker (AliveState 4 in run-20261204-084155) does not return to IsAlive; a return would mean #170 retires the
+custody row too early (it retires within 8 ticks of a worker leaving IsAlive). Opt-in, run after the outside-carrier
+run's verdict.
+
+- Runner `-S3CargoDemolishFaded` (requires `-S3RetainedCargo`) sets `BYZ_SELFTEST_S3_CARGO_FADED_RUN` to the exact run
+  id; the guard admits it only with the cargo token (Decision.S3CargoDemolishFaded).
+- The variant expects six checks (`S3CargoRules.FadedChecks`): registered, selected, control batch, "faded carrier:
+  phase Cargo while faded inside the workshop" (the demolish fires at the first phase-Cargo read with AI 109; a carrier
+  already out of the fade state is a FAIL, window missed), removed (terminal receipt), and "faded carrier: no return to
+  IsAlive within the watch after the removal": the world stays unpaused for 120 ticks while the slot is sampled every
+  frame (s3-cargo-worker, s3-cargo-faded-watch: global, chimp, AliveState and value, AI, link, tile, Armory). PASS if
+  the worker never returns to IsAlive with its global id; FAIL if it does (custody retired too early). No saves; the
+  runner notes that the archive rows are not read.
+- The #170 fixture plugin goes to 0.1.44 (rebuilt against this harness; no behaviour change).
+- Offline: GuardTests 1559 (+7), test_runner_lib 352 (+1).
+
 ## 0.1.48 S3 cargo: demolish only once the carrier has left the workshop (2026-12-04)
 
 - Rig run-20261204-084155 (0.1.47, animals parked): the control batch PASS (credited 3, not the base 2: the worker yield

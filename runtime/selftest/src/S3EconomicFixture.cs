@@ -108,7 +108,7 @@ namespace ByzantineSelfTest
                         if (!run.Decision.S3RetainedCargo) { phase = Phase.Done; break; }
                         if (!fixture.EmploymentPassed)
                         {
-                            foreach (string c in S3Cargo.S3CargoRules.Checks)
+                            foreach (string c in S3Cargo.S3CargoRules.ChecksFor(run.Decision.S3CargoDemolishFaded))
                                 run.Ev.Skip(c, "S3 setup and natural Armourer employment did not both pass; the #170 cargo stages need an employed worker");
                             phase = Phase.Done;
                             break;
@@ -138,7 +138,7 @@ namespace ByzantineSelfTest
                     run.Ev.Skip(ScenarioS3.CheckEmployment, "Native fixture could not be created; no hiring conclusion.");
                 }
                 if (run.Decision.S3RetainedCargo && cargo == null)
-                    foreach (string c in S3Cargo.S3CargoRules.Checks)
+                    foreach (string c in S3Cargo.S3CargoRules.ChecksFor(run.Decision.S3CargoDemolishFaded))
                         run.Ev.Skip(c, "S3 ended before an employed worker existed: " + ex.GetType().Name);
                 phase = Phase.Done;
             }
@@ -255,10 +255,13 @@ namespace ByzantineSelfTest
             string defaults = setup.ToString();
             setup.autosave = 0;
             setup.peacetime = S3EconomicContract.SkirmishPeacetime;
+            for (int i = 0; i < S3EconomicContract.SkirmishKeepOrder.Length && i < setup.start_keep_location_order.Length; i++)
+                setup.start_keep_location_order[i] = S3EconomicContract.SkirmishKeepOrder[i];   // 0.1.52: human on estate 0
             var info = new global::CrusaderDE.HUD_IngameMenu.RestartSkirmishMapInfo { selectedHeader = header, MPsetupData = setup };
             for (int i = 0; i < S5Slots.Slots; i++) { info.lordTypes.Add(slots.LordTypes[i]); info.teams.Add(slots.Teams[i]); info.colours.Add(slots.Colours[i]); }
             run.Ev.Json("type", "s3-skirmish-start", "map", header.fileName, "path", header.filePath, "worldSize", header.world_size,
                 "maxPlayers", header.maxPlayers, "aiLordType", S3EconomicContract.SkirmishAiLordType, "peacetime", setup.peacetime,
+                "keepOrder", S3EconomicContract.KeepOrderText(setup.start_keep_location_order),
                 "nativeDefaults", defaults, "setup", setup.ToString(),
                 "route", "MainViewModel.FRONTMultiplayer.RestartSkirmishGame(RestartSkirmishMapInfo) from the main menu (S5's stock route)");
             readyTicks = new S3EconomicReadyTicks(SelfTestDriver.Ticks);

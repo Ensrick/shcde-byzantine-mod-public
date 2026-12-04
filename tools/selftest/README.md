@@ -700,6 +700,10 @@ cargo. It runs on a rig profile that carries the #170 package with ByzantineArmo
   OnUnitKilledByMelee and OnUnitKilledByProjectile hooks are filtered to its slot (`s3-cargo-worker-event`, with the
   attacker's identity and owner or the projectile id). A lost worker adds `s3-cargo-worker-loss` (last samples, the
   last hook event, every unit within 16 tiles) and the stop text names the hook event and the last samples.
+- Faded-carrier variant (0.1.49, opt-in, after the outside-carrier verdict): `-S3CargoDemolishFaded` demolishes at the
+  first phase-Cargo read while the carrier is still faded inside the workshop (AI 109) and watches the worker slot for
+  120 ticks; PASS when the worker never returns to IsAlive (the case #170 rules out of scope), FAIL when it does
+  (#170 retired the custody row too early). No saves are written.
 - The fixture (`runtime/selftest-s3cargo`, plugin byzantine.selftest.s3cargo) is the only code that references APIShared.
   It registers one Armory good, one Armourer option (base 2, 60 work ticks, 1 iron, stored output, delivery after
   workshop removal) and a BuildingRemoval observer, and implements `IS3CargoProbe` (`runtime/selftest/src/S3CargoContract.cs`).
@@ -716,6 +720,63 @@ cargo. It runs on a rig profile that carries the #170 package with ByzantineArmo
 - Why a control batch: the option's base (2) passes through the worker yield pipeline (SE yield events, the shared
   production-bonus base/fixed/fear rules) and fractional credits stay with the worker (APIShared docs/WEAPON_PRODUCTION.md
   lines 33-39), so 2 is not guaranteed. A control N other than 2 is a NOTE; the retained batch is held to N.
+
+### M1/M2 APIShared #204 mapper start (0.1.51, 2026-12-04, source and offline tests only)
+
+framework-stack's request, lead approval: live acceptance of APIShared #204 (MapperStartEvents, one shared
+StartMapperItem hook) with the ByzantineSdk 1.0.0.4 candidate, which observes it instead of its own detour. Rig only:
+the #204 RC plus the SDK candidate. Rally flags wait for Serpens's answer and are not part of this step.
+
+    dotnet build runtime\selftest\ByzantineSelfTest.csproj -c Release
+    dotnet build runtime\selftest-mapperstart\ByzantineSelfTest.MapperStart.csproj -c Release -p:ApiSharedDll=<rig APIShared.dll> -p:SdkDll=<rig ByzantineSdk.dll> -p:GameDir=<rig game>
+    pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario M1 -GamePath <rig game> -WorkLogClaim "<claim>" -Detach
+    pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario M2 -GamePath <rig game> -WorkLogClaim "<claim>" -Detach
+
+- The fixture `runtime/selftest-mapperstart` (plugin byzantine.selftest.mapperstart) is the only code that references
+  APIShared and the SDK, through public APIs: one MapperStartEvents observer (order 1000), one
+  MapperSelectionCameraEvents policy whose Pre sets SuppressCamera only while the harness asks, and a subscription to
+  the SDK's GameMapperAPI.OnStarted. It records every event in arrival order (`IM1MapperProbe`). Preflight: the
+  fixture's embedded APIShared, SDK and harness SHA-256 must equal the game's files, and it must be built from
+  committed source. Batch only.
+- Startup proof (runner, M1 and M2): LogOutput.log has the SDK's "Mapper start: observing APIShared's shared
+  StartMapperItem hook (no SDK detour)" line and no detour fallback; on the rig, the hook-chain probe lists no
+  ByzantineSdk owner on `EngineInterface.StartMapperItem` (UnitPlacement, HoplitePlacement and test plugins still hook
+  it themselves, ISSUES FWP-MAPPERSTART-01).
+- M1 (S0 census, then a skirmish on The Killing Plains by the S3 cargo world's stock route, APIShared CustomGame):
+  `M1 Garrison mapper start`: the stock build-menu call `EditorDirector.placeBuildingInteraction(MAPPER_BARRACKS_STONE)`
+  (what the SDK's GameMapperAPI.BeginPlacement, Garrison's arming route, does; the harness adds the 15 stone) must give
+  one starting < camera Pre < camera Post < completed and one SDK OnStarted after the camera Post with the native
+  result, and arm placement (action 5). Garrison's own Begin() lives in a closure of StonePreviewPlugin.Start and is not
+  reachable, so its "Garrison cursor start" lines are not asserted. `M1 family-building camera`: for each of stockpile,
+  granary and armoury the player owns, the view is moved 40 tiles away (GameMap.setMapRotation) and the mapper started
+  without and with SuppressCamera; PASS when one centred without the policy and none moved with it, SKIP when none
+  centred (batch rendering may not move the view) or the view does not follow setMapRotation, FAIL when the camera moved
+  with SuppressCamera or an invocation's order is wrong. Every started placement is cancelled; nothing is placed or saved.
+- M2 (S0 census, the disposable editor map, one `placeBuildingInteraction(MAPPER_GRANARY)`): `M2 editor mapper start`:
+  starting < completed and the SDK OnStarted with the same result, and no camera events (the broker skips the editor).
+- Memory: M1 the cargo world's unmeasured floors (16 GiB commit, 6 resident, 4 reserve), M2 S1's editor profile.
+  Timeouts M1 900 s, M2 480 s.
+
+### L1 Landscape Framework editor self-test (0.1.50, 2026-12-04, source and offline tests only)
+
+L1 runs Landscape Framework's own windowless editor self-test (LandscapeFramework.Game EditorSelfTest) through this
+runner, replacing LF's own launcher `tools/verify_editor_ingame.ps1`, which has no WORK_LOG claim, ignores the runner
+lock and has no commit headroom or job cap (ISSUES SELFTEST-OWNLAUNCH-01).
+
+    pwsh -NoProfile -File tools\selftestun_headless.ps1 -Scenario L1 -GamePath <game> [-L1AcceptedCells] -WorkLogClaim "<claim>" -Detach
+
+- Requires LF 0.3.10+: under `-byz-selftest` it leaves the exit to the harness (0.3.9 and earlier quit the game
+  themselves and race the driver's END line). Preflight checks the installed LandscapeFramework.Game.dll for the
+  0.3.10 line `LF_TEST stage=refused reason=` or, failing that, a file version of 0.3.10.0 or later.
+- The runner adds `--landscape-verify-editor <run>\lf-out`. The driver runs the S0 census at the main menu, then
+  `ScenarioL1Landscape`, which creates nothing; LF makes its own 160 editor map and writes `lf-outesult.txt` and
+  `result.json`. Check `L1 Landscape Framework editor self-test verdict`: PASS only for LF's success with passes > 0 and
+  failures 0 (0.3.8 reported 35/35). No `lf-out` 120 s after L1 started, or no result within LF's 900 s cap, is FAIL.
+- After the game, the runner reads LF's lines in the run's LogOutput.log: `LF_TEST stage=refused` is a FAIL reason and
+  `LF_TEST stage=scheduled ... exit=runner` must be present. With `-L1AcceptedCells` (the APIShared #203 profile) it also
+  requires "Landscape accepted-cell observation ready through APIShared TerrainCellEditBroker; no private patch." and no
+  "Accepted-cell site is already modified".
+- Default timeout 1200 s. Memory: N1's measured profile (12 GiB commit, 5.5 resident, 4 reserve) until L1 is measured.
 
 ### N1 naval movement fixture handoff (2026-12-03, source and offline tests only)
 

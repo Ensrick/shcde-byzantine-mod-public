@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- ==========================================================================================
+       TEST-ONLY BepInEx plugin byzantine.selftest.mapperstart (ByzantineSelfTest.MapperStart.dll): the APIShared #204
+       mapper-start fixture of scenarios M1/M2 (harness 0.1.51, run_headless.ps1 -Scenario M1|M2). NEVER SHIPPED.
+       The runner copies it next to ByzantineSelfTest.dll for one run and archives the folder afterwards.
+       It alone references APIShared (#204 RC) and the ByzantineSdk candidate (public GameMapperAPI.OnStarted only);
+       the harness references neither. Build against the exact DLLs the rig carries (their SHA-256 are embedded and
+       the runner compares them with the game's before launching):
+         dotnet build runtime\selftest\ByzantineSelfTest.csproj -c Release
+         dotnet build runtime\selftest-mapperstart\ByzantineSelfTest.MapperStart.csproj -c Release -p:ApiSharedDll=<path>\APIShared.dll -p:SdkDll=<path>\ByzantineSdk.dll
+       Guide: tools/selftest/README.md (M1/M2 mapper start)
+       ========================================================================================== -->
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ByzantineSelfTest.MapperStart</AssemblyName>
+    <RootNamespace>ByzantineSelfTest.MapperStartFixture</RootNamespace>
+    <Version>0.1.0</Version>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningLevel>4</WarningLevel>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
+    <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition</GameDir>
+    <ManagedDir>$(GameDir)\Stronghold Crusader Definitive Edition_Data\Managed</ManagedDir>
+    <ExtenderDir>$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>
+    <HarnessDll Condition="'$(HarnessDll)' == ''">$(MSBuildProjectDirectory)\..\selftest\bin\Release\net481\ByzantineSelfTest.dll</HarnessDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SHCDESE"><HintPath>$(ExtenderDir)\SHCDESE.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="R3"><HintPath>$(ExtenderDir)\R3.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="RedBird.Abstractions"><HintPath>$(ExtenderDir)\RedBird.Abstractions.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="RedBird.Core"><HintPath>$(ExtenderDir)\RedBird.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(ManagedDir)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="APIShared"><HintPath>$(ApiSharedDll)</HintPath><Private>false</Private></Reference>
+    <Reference Include="ByzantineSdk"><HintPath>$(SdkDll)</HintPath><Private>false</Private></Reference>
+    <Reference Include="ByzantineSelfTest"><HintPath>$(HarnessDll)</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="CheckFixtureReferences" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(ApiSharedDll)' == ''" Text="Pass -p:ApiSharedDll=&lt;the exact APIShared.dll of the rig's #204 package&gt;." />
+    <Error Condition="!Exists('$(ApiSharedDll)')" Text="APIShared not found: $(ApiSharedDll)" />
+    <Error Condition="'$(SdkDll)' == ''" Text="Pass -p:SdkDll=&lt;the exact ByzantineSdk.dll candidate the rig carries&gt;." />
+    <Error Condition="!Exists('$(SdkDll)')" Text="ByzantineSdk not found: $(SdkDll)" />
+    <Error Condition="!Exists('$(HarnessDll)')" Text="Harness not built: $(HarnessDll) (build runtime\selftest first)" />
+    <Error Condition="!Exists('$(ExtenderDir)\SHCDESE.dll')" Text="Script Extender not found: $(ExtenderDir)\SHCDESE.dll" />
+  </Target>
+  <!-- The runner refuses a fixture whose referenced APIShared, SDK or harness differs from the game's: embed their SHA-256. -->
+  <Target Name="EmbedReferenceIdentity" BeforeTargets="GetAssemblyAttributes;CoreGenerateAssemblyInfo" DependsOnTargets="CheckFixtureReferences">
+    <GetFileHash Files="$(ApiSharedDll)" Algorithm="SHA256" HashEncoding="hex"><Output TaskParameter="Hash" PropertyName="_ApiSharedSha256" /></GetFileHash>
+    <GetFileHash Files="$(SdkDll)" Algorithm="SHA256" HashEncoding="hex"><Output TaskParameter="Hash" PropertyName="_SdkSha256" /></GetFileHash>
+    <GetFileHash Files="$(HarnessDll)" Algorithm="SHA256" HashEncoding="hex"><Output TaskParameter="Hash" PropertyName="_HarnessSha256" /></GetFileHash>
+    <ItemGroup>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>ApiSharedReferenceSha256</_Parameter1><_Parameter2>$(_ApiSharedSha256.ToLowerInvariant())</_Parameter2></AssemblyAttribute>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>SdkReferenceSha256</_Parameter1><_Parameter2>$(_SdkSha256.ToLowerInvariant())</_Parameter2></AssemblyAttribute>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>HarnessReferenceSha256</_Parameter1><_Parameter2>$(_HarnessSha256.ToLowerInvariant())</_Parameter2></AssemblyAttribute>
+    </ItemGroup>
+  </Target>
+  <Target Name="RefuseOutputInsideGame" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <_OutFull>$([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(OutputPath)'))).ToUpperInvariant())</_OutFull>
+      <_GameFull>$([System.IO.Path]::GetFullPath('$(GameDir)').TrimEnd('\').ToUpperInvariant())\</_GameFull>
+    </PropertyGroup>
+    <Error Condition="$(_OutFull.StartsWith('$(_GameFull)'))" Text="OutputPath '$(OutputPath)' is inside the game folder." />
+  </Target>
+</Project>

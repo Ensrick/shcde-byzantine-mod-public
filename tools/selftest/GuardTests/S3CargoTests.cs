@@ -38,9 +38,10 @@ namespace ByzantineSelfTest.GuardTests
                 p => string.Equals(p, Dir, StringComparison.OrdinalIgnoreCase), null);
         }
 
-        private static Dictionary<string, string> Env(string full = null, string cargo = null, string makeMap = null, string makeSkirmish = null)
+        private static Dictionary<string, string> Env(string full = null, string cargo = null, string makeMap = null, string makeSkirmish = null, string faded = null)
         {
             var env = new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id };
+            if (faded != null) env[SelfTestGuard.EnvS3CargoFadedRun] = faded;
             if (full != null) env[SelfTestGuard.EnvS3FullRun] = full;
             if (cargo != null) env[SelfTestGuard.EnvS3CargoRun] = cargo;
             if (makeMap != null) env[SelfTestGuard.EnvS3MakeMapRun] = makeMap;
@@ -59,6 +60,19 @@ namespace ByzantineSelfTest.GuardTests
             d = Decide("S3", Env(full: Id, cargo: Id));
             T("exact-run S3 full + cargo tokens", d.Mode == GuardMode.Active && d.S3Full && d.S3RetainedCargo);
             T("cargo without full refuses", Decide("S3", Env(cargo: Id)).Mode == GuardMode.RefuseAndQuit);
+            // 0.1.49: the faded-carrier variant
+            d = Decide("S3", Env(full: Id, cargo: Id, faded: Id));
+            T("exact-run S3 full + cargo + faded tokens (0.1.49)", d.Mode == GuardMode.Active && d.S3RetainedCargo && d.S3CargoDemolishFaded);
+            T("cargo without the faded token is not the faded variant", !Decide("S3", Env(full: Id, cargo: Id)).S3CargoDemolishFaded);
+            T("faded without cargo refuses", Decide("S3", Env(full: Id, faded: Id)).Mode == GuardMode.RefuseAndQuit);
+            T("faded token with another run id refuses", Decide("S3", Env(full: Id, cargo: Id, faded: Id + "x")).Mode == GuardMode.RefuseAndQuit);
+            T("faded tokens on S5 refuse", Decide("S5", Env(full: Id, cargo: Id, faded: Id)).Mode == GuardMode.RefuseAndQuit);
+            T("faded checks: registered, selected, control, faded issued, removed, faded outcome; distinct; no save stages",
+                S3CargoRules.ChecksFor(true).Length == 6 && new HashSet<string>(S3CargoRules.ChecksFor(true)).Count == 6 &&
+                S3CargoRules.ChecksFor(true)[3] == S3CargoRules.CheckFadedIssued && S3CargoRules.ChecksFor(true)[5] == S3CargoRules.CheckFadedOutcome &&
+                Array.IndexOf(S3CargoRules.ChecksFor(true), S3CargoRules.CheckCheckpointSave) < 0 && S3CargoRules.ChecksFor(false) == S3CargoRules.Checks);
+            T("faded inside means AI 109 only", S3CargoRules.CarrierFadedInside(109) && !S3CargoRules.CarrierFadedInside(7) && !S3CargoRules.CarrierFadedInside(8) &&
+                S3CargoRules.FadedWatchTicks == 120);
             T("full token with another run id refuses", Decide("S3", Env(full: Id + "x")).Mode == GuardMode.RefuseAndQuit);
             T("cargo token with another run id refuses", Decide("S3", Env(full: Id, cargo: Id.ToUpperInvariant())).Mode == GuardMode.RefuseAndQuit);
             T("full token on S0 refuses", Decide("S0", Env(full: Id)).Mode == GuardMode.RefuseAndQuit);
@@ -145,6 +159,9 @@ namespace ByzantineSelfTest.GuardTests
                 !S3CargoRules.CarrierOutside(2, 5) && !S3CargoRules.CarrierOutside(8, 2));
             T("carrier outside: 084155's demolish moment (AI 109 on the entrance tile, 1 tile) is refused",
                 !S3CargoRules.CarrierOutside(109, S3CargoRules.DistanceToFootprint(447, 282, 445, 278, 4, 4)));
+            T("estate order (0.1.52): human on estate 0, AI on estate 1, the rest native default", S3EconomicContract.SkirmishKeepOrder.Length == 8 &&
+                S3EconomicContract.SkirmishKeepOrder[0] == 0 && S3EconomicContract.SkirmishKeepOrder[1] == 1 &&
+                System.Linq.Enumerable.All(System.Linq.Enumerable.Skip(S3EconomicContract.SkirmishKeepOrder, 2), v => v == -10) && S3EconomicContract.KeepOrderText(S3EconomicContract.SkirmishKeepOrder) == "0,1,-10,-10,-10,-10,-10,-10");
             T("game over: no latch is no problem", S3EconomicContract.GameOverProblem(0, false, false, true) == null);
             T("game over: a defeat names its state and the cleared skirmish", S3EconomicContract.GameOverProblem(2, true, true, false)?.Contains("gameOverState 2 (defeat") == true &&
                 S3EconomicContract.GameOverProblem(2, true, true, false).Contains("WasSkirmishModeGame True"));

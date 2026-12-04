@@ -77,6 +77,17 @@ namespace ByzantineSelfTest
         internal const string CargoSkirmishMapSha256 = "4690e34c5dcafd5aaa181545c7bdedeb9167f14a2d3fcfacff2bee1717a39c37";
         internal const int CargoSkirmishWorldSize = 400, CargoSkirmishMaxPlayers = 8;
 
+        // 0.1.52: the native estate order is pinned. With the native default (-10, random) rig run-20261204-084155 put the
+        // human on estate 0 (Keep at 273,407; all four placements and the cargo stages ran) and run-20261204-085440 on
+        // estate 3 (Keep at 388,526), where the native validator blocked the Armourer site the harness's tile checks had
+        // accepted (CreatePrefab -4, blocked getter 1). The estate follows from the header's radar keep locations with
+        // the world-200 fixture's measured transform (radar x = tx - ty + 98, y = tx + ty - c): estate 0 (31,41) and
+        // estate 3 (29,158). MultiplayerSetupData.start_keep_location_order[estate] = player index (getKeepShield maps
+        // estate -> player); the identity entries 0 -> 0 and 1 -> 1 mean the same under the inverse reading.
+        internal static readonly int[] SkirmishKeepOrder = { 0, 1, -10, -10, -10, -10, -10, -10 };
+
+        internal static string KeepOrderText(int[] order) => order == null ? "none" : string.Join(",", order);
+
         /// <summary>0.1.45: the native world size S3's setup must find: The Killing Plains' 400 in the cargo skirmish, else the
         /// 200 of Cactus Valley and the Free Build fixture. Rig run-20261204-071039 (0.1.43) refused the cargo world because
         /// ScenarioS3 still compared against 200.</summary>

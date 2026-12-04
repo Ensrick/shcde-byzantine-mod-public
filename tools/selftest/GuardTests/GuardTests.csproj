@@ -60,6 +60,12 @@
     <!-- S3 retained cargo (0.1.35): the opt-in guard tokens, admitted SE builds, home/receipt/credit rules. -->
     <Compile Include="..\..\..\runtime\selftest\src\S3CargoContract.cs" Link="S3CargoContract.cs" />
     <Compile Include="S3CargoTests.cs" />
+    <!-- L1 (0.1.42): Landscape Framework's editor self-test through the runner. -->
+    <Compile Include="..\..\..\runtime\selftest\src\L1Report.cs" Link="L1Report.cs" />
+    <Compile Include="L1ReportTests.cs" />
+    <!-- M1/M2 (0.1.51): APIShared #204 mapper start. -->
+    <Compile Include="..\..\..\runtime\selftest\src\M1MapperContract.cs" Link="M1MapperContract.cs" />
+    <Compile Include="M1MapperTests.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\Perf02GcAcceptance.cs" Link="Perf02GcAcceptance.cs" />
     <Compile Include="Perf02GcTests.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\NavalFixtureReport.cs" Link="NavalFixtureReport.cs" />

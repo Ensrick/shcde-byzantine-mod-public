@@ -17,6 +17,11 @@
 //             sampled every SE OnTick, per-unit pace, ratios and the speed-field change series).
 //   S5        S0 census, then ScenarioS5Stress at the main menu (no editor map): an ordinary skirmish with N computer
 //             opponents, staged military spawns, mass move/attack orders, save + load, tick/memory measurements.
+//   M1        S0 census, then ScenarioM1MapperStart at the main menu (no harness editor map): APIShared #204 in a
+//             skirmish (Garrison mapper start, family-building camera policy) through the mapperstart fixture.
+//   M2        S0 census, the disposable editor map, then one editor mapper start (APIShared #204, SDK OnStarted).
+//   L1        S0 census, then ScenarioL1Landscape at the main menu (no harness editor map): Landscape Framework's own
+//             editor self-test (armed by the runner, --landscape-verify-editor <run>\lf-out) runs and writes lf-out.
 //   N1        S0 census, then ScenarioN1Naval at the main menu (no harness editor map): ByzantineNaval's own movement
 //             fixture (armed by the runner) runs and writes <run>\naval-result.txt; N1 maps its verdict lines to checks.
 //   Finish    result.txt "END PASS|FAIL|INCOMPLETE", captured-log.txt, then Application.Quit().
@@ -72,6 +77,8 @@ namespace ByzantineSelfTest
         private ScenarioS4GarrisonEditor _s4;
         private volatile ScenarioS5Stress _s5;   // read by the simulation thread (OnSimTick)
         private ScenarioN1Naval _n1;
+        private ScenarioL1Landscape _l1;
+        private ScenarioM1MapperStart _m1;
         private S1DdsFactoryProfile _ddsFactoryProfile;
         private bool _graphicsWitnessReported;
         private bool _graphicsMenuSnapshotReported;
@@ -129,8 +136,11 @@ namespace ByzantineSelfTest
             Ev.Header($"harness {Path.GetFileName(info?.Location ?? "ByzantineSelfTest.dll")} {SelfTestPlugin.Guid} {Ev.Version} sha256 {Ev.Sha256}");
             Ev.Expect(CheckLibrary, CheckMainMenu, CheckRefused, CheckDeclared, CheckCompanionErrors, CheckCrossErrors, CheckAbiGuard, CheckLateErrors);
             if (Decision.GraphicsStartup) Ev.Expect(CheckGraphicsWitness, CheckGraphicsProgress);
-            else if (Decision.Scenario != "S3" && Decision.Scenario != "S5" && Decision.Scenario != "N1" && !Decision.S3PreparedProbe) Ev.Expect(CheckEditorMap);
+            else if (Decision.Scenario != "S3" && Decision.Scenario != "S5" && Decision.Scenario != "N1" && Decision.Scenario != "L1" && Decision.Scenario != "M1" && !Decision.S3PreparedProbe) Ev.Expect(CheckEditorMap);
             if (Decision.Scenario == "N1") Ev.Expect(ScenarioN1Naval.Expected);
+            if (Decision.Scenario == "L1") Ev.Expect(ScenarioL1Landscape.Expected);
+            if (Decision.Scenario == "M1") Ev.Expect(ScenarioM1MapperStart.ExpectedM1);
+            if (Decision.Scenario == "M2") Ev.Expect(ScenarioM1MapperStart.ExpectedM2);
             if (Decision.S3PreparedProbe) Ev.Expect(S3PreparedIdentityProbe.CheckName);
             if (Decision.Scenario == "S1") Ev.Expect(ScenarioS1.CheckPerf02, ScenarioS1.CheckTab);
             if (Decision.S1DdsBodyPreflight) Ev.Expect(S1DdsLoadedBodyPreflight.CheckName);
@@ -139,7 +149,7 @@ namespace ByzantineSelfTest
             if (Decision.Scenario == "S3" && Decision.S3MakeSkirmishMap) Ev.Expect(S3SkirmishMapMaker.Checks);
             else if (Decision.Scenario == "S3" && Decision.S3MakeMap) Ev.Expect(S3FixtureMapMaker.Checks);
             else if (Decision.Scenario == "S3") Ev.Expect(S3EconomicFixture.CheckMap, ScenarioS3.CheckSetup, ScenarioS3.CheckEmployment);
-            if (Decision.S3RetainedCargo) Ev.Expect(S3Cargo.S3CargoRules.Checks);
+            if (Decision.S3RetainedCargo) Ev.Expect(S3Cargo.S3CargoRules.ChecksFor(Decision.S3CargoDemolishFaded));
             if (Decision.Scenario == "S5")
             {
                 Ev.Expect(ScenarioS5Stress.Expected);
@@ -208,7 +218,7 @@ namespace ByzantineSelfTest
         /// <summary>Seconds until the run's hard deadline (-byz-deadline).</summary>
         internal float SecondsLeft => _hardDeadline - Time.realtimeSinceStartup;
 
-        private string ScenarioProgress => _s1 != null ? _s1.Progress : _s2 != null ? _s2.Progress : _s3 != null ? _s3.Progress : _s4 != null ? _s4.Progress : _s5 != null ? _s5.Progress : _n1 != null ? _n1.Progress : null;
+        private string ScenarioProgress => _s1 != null ? _s1.Progress : _s2 != null ? _s2.Progress : _s3 != null ? _s3.Progress : _s4 != null ? _s4.Progress : _s5 != null ? _s5.Progress : _n1 != null ? _n1.Progress : _l1 != null ? _l1.Progress : _m1 != null ? _m1.Progress : null;
 
         private void Advance(Stage stage, float seconds)
         {
@@ -232,7 +242,7 @@ namespace ByzantineSelfTest
                 }
                 if (now > _hardDeadline) { if (Decision.GraphicsStartup) ReportGraphicsMenuSnapshot("hard-deadline"); Ev.Fail("Run time", $"the whole run passed its {_hardDeadlineSeconds:0} s deadline at stage {_stage}{(ScenarioProgress != null ? " (" + ScenarioProgress + ")" : "")}"); Finish(); return; }
                 if (_stage != Stage.Scenario && now > _deadline) { if (Decision.GraphicsStartup) ReportGraphicsMenuSnapshot("stage-deadline"); Ev.Fail("Stage " + _stage, "did not complete in time"); Finish(); return; }
-                if (_stage == Stage.Scenario) { if (_s1 != null ? _s1.Tick(now) : _s2 != null ? _s2.Tick(now) : _s3 != null ? _s3.Tick(now) : _s5 != null ? _s5.Tick(now) : _n1 != null ? _n1.Tick(now) : _s4.Tick(now)) Finish(); return; }
+                if (_stage == Stage.Scenario) { if (_s1 != null ? _s1.Tick(now) : _s2 != null ? _s2.Tick(now) : _s3 != null ? _s3.Tick(now) : _s5 != null ? _s5.Tick(now) : _n1 != null ? _n1.Tick(now) : _l1 != null ? _l1.Tick(now) : _m1 != null ? _m1.Tick(now) : _s4.Tick(now)) Finish(); return; }
                 bool graphicsStage = _stage == Stage.GraphicsStartup;
                 if (now < _next)
                 {
@@ -287,6 +297,18 @@ namespace ByzantineSelfTest
                             _stage = Stage.Scenario;
                             return;
                         }
+                        if (Decision.Scenario == "M1")
+                        {
+                            _m1 = new ScenarioM1MapperStart(this, editorStage: false); // starts its own skirmish
+                            _stage = Stage.Scenario;
+                            return;
+                        }
+                        if (Decision.Scenario == "L1")
+                        {
+                            _l1 = new ScenarioL1Landscape(this); // Landscape Framework's self-test creates its own editor map
+                            _stage = Stage.Scenario;
+                            return;
+                        }
                         Advance(Decision.GraphicsStartup ? Stage.GraphicsStartup : Stage.EditorMap, 30f);
                         return;
 
@@ -327,6 +349,12 @@ namespace ByzantineSelfTest
                         if (Decision.Scenario == "S4")
                         {
                             _s4 = new ScenarioS4GarrisonEditor(this);
+                            _stage = Stage.Scenario;
+                            return;
+                        }
+                        if (Decision.Scenario == "M2")
+                        {
+                            _m1 = new ScenarioM1MapperStart(this, editorStage: true);
                             _stage = Stage.Scenario;
                             return;
                         }

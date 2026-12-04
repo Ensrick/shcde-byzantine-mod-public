@@ -1,0 +1,84 @@
+// tools/selftest/GuardTests/M1MapperTests.cs
+//
+// PURPOSE: Offline proof of scenarios M1/M2's rules (runtime/selftest/src/M1MapperContract.cs): one StartMapperItem
+//          invocation's event order under APIShared #204 (starting, camera Pre, original, camera Post, completed; the
+//          SDK's OnStarted from its own completed observer), the editor case without the camera broker, the camera
+//          verdict, and the guard admitting M1/M2 as batch scenarios.
+//
+using System;
+using System.Collections.Generic;
+using ByzantineSelfTest.M1Mapper;
+
+namespace ByzantineSelfTest.GuardTests
+{
+    internal static class M1MapperTests
+    {
+        private static int _passed, _failed;
+        private const string Dir = @"C:\work\run-m1";
+
+        private static List<M1Event> Seq(params (string Kind, int Mapper, int Result, bool Flag)[] items)
+        {
+            var list = new List<M1Event>();
+            for (int i = 0; i < items.Length; i++) list.Add(new M1Event { Seq = 10 + i, Kind = items[i].Kind, Mapper = items[i].Mapper, Result = items[i].Result, Flag = items[i].Flag });
+            return list;
+        }
+
+        internal static (int Passed, int Failed) Run()
+        {
+            const int B = 87;
+            // the SDK observer (default order) completes before the fixture's (order 1000): sdk then done
+            var ok = Seq((M1Kinds.Start, B, 0, false), (M1Kinds.CamPre, B, 0, false), (M1Kinds.CamPost, B, 3, false), (M1Kinds.Sdk, B, 3, false), (M1Kinds.Done, B, 3, false));
+            T("in game: starting < camera Pre < camera Post < SDK/completed with one result passes", M1Rules.CheckInvocation(ok, B, true, false, out int r) == null && r == 3);
+            var okSdkLast = Seq((M1Kinds.Start, B, 0, false), (M1Kinds.CamPre, B, 0, false), (M1Kinds.CamPost, B, 3, false), (M1Kinds.Done, B, 3, false), (M1Kinds.Sdk, B, 3, false));
+            T("in game: completed before the SDK OnStarted is also fine", M1Rules.CheckInvocation(okSdkLast, B, true, false, out _) == null);
+            var sdkEarly = Seq((M1Kinds.Start, B, 0, false), (M1Kinds.CamPre, B, 0, false), (M1Kinds.Sdk, B, 3, false), (M1Kinds.CamPost, B, 3, false), (M1Kinds.Done, B, 3, false));
+            T("in game: SDK OnStarted before the camera Post fails", M1Rules.CheckInvocation(sdkEarly, B, true, false, out _)?.Contains("before the camera Post") == true);
+            var twice = Seq((M1Kinds.Start, B, 0, false), (M1Kinds.CamPre, B, 0, false), (M1Kinds.CamPost, B, 3, false), (M1Kinds.Sdk, B, 3, false), (M1Kinds.Sdk, B, 3, false), (M1Kinds.Done, B, 3, false));
+            T("in game: two SDK OnStarted fail (once only)", M1Rules.CheckInvocation(twice, B, true, false, out _)?.Contains("2 sdk event(s)") == true);
+            var noCamera = Seq((M1Kinds.Start, B, 0, false), (M1Kinds.Sdk, B, 3, false), (M1Kinds.Done, B, 3, false));
+            T("in game: no camera scope fails", M1Rules.CheckInvocation(noCamera, B, true, false, out _)?.Contains("camPre") == true);
+            var preFirst = Seq((M1Kinds.CamPre, B, 0, false), (M1Kinds.Start, B, 0, false), (M1Kinds.CamPost, B, 3, false), (M1Kinds.Sdk, B, 3, false), (M1Kinds.Done, B, 3, false));
+            T("in game: camera Pre before starting fails", M1Rules.CheckInvocation(preFirst, B, true, false, out _)?.Contains("order is not") == true);
+            var badResult = Seq((M1Kinds.Start, B, 0, false), (M1Kinds.CamPre, B, 0, false), (M1Kinds.CamPost, B, 3, false), (M1Kinds.Sdk, B, 2, false), (M1Kinds.Done, B, 3, false));
+            T("in game: an SDK result that differs from the original fails", M1Rules.CheckInvocation(badResult, B, true, false, out _)?.Contains("results differ") == true);
+            var suppressed = Seq((M1Kinds.Start, 80, 0, false), (M1Kinds.CamPre, 80, 0, true), (M1Kinds.CamPost, 80, 1, true), (M1Kinds.Sdk, 80, 1, false), (M1Kinds.Done, 80, 1, false));
+            T("camera: a suppressed invocation passes only when suppression was expected", M1Rules.CheckInvocation(suppressed, 80, true, true, out _) == null &&
+                M1Rules.CheckInvocation(suppressed, 80, true, false, out _)?.Contains("suppression request") == true);
+            var notActive = Seq((M1Kinds.Start, 80, 0, false), (M1Kinds.CamPre, 80, 0, true), (M1Kinds.CamPost, 80, 1, false), (M1Kinds.Sdk, 80, 1, false), (M1Kinds.Done, 80, 1, false));
+            T("camera: SuppressionActive false after a request fails", M1Rules.CheckInvocation(notActive, 80, true, true, out _)?.Contains("SuppressionActive") == true);
+            var other = Seq((M1Kinds.Start, B, 0, false), (M1Kinds.CamPre, B, 0, false), (M1Kinds.Start, 52, 0, false), (M1Kinds.CamPost, B, 3, false), (M1Kinds.Sdk, B, 3, false), (M1Kinds.Done, B, 3, false));
+            T("an event for another mapper during the invocation fails", M1Rules.CheckInvocation(other, B, true, false, out _)?.Contains("another mapper") == true);
+            var ed = Seq((M1Kinds.Start, 80, 0, false), (M1Kinds.Sdk, 80, 1, false), (M1Kinds.Done, 80, 1, false));
+            T("editor: starting < completed and SDK with one result passes without camera events", M1Rules.CheckInvocation(ed, 80, false, false, out int er) == null && er == 1);
+            var edCam = Seq((M1Kinds.Start, 80, 0, false), (M1Kinds.CamPre, 80, 0, false), (M1Kinds.CamPost, 80, 1, false), (M1Kinds.Sdk, 80, 1, false), (M1Kinds.Done, 80, 1, false));
+            T("editor: camera events fail (the broker skips editor starts)", M1Rules.CheckInvocation(edCam, 80, false, false, out _)?.Contains("camera events in the editor") == true);
+            T("editor: no SDK OnStarted fails", M1Rules.CheckInvocation(Seq((M1Kinds.Start, 80, 0, false), (M1Kinds.Done, 80, 1, false)), 80, false, false, out _)?.Contains("0 sdk") == true);
+
+            T("view moved: more than 8 tiles", M1Rules.Moved(100, 100, 109, 100) && !M1Rules.Moved(100, 100, 108, 92));
+            var rows = new List<(int, bool, bool)> { (52, false, false), (80, true, false) };
+            T("camera verdict: one centred plainly and none moved suppressed is PASS", M1Rules.CameraVerdict(rows, out bool pass, out bool skip) == null && pass && !skip);
+            T("camera verdict: a move with SuppressCamera is FAIL", M1Rules.CameraVerdict(new List<(int, bool, bool)> { (80, true, true) }, out pass, out skip)?.Contains("with SuppressCamera") == true && !pass && !skip);
+            T("camera verdict: no plain centring is SKIP", M1Rules.CameraVerdict(new List<(int, bool, bool)> { (80, false, false) }, out pass, out skip) != null && skip && !pass);
+            T("camera verdict: nothing tested is SKIP", M1Rules.CameraVerdict(new List<(int, bool, bool)>(), out pass, out skip) != null && skip);
+
+            const string Id = "byz-20261204-090000-abcdef";
+            var env = new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id };
+            Func<string, string> getEnv = k => env.TryGetValue(k, out string v) ? v : null;
+            Func<string, bool> exists = p => string.Equals(p, Dir, StringComparison.OrdinalIgnoreCase);
+            foreach (string s in new[] { "M1", "M2" })
+            {
+                var d = SelfTestGuard.Decide(new[] { "game.exe", "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", s.ToLowerInvariant() }, true, getEnv, exists, null);
+                T($"guard: {s} is a batch scenario", d.Mode == GuardMode.Active && d.Scenario == s);
+                T($"guard: {s} without batch refuses", SelfTestGuard.Decide(new[] { "game.exe", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", s }, false, getEnv, exists, null).Mode == GuardMode.RefuseAndQuit);
+            }
+            Console.WriteLine($"M1MapperTests: {_passed} PASS, {_failed} FAIL");
+            return (_passed, _failed);
+        }
+
+        private static void T(string name, bool ok)
+        {
+            if (ok) _passed++; else _failed++;
+            Console.WriteLine($"{(ok ? "PASS" : "FAIL")} M1: {name}");
+        }
+    }
+}
