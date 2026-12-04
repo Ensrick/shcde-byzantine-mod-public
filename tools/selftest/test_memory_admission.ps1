@@ -42,7 +42,9 @@ T 'G0 resident allowance exceeds measured 3.907 GiB and totals 8.5 with reserve'
 T 'S1 resident allowance exceeds measured 4.555 GiB and totals 9.5 with reserve' ($s1.WorkingSetGB -eq 5.5 -and $s1.ReserveGB -eq 4 -and $s1.JobGB -eq 12)
 T 'S2 resident allowance exceeds measured 4.562 GiB and totals 9.5 with reserve' ($s2.WorkingSetGB -eq 5.5 -and $s2.ReserveGB -eq 4 -and $s2.JobGB -eq 16)
 T 'unmeasured S0 preserves prior 11 GiB admission' ($s0.WorkingSetGB -eq 4 -and $s0.ReserveGB -eq 7 -and $s0.JobGB -eq 12)
-T 'S3 admits at 10 GiB: its 6 GiB resident floor plus S2''s measured 4 GiB reserve (lead, 2026-12-04)' ($s3.WorkingSetGB -eq 6 -and $s3.ReserveGB -eq 4 -and $s3.JobGB -eq 16)
+T 'S3 measured (run-20261204-034850) admits at 9.5 GiB: 5.5 GiB resident plus the 4 GiB reserve, 12 GiB commit' ($s3.WorkingSetGB -eq 5.5 -and $s3.ReserveGB -eq 4 -and $s3.JobGB -eq 12)
+$s3c = Get-ScenarioMemoryNeed 'S3' 0 0 $false $true
+T 'S3 retained cargo admits at 10 GiB on its unmeasured 16/6 floors' ($s3c.WorkingSetGB -eq 6 -and $s3c.ReserveGB -eq 4 -and $s3c.JobGB -eq 16)
 T 'S4 resident allowance exceeds its measured 4.63 GiB peak (2026-10-21) and totals 9.5 with reserve' ($s4.WorkingSetGB -eq 5.5 -and $s4.ReserveGB -eq 4 -and $s4.JobGB -eq 12 -and $s4.Basis -like '*4.63 GiB*')
 T 'S4 budget keeps at least 15 percent over the measured S4 peak and the current-cohort S1 peak' ($s4.WorkingSetGB -ge 1.15 * 4.63 -and $s4.WorkingSetGB -ge 1.15 * 4.75)
 T 'S4 commitment budget covers its measured 9.63 GiB job peak' ($s4.JobGB -ge 9.63)
@@ -55,7 +57,7 @@ T 'explicit budgets cannot lower the S5 entry profile' ((Get-ScenarioMemoryNeed 
 $override = Get-ScenarioMemoryNeed 'S2' 20 8
 T 'explicit positive scenario budgets remain supported' ($override.WorkingSetGB -eq 8 -and $override.JobGB -eq 20)
 $lower = Get-ScenarioMemoryNeed 'S3' 1 1
-T 'explicit budgets cannot lower S3''s 16/6 floors' ($lower.WorkingSetGB -eq 6 -and $lower.JobGB -eq 16)
+T 'explicit budgets cannot lower S3''s measured 12/5.5 floors' ($lower.WorkingSetGB -eq 5.5 -and $lower.JobGB -eq 12)
 T 'negative resident budget refuses' (Rejects { Get-ScenarioMemoryNeed 'S1' 0 -1 })
 T 'negative commitment budget refuses' (Rejects { Get-ScenarioMemoryNeed 'S1' -1 0 })
 T 'NaN resident budget refuses' (Rejects { Get-ScenarioMemoryNeed 'S1' 0 ([double]::NaN) })
@@ -65,7 +67,7 @@ T 'graphics flag with non-S0 scenario refuses' (Rejects { Get-ScenarioMemoryNeed
 $helper = Get-Command Get-PhysicalMemoryAdmission -ErrorAction SilentlyContinue
 T 'production physical admission helper exists' ($null -ne $helper)
 if ($helper) {
-    foreach ($case in @(@('G0', $g0, 8.5), @('S1', $s1, 9.5), @('S2', $s2, 9.5), @('S3', $s3, 10), @('S5', $s5, 9.5))) {
+    foreach ($case in @(@('G0', $g0, 8.5), @('S1', $s1, 9.5), @('S2', $s2, 9.5), @('S3', $s3, 9.5), @('S3-cargo', $s3c, 10), @('S5', $s5, 9.5))) {
         $bytes = [UInt64]($case[2] * 1GB)
         $at = Get-PhysicalMemoryAdmission $bytes $case[1]
         $below = Get-PhysicalMemoryAdmission ($bytes - 1) $case[1]

@@ -784,7 +784,7 @@ $commitAvail = if ('HiddenDesktopProcess' -as [type]) { [HiddenDesktopProcess]::
 $commitLimit = if ('HiddenDesktopProcess' -as [type]) { [HiddenDesktopProcess]::CommitLimitBytes() } else { [UInt64]((Get-CimInstance Win32_OperatingSystem).TotalVirtualMemorySize * 1KB) }
 $memNeed = $null; $physicalAdmission = $null; $physicalParameterError = $null
 try {
-    $memNeed = Get-ScenarioMemoryNeed $Scenario $MinJobMemoryGB $MinWorkingSetGB ([bool]$GraphicsStartup)
+    $memNeed = Get-ScenarioMemoryNeed $Scenario $MinJobMemoryGB $MinWorkingSetGB ([bool]$GraphicsStartup) ([bool]$S3RetainedCargo)
     $physicalAdmission = Get-PhysicalMemoryAdmission $availBytes $memNeed $RamFloorGB $RamKillFloorGB
 } catch { $physicalParameterError = $_.Exception.Message }
 $cap = Get-JobMemoryCap $commitAvail $CommitMarginGB $JobMemoryCapGB $JobMemoryMaxGB

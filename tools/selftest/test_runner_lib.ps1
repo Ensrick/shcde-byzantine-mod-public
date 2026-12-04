@@ -450,9 +450,15 @@ T 'R0: 12.4 GB of physical RAM no longer sizes the cap (30 GB headroom gives 26 
 $m0 = Get-ScenarioMemoryNeed 'S0'; $m1 = Get-ScenarioMemoryNeed 'S1'; $m2 = Get-ScenarioMemoryNeed 'S2'
 T 'memory profiles keep commit caps and distinguish measured resident allowances' ($m0.JobGB -eq 12 -and $m0.WorkingSetGB -eq 4 -and $m0.ReserveGB -eq 7 -and $m1.JobGB -eq 12 -and $m1.WorkingSetGB -eq 5.5 -and $m2.JobGB -eq 16 -and $m2.WorkingSetGB -eq 5.5 -and $m2.ReserveGB -eq 4)
 $m3 = Get-ScenarioMemoryNeed 'S3'
-T 'S3 keeps its 16/6 resource minimums with S2''s measured 4 GiB reserve until measured (10 GiB available)' ($m3.JobGB -eq 16 -and $m3.WorkingSetGB -eq 6 -and $m3.ReserveGB -eq 4 -and $m3.Basis -like 'S2''s measured 4 GiB reserve*')
+T 'S3 measured (run-20261204-034850): 12 GiB commit, 5.5 GiB resident, 4 GiB reserve (9.5 GiB available)' ($m3.JobGB -eq 12 -and $m3.WorkingSetGB -eq 5.5 -and $m3.ReserveGB -eq 4 -and $m3.Profile -eq 'S3' -and $m3.Basis -like 'S3 Full run-20261204-034850*')
+$m3c = Get-ScenarioMemoryNeed 'S3' 0 0 $false $true
+T 'S3 retained cargo stays on the unmeasured 16/6 floors with the 4 GiB reserve (10 GiB available)' ($m3c.JobGB -eq 16 -and $m3c.WorkingSetGB -eq 6 -and $m3c.ReserveGB -eq 4 -and $m3c.Profile -eq 'S3-cargo')
+$m3clow = Get-ScenarioMemoryNeed 'S3' 1 1 $false $true
+T 'S3 retained cargo: explicit overrides cannot lower 16/6' ($m3clow.JobGB -eq 16 -and $m3clow.WorkingSetGB -eq 6)
+T 'the retained-cargo profile refuses another scenario' ($(try { [void](Get-ScenarioMemoryNeed 'S1' 0 0 $false $true); $false } catch { $true }))
+T 'runner: the memory profile receives the cargo flag' (([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'run_headless.ps1'))).Contains("Get-ScenarioMemoryNeed `$Scenario `$MinJobMemoryGB `$MinWorkingSetGB ([bool]`$GraphicsStartup) ([bool]`$S3RetainedCargo)"))
 $m3low = Get-ScenarioMemoryNeed 'S3' 1 1; $m3high = Get-ScenarioMemoryNeed 'S3' 20 8
-T 'S3 explicit overrides cannot lower its 16/6 floors' ($m3low.JobGB -eq 16 -and $m3low.WorkingSetGB -eq 6 -and $m3high.JobGB -eq 20 -and $m3high.WorkingSetGB -eq 8)
+T 'S3 explicit overrides cannot lower its measured 12/5.5 floors' ($m3low.JobGB -eq 12 -and $m3low.WorkingSetGB -eq 5.5 -and $m3high.JobGB -eq 20 -and $m3high.WorkingSetGB -eq 8)
 $mx = Get-ScenarioMemoryNeed 'S2' 20 8
 T 'explicit memory need wins' ($mx.JobGB -eq 20 -and $mx.WorkingSetGB -eq 8)
 T 'commit cap with the 8 GB default margin (42 GB headroom gives the 32 GB maximum; 30 GB gives 22 GB)' ((Get-JobMemoryCap ([UInt64](42GB)) 8 0 32) -eq [UInt64](32GB) -and (Get-JobMemoryCap ([UInt64](30GB)) 8 0 32) -eq [UInt64](22GB))

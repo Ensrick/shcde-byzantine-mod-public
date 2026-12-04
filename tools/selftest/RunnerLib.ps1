@@ -480,7 +480,7 @@ function Get-JobMemoryCap([UInt64]$AvailableCommitBytes, [double]$MarginGB, [dou
   Explicit positive JobGB/WorkingSetGB overrides win; zero selects the profile. S3 still cannot go below 16 / 6, S5 not
   below 12 / 5.5.
 #>
-function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$WorkingSetGB = 0, [bool]$GraphicsStartup = $false) {
+function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$WorkingSetGB = 0, [bool]$GraphicsStartup = $false, [bool]$S3RetainedCargo = $false) {
     foreach ($value in @($JobGB, $WorkingSetGB)) {
         if ([double]::IsNaN($value) -or [double]::IsInfinity($value) -or $value -lt 0) {
             throw 'Scenario commitment and physical budgets must be finite and nonnegative (0 selects the profile).'
@@ -488,6 +488,7 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     }
     if ($Scenario -notin @('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1')) { throw "Unknown memory scenario '$Scenario'." }
     if ($GraphicsStartup -and $Scenario -ne 'S0') { throw 'Graphics startup memory profile requires scenario S0.' }
+    if ($S3RetainedCargo -and $Scenario -ne 'S3') { throw 'The retained-cargo memory profile requires scenario S3.' }
     $job = 12; $ws = 4; $reserve = 7; $measured = $false
     if ($Scenario -in @('S2', 'S3')) { $job = 16; $ws = 6 }
     if ($Scenario -eq 'S5') { $job = 12; $ws = 5.5; $reserve = 4; $measured = $true }
@@ -502,6 +503,12 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     # free with the author's apps open, so the legacy 7 GiB reserve almost never admitted it. The runtime kill floors are
     # unchanged: an underestimate ends as an environment abort (INCOMPLETE), not RAM exhaustion. Calibrate from gate 0.
     if ($Scenario -eq 'S3') { $reserve = 4 }
+    # S3 calibrated (2026-12-04, lead): S3 Full run-20261204-034850 (the fixture map, four placements, employment)
+    # peaked at 4.80 GiB game working set (job-wide 4.57) and 9.81 GiB job commit; KeepProbe run-20261204-024743 and
+    # MakeMap run-20261204-030806 peaked at 3.82 / 3.89 GiB and 6.42 / 7.19 GiB. Resident 5.5 GiB = 1.15 x the Full peak
+    # (S1's 5.5 is 1.16 x its 4.75), commit 12 GiB = 1.22 x. The retained-cargo stages (a control and a retained batch,
+    # a save, a reload, a second save; S5's save/load cycles raise commit) stay on the unmeasured 16 / 6 floors.
+    if ($Scenario -eq 'S3' -and -not $S3RetainedCargo) { $job = 12; $ws = 5.5; $measured = $true }
     # N1 (2026-12-03, naval-broker): ByzantineNaval's movement fixture on its own editor map (seven units). Until a run
     # records its own peaks it takes S1's measured profile (stress-harness, 2026-12-04): its workload (one editor map,
     # seven units, a few orders) is a subset of S1's (one editor map, 69 placements), and the legacy 7 GiB reserve
@@ -511,12 +518,13 @@ function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$
     if ($GraphicsStartup) { $ws = 4.5; $reserve = 4; $measured = $true }
     if ($JobGB -gt 0) { $job = $JobGB }
     if ($WorkingSetGB -gt 0) { $ws = $WorkingSetGB }
-    if ($Scenario -eq 'S3') { $job = [Math]::Max(16, $job); $ws = [Math]::Max(6, $ws) }
+    if ($Scenario -eq 'S3' -and $S3RetainedCargo) { $job = [Math]::Max(16, $job); $ws = [Math]::Max(6, $ws) }
+    elseif ($Scenario -eq 'S3') { $job = [Math]::Max(12, $job); $ws = [Math]::Max(5.5, $ws) }
     if ($Scenario -eq 'S5') { $job = [Math]::Max(12, $job); $ws = [Math]::Max(5.5, $ws) }
     return [pscustomobject]@{
         JobGB = [double]$job; WorkingSetGB = [double]$ws; ReserveGB = [double]$reserve
-        Profile = $(if ($GraphicsStartup) { 'G0' } else { $Scenario })
-        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($Scenario -eq 'S3') { 'S2''s measured 4 GiB reserve with S3''s retained 16 / 6 GiB floors (lead, 2026-12-04); S3 itself is not yet measured' } elseif ($Scenario -eq 'N1') { 'S1''s measured profile (2026-10-22 I1 resident peak plus allowance; current-cohort S1 peak 4.75 GiB): N1 is a subset of the S1 workload, not yet measured itself' } elseif ($Scenario -eq 'S4' -and -not $GraphicsStartup) { 'six 2026-10-21 S4 runs: resident peak 4.63 GiB, job commit 9.63 GiB; budget 5.5 = 1.19 x that peak (1.16 x the current-cohort S1 peak 4.75 GiB); reserve = the 4 GiB kill floor' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
+        Profile = $(if ($GraphicsStartup) { 'G0' } elseif ($S3RetainedCargo) { 'S3-cargo' } else { $Scenario })
+        Basis = $(if ($Scenario -eq 'S5') { 'measured G0 entry profile (2026-10-22 I1 3.907 GiB resident, 8.33 GB job commit) plus margin; larger S5 steps admitted by the in-run projection' } elseif ($Scenario -eq 'S3' -and $S3RetainedCargo) { 'S3 retained cargo: unmeasured 16 / 6 GiB floors with the 4 GiB reserve (two batches, save, reload, save)' } elseif ($Scenario -eq 'S3') { 'S3 Full run-20261204-034850: resident peak 4.80 GiB, job commit 9.81 GiB; budget 5.5 = 1.15 x, commit 12 = 1.22 x; reserve = the 4 GiB kill floor' } elseif ($Scenario -eq 'N1') { 'S1''s measured profile (2026-10-22 I1 resident peak plus allowance; current-cohort S1 peak 4.75 GiB): N1 is a subset of the S1 workload, not yet measured itself' } elseif ($Scenario -eq 'S4' -and -not $GraphicsStartup) { 'six 2026-10-21 S4 runs: resident peak 4.63 GiB, job commit 9.63 GiB; budget 5.5 = 1.19 x that peak (1.16 x the current-cohort S1 peak 4.75 GiB); reserve = the 4 GiB kill floor' } elseif ($measured) { '2026-10-22 I1 resident peak plus rounded allowance' } else { 'unmeasured legacy policy retained' })
     }
 }
 

@@ -835,7 +835,8 @@ Physical admission profiles (GiB; 1 GiB = 2^30 bytes):
 | S1 | 4.555 | 5.5 | 4 | 9.5 | 12 |
 | S2 | 4.562 | 5.5 | 4 | 9.5 | 16 |
 | S0 without graphics | unmeasured | 4 | 7 | 11 | 12 |
-| S3 (S2's reserve until S3 is measured, 2026-12-04) | unmeasured | 6 | 4 | 10 | 16 |
+| S3 (KeepProbe, Full, MakeMap; calibrated 2026-12-04) | 4.80 (Full run-20261204-034850) | 5.5 | 4 | 9.5 | 12 |
+| S3 with -S3RetainedCargo | unmeasured | 6 | 4 | 10 | 16 |
 | S4 | 4.63 (six runs, 2026-10-21) | 5.5 | 4 | 9.5 | 12 |
 | S5 (G0-based entry; larger steps by in-run projection) | G0's 3.907 | 5.5 | 4 | 9.5 | 12 |
 | N1 (S1's profile until N1 is measured, 2026-12-04) | unmeasured (S1's 4.555) | 5.5 | 4 | 9.5 | 12 |
@@ -848,7 +849,11 @@ at 4.48-4.63 GiB resident (job-wide 4.34-4.53) and 9.57-9.63 GiB job commit unde
 game's own exit; current-cohort S1 runs on 2026-11-27 peak at 4.57-4.75 GiB / 9.93-10.55 GiB. The 5.5 GiB budget is
 1.19 x the S4 peak and 1.16 x that S1 peak; the reserve is the 4 GiB kill floor, as for G0/S1/S2/S5.
 
-S3 (lead, 2026-12-04): S3 has no recorded peaks. It keeps its 16 GiB commit and 6 GiB resident floors (explicit
+S3 calibrated (lead, 2026-12-04): S3 Full run-20261204-034850 (fixture map, four placements, natural employment)
+peaked at 4.80 GiB game working set and 9.81 GiB job commit; KeepProbe and MakeMap stayed below 3.9 / 7.2 GiB. Plain S3 is
+now 12 GiB commit, 5.5 GiB resident (1.15 x the Full peak, as S1's 5.5 is 1.16 x its 4.75) and the 4 GiB reserve: 9.5 GiB
+available. `-S3RetainedCargo` (two batches, a save, a reload, a second save) stays on the unmeasured 16 / 6 floors below
+until its first runs record peaks. Earlier the same day, before any peaks: S3 had no recorded peaks. It keeps its 16 GiB commit and 6 GiB resident floors (explicit
 overrides still cannot lower them) and takes S2's measured 4 GiB reserve, the runtime kill floor, until its own peaks
 are recorded: 10 GiB available instead of 13. It loads an ordinary Free Build map, which is comparable in scale to S2's
 editor map. This PC idles at 9-12 GiB free with the author's apps open, so the legacy 7 GiB reserve almost never
