@@ -424,6 +424,16 @@ namespace ByzantineSelfTest.GuardTests
                 Math.Abs(ourMs - 82.5) < 1e-9 && topUntimed == 0, ourMs.ToString(CultureInfo.InvariantCulture));
             T("our rows' time leaves out nested phases (place-native, tab-native), engine-wait, hook-slow, nested and Units art rows, and rows outside the frame",
                 top.Count(x => x != null) == 8 && topArts.All(a => a != null) && topArts[1].ParentId == 9 && topArts[0].ParentId == 0 && top[2].OutsideMs == 7.5 && top[3].OutsideMs < 0);
+            // Units 0.1.77.10 / Preview 0.1.18.12 (Codex 817459f3b): art rows gain clock_domain, clock_frequency, start/end_timestamp and
+            // start/end_thread_id after payload_bytes; unknown keys are ignored, elapsed_ms and parent_id still read.
+            var monotonic = Perf02Gc.ParseArt("[Info   :Byzantine animation preview] BZSTAT schema=1 kind=counter plugin=ByzantinePreview ver=0.1.18.12+abc tick=812 utc=2026-12-03T23:50:01.1234567Z phase=ready "
+                + "event=art-phase stage=upload_call asset=ByzantinePreview_Hoplite_body_page0 operation_id=245 parent_id=0 result=ok elapsed_ms=24.6313 clock_valid=1 slow=0 bytes=0 payload_bytes=16646144 "
+                + "clock_domain=stopwatch-gettimestamp clock_frequency=10000000 start_timestamp=123456789012 end_timestamp=123457035325 start_thread_id=1 end_thread_id=1 reason=- frame_observed=0 pixels_observed=0");
+            T("art rows with the monotonic endpoint fields parse: stage, utc, elapsed_ms and parent_id read, the new keys ignored",
+                monotonic != null && monotonic.Stage == "upload_call" && monotonic.Plugin == "ByzantinePreview" && monotonic.ElapsedMs == 24.6313 && monotonic.ParentId == 0
+                && Math.Abs(monotonic.UtcS - Perf02Gc.UtcSeconds("2026-12-03T23:50:01.1234567Z")) < 1e-9);
+            var unknownClock = Perf02Gc.ParseArt("BZSTAT schema=1 kind=fault plugin=ByzantinePreview utc=2026-12-03T23:50:01Z event=art-phase stage=upload asset=x operation_id=3 parent_id=2 result=ok elapsed_ms=unknown clock_valid=0 slow=0 bytes=0 payload_bytes=0 clock_domain=custom-IArtClock clock_frequency=0 start_timestamp=0 end_timestamp=0 start_thread_id=1 end_thread_id=4 reason=-");
+            T("an art row with elapsed_ms=unknown keeps ElapsedMs unset (time not known), parent_id still read", unknownClock != null && unknownClock.ElapsedMs < 0 && unknownClock.ParentId == 2);
             T("amended (3): art rows' elapsed_ms is parsed after the stage", Perf02Gc.ParseArt("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-12-03T22:00:00Z event=art-phase stage=upload_call asset=x operation_id=2 parent_id=1 result=ok elapsed_ms=24.6313 clock_valid=1").ElapsedMs == 24.6313
                 && Perf02Gc.ParseArt("BZSTAT schema=1 kind=counter plugin=ByzantineUnits utc=2026-12-03T22:00:00Z event=art-phase stage=capture").ElapsedMs < 0);
             var obNoEvidence = Perf02Gc.Evaluate(outside, windows, new List<Perf02PhaseRow>(), 100, 150, outsideArts);
