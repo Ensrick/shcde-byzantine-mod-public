@@ -779,9 +779,11 @@ MAPPER_FLAG_TYPE0-8 family, one representative flag).
   `IsMapperAvailable(120)`, then `placeBuildingInteraction(MAPPER_FLAG_TYPE0)`), judged by the Garrison start's
   invocation rule, then placed with the in-game mouse path's hover (mouse state 0) and press (state 1) `PlaceMapperItem`
   calls on a free 3x3 patch near the Keep; PASS when, 40 ticks later, one new live STRUCT_FLAG* building of player 1
-  covers the tile and the tile names it. 0.1.71: up to three attempts (one-frame hover and press, hovers on 3
-  engine ticks then the press, a second tile), each recorded with `IsPlacementBlocked` and player 1's placement
-  validation, build and spawn events. The flag is the only committed placement (disposable skirmish, never saved).
+  covers the tile and the tile names it. 0.1.72: the first attempt drives the game's own cursor path (the
+  cursor-tile and over-UI reads hooked to the flag tile, then `updateLeftMouseStateForEngine(1)`, so the stock
+  `preDLLCallActions` makes the hover and press before `DLL_RunTick`); then the 0.1.71 direct attempts (one-frame
+  hover and press, hovers on 3 engine ticks then the press, a second tile). Each is recorded with
+  `IsPlacementBlocked` and player 1's placement validation, build and spawn events. The flag is the only committed placement (disposable skirmish, never saved).
 - M2 (S0 census, the disposable editor map, one `placeBuildingInteraction(MAPPER_GRANARY)`): `M2 editor mapper start`:
   the in-game order (starting < camera Pre < camera Post < completed, SDK OnStarted after the camera Post, one
   result). APIShared's camera broker notifies in the editor too (it needs only a native world and mission session;

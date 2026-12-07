@@ -1,5 +1,19 @@
 # Selftest changelog
 
+## 0.1.72 M1: the rally flag through the game's own cursor path (2026-12-07)
+
+- 0.1.71 on the rig (run byz-20261207-154752-fb3910): three direct attempts built no flag; `IsPlacementBlocked` stayed
+  false after every hover and press and player 1 raised no placement-validation, build or spawn event.
+- In the game the hover and press `PlaceMapperItem` calls are made by `EditorDirector.preDLLCallActions` on the
+  simulation thread right before `DLL_RunTick`, which receives the cursor tile as its mouse-over; direct calls from
+  the main thread leave RunTick with the windowless game's own cursor. The first attempt now drives that stock path:
+  while armed, `MainControls.getMouseMapTilePosition` reports the flag tile (tilemap coordinates checked against
+  `GameMapTile.gameMapX/Y`) and `FatControler.overNoesisGUI` reports "not over the UI" (MonoMod hooks, removed
+  after the stage); after 3 ticks of stock hovering the harness makes `EditorDirector.Update`'s left-button-down
+  call `updateLeftMouseStateForEngine(1)` and the stock code makes the press. The 0.1.71 direct attempts follow if it
+  builds nothing. The event record now also counts all players' events, to show the SE events are live.
+  #204 fixture 0.1.18 (rebuild only).
+
 ## 0.1.71 M1: rally flag attempts with the Script Extender's placement evidence (2026-12-07)
 
 - 0.1.70 on the rig (run byz-20261207-150910-1b9111, #204 RC 817308b, SDK 1.0.0.4): the PlaceFlag1 selection gave
