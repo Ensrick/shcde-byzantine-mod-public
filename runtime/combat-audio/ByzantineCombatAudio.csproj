@@ -4,7 +4,7 @@
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>ByzantineCombatAudio</AssemblyName>
-    <Version>0.2.0.1</Version>
+    <Version>0.2.0.3</Version>
     <Deterministic>true</Deterministic>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
@@ -13,7 +13,15 @@
     <ExtenderDir>$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="src\*.cs" />
+    <Compile Include="src\BowShotPolicy.cs" />
+    <Compile Include="src\CombatAudioPlugin.cs" />
+    <Compile Include="src\HurtSoundPolicy.cs" />
+    <Compile Include="src\MeleeHurtRoute.cs" />
+    <Compile Include="src\NativeSfxSwapRoute.cs" />
+    <Compile Include="src\RangedHurtPolicy.cs" />
+    <Compile Include="src\RangedHurtRoute.cs" />
+    <Compile Include="src\SharedHurtPlayback.cs" />
+    <Compile Include="src\SwordImpactPolicy.cs" />
     <Reference Include="BepInEx"><HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="MonoMod.RuntimeDetour"><HintPath>$(GameDir)\BepInEx\core\MonoMod.RuntimeDetour.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="MonoMod.Utils"><HintPath>$(GameDir)\BepInEx\core\MonoMod.Utils.dll</HintPath><Private>false</Private></Reference>
