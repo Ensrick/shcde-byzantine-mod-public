@@ -7,6 +7,7 @@
 //
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ByzantineSelfTest.M1Mapper;
 
 namespace ByzantineSelfTest.GuardTests
@@ -81,15 +82,30 @@ namespace ByzantineSelfTest.GuardTests
             T("native camera (0.1.65): samples follow every 8 ticks, not sooner", !M1Rules.TrajectorySampleDue(1, 7, 0, 40, 8) && M1Rules.TrajectorySampleDue(1, 8, 0, 40, 8));
             T("native camera (0.1.65): no sample past the cap", !M1Rules.TrajectorySampleDue(40, 500, 0, 40, 8));
             T("native camera: the row names changes and the farthest point", roundTrip.ToString().Contains("170 change(s), farthest 45,132 (219 from the start)") && !still.ToString().Contains("change(s)") && !still.Moved);
-            // 0.1.70: the rally flag readback
+            // 0.1.70: the rally flag readback; 0.1.73: on a castle host (the Keep at 100,100, size 7, slot 5)
             M1NewBuilding Bd(int slot, string type, int owner, int x, int y, int size) => new M1NewBuilding { Slot = slot, Global = (uint)(1000 + slot), Type = type, Owner = owner, X = x, Y = y, Size = size };
-            T("flag: one owned STRUCT_FLAG1 covering the tile that names it passes", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 120, 130, 1) }, 1, 120, 130, 41, out M1NewBuilding fl) == null && fl.Slot == 41);
-            T("flag: an AI building beside the flag is ignored", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(40, "STRUCT_HOVEL", 2, 300, 300, 3), Bd(41, "STRUCT_FLAG1", 1, 119, 129, 3) }, 1, 120, 130, 41, out _) == null);
-            T("flag: no new building fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding>(), 1, 120, 130, 0, out _)?.Contains("0 new STRUCT_FLAG") == true);
-            T("flag: a flag of another player fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 2, 120, 130, 1) }, 1, 120, 130, 41, out _)?.Contains("belongs to player 2") == true);
-            T("flag: a flag elsewhere fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 140, 130, 1) }, 1, 120, 130, 41, out _)?.Contains("does not cover") == true);
-            T("flag: a tile naming another building fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 120, 130, 1) }, 1, 120, 130, 7, out _)?.Contains("names building 7") == true);
-            T("flag: two new flags fail", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 120, 130, 1), Bd(42, "STRUCT_FLAG2", 1, 121, 130, 1) }, 1, 120, 130, 41, out _)?.Contains("2 new STRUCT_FLAG") == true);
+            var keepHost = Bd(5, "STRUCT_KEEP1", 1, 100, 100, 7);
+            T("flag: one owned STRUCT_FLAG1 on the Keep, the tile naming it, passes", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 100, 103, 1) }, 1, 100, 103, 41, keepHost, out M1NewBuilding fl) == null && fl.Slot == 41);
+            T("flag: the clicked tile may name the Keep", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 106, 106, 0) }, 1, 106, 106, 5, keepHost, out _) == null);
+            T("flag: one tile beside the Keep still counts as on it", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 99, 107, 1) }, 1, 100, 106, 5, keepHost, out _) == null);
+            T("flag: an AI building beside the flag is ignored", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(40, "STRUCT_HOVEL", 2, 300, 300, 3), Bd(41, "STRUCT_FLAG1", 1, 100, 100, 1) }, 1, 100, 100, 41, keepHost, out _) == null);
+            T("flag: no new building fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding>(), 1, 100, 103, 5, keepHost, out _)?.Contains("0 new STRUCT_FLAG") == true);
+            T("flag: a flag of another player fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 2, 100, 103, 1) }, 1, 100, 103, 41, keepHost, out _)?.Contains("belongs to player 2") == true);
+            T("flag: a flag off the Keep fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 140, 130, 1) }, 1, 100, 103, 41, keepHost, out _)?.Contains("not on the host") == true);
+            T("flag: two tiles beside the Keep fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 98, 103, 1) }, 1, 100, 103, 41, keepHost, out _)?.Contains("not on the host") == true);
+            T("flag: a tile naming neither the flag nor the Keep fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 100, 103, 1) }, 1, 100, 103, 7, keepHost, out _)?.Contains("names building 7, neither") == true);
+            T("flag: two new flags fail", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 100, 103, 1), Bd(42, "STRUCT_FLAG2", 1, 101, 103, 1) }, 1, 100, 103, 41, keepHost, out _)?.Contains("2 new STRUCT_FLAG") == true);
+            T("flag: the row names the alive state", new M1NewBuilding { Slot = 41, Type = "STRUCT_FLAG1", Owner = 1, X = 1, Y = 2, Size = 1, State = "NeedsInit" }.ToString().EndsWith("size 1 NeedsInit"));
+            // 0.1.73: Keep tiles, outer ring first, clockwise, each tile once
+            var ring3 = M1Rules.FootprintRings(10, 20, 3).ToList();
+            T("footprint rings: 3x3 gives the 8 edge tiles clockwise, then the centre",
+                string.Join(" ", ring3.Select(t => $"{t.X},{t.Y}")) == "10,20 11,20 12,20 12,21 12,22 11,22 10,22 10,21 11,21");
+            var ring7 = M1Rules.FootprintRings(100, 100, 7).ToList();
+            T("footprint rings: 7x7 visits all 49 tiles once, the 24 edge tiles first",
+                ring7.Count == 49 && ring7.Distinct().Count() == 49 && ring7.Take(24).All(t => t.X == 100 || t.X == 106 || t.Y == 100 || t.Y == 106) && ring7[48] == (103, 103));
+            var ring4 = M1Rules.FootprintRings(0, 0, 4).ToList();
+            T("footprint rings: an even size has no single centre and visits all 16 tiles once", ring4.Count == 16 && ring4.Distinct().Count() == 16);
+            T("footprint rings: size 1 is the one tile", M1Rules.FootprintRings(5, 6, 1).SequenceEqual(new[] { (5, 6) }));
             const string Id = "byz-20261204-090000-abcdef";
             var env = new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id };
             Func<string, string> getEnv = k => env.TryGetValue(k, out string v) ? v : null;
