@@ -1,11 +1,26 @@
 // Test boundary only: records Unity API arguments; never decodes or uploads images.
+// 0.1.4.1: also the members the deferred loader compiles against (raw upload, format, Color for outfit selection).
+// Unity calls are expected on one thread only; MainThread records any call from another thread.
 using System;
 using System.Collections.Generic;
+using System.Threading;
 
 namespace UnityEngine
 {
     public enum HideFlags { HideAndDontSave=61 }
-    public enum TextureFormat { RGBA32=4 }
+    public enum TextureFormat { RGBA32=4, ARGB32=5 }
+    public enum GraphicsFormat { R8G8B8A8_SRGB=4 }
+    public static class MainThread
+    {
+        public static int Id=Thread.CurrentThread.ManagedThreadId;
+        public static int Violations;
+        public static void Touch() { if(Thread.CurrentThread.ManagedThreadId!=Id) Interlocked.Increment(ref Violations); }
+    }
+    public struct Color
+    {
+        public float r,g,b,a;
+        public Color(float r,float g,float b,float a=1) { this.r=r;this.g=g;this.b=b;this.a=a; }
+    }
     public enum FilterMode { Point=0 }
     public enum TextureWrapMode { Clamp=1 }
     public enum SpriteMeshType { FullRect=0 }
@@ -14,13 +29,13 @@ namespace UnityEngine
         public static readonly List<Object> Created=new List<Object>();
         public HideFlags hideFlags;
         public bool Destroyed;
-        public Object() { Created.Add(this); }
-        public static void Destroy(Object asset) { asset.Destroyed=true; }
+        public Object() { MainThread.Touch(); Created.Add(this); }
+        public static void Destroy(Object asset) { MainThread.Touch(); asset.Destroyed=true; }
     }
     public sealed class Shader
     {
         public static readonly List<string> Queries=new List<string>();
-        public static Shader Find(string name) { Queries.Add(name); return new Shader(); }
+        public static Shader Find(string name) { MainThread.Touch(); Queries.Add(name); return new Shader(); }
     }
     public sealed class Texture2D : Object
     {
@@ -39,6 +54,14 @@ namespace UnityEngine
             width=InitialWidth=w; height=InitialHeight=h; Format=format; MipChain=mipChain;
             Constructed?.Invoke(this);
         }
+        public TextureFormat format => Format;
+        public GraphicsFormat graphicsFormat => GraphicsFormat.R8G8B8A8_SRGB;
+        public int mipmapCount => 1;
+        public byte[] Raw;
+        public bool Applied;
+        public void LoadRawTextureData(byte[] data) { MainThread.Touch(); Raw=(byte[])data.Clone(); }
+        public void Apply(bool updateMipmaps,bool makeNoLongerReadable) { MainThread.Touch(); Applied=true; }
+        public byte[] GetRawTextureData() => (byte[])Raw?.Clone();
     }
     public static class ImageConversion
     {
@@ -52,6 +75,7 @@ namespace UnityEngine
         public static int FailCall;
         public static bool LoadImage(Texture2D texture,byte[] bytes,bool markNonReadable)
         {
+            MainThread.Touch();
             Calls.Add(new Call { Texture=texture,Bytes=(byte[])bytes.Clone(),MarkNonReadable=markNonReadable });
             texture.width=texture.height=1;
             return Calls.Count!=FailCall;
@@ -91,5 +115,6 @@ namespace UnityEngine
     {
         public Sprite sprite;
         public Material sharedMaterial;
+        public Color color;
     }
 }

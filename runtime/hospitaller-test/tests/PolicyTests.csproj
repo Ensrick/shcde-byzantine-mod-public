@@ -1,13 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><OutputType>Exe</OutputType><TargetFrameworks>net8.0;net481</TargetFrameworks><LangVersion>latest</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFrameworks>net8.0;net481</TargetFrameworks><LangVersion>latest</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>
   <ItemGroup><Compile Include="../src/Policy.cs" Link="Policy.cs"/><Compile Include="../src/Manifest.cs" Link="Manifest.cs"/><Compile Include="Tests.cs"/></ItemGroup>
   <ItemGroup><Compile Include="../src/VoicePolicy.cs" Link="VoicePolicy.cs"/><Compile Include="../src/VoicePack.cs" Link="VoicePack.cs"/><Compile Include="VoiceTests.cs"/></ItemGroup>
   <ItemGroup><Compile Include="../src/AppearancePolicy.cs" Link="AppearancePolicy.cs"/><Compile Include="AppearanceTests.cs"/></ItemGroup>
   <PropertyGroup><AtlasSourceUnderTest Condition="'$(AtlasSourceUnderTest)' == ''">../src/Atlas.cs</AtlasSourceUnderTest></PropertyGroup>
-  <ItemGroup><Compile Include="$(AtlasSourceUnderTest)" Link="Atlas.cs"/><Compile Include="AtlasTextureTests.cs"/><Compile Include="UnityDoubles.cs"/></ItemGroup>
+  <ItemGroup><Compile Include="$(AtlasSourceUnderTest)" Link="Atlas.cs"/><Compile Include="../src/PngDecoder.cs" Link="PngDecoder.cs"/><Compile Include="AtlasTextureTests.cs"/><Compile Include="UnityDoubles.cs"/></ItemGroup>
   <PropertyGroup><ExtenderDir>C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition\BepInEx\plugins\000shcdese</ExtenderDir></PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net481'">
     <Compile Include="AppearanceConfigTests.cs"/>
+    <Compile Include="../src/AppearanceBank.cs" Link="AppearanceBank.cs"/><Compile Include="AppearanceBankTests.cs"/>
     <Reference Include="BepInEx"><HintPath>$(ExtenderDir)\..\..\core\BepInEx.dll</HintPath></Reference>
     <Reference Include="System.Text.Json"><HintPath>$(ExtenderDir)\System.Text.Json.dll</HintPath></Reference>
     <Reference Include="System.Memory"><HintPath>$(ExtenderDir)\System.Memory.dll</HintPath></Reference>

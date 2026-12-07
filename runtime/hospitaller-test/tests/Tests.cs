@@ -88,6 +88,9 @@ static class Tests
         if(args.Length>0) CheckAtlas(args[0]);
         VoiceTests.Run(Check,args.Length>1?args[1]:null);
         AtlasTextureTests.Run(Check);
+#if NETFRAMEWORK
+        AppearanceBankTests.Run(Check);
+#endif
         Console.WriteLine($"PASS {assertions} assertions; managed atlas parser, identity, stats, UI gating and animation routing. Live native acceptance pending.");
     }
     static void CheckAtlas(string path)

@@ -212,3 +212,33 @@ including17 recordings and their manifest;93 other DLLs are unchanged. The
 R1.2 atlas hash and all existing art file hashes are preserved. The former
 package is recoverable at the backup path in installed.json. No game launch or
 desktop input; actual audible voice acceptance remains pending the author.
+
+## 0.1.3.3: Deferred Art Loading (staged 2026-11-26)
+
+Startup no longer decodes the art. `Atlas` validates the manifest at LibraryLoaded;
+a background thread reads, SHA-256 verifies and decodes the page files; `TestDriver`
+uploads one per frame; any draw first completes whatever is outstanding. A failed
+check stops the test exactly as a failed startup check did. Log lines:
+`Hospitaller art deferred: ...` at startup and `Hospitaller art ready ... ms after
+startup: ...` when the last page is uploaded (decoder route, verify time, Unity-thread
+upload time and first-use waits). Offline checks and their limits: `tests/StartupArt/README.md`.
+
+## 0.1.3.4: Throughput and First Use (staged 2026-11-27)
+
+0.1.3.3 tied uploads to one per frame, so a loading screen with a handful of frames left the
+bank unfinished (no ready line in the G0 run). Two background threads now claim files; every
+waiting file is uploaded each frame within a small budget; a draw needs only its own page and
+realizes it on the Unity thread when necessary. `tests/StartupArt/MonoBench` times the decoder in
+the game's own embedded Mono without launching the game.
+
+## 0.1.4.1: Deferred Loader in the Appearance Line (proposed 2026-12-07)
+
+The 0.1.4 appearance source now carries the installed 0.1.3.4 loader. The original bank
+behaves and logs exactly as above. Outfit banks under `art/looks/` (Hospitaller, the
+remapped-black Hospitaller and Templar) are each a deferred `Atlas` with their own label
+(`Hospitaller outfit art (<look>) deferred/progress/ready`). `AppearanceBank.Pump` loads
+them one at a time after the original bank is complete, the selected outfit first; a
+draw that needs an outfit page earlier realizes that page only. A failed outfit page
+retires that bank (the unified pair together) and the outfit resolves again without
+it: Templar falls back to Hospitaller, the pair to the original art. Offline checks:
+`tests/StartupArt` (deferred loader, outfit banks) and `tests/PolicyTests.csproj`.

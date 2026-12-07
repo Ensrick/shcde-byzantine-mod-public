@@ -165,13 +165,14 @@ namespace HospitallerTest
                     (expectedGlobal!=0 && unit->r_GlobalId!=expectedGlobal)) return false;
                 return VoicePolicy.IsSpeaker(GameNetworkAPI.IsMultiplayerGame(),ids.Has(unit->r_GlobalId,(int)unit->r_UnitChimp),
                     unit->r_GlobalId,(int)unit->r_UnitChimp,(int)unit->r_AliveState,
-                    unit->r_ControllableForPlayerId | (unit->N00000569<<8),GamePlayerManagerAPI.Instance.GetLocalPlayerId());
+                    (byte)unit->r_ControllableForPlayerId | ((byte)(unit->r_ControllableForPlayerId>>8)<<8),GamePlayerManagerAPI.Instance.GetLocalPlayerId());
             }
         }
         internal void Update()
         {
             if(failed) return;
             voices?.Tick();
+            appearances.Pump();
             appearances.Options.Update();
             panel.Update();
             if(!panel.Active || MainControls.instance==null || MainControls.instance.CurrentAction!=7 || MainControls.instance.CurrentSubAction!=275)
@@ -309,7 +310,7 @@ namespace HospitallerTest
                 Fail(ex);
             }
         }
-        private void Fail(Exception ex)
+        internal void Fail(Exception ex)
         {
             if(failed) return;
             failed=true; armed=false;

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Timing probe for the 0.1.3.4 background decode in the game's own embedded Mono (run_game_mono_bench.py).
+       Production PngDecoder.cs plus mscorlib/System only, so the exact Mono can load it without Unity or the game. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks><PlatformTarget>x64</PlatformTarget><Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../src/PngDecoder.cs" Link="Production/PngDecoder.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+</Project>
