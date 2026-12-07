@@ -26,7 +26,9 @@
 //         (EditorDirector: hover PlaceMapperItem(sub, x, y, 0, ActivePlayerID, true, true, 0), press
 //         PlaceMapperItem(sub, x, y, 0, ActivePlayerID, true, false, 1), clearMouseStateForEngine()). PASS when one new
 //         live STRUCT_FLAG* building owned by the player covers the tile and the tile names it, read again after 40 ticks.
-//         This placement is committed in the disposable skirmish (never saved).
+//         0.1.71: up to three attempts (one-frame hover and press; hovers on 3 engine ticks, then the press; a second
+//         tile), each re-selected with the PlaceFlag1 call and recorded with the SE's IsPlacementBlocked and player 1's
+//         placement-validation, build and spawn events. This placement is committed in the disposable skirmish (never saved).
 //   M2  the harness editor map, then one editor start (placeBuildingInteraction(MAPPER_GRANARY)): the in-game order
 //       (starting < camera Pre < camera Post < completed, SDK OnStarted after the camera Post, one result); the camera
 //       broker notifies in the editor too (it needs only a native world and mission session; framework-stack).
@@ -42,7 +44,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ByzantineSelfTest.M1Mapper;
+using R3;
 using SHCDESE.API;
+using SHCDESE.EventAPI;
 using SHCDESE.Interop;
 using SHCDESE.Interop.Enums;
 
@@ -64,7 +68,7 @@ namespace ByzantineSelfTest
         private const float SkirmishStartSeconds = 120f, SettleSeconds = 0.75f;
         private const int SettleTicks = 6, FarTiles = 40;
 
-        private enum Phase { Probe, Begin, WaitSkirmish, Arm, CameraBuildings, CameraNext, CameraTail, CameraStarted, Flag, FlagSettle, EditorStart, Done }
+        private enum Phase { Probe, Begin, WaitSkirmish, Arm, CameraBuildings, CameraNext, CameraTail, CameraStarted, Flag, FlagHover, FlagSettle, EditorStart, Done }
 
         private readonly SelfTestRun run;
         private readonly bool editor;
@@ -113,6 +117,7 @@ namespace ByzantineSelfTest
                     case Phase.CameraTail: CameraTail(now); break;
                     case Phase.CameraStarted: CameraStarted(now); break;
                     case Phase.Flag: DoFlag(); break;
+                    case Phase.FlagHover: FlagHover(); break;
                     case Phase.FlagSettle: FlagSettle(); break;
                     case Phase.EditorStart: DoEditorStart(); break;
                 }
@@ -136,7 +141,7 @@ namespace ByzantineSelfTest
                 case Phase.Begin: case Phase.WaitSkirmish: return CheckSkirmish;
                 case Phase.Arm: return CheckArming;
                 case Phase.EditorStart: return CheckEditorStart;
-                case Phase.Flag: case Phase.FlagSettle: return CheckFlag;
+                case Phase.Flag: case Phase.FlagHover: case Phase.FlagSettle: return CheckFlag;
                 default: return CheckCamera;
             }
         }
@@ -145,6 +150,7 @@ namespace ByzantineSelfTest
         {
             if (phase == Phase.Done) return;
             string current = CurrentCheck();
+            FlagUnhook();
             run.Ev.Fail(current, detail);
             foreach (string c in Remaining()) run.Ev.Skip(c, $"not reached: '{current}' ended FAIL");
             Cancel();
@@ -153,6 +159,7 @@ namespace ByzantineSelfTest
 
         private void Fail(string check, string detail)
         {
+            FlagUnhook();
             run.Ev.Fail(check, detail);
             foreach (string c in Remaining()) run.Ev.Skip(c, $"not reached: '{check}' ended FAIL");
             Cancel();
@@ -529,14 +536,31 @@ namespace ByzantineSelfTest
             phase = Phase.CameraNext;
         }
 
-        // ---- rally flag (0.1.70): the stock player route for MAPPER_FLAG_TYPE0
+        // ---- rally flag (0.1.70; attempts and engine evidence 0.1.71): the stock player route for MAPPER_FLAG_TYPE0
+        //
+        // 0.1.70 on the rig (run byz-20261207-150910-1b9111): the selection gave the full order and result 120, but one
+        // back-to-back hover and press built nothing and the harness could not say why. 0.1.71 keeps the same calls and
+        // records the Script Extender's own view of every attempt: TileManager.IsPlacementBlocked right after the hover
+        // and after the press, and player 1's OnPlacementValidation, OnBuildStructure and OnBuildingSpawn events (Pre and
+        // Post, with the tick). The placement stays armed (action 5) for the settle window, as a player's cursor would,
+        // and is cancelled after it. Attempts, stopping at the first flag: the first tile hovered and pressed in one
+        // frame, the same tile hovered on 3 engine ticks before the press (the real cursor hovers every tick), then the
+        // second free tile the same way. Every attempt re-selects the flag with the PlaceFlag1 call.
 
-        private const int FlagSettleTicks = 40;
+        private const int FlagSettleTicks = 40, FlagHoverTicks = 3, FlagEventCap = 240;
         private const float FlagSettleSeconds = 2f;
         private int flagX = -1, flagY = -1, flagSub, flagResult, flagPlayer;
         private long flagGoldBefore;
         private string flagEvents, flagTileNote;
         private Dictionary<int, uint> flagBefore;
+        private readonly List<(int X, int Y, string Note)> flagTiles = new List<(int, int, string)>();
+        private readonly List<(int Tile, bool Slow)> flagPlan = new List<(int, bool)>();
+        private readonly List<string> flagAttemptNotes = new List<string>();
+        private readonly List<string> flagEngine = new List<string>();
+        private readonly object flagEngineGate = new object();
+        private int flagEngineTotal, flagAttempt, flagHovers, flagLastHoverTick, flagEngineMark;
+        private bool flagBlockedHover, flagBlockedPress;
+        private IDisposable flagValidationSub, flagBuildSub, flagSpawnSub;
 
         private void DoFlag()
         {
@@ -554,14 +578,19 @@ namespace ByzantineSelfTest
                 phase = Phase.Done;
                 return;
             }
-            if (!PickFlagTile(out flagX, out flagY, out flagTileNote))
+            if (!PickFlagTiles(out flagTileNote))
             {
                 run.Ev.Skip(CheckFlag, "no free 3x3 tile patch near the Keep: " + flagTileNote);
                 phase = Phase.Done;
                 return;
             }
+            flagPlan.Clear();
+            flagPlan.Add((0, false));
+            flagPlan.Add((0, true));
+            if (flagTiles.Count > 1) flagPlan.Add((1, true));
             flagBefore = AliveBuildings();
             flagGoldBefore = Gold();
+            FlagHook();
             int from = probe.Count;
             probe.SuppressCamera = false;
             ed.placeBuildingInteraction((global::Enums.eMappers)MapperFlag);   // KeyManager's PlaceFlag1 call
@@ -574,19 +603,63 @@ namespace ByzantineSelfTest
                 "events", flagEvents, "route", "KeyManager PlaceFlag1: IsMapperAvailable(120), then EditorDirector.placeBuildingInteraction(MAPPER_FLAG_TYPE0)");
             if (problem != null) { Fail(CheckFlag, "selection: " + problem); return; }
             if (flagResult < 0 || action != 5) { Fail(CheckFlag, $"selection: native result {flagResult}, MainControls action {action} (expected a result >= 0 and action 5); {flagEvents}"); return; }
-
-            // the in-game mouse path (EditorDirector, action 5): hover at mouse state 0, then the press at mouse state 1
             flagPlayer = ed.ActivePlayerID;
-            int afterSelect = probe.Count;
+            flagAttempt = 0;
+            StartFlagAttempt();
+        }
+
+        private void StartFlagAttempt()
+        {
+            var controls = global::MainControls.instance;
+            var ed = global::EditorDirector.instance;
+            var (tile, slow) = flagPlan[flagAttempt];
+            (flagX, flagY, flagTileNote) = flagTiles[tile];
+            if (flagAttempt > 0)
+            {
+                // a player presses the hotkey again: the same PlaceFlag1 call
+                Cancel();
+                ed.placeBuildingInteraction((global::Enums.eMappers)MapperFlag);
+                if (controls.CurrentAction != 5) { FlagFinish($"attempt {flagAttempt + 1}: re-selection left MainControls action {controls.CurrentAction}, not 5"); return; }
+                flagSub = controls.CurrentSubAction;
+            }
+            lock (flagEngineGate) flagEngineMark = flagEngineTotal;
+            flagHovers = 0; flagLastHoverTick = -1;
+            if (!slow) { FlagHoverOnce(); FlagPress(); return; }
+            phase = Phase.FlagHover;
+        }
+
+        private void FlagHover()
+        {
+            if (SelfTestDriver.Ticks == flagLastHoverTick) return;
+            FlagHoverOnce();
+            if (flagHovers >= FlagHoverTicks) FlagPress();
+        }
+
+        // the in-game mouse path (EditorDirector, action 5): hover at mouse state 0 ...
+        private void FlagHoverOnce()
+        {
             global::EngineInterface.PlaceMapperItem(flagSub, flagX, flagY, 0, flagPlayer, true, true, 0);
+            flagBlockedHover = PlacementBlocked();
+            flagHovers++;
+            flagLastHoverTick = SelfTestDriver.Ticks;
+        }
+
+        // ... then the press at mouse state 1 and clearMouseStateForEngine(); the placement stays armed while it settles
+        private void FlagPress()
+        {
+            var controls = global::MainControls.instance;
+            var ed = global::EditorDirector.instance;
+            int afterSelect = probe.Count;
             global::EngineInterface.PlaceMapperItem(flagSub, flagX, flagY, 0, flagPlayer, true, false, 1);
             ed.clearMouseStateForEngine();
+            flagBlockedPress = PlacementBlocked();
             var during = Events(afterSelect);
             var immediate = NewBuildings(flagBefore);
-            run.Ev.Json("type", "m1-flag-place", "x", flagX, "y", flagY, "tile", flagTileNote, "player", flagPlayer, "subAction", flagSub,
-                "actionAfter", controls.CurrentAction, "newBuildingsImmediate", string.Join("; ", immediate), "startsDuringPlacement", M1Rules.Describe(during),
+            var (_, slow) = flagPlan[flagAttempt];
+            run.Ev.Json("type", "m1-flag-place", "attempt", flagAttempt + 1, "hoverTicks", flagHovers, "variant", slow ? "hover on separate engine ticks, then press" : "hover and press in one frame",
+                "x", flagX, "y", flagY, "tile", flagTileNote, "player", flagPlayer, "subAction", flagSub, "blockedAfterHover", flagBlockedHover, "blockedAfterPress", flagBlockedPress,
+                "actionAfter", controls.CurrentAction, "newBuildingsImmediate", string.Join("; ", immediate), "startsDuringPlacement", M1Rules.Describe(during), "engine", FlagEngineSince(),
                 "route", "EditorDirector in-game mouse path: PlaceMapperItem(sub, x, y, 0, ActivePlayerID, true, true, 0), PlaceMapperItem(sub, x, y, 0, ActivePlayerID, true, false, 1), clearMouseStateForEngine()");
-            Cancel();
             waitUntil = Time() + FlagSettleSeconds; waitTicks = SelfTestDriver.Ticks + FlagSettleTicks;
             phase = Phase.FlagSettle;
         }
@@ -598,20 +671,84 @@ namespace ByzantineSelfTest
             int tileBuilding = TileBuilding(flagX, flagY);
             long goldAfter = Gold();
             string problem = M1Rules.FlagPlacedProblem(created, Owner, flagX, flagY, tileBuilding, out M1NewBuilding flag);
-            run.Ev.Json("type", "m1-flag-readback", "x", flagX, "y", flagY, "tileBuilding", tileBuilding, "newBuildings", string.Join("; ", created),
-                "goldBefore", flagGoldBefore, "goldAfter", goldAfter, "ticksAfter", FlagSettleTicks, "verdict", problem ?? "placed");
+            var (_, slow) = flagPlan[flagAttempt];
+            string engine = FlagEngineSince();
+            run.Ev.Json("type", "m1-flag-readback", "attempt", flagAttempt + 1, "x", flagX, "y", flagY, "tileBuilding", tileBuilding, "newBuildings", string.Join("; ", created),
+                "goldBefore", flagGoldBefore, "goldAfter", goldAfter, "ticksAfter", FlagSettleTicks, "engine", engine, "verdict", problem ?? "placed");
+            flagAttemptNotes.Add($"attempt {flagAttempt + 1} ({(slow ? $"{flagHovers} hovers on separate ticks" : "hover and press in one frame")}) at {flagX},{flagY}: " +
+                $"blocked after hover {flagBlockedHover}, after press {flagBlockedPress}; engine [{engine}]; {(problem == null ? flag.ToString() : problem)}");
+            bool anyFlag = created.Any(b => b.Type.StartsWith("STRUCT_FLAG", StringComparison.Ordinal));
+            if (problem != null && !anyFlag && flagAttempt + 1 < flagPlan.Count)
+            {
+                flagAttempt++;
+                StartFlagAttempt();
+                return;
+            }
             string detail = $"selection: native result {flagResult}, action 5 (sub {flagSub}); {flagEvents}; placed at {flagX},{flagY} for player {flagPlayer} ({flagTileNote}); " +
-                $"after {FlagSettleTicks} ticks: {(problem == null ? flag.ToString() : string.Join("; ", created))}, tile names building {tileBuilding}; gold {flagGoldBefore} -> {goldAfter}";
-            if (problem == null) run.Ev.Pass(CheckFlag, detail);
-            else run.Ev.Fail(CheckFlag, problem + "; " + detail);
+                $"after {FlagSettleTicks} ticks: {(problem == null ? flag.ToString() : string.Join("; ", created))}, tile names building {tileBuilding}; gold {flagGoldBefore} -> {goldAfter}; " +
+                string.Join(" | ", flagAttemptNotes);
+            FlagFinish(problem == null ? null : problem + "; " + detail, detail);
+        }
+
+        private void FlagFinish(string failure, string passDetail = null)
+        {
+            FlagUnhook();
+            Cancel();
+            if (failure == null) run.Ev.Pass(CheckFlag, passDetail);
+            else run.Ev.Fail(CheckFlag, failure + (flagAttemptNotes.Count > 0 && passDetail == null ? "; " + string.Join(" | ", flagAttemptNotes) : ""));
             phase = Phase.Done;
         }
 
-        /// <summary>A free 3x3 patch (inside the map diamond, valid, no building, walkable) on rings of 10, 14 and 18 tiles
-        /// around the Keep's centre, away from the granary and armoury sites (Keep + (0,20), + (20,20)).</summary>
-        private bool PickFlagTile(out int x, out int y, out string note)
+        private bool PlacementBlocked()
         {
-            x = y = -1;
+            lock (run.EngineLock) return GameTileManagerAPI.Instance.TileManager.IsPlacementBlocked;
+        }
+
+        // player 1's placement validation, build command and building spawn as the Script Extender reports them
+        private void FlagHook()
+        {
+            FlagUnhook();
+            flagValidationSub = BuildingR3EventHooks.OnPlacementValidation.Observable.Subscribe(e =>
+            { if (e.PlayerId == Owner) FlagNote($"valid {e.Phase} {e.Mappers} {e.TileX},{e.TileY}"); });
+            flagBuildSub = BuildingR3EventHooks.OnBuildStructure.Observable.Subscribe(e =>
+            { if (e.PlayerId == Owner) FlagNote($"build {e.Phase} {e.Mappers} {e.TileX},{e.TileY} free {e.IsFree}"); });
+            flagSpawnSub = BuildingR3EventHooks.OnBuildingSpawn.Observable.Subscribe(e =>
+            { if (e.PlayerId == Owner) FlagNote($"spawn {e.Phase} {e.Building} {e.TileX},{e.TileY} ret {e.ReturnValue}"); });
+        }
+
+        private void FlagNote(string what)
+        {
+            lock (flagEngineGate)
+            {
+                flagEngineTotal++;
+                if (flagEngine.Count < FlagEventCap) flagEngine.Add($"#{flagEngineTotal} t{SelfTestDriver.Ticks} {what}");
+            }
+        }
+
+        private string FlagEngineSince()
+        {
+            lock (flagEngineGate)
+            {
+                var rows = flagEngine.Where(r => int.TryParse(r.Substring(1, r.IndexOf(' ') - 1), out int n) && n > flagEngineMark).ToList();
+                int total = flagEngineTotal - flagEngineMark;
+                if (total == 0) return "no event";
+                // the stock cursor hover repeats one validation per tick: keep the first 12 and the last 6
+                var shown = rows.Count <= 18 ? rows : rows.Take(12).Concat(new[] { $"... {rows.Count - 18} more ..." }).Concat(rows.Skip(rows.Count - 6)).ToList();
+                return $"{total} event(s): " + string.Join(", ", shown);
+            }
+        }
+
+        private void FlagUnhook()
+        {
+            flagValidationSub?.Dispose(); flagBuildSub?.Dispose(); flagSpawnSub?.Dispose();
+            flagValidationSub = flagBuildSub = flagSpawnSub = null;
+        }
+
+        /// <summary>Up to two free 3x3 patches (inside the map diamond, valid, no building, walkable) on rings of 10, 14 and 18
+        /// tiles around the Keep's centre, away from the granary and armoury sites (Keep + (0,20), + (20,20)).</summary>
+        private bool PickFlagTiles(out string note)
+        {
+            flagTiles.Clear();
             var rejected = new List<string>();
             lock (run.EngineLock)
             {
@@ -625,12 +762,17 @@ namespace ByzantineSelfTest
                     {
                         int tx = cx + dx * r, ty = cy + dy * r;
                         string why = PatchProblem(tiles, tx, ty);
-                        if (why == null) { x = tx; y = ty; note = $"Keep centre {cx},{cy} + ({dx * r},{dy * r}); {rejected.Count} candidate(s) refused before"; return true; }
+                        if (why == null)
+                        {
+                            flagTiles.Add((tx, ty, $"Keep centre {cx},{cy} + ({dx * r},{dy * r}); {rejected.Count} candidate(s) refused before"));
+                            if (flagTiles.Count == 2) { note = flagTiles[0].Note; return true; }
+                            continue;
+                        }
                         if (rejected.Count < 6) rejected.Add($"{tx},{ty} {why}");
                     }
             }
-            note = string.Join("; ", rejected);
-            return false;
+            note = flagTiles.Count > 0 ? flagTiles[0].Note : string.Join("; ", rejected);
+            return flagTiles.Count > 0;
         }
 
         private static string PatchProblem(GameTileManagerAPI tiles, int x, int y)

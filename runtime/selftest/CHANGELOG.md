@@ -1,5 +1,19 @@
 # Selftest changelog
 
+## 0.1.71 M1: rally flag attempts with the Script Extender's placement evidence (2026-12-07)
+
+- 0.1.70 on the rig (run byz-20261207-150910-1b9111, #204 RC 817308b, SDK 1.0.0.4): the PlaceFlag1 selection gave
+  the full order (start < camera Pre < camera Post < SDK OnStarted < completed) and native result 120 with action 5,
+  but one hover and press in the same frame built nothing (no new building, tile empty, gold unchanged after 40
+  ticks), and the run could not say why.
+- The same stock calls now run as up to three attempts, stopping at the first flag: hover and press in one frame;
+  hovers on 3 separate engine ticks, then the press (a real cursor hovers every tick); a second free tile the same
+  way. Each attempt re-selects the flag with the PlaceFlag1 call. The placement stays armed (action 5) through the
+  40-tick settle, as a player's cursor would, and is cancelled after it.
+- Evidence per attempt in `m1-flag-place` and `m1-flag-readback`: `TileManager.IsPlacementBlocked` right after the
+  hover and after the press, and player 1's `OnPlacementValidation`, `OnBuildStructure` and `OnBuildingSpawn`
+  events (phase, mapper or struct, tile, tick), all named Script Extender members. #204 fixture 0.1.17 (rebuild only).
+
 ## 0.1.70 M1: the rally flag through the stock player route (2026-12-07)
 
 - APIShared #204, Serpens (2026-12-04): "One representative flag [MAPPER_FLAG_TYPE0..8] through the normal player
