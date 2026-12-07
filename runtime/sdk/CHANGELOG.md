@@ -1,5 +1,15 @@
 # ByzantineSdk changelog
 
+## 1.0.0.4 candidate (2026-12-04; rig acceptance of APIShared #204 only, not installed)
+
+- When the installed APIShared provides `MapperStartEvents` (APIShared PR #204), observe mapper starts
+  through its shared `StartMapperItem` hook instead of the SDK's own detour. The order is: SDK start
+  trace, camera Pre, the original once, camera Post, then `GameMapperAPI.OnStarted`. `OnStarted` is
+  still skipped when the original throws.
+- Bound by reflection with a soft `APIShared_Serp` dependency: without APIShared, or with a build
+  lacking the type, the SDK keeps its own detour exactly as before. `PlaceMapperItem` and the building
+  UI detours are unchanged. Assembly identity stays `ByzantineSdk, Version=1.0.0.0`.
+
 ## Source recovery (2026-10-22; not built or installed)
 
 - Recover the durable owner and bounded mapper/availability diagnostics already installed in SDK

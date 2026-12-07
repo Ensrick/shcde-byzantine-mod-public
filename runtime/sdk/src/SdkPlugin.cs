@@ -16,8 +16,10 @@ namespace ByzantineSdk;
 /// the two native candidate hooks, then the recruitment and barracks-variant APIs.
 /// Plugins that use these APIs declare a hard [BepInDependency("byzantine.sdk")] so they load after.
 /// </summary>
-[BepInPlugin(Guid, Name, "1.0.0.3")]
+[BepInPlugin(Guid, Name, "1.0.0.4")]
 [BepInDependency(ScriptExtenderGuid)]
+// Soft: when APIShared is installed it initializes first, so its shared mapper-start owner can be used.
+[BepInDependency("APIShared_Serp", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class SdkPlugin : BaseUnityPlugin
 {
     public const string Guid = "byzantine.sdk";
