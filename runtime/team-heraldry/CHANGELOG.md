@@ -1,9 +1,22 @@
 # Byzantine Team Heraldry
 
-## 0.1.7.2 standing files read once in the background (2026-11-27, STAGED from a side branch, not installed)
+## 0.1.8 line carries 0.1.7.1 and 0.1.7.2 (2026-12-07, source merge; not built, not installed)
 
-- Built on the installed 0.1.7.1 (4dc56a85) from `claude/heraldry-01072-standing-warm-20261127` (e329a695); this
-  0.1.8 line must carry it. Record: `recipes/0.1.7.2-standing-warm/README.md`.
+- Merged the installed side line `claude/heraldry-01072-standing-warm-20261127` (e329a695 on 0.1.7.1 4dc56a85):
+  `info.json` (NetworkMode 0; its Version is this line's 0.1.8) and the 0.1.7.2 background read of the standing
+  DDS files in `StandingPreview.cs`. The csproj keeps 0.1.8/0.1.8.0 and assembly identity 0.1.2.0. Before this
+  merge a build of this line would have dropped both installed changes.
+
+## 0.1.7.2 standing files read once in the background (2026-11-27, side branch; installed 2026-11-27)
+
+- Built on the installed 0.1.7.1 (4dc56a85) from `claude/heraldry-01072-standing-warm-20261127` (e329a695).
+  Receipts 20261127-151321.json and 20261127-152810.json. Record: `recipes/0.1.7.2-standing-warm/README.md`.
+- PERF-02c: S1 showed the Unity thread's first header read of each standing DDS file costing 5 to 10 ms (73.6 ms in one
+  frame of run-20261127-144633) while the verified read right after took 0.3 ms. After the standing registry loads, one
+  below-normal background thread now reads every DDS file of this package once and keeps nothing, so the Unity thread's
+  unchanged reads find them already opened and cached. One `standing-color-r4|warm|...` console line reports it.
+  Assembly identity stays 0.1.2.0; consumers need no rebuild.
+
 ## 0.1.8 clock/frame interval diagnostics (2026-10-22, source candidate)
 
 - Add the shared art-operation raw clock and thread endpoints while retaining the verified-page transaction, ordinary hashing and library lifetime. Retain assembly identity0.1.2.0; product/file versions become0.1.8/0.1.8.0.
@@ -16,6 +29,22 @@
   installation and installed S1 measurement remain pending. Diagnostic overhead,
   actual Unity callback ordering and a cause of slow frames are not established.
 
+
+## 0.1.7.1 info.json with NetworkMode 0 (2026-11-26, side branch; installed 2026-11-27)
+
+- Add info.json: GUID ByzantineTeamHeraldry, NetworkMode 0 (Clientside), approved by the
+  author on 2026-11-26 ("Yes, add NetworkMode 0"). This folder holds a library (no
+  BepInPlugin; Units, Preview and the Icon Bearer controller load it), so there is no
+  BepInEx GUID to match; the GUID is the assembly name and no installed plugin or
+  info.json uses it. The Script Extender stops logging "Mod has no info.json" for this
+  folder; lobbies list it as client-side (before, a library was not listed at all). Art
+  only; no gameplay change.
+- Otherwise version strings only: product/file versions become 0.1.7.1/0.1.7.1; assembly
+  identity stays 0.1.2.0, so dependents bind unchanged. Built from the installed 0.1.7
+  commit 9fdc8288 on branch claude/team-heraldry-0.1.7.1-info-json; the unreleased 0.1.8
+  source on main (159501574 and later; rolled back from the game on 2026-10-26) is not
+  included.
+- State: installed 2026-11-27 with the author's go of 2026-11-26 (CURRENT_STATUS.md, FWP-U-36b).
 
 ## 0.1.7 direct DDS payload upload (2026-10-22, candidate)
 
