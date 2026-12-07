@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="GarrisonRallyDestinationChecks.cs" />
+    <Compile Include="GarrisonRallyDestinations.cs" />
+    <Compile Include="$(GarrisonIdentitySource)" />
+  </ItemGroup>
+  <Target Name="RequireGarrisonIdentity" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(GarrisonIdentitySource)' == '' Or !Exists('$(GarrisonIdentitySource)')"
+           Text="Set GarrisonIdentitySource to the pinned GarrisonIdentityStore.cs input." />
+  </Target>
+</Project>

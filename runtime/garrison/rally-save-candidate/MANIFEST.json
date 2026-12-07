@@ -1,0 +1,43 @@
+{
+ "schema": "byzantine-paid-path-snapshot/1",
+ "piece": "rally-save-candidate",
+ "origin": "shcde-framework-plan/.local/autonomous-20261130/garrison-rally-save-candidate-1",
+ "files": [
+  {
+   "file": "runtime/garrison/rally-save-candidate/GarrisonRallyDestinations.cs",
+   "bytes": 7346,
+   "sha256": "f1c72456a8e593ac065a63e07c81a764dc06a8d854a41bb9ba3a593be900827e"
+  },
+  {
+   "file": "runtime/garrison/rally-save-candidate/GarrisonRallyDestinationChecks.cs",
+   "bytes": 7278,
+   "sha256": "ce6e6eceb910f1307bdc72f0fc3ce6e9af3e52519c49f5f25129bc2d1ddb79bd"
+  },
+  {
+   "file": "runtime/garrison/rally-save-candidate/GarrisonRallyDestinationChecks.csproj",
+   "bytes": 790,
+   "sha256": "632ed250b4f20aa7cb7e23f5927e3fa4fe065f25055d9f321de5c6f91568ef92"
+  },
+  {
+   "file": "runtime/garrison/rally-save-candidate/global.json",
+   "bytes": 78,
+   "sha256": "699af0e07876b63230583694b53be861af259fe97ed1ae2814c28e4470455f52"
+  },
+  {
+   "file": "runtime/garrison/rally-save-candidate/CODEX_README.md",
+   "bytes": 4586,
+   "sha256": "9d9288d25a3254ef4bc3001c5a7005ba01717d90697693ed07d728792ea06f5b"
+  }
+ ],
+ "codexRun": {
+  "cases": [
+   "PASS stable-offer-and-origin-after-reload",
+   "PASS live-owner-origin-and-map-revalidation",
+   "PASS malformed-save-retains-active-state",
+   "PASS save-budget-matches-write-budget"
+  ],
+  "dllSha256": "3a8c7b01931d3b64533e66cbf314d803feed5f12cd5fe95078a9b553df66968d",
+  "saveHandlerRegistered": false,
+  "nativeIngress": false
+ }
+}
