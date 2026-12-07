@@ -13,7 +13,7 @@ using System.Security.Cryptography;
 
 namespace ByzantineStats
 {
-    [BepInPlugin("ByzantineHopliteBalance", "Byzantine Hoplite balance", "0.3.1")]
+    [BepInPlugin("ByzantineHopliteBalance", "Byzantine Hoplite balance", "0.3.1.1")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantinePreview")]
     public sealed class HopliteBalancePlugin : BaseUnityPlugin
