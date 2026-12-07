@@ -798,7 +798,8 @@ function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0, [bool]$S3Ret
         # 2026-12-04 (lead, from tweaker's in-test limits): pools may take up to 3000 s alone (8500 units), and the skirmish
         # stage (Tweaker 2.11.14+: limits 900, Knight 600, Apothecary 600, Bedouin heal 300, lobby caps 180, crossbow guard
         # 180, ranges up to 1500) both get the maximum 3690 s (driver deadline 3600 s).
-        switch ($TweakerStage) { 'engines' { return 2400 } 'engage' { return 2400 } 'pools' { return 3690 } 'skirmish' { return 3690 } '' { return 3690 } default { return 1200 } }
+        # unitpatches (Tweaker 2.12.0): walks, hits and stones; its in-test limits add up to 2070 s (600 + 900 + 450 + 120).
+        switch ($TweakerStage) { 'engines' { return 2400 } 'engage' { return 2400 } 'unitpatches' { return 2400 } 'pools' { return 3690 } 'skirmish' { return 3690 } '' { return 3690 } default { return 1200 } }
     }
     switch ($Scenario) { 'S2' { return 900 } 'S3' { return 900 } 'N1' { return 900 } 'L1' { return 1200 } 'H1' { return 1200 } 'M1' { return 900 } 'S5' { return 2400 } default { return 480 } }
 }
@@ -1543,8 +1544,8 @@ function Get-TweakerProblems([string]$GamePath, [string]$Only = '', [bool]$Quick
     foreach ($f in $flags) { if (-not (Test-ByteSequence $bytes ([Text.Encoding]::Unicode.GetBytes($f)))) { $p.Add("the installed CrusaderDETweaker.dll has no $f flag") } }
     # The Tweaker runs its FULL self-test for an -Only value it does not know (Tests/HeadlessSelfTest.cs compares _only with
     # each stage name), so a stage newer than the installed build is refused by version: speed 2.11.3, skirmish 2.11.14.
-    # recruit: 2.11.12 has the stage, 2.11.13 fixes its APIShared detection (tweaker).
-    $minimum = @{ 'speed' = '2.11.3'; 'skirmish' = '2.11.14'; 'recruit' = '2.11.13' }
+    # recruit: 2.11.12 has the stage, 2.11.13 fixes its APIShared detection (tweaker). unitpatches: 2.12.0 (PR 7, pr7-fix).
+    $minimum = @{ 'speed' = '2.11.3'; 'skirmish' = '2.11.14'; 'recruit' = '2.11.13'; 'unitpatches' = '2.12.0' }
     if ($Only -and $minimum.ContainsKey($Only)) {
         $v = Get-InstalledPluginVersion $GamePath 'CrusaderDETweaker'
         $parsed = $null
@@ -1602,6 +1603,12 @@ function Get-TweakerTestEdits($Texts, [string]$Only = '', [string]$GameActionHoo
     foreach ($k in $goodYield.Keys) { $units = Set-CdtTomlKey $units "[$k]" 'GoodYieldMultiplier' $goodYield[$k] }
     # recruit (crusader-de-tweaker 98e22e1, HeadlessSelfTest.Recruit RecruitKnightCap): the Knight cap the gate is tested at.
     if ($Only -eq 'recruit') { $units = Set-CdtTomlKey $units '[CHIMP_TYPE_KNIGHT]' 'MaxCount' '5' }
+    # unitpatches (Tweaker 2.12.0, Tests/HeadlessSelfTest.UnitPatches.cs PikeBuildingDamage / PikeFortificationDamage /
+    # PikeWallDamage; game 20 / 4 / 6): the Pikeman's structure damage the stage measures, in the full run too.
+    if ($Only -in @('', 'unitpatches')) {
+        $pikeStructureDamage = [ordered]@{ 'BuildingDamage' = 100; 'FortificationDamage' = 40; 'WallDamage' = 60 }
+        foreach ($k in $pikeStructureDamage.Keys) { $units = Set-CdtTomlKey $units '[CHIMP_TYPE_PIKEMAN]' $k ([string]$pikeStructureDamage[$k]) }
+    }
     $globals = [string]$Texts['Globals']
     if ($globals -notmatch '(?m)^\["Team Colors"\]') { $globals = $globals.TrimEnd() + "`r`n`r`n[`"Team Colors`"]`r`n" }
     foreach ($k in $teamColors.Keys) { $globals = Set-CdtTomlKey $globals '["Team Colors"]' $k $teamColors[$k] }

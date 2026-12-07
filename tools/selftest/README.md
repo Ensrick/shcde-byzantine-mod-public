@@ -813,7 +813,7 @@ SELFTEST-OWNLAUNCH-01 items 3 and 4). Both companions are used unchanged; their 
 their owners to retire or delegate.
 
     pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario H1 [-HandicapDriver <dll>] [-HandicapApiSharedLifecycle] -WorkLogClaim "<claim>" -Detach
-    pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario T1 [-TweakerOnly economy|pools|engines|engage | -TweakerQuick] -WorkLogClaim "<claim>" -Detach
+    pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario T1 [-TweakerOnly economy|pools|engines|engage|unitpatches | -TweakerQuick] -WorkLogClaim "<claim>" -Detach
 
 - H1 tests the INSTALLED Crusader DE Handicap (1.3.6 or later) with its test-only driver plugin
   `CrusaderDEHandicap.SelfTest.dll` (default `<repos>\CrusaderDEHandicap\tests\CrusaderDEHandicap.SelfTest\bin\Release`,
@@ -830,7 +830,9 @@ their owners to retire or delegate.
   crusader-de-tweaker v2.11.3 `scripts/test_headless.ps1`, applied by `Get-TweakerTestEdits` (its Set-TomlKey /
   Add-TomlSection, ported) to its four config files; a missing file or section is a preflight refusal. Since 0.1.67
   `-TweakerOnly speed` (Tweaker 2.11.3+) also writes `[CHIMP_TYPE_ENGINEER] Speed = 8`, as its runner does in that stage
-  only. Not wrapped: the unreleased `recruit` stage (2.11.12+, branch fwp/tweaker-fixes), which launches the game twice
+  only. `-TweakerOnly unitpatches` (Tweaker 2.12.0+, `Tests/HeadlessSelfTest.UnitPatches.cs`; 2400 s) and the full run
+  write `[CHIMP_TYPE_PIKEMAN] BuildingDamage = 100`, `FortificationDamage = 40`, `WallDamage = 60` (the hits that stage
+  measures; game 20 / 4 / 6). Not wrapped: the unreleased `recruit` stage (2.11.12+, branch fwp/tweaker-fixes), which launches the game twice
   (`[Compatibility] GameActionHook` Auto, then Own) and compares the two results' OUTCOME lines.
 - Config writes (both): after the before-copies and the launch listings, before the foreign and memory rechecks
   (`Get-CompanionWritePlan` refuses a file without a before-copy; `Write-CompanionConfigs` keeps a copy in

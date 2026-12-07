@@ -1267,7 +1267,7 @@ New-Item -ItemType Directory -Path (Join-Path $cdtGame 'BepInEx\plugins\Crusader
 [IO.File]::WriteAllBytes((Join-Path $cdtGame 'BepInEx\plugins\CrusaderDETweaker\CrusaderDETweaker.dll'), [byte[]](@(0) + [Text.Encoding]::Unicode.GetBytes('-cdt-selftest') + @(0) + [Text.Encoding]::Unicode.GetBytes('-cdt-selftest-only') + @(0)))
 $p = @(Get-TweakerProblems $cdtGame)
 T 'T1 preflight: missing config files are named' ($p.Count -eq 1 -and $p[0] -like '*CrusaderDETweaker_Units.toml is missing*') ($p -join '; ')
-$cdtUnits = "[CHIMP_TYPE_ARCHER]`r`nSpeed = -1`r`nAttackRange = -1`r`n`r`n[CHIMP_TYPE_XBOWMAN]`r`nEngageRange = -1`r`n`r`n[CHIMP_TYPE_MACEMAN]`r`nMaxCount = -1`r`n`r`n[CHIMP_TYPE_CATAPULT]`r`nSpeed = -1`r`n`r`n[CHIMP_TYPE_SIEGE_TOWER]`r`nSpeed = -1`r`n`r`n[CHIMP_TYPE_WOODCUTTER]`r`nGoodYieldMultiplier = 1.0`r`n`r`n[CHIMP_TYPE_HUNTER]`r`n`r`n[CHIMP_TYPE_QUARRY_GRUNT]`r`n`r`n[CHIMP_TYPE_MILLER]`r`n"
+$cdtUnits = "[CHIMP_TYPE_ARCHER]`r`nSpeed = -1`r`nAttackRange = -1`r`n`r`n[CHIMP_TYPE_XBOWMAN]`r`nEngageRange = -1`r`n`r`n[CHIMP_TYPE_MACEMAN]`r`nMaxCount = -1`r`n`r`n[CHIMP_TYPE_CATAPULT]`r`nSpeed = -1`r`n`r`n[CHIMP_TYPE_SIEGE_TOWER]`r`nSpeed = -1`r`n`r`n[CHIMP_TYPE_WOODCUTTER]`r`nGoodYieldMultiplier = 1.0`r`n`r`n[CHIMP_TYPE_HUNTER]`r`n`r`n[CHIMP_TYPE_QUARRY_GRUNT]`r`n`r`n[CHIMP_TYPE_MILLER]`r`n`r`n[CHIMP_TYPE_PIKEMAN]`r`nBuildingDamage = -1`r`nWallDamage = -1`r`n"
 $cdtGlobals = "[`"Gameplay Options`"]`r`nImprovedSpearman = false`r`n`r`n[`"Army Size`"]`r`nUnitLimit = -1`r`n"
 $cdtMult = "[Multipliers]`r`nBedouinHealMultiplier = 1`r`n"
 $cdtStruct = "[STRUCT_HOVEL]`r`nGoldCost = -1`r`n"
@@ -1281,7 +1281,8 @@ T 'T1 preflight: -TweakerQuick needs the -cdt-selftest-quick flag' (@(Get-Tweake
 Set-Content -LiteralPath (Join-Path $cdtGame 'BepInEx\plugins\CrusaderDETweaker\info.json') -Value '{ "GUID": "CrusaderDETweaker", "Version": "2.11.13" }' -Encoding utf8
 T 'T1 preflight: -TweakerOnly skirmish needs Tweaker 2.11.14 (an older build runs its full self-test for an unknown stage)' ((@(Get-TweakerProblems $cdtGame 'skirmish') -join ';') -like '*is 2.11.13; -TweakerOnly skirmish needs 2.11.14 or later*' -and (@(Get-TweakerProblems $cdtGame 'economy') -join ';') -notlike '*needs 2.11*')
 Set-Content -LiteralPath (Join-Path $cdtGame 'BepInEx\plugins\CrusaderDETweaker\info.json') -Value '{ "GUID": "CrusaderDETweaker", "Version": "2.11.14" }' -Encoding utf8
-T 'T1 preflight: skirmish passes on 2.11.14, speed needs 2.11.3' ((@(Get-TweakerProblems $cdtGame 'skirmish') -join ';') -notlike '*needs 2.11*' -and $runnerText.Contains("[ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish', 'recruit')][string]`$TweakerOnly = ''"))
+T 'T1 preflight: skirmish passes on 2.11.14, speed needs 2.11.3' ((@(Get-TweakerProblems $cdtGame 'skirmish') -join ';') -notlike '*needs 2.11*' -and $runnerText.Contains("[ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish', 'recruit', 'unitpatches')][string]`$TweakerOnly = ''"))
+T 'T1 preflight (Tweaker 2.12.0): -TweakerOnly unitpatches needs 2.12.0; T1 unitpatches gets 2400 s' ((@(Get-TweakerProblems $cdtGame 'unitpatches') -join ';') -like '*is 2.11.14; -TweakerOnly unitpatches needs 2.12.0 or later*' -and (Get-ScenarioTimeout 'T1' 0 $false 'unitpatches') -eq 2400)
 $cdt = Get-TweakerTestConfigs $cdtGame
 $u = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml']; $g = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_GameplaySettings.toml']
 $m = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_GlobalMultipliers.cfg']; $s = $cdt['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Structures.toml']
@@ -1299,7 +1300,12 @@ T 'T1 edits (0.1.67): Engineer Speed 8 only for -TweakerOnly speed, which needs 
 $uSpeed = (Get-TweakerTestConfigs $cdtGame 'speed')['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml']
 $uPlain = (Get-TweakerTestConfigs $cdtGame 'economy')['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml']
 T 'T1 edits (0.1.67): -TweakerOnly speed writes [CHIMP_TYPE_ENGINEER] Speed = 8, other stages leave it' ($uSpeed -match '(?ms)^\[CHIMP_TYPE_ENGINEER\]\r\nSpeed = 8\r$' -and $uPlain -match '(?ms)^\[CHIMP_TYPE_ENGINEER\]\r\nSpeed = -1\r$' -and
-    $runnerText.Contains("[ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish', 'recruit')][string]`$TweakerOnly = ''") -and $runnerText.Contains('Get-TweakerTestConfigs $GamePath $TweakerOnly'))
+    $runnerText.Contains("[ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish', 'recruit', 'unitpatches')][string]`$TweakerOnly = ''") -and $runnerText.Contains('Get-TweakerTestConfigs $GamePath $TweakerOnly'))
+$uPatches = (Get-TweakerTestConfigs $cdtGame 'unitpatches')['BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml']
+T 'T1 edits (Tweaker 2.12.0): Pikeman structure damage 100 / 40 / 60 in the full run and -TweakerOnly unitpatches only (existing keys replaced, missing keys added)' (
+    $u -match '(?ms)^\[CHIMP_TYPE_PIKEMAN\]\r\n(?:(?!^\[).)*^BuildingDamage = 100\r$' -and $u -match '(?ms)^\[CHIMP_TYPE_PIKEMAN\]\r\n(?:(?!^\[).)*^FortificationDamage = 40\r$' -and
+    $u -match '(?ms)^\[CHIMP_TYPE_PIKEMAN\]\r\n(?:(?!^\[).)*^WallDamage = 60\r$' -and $uPatches -match '(?ms)^\[CHIMP_TYPE_PIKEMAN\]\r\n(?:(?!^\[).)*^WallDamage = 60\r$' -and
+    $uPlain -match '(?ms)^\[CHIMP_TYPE_PIKEMAN\]\r\nBuildingDamage = -1\r\nWallDamage = -1\r$')
 [IO.File]::WriteAllText((Join-Path $cdtDir 'CrusaderDETweaker_Units.toml'), $cdtUnits.Replace("[CHIMP_TYPE_XBOWMAN]`r`nEngageRange = -1`r`n`r`n", ''), [Text.UTF8Encoding]::new($false))
 T 'T1 preflight: a Units file without a needed section is named' (@(Get-TweakerProblems $cdtGame) -join ';' -like '*Section `[CHIMP_TYPE_XBOWMAN`] not found*')
 [IO.File]::WriteAllText((Join-Path $cdtDir 'CrusaderDETweaker_Units.toml'), $cdtUnits, [Text.UTF8Encoding]::new($false))

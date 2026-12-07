@@ -116,7 +116,7 @@ param(
     [switch]$L1AcceptedCells,        # L1 only (APIShared #203 profile): require the accepted-cell broker line, refuse an already-modified site
     [string]$HandicapDriver = '',    # 0.1.66, H1: the Handicap self-test driver DLL; default <repos>\CrusaderDEHandicap\tests\CrusaderDEHandicap.SelfTest\bin\Release\CrusaderDEHandicap.SelfTest.dll
     [switch]$HandicapApiSharedLifecycle,   # H1 only: UseApiSharedLifecycle = true in the run's Handicap settings (Handicap 1.3.10+)
-    [ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish', 'recruit')][string]$TweakerOnly = '',   # T1 only: -cdt-selftest-only <stage> (speed: Tweaker 2.11.3+, skirmish: 2.11.14+, recruit: 2.11.13+)
+    [ValidateSet('', 'economy', 'pools', 'engines', 'engage', 'speed', 'skirmish', 'recruit', 'unitpatches')][string]$TweakerOnly = '',   # T1 only: -cdt-selftest-only <stage> (speed: Tweaker 2.11.3+, skirmish: 2.11.14+, recruit: 2.11.13+, unitpatches: 2.12.0+)
     [ValidateSet('', 'Auto', 'Own')][string]$TweakerGameActionHook = '',   # T1 recruit only: this launch's [Compatibility] GameActionHook (tools\selftest\run_t1_recruit.ps1 runs Auto, then Own)
     [switch]$TweakerQuick,           # T1 only: -cdt-selftest-quick (unit limit and gameplay options stages)
     [ValidateRange(0, 7)][int]$S5Opponents = 0,   # S5 only and required there: computer opponents of the skirmish (1-7)
