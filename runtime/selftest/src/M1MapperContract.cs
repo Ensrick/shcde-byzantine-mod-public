@@ -92,8 +92,37 @@ namespace ByzantineSelfTest.M1Mapper
             + (Changes > 0 ? $", {Changes} change(s), farthest {FarX},{FarY} ({FarDistance} from the start)" : "") + (Moved ? " MOVED" : "");
     }
 
+    /// <summary>0.1.70: a live building that was not alive (slot and global id) before the rally-flag placement.</summary>
+    internal struct M1NewBuilding
+    {
+        internal int Slot;
+        internal uint Global;
+        internal string Type;
+        internal int Owner, X, Y, Size;
+        internal bool Covers(int x, int y) => x >= X && x < X + Math.Max(1, Size) && y >= Y && y < Y + Math.Max(1, Size);
+        public override string ToString() => $"building {Slot} (global {Global}) {Type} of player {Owner} at {X},{Y} size {Size}";
+    }
+
     internal static class M1Rules
     {
+        /// <summary>0.1.70 (Serpens on #204, 2026-12-04: "the flag can actually be placed"): null when exactly one new live
+        /// STRUCT_FLAG* building exists, owned by <paramref name="owner"/>, whose footprint covers the placed tile, and the
+        /// tile's building id (SE GameTileManagerAPI.GetTileBuildingId, the 1-based slot) names it. Other new buildings
+        /// (the computer lord keeps building) are ignored.</summary>
+        internal static string FlagPlacedProblem(IList<M1NewBuilding> created, int owner, int x, int y, int tileBuilding, out M1NewBuilding flag)
+        {
+            flag = default;
+            var all = created ?? new List<M1NewBuilding>();
+            var flags = all.Where(b => b.Type != null && b.Type.StartsWith("STRUCT_FLAG", StringComparison.Ordinal)).ToList();
+            if (flags.Count != 1) return $"{flags.Count} new STRUCT_FLAG* building(s), expected 1 (new: {(all.Count == 0 ? "none" : string.Join("; ", all))})";
+            var f = flags[0];
+            if (f.Owner != owner) return $"the new flag belongs to player {f.Owner}, not {owner}: {f}";
+            if (!f.Covers(x, y)) return $"the new flag does not cover the placed tile {x},{y}: {f}";
+            if (tileBuilding != f.Slot) return $"tile {x},{y} names building {tileBuilding}, not the new flag {f.Slot}";
+            flag = f;
+            return null;
+        }
+
         internal const string Start = M1Kinds.Start, CamPre = M1Kinds.CamPre, CamPost = M1Kinds.CamPost, Done = M1Kinds.Done, Sdk = M1Kinds.Sdk;
 
         /// <summary>One StartMapperItem invocation (all events since it began). In game: one each of start, camPre,

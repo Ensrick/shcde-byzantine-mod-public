@@ -81,6 +81,15 @@ namespace ByzantineSelfTest.GuardTests
             T("native camera (0.1.65): samples follow every 8 ticks, not sooner", !M1Rules.TrajectorySampleDue(1, 7, 0, 40, 8) && M1Rules.TrajectorySampleDue(1, 8, 0, 40, 8));
             T("native camera (0.1.65): no sample past the cap", !M1Rules.TrajectorySampleDue(40, 500, 0, 40, 8));
             T("native camera: the row names changes and the farthest point", roundTrip.ToString().Contains("170 change(s), farthest 45,132 (219 from the start)") && !still.ToString().Contains("change(s)") && !still.Moved);
+            // 0.1.70: the rally flag readback
+            M1NewBuilding Bd(int slot, string type, int owner, int x, int y, int size) => new M1NewBuilding { Slot = slot, Global = (uint)(1000 + slot), Type = type, Owner = owner, X = x, Y = y, Size = size };
+            T("flag: one owned STRUCT_FLAG1 covering the tile that names it passes", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 120, 130, 1) }, 1, 120, 130, 41, out M1NewBuilding fl) == null && fl.Slot == 41);
+            T("flag: an AI building beside the flag is ignored", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(40, "STRUCT_HOVEL", 2, 300, 300, 3), Bd(41, "STRUCT_FLAG1", 1, 119, 129, 3) }, 1, 120, 130, 41, out _) == null);
+            T("flag: no new building fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding>(), 1, 120, 130, 0, out _)?.Contains("0 new STRUCT_FLAG") == true);
+            T("flag: a flag of another player fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 2, 120, 130, 1) }, 1, 120, 130, 41, out _)?.Contains("belongs to player 2") == true);
+            T("flag: a flag elsewhere fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 140, 130, 1) }, 1, 120, 130, 41, out _)?.Contains("does not cover") == true);
+            T("flag: a tile naming another building fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 120, 130, 1) }, 1, 120, 130, 7, out _)?.Contains("names building 7") == true);
+            T("flag: two new flags fail", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 120, 130, 1), Bd(42, "STRUCT_FLAG2", 1, 121, 130, 1) }, 1, 120, 130, 41, out _)?.Contains("2 new STRUCT_FLAG") == true);
             const string Id = "byz-20261204-090000-abcdef";
             var env = new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id };
             Func<string, string> getEnv = k => env.TryGetValue(k, out string v) ? v : null;

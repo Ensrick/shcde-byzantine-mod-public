@@ -2,7 +2,7 @@
 //
 // PURPOSE: Scenarios M1 and M2 (harness 0.1.51): live acceptance of APIShared #204 (MapperStartEvents, one shared
 // StartMapperItem hook) with the ByzantineSdk 1.0.0.4 candidate, which observes it instead of its own detour
-// (framework-stack's request, lead approval; rally flags wait for Serpens). Rig only: #204 RC plus the SDK candidate.
+// (framework-stack's request, lead approval; the rally flag since 0.1.70). Rig only: #204 RC plus the SDK candidate.
 //   M1  S0 census, then a skirmish (APIShared CustomGame; the stock map The Killing Plains through S5's stock
 //       RestartSkirmishGame route, as the S3 cargo world) and:
 //       - Garrison mapper start: the stock build-menu call EditorDirector.placeBuildingInteraction(MAPPER_BARRACKS_STONE)
@@ -18,6 +18,15 @@
 //         change of it until it is still again is counted (0.1.64: plain starts move it and return to the start point).
 //         PASS = a plain start moved it and no suppressed start changed it at all; SKIP when no plain start moved it;
 //         FAIL when a suppressed start changed it or an invocation's order is wrong.
+//       - rally flag (0.1.70; Serpens on #204, 2026-12-04: "one representative flag through the normal player selection
+//         and placement path"): after the camera stage, MAPPER_FLAG_TYPE0 is selected with the PlaceFlag1 hotkey's own
+//         call (KeyManager: not paused, EngineInterface.IsMapperAvailable(120), not FreezeMainControls, then
+//         EditorDirector.placeBuildingInteraction(MAPPER_FLAG_TYPE0)), which must give the in-game order and the native
+//         result and arm placement (action 5); then the in-game mouse path's calls on a free tile near the Keep
+//         (EditorDirector: hover PlaceMapperItem(sub, x, y, 0, ActivePlayerID, true, true, 0), press
+//         PlaceMapperItem(sub, x, y, 0, ActivePlayerID, true, false, 1), clearMouseStateForEngine()). PASS when one new
+//         live STRUCT_FLAG* building owned by the player covers the tile and the tile names it, read again after 40 ticks.
+//         This placement is committed in the disposable skirmish (never saved).
 //   M2  the harness editor map, then one editor start (placeBuildingInteraction(MAPPER_GRANARY)): the in-game order
 //       (starting < camera Pre < camera Post < completed, SDK OnStarted after the camera Post, one result); the camera
 //       broker notifies in the editor too (it needs only a native world and mission session; framework-stack).
@@ -25,7 +34,8 @@
 //   StartMapperItem.
 //
 // IMPORTANT FOR AI AGENTS: every placement started here is cancelled (MainControls.CurrentAction 0, mouse state
-// cleared); nothing is placed or saved. The fixture plugin is the only code that references APIShared and the SDK.
+// cleared); only the rally flag is placed (in the disposable skirmish); nothing is saved. The fixture plugin is the
+// only code that references APIShared and the SDK.
 //
 using System;
 using System.Collections.Generic;
@@ -45,14 +55,16 @@ namespace ByzantineSelfTest
         internal const string CheckArming = "M1 Garrison mapper start: one SDK OnStarted after the camera scope, placement armed";
         internal const string CheckCamera = "M1 family-building camera: centring without the policy, none with SuppressCamera";
         internal const string CheckEditorStart = "M2 editor mapper start: MapperStartEvents and SDK OnStarted in the map editor";
-        internal static readonly string[] ExpectedM1 = { CheckProbe, CheckSkirmish, CheckArming, CheckCamera };
+        internal const string CheckFlag = "M1 rally flag: MAPPER_FLAG_TYPE0 selected and placed through the stock player route";
+        internal static readonly string[] ExpectedM1 = { CheckProbe, CheckSkirmish, CheckArming, CheckCamera, CheckFlag };
         internal static readonly string[] ExpectedM2 = { CheckProbe, CheckEditorStart };
 
         private const int Owner = 1, MapperBarracks = 87, MapperStores = 52, MapperGranary = 80, MapperArmoury = 81;
+        private const int MapperFlag = 120;   // MAPPER_FLAG_TYPE0 (game Enums.eMappers; KeyManager PlaceFlag1)
         private const float SkirmishStartSeconds = 120f, SettleSeconds = 0.75f;
         private const int SettleTicks = 6, FarTiles = 40;
 
-        private enum Phase { Probe, Begin, WaitSkirmish, Arm, CameraBuildings, CameraNext, CameraTail, CameraStarted, EditorStart, Done }
+        private enum Phase { Probe, Begin, WaitSkirmish, Arm, CameraBuildings, CameraNext, CameraTail, CameraStarted, Flag, FlagSettle, EditorStart, Done }
 
         private readonly SelfTestRun run;
         private readonly bool editor;
@@ -80,8 +92,8 @@ namespace ByzantineSelfTest
         {
             run = owner; editor = editorStage;
             run.Ev.Bz("registry", false, "topic", editor ? "m2-mapper-start" : "m1-mapper-start", "writer", "byzantine.selftest.mapperstart (APIShared #204 observers)",
-                "harness_writes", editor ? "one editor placeBuildingInteraction, cancelled" : "skirmish start, 15 stone, placeBuildingInteraction starts (cancelled), view centre moves",
-                "note", "no placement is committed; nothing is saved");
+                "harness_writes", editor ? "one editor placeBuildingInteraction, cancelled" : "skirmish start, 15 stone, placeBuildingInteraction starts (cancelled), view centre moves, one rally flag placed (0.1.70)",
+                "note", editor ? "no placement is committed; nothing is saved" : "only the rally flag is placed, in the disposable skirmish; nothing is saved");
         }
 
         /// <summary>True when finished.</summary>
@@ -100,6 +112,8 @@ namespace ByzantineSelfTest
                     case Phase.CameraNext: CameraNext(now); break;
                     case Phase.CameraTail: CameraTail(now); break;
                     case Phase.CameraStarted: CameraStarted(now); break;
+                    case Phase.Flag: DoFlag(); break;
+                    case Phase.FlagSettle: FlagSettle(); break;
                     case Phase.EditorStart: DoEditorStart(); break;
                 }
             }
@@ -122,6 +136,7 @@ namespace ByzantineSelfTest
                 case Phase.Begin: case Phase.WaitSkirmish: return CheckSkirmish;
                 case Phase.Arm: return CheckArming;
                 case Phase.EditorStart: return CheckEditorStart;
+                case Phase.Flag: case Phase.FlagSettle: return CheckFlag;
                 default: return CheckCamera;
             }
         }
@@ -448,7 +463,7 @@ namespace ByzantineSelfTest
                 if (pass) run.Ev.Pass(CheckCamera, $"native view centre (GameCursorManager.r_ScreenCenterPos), each start from and to a centre still for {StableTicks} ticks: {rows}; {notes}");
                 else if (skip) run.Ev.Skip(CheckCamera, $"{verdict}; {rows}; {notes}");
                 else run.Ev.Fail(CheckCamera, $"{verdict}; {rows}; {notes}");
-                phase = Phase.Done;
+                phase = Phase.Flag;   // 0.1.70: the rally flag after the camera stage, so the camera measurement is unchanged
                 return;
             }
             (cameraMapper, cameraSuppressed) = cameraSteps[cameraIndex];
@@ -512,6 +527,170 @@ namespace ByzantineSelfTest
                 cameraNotes.Add($"tail after plain {cameraMapper}: {trackChanges} change(s) in {TailSeconds:0} s without a start, {tailFrom.X},{tailFrom.Y} -> {end.X},{end.Y}, farthest {trackFar.X},{trackFar.Y}");
             stableSince = -1; stableDeadline = now + StableMaxSeconds;
             phase = Phase.CameraNext;
+        }
+
+        // ---- rally flag (0.1.70): the stock player route for MAPPER_FLAG_TYPE0
+
+        private const int FlagSettleTicks = 40;
+        private const float FlagSettleSeconds = 2f;
+        private int flagX = -1, flagY = -1, flagSub, flagResult, flagPlayer;
+        private long flagGoldBefore;
+        private string flagEvents, flagTileNote;
+        private Dictionary<int, uint> flagBefore;
+
+        private void DoFlag()
+        {
+            var director = global::Director.instance;
+            var vm = global::CrusaderDE.MainViewModel.Instance;
+            var controls = global::MainControls.instance;
+            var ed = global::EditorDirector.instance;
+            if (director == null || vm == null || controls == null || ed == null) throw new InvalidOperationException("Director, MainViewModel, MainControls or EditorDirector is unavailable");
+            Cancel();
+            // the PlaceFlag1 hotkey's own guard (KeyManager): not paused, the mapper available, main controls not frozen
+            bool paused = director.Paused, frozen = vm.FreezeMainControls, available = global::EngineInterface.IsMapperAvailable(MapperFlag);
+            if (paused || frozen || !available)
+            {
+                run.Ev.Skip(CheckFlag, $"the PlaceFlag1 hotkey would not select the flag: paused {paused}, IsMapperAvailable({MapperFlag}) {available}, FreezeMainControls {frozen}");
+                phase = Phase.Done;
+                return;
+            }
+            if (!PickFlagTile(out flagX, out flagY, out flagTileNote))
+            {
+                run.Ev.Skip(CheckFlag, "no free 3x3 tile patch near the Keep: " + flagTileNote);
+                phase = Phase.Done;
+                return;
+            }
+            flagBefore = AliveBuildings();
+            flagGoldBefore = Gold();
+            int from = probe.Count;
+            probe.SuppressCamera = false;
+            ed.placeBuildingInteraction((global::Enums.eMappers)MapperFlag);   // KeyManager's PlaceFlag1 call
+            int action = controls.CurrentAction;
+            flagSub = controls.CurrentSubAction;
+            var evs = Events(from);
+            flagEvents = M1Rules.Describe(evs);
+            string problem = M1Rules.CheckInvocation(evs, MapperFlag, inGame: true, suppress: false, out flagResult);
+            run.Ev.Json("type", "m1-flag-select", "mapper", MapperFlag, "available", available, "action", action, "subAction", flagSub, "result", flagResult,
+                "events", flagEvents, "route", "KeyManager PlaceFlag1: IsMapperAvailable(120), then EditorDirector.placeBuildingInteraction(MAPPER_FLAG_TYPE0)");
+            if (problem != null) { Fail(CheckFlag, "selection: " + problem); return; }
+            if (flagResult < 0 || action != 5) { Fail(CheckFlag, $"selection: native result {flagResult}, MainControls action {action} (expected a result >= 0 and action 5); {flagEvents}"); return; }
+
+            // the in-game mouse path (EditorDirector, action 5): hover at mouse state 0, then the press at mouse state 1
+            flagPlayer = ed.ActivePlayerID;
+            int afterSelect = probe.Count;
+            global::EngineInterface.PlaceMapperItem(flagSub, flagX, flagY, 0, flagPlayer, true, true, 0);
+            global::EngineInterface.PlaceMapperItem(flagSub, flagX, flagY, 0, flagPlayer, true, false, 1);
+            ed.clearMouseStateForEngine();
+            var during = Events(afterSelect);
+            var immediate = NewBuildings(flagBefore);
+            run.Ev.Json("type", "m1-flag-place", "x", flagX, "y", flagY, "tile", flagTileNote, "player", flagPlayer, "subAction", flagSub,
+                "actionAfter", controls.CurrentAction, "newBuildingsImmediate", string.Join("; ", immediate), "startsDuringPlacement", M1Rules.Describe(during),
+                "route", "EditorDirector in-game mouse path: PlaceMapperItem(sub, x, y, 0, ActivePlayerID, true, true, 0), PlaceMapperItem(sub, x, y, 0, ActivePlayerID, true, false, 1), clearMouseStateForEngine()");
+            Cancel();
+            waitUntil = Time() + FlagSettleSeconds; waitTicks = SelfTestDriver.Ticks + FlagSettleTicks;
+            phase = Phase.FlagSettle;
+        }
+
+        private void FlagSettle()
+        {
+            if (Time() < waitUntil || SelfTestDriver.Ticks < waitTicks) return;
+            var created = NewBuildings(flagBefore);
+            int tileBuilding = TileBuilding(flagX, flagY);
+            long goldAfter = Gold();
+            string problem = M1Rules.FlagPlacedProblem(created, Owner, flagX, flagY, tileBuilding, out M1NewBuilding flag);
+            run.Ev.Json("type", "m1-flag-readback", "x", flagX, "y", flagY, "tileBuilding", tileBuilding, "newBuildings", string.Join("; ", created),
+                "goldBefore", flagGoldBefore, "goldAfter", goldAfter, "ticksAfter", FlagSettleTicks, "verdict", problem ?? "placed");
+            string detail = $"selection: native result {flagResult}, action 5 (sub {flagSub}); {flagEvents}; placed at {flagX},{flagY} for player {flagPlayer} ({flagTileNote}); " +
+                $"after {FlagSettleTicks} ticks: {(problem == null ? flag.ToString() : string.Join("; ", created))}, tile names building {tileBuilding}; gold {flagGoldBefore} -> {goldAfter}";
+            if (problem == null) run.Ev.Pass(CheckFlag, detail);
+            else run.Ev.Fail(CheckFlag, problem + "; " + detail);
+            phase = Phase.Done;
+        }
+
+        /// <summary>A free 3x3 patch (inside the map diamond, valid, no building, walkable) on rings of 10, 14 and 18 tiles
+        /// around the Keep's centre, away from the granary and armoury sites (Keep + (0,20), + (20,20)).</summary>
+        private bool PickFlagTile(out int x, out int y, out string note)
+        {
+            x = y = -1;
+            var rejected = new List<string>();
+            lock (run.EngineLock)
+            {
+                if (!GamePlayerManagerAPI.Instance.TryGetPlayerResourcesById(Owner, out GamePlayerResources* p) || p == null ||
+                    !GameBuildingManagerAPI.Instance.TryGetBuildingById((int)p->r_KeepId, out GameBuilding* keep) || keep == null)
+                { note = "no Keep"; return false; }
+                int cx = keep->r_TilePositionXBegin + 3, cy = keep->r_TilePositionYBegin + 3;
+                var tiles = GameTileManagerAPI.Instance;
+                foreach (int r in new[] { 10, 14, 18 })
+                    foreach (var (dx, dy) in new[] { (-1, -1), (-1, 0), (0, -1), (1, -1), (-1, 1), (1, 0) })
+                    {
+                        int tx = cx + dx * r, ty = cy + dy * r;
+                        string why = PatchProblem(tiles, tx, ty);
+                        if (why == null) { x = tx; y = ty; note = $"Keep centre {cx},{cy} + ({dx * r},{dy * r}); {rejected.Count} candidate(s) refused before"; return true; }
+                        if (rejected.Count < 6) rejected.Add($"{tx},{ty} {why}");
+                    }
+            }
+            note = string.Join("; ", rejected);
+            return false;
+        }
+
+        private static string PatchProblem(GameTileManagerAPI tiles, int x, int y)
+        {
+            for (int py = y - 1; py <= y + 1; py++)
+                for (int px = x - 1; px <= x + 1; px++)
+                {
+                    if (!tiles.IsTileInsideMapBounds(px, py)) return "outside the map diamond";
+                    int id = tiles.GetTileId(px, py);
+                    if (!tiles.IsValidTileId(id)) return "invalid tile id";
+                    if (tiles.GetTileBuildingId(id) != 0) return $"building at {px},{py}";
+                    if (!tiles.IsTileWalkableAndUnoccupied(id)) return $"not walkable at {px},{py}";
+                }
+            return null;
+        }
+
+        private Dictionary<int, uint> AliveBuildings()
+        {
+            var map = new Dictionary<int, uint>();
+            lock (run.EngineLock)
+            {
+                var api = GameBuildingManagerAPI.Instance;
+                int span = api.GetBuildingsArray().Length;
+                for (int id = 1; id <= span; id++)
+                    if (api.TryGetBuildingById(id, out GameBuilding* b) && b != null && b->r_AliveState == AliveState.IsAlive) map[id] = (uint)b->r_GlobalId;
+            }
+            return map;
+        }
+
+        private List<M1NewBuilding> NewBuildings(Dictionary<int, uint> before)
+        {
+            var list = new List<M1NewBuilding>();
+            lock (run.EngineLock)
+            {
+                var api = GameBuildingManagerAPI.Instance;
+                int span = api.GetBuildingsArray().Length;
+                for (int id = 1; id <= span; id++)
+                {
+                    if (!api.TryGetBuildingById(id, out GameBuilding* b) || b == null || b->r_AliveState != AliveState.IsAlive) continue;
+                    if (before.TryGetValue(id, out uint g) && g == (uint)b->r_GlobalId) continue;
+                    list.Add(new M1NewBuilding { Slot = id, Global = (uint)b->r_GlobalId, Type = b->r_BuildingType.ToString(), Owner = (int)b->r_PlayerIdOwner,
+                        X = (int)b->r_TilePositionXBegin, Y = (int)b->r_TilePositionYBegin, Size = (int)b->r_OccupyTileGridSize });
+                }
+            }
+            return list;
+        }
+
+        private int TileBuilding(int x, int y)
+        {
+            lock (run.EngineLock)
+            {
+                var tiles = GameTileManagerAPI.Instance;
+                int id = tiles.GetTileId(x, y);
+                return tiles.IsValidTileId(id) ? tiles.GetTileBuildingId(id) : -1;
+            }
+        }
+
+        private long Gold()
+        {
+            lock (run.EngineLock) { try { return Convert.ToInt64(GamePlayerManagerAPI.Instance.GetPlayerGold(Owner)); } catch (Exception) { return long.MinValue; } }
         }
 
         // ---- M2: one editor start

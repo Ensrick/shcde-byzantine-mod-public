@@ -1,5 +1,25 @@
 # Selftest changelog
 
+## 0.1.70 M1: the rally flag through the stock player route (2026-12-07)
+
+- APIShared #204, Serpens (2026-12-04): "One representative flag [MAPPER_FLAG_TYPE0..8] through the normal player
+  selection and placement path is enough for this shared wrapper. Please confirm the agreed callback order, the
+  original result, and that the flag can actually be placed." Lead: finish and merge #204 (2026-12-07).
+- New required M1 check `M1 rally flag: MAPPER_FLAG_TYPE0 selected and placed through the stock player route`, after
+  the camera stage (so the camera measurement is unchanged). Selection: the PlaceFlag1 hotkey's own call (KeyManager:
+  not paused, `EngineInterface.IsMapperAvailable(120)`, not `FreezeMainControls`, then
+  `EditorDirector.placeBuildingInteraction(MAPPER_FLAG_TYPE0)`), judged by the same invocation rule as the Garrison
+  start (starting < camera Pre < camera Post < completed, SDK OnStarted after the camera Post, one result, action 5).
+  Placement: the in-game mouse path of EditorDirector for action 5 on a free 3x3 patch 10 to 18 tiles from the Keep
+  centre: hover `PlaceMapperItem(sub, x, y, 0, ActivePlayerID, true, true, 0)`, press
+  `PlaceMapperItem(sub, x, y, 0, ActivePlayerID, true, false, 1)`, `clearMouseStateForEngine()`. Proof after 40 ticks
+  (`M1Rules.FlagPlacedProblem`): exactly one new live STRUCT_FLAG* building of player 1 covers the tile and
+  `GameTileManagerAPI.GetTileBuildingId` names it; gold before and after recorded. Evidence rows `m1-flag-select`,
+  `m1-flag-place`, `m1-flag-readback`. A flag the hotkey could not select, or no free patch, is a required SKIP.
+- The flag is the only placement M1 commits, in the disposable skirmish; nothing is saved.
+- #204 fixture 0.1.16 rebuilt against this harness (no behaviour change).
+- Offline: GuardTests 1663 (+7 flag readback cases).
+
 ## 0.1.69 Runner: APIShared's data folder (Documents\SHCDE) listed, restored and checked (2026-12-04)
 
 - Gap (rig2's BugfixesAndQoL note, lead approval): APIShared and the Serp mods write `Documents\SHCDE` at every launch

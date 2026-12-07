@@ -740,7 +740,8 @@ cargo. It runs on a rig profile that carries the #170 package with ByzantineArmo
 
 framework-stack's request, lead approval: live acceptance of APIShared #204 (MapperStartEvents, one shared
 StartMapperItem hook) with the ByzantineSdk 1.0.0.4 candidate, which observes it instead of its own detour. Rig only:
-the #204 RC plus the SDK candidate. Rally flags wait for Serpens's answer and are not part of this step.
+the #204 RC plus the SDK candidate. Rally flags: M1's `M1 rally flag` check since 0.1.70 (Serpens answered: the
+MAPPER_FLAG_TYPE0-8 family, one representative flag).
 
     dotnet build runtime\selftest\ByzantineSelfTest.csproj -c Release
     dotnet build runtime\selftest-mapperstart\ByzantineSelfTest.MapperStart.csproj -c Release -p:ApiSharedDll=<rig APIShared.dll> -p:SdkDll=<rig ByzantineSdk.dll> -p:GameDir=<rig game>
@@ -773,7 +774,12 @@ the #204 RC plus the SDK candidate. Rally flags wait for Serpens's answer and ar
   counts (plain starts travel and return to the start point; `m1-camera-view` has the changes, the farthest point and a
   sampled trajectory); PASS when a plain start moved the native centre and no suppressed start changed it at all, FAIL
   when a suppressed start changed it or an invocation's order is wrong, SKIP when no plain start moved it (then the private-desktop graphics startup is the fallback). Every
-  started placement is cancelled; nothing is placed or saved.
+  started placement is cancelled; nothing is saved. `M1 rally flag` (0.1.70, Serpens's #204 ask of 2026-12-04), after
+  the camera stage: MAPPER_FLAG_TYPE0 is selected with the PlaceFlag1 hotkey's own call (KeyManager:
+  `IsMapperAvailable(120)`, then `placeBuildingInteraction(MAPPER_FLAG_TYPE0)`), judged by the Garrison start's
+  invocation rule, then placed with the in-game mouse path's hover (mouse state 0) and press (state 1) `PlaceMapperItem`
+  calls on a free 3x3 patch near the Keep; PASS when, 40 ticks later, one new live STRUCT_FLAG* building of player 1
+  covers the tile and the tile names it. The flag is the only committed placement (disposable skirmish, never saved).
 - M2 (S0 census, the disposable editor map, one `placeBuildingInteraction(MAPPER_GRANARY)`): `M2 editor mapper start`:
   the in-game order (starting < camera Pre < camera Post < completed, SDK OnStarted after the camera Post, one
   result). APIShared's camera broker notifies in the editor too (it needs only a native world and mission session;
