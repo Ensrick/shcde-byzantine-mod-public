@@ -6,8 +6,8 @@
   the Keep in 7 attempts, direct calls and the game's own cursor path, and built nothing. The flag's build-menu text in
   the game (`Assets/Text/crusader.txt`) says why: "Add flags and banners to your Keep, towers, gates and wall
   crenelations to give them a personal touch." A flag needs a castle host.
-- The flag is now clicked on player 1's Keep through the game's own cursor path only: up to 24 footprint tiles, the
-  edge (crenelation) ring first, then inward (`M1Rules.FootprintRings`), re-selected with the PlaceFlag1 call per tile,
+- The flag is now clicked on player 1's Keep through the game's own cursor path only: every footprint tile (up to
+  225, a 15x15 Keep), the edge (crenelation) ring first, then inward (`M1Rules.FootprintRings`), re-selected with the PlaceFlag1 call per tile,
   4 ticks per click, until a STRUCT_FLAG* appears; then it is read again after 40 ticks. The direct-call attempts are
   gone.
 - New buildings count in `NeedsInit` or `IsAlive` (a fresh placement starts `NeedsInit`; 0.1.70-0.1.72 counted only

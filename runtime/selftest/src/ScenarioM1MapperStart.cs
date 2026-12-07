@@ -568,7 +568,7 @@ namespace ByzantineSelfTest
         // whether the path places anything. Player 1's placement-validation, build and spawn events (and the count of all
         // players' events) are recorded throughout. The placement is committed in the disposable skirmish (never saved).
 
-        private const int FlagSettleTicks = 40, FlagHoverTicks = 3, FlagProbeTicks = 4, FlagEventCap = 240, FlagMaxTiles = 24, FlagPrefabProbes = 3;
+        private const int FlagSettleTicks = 40, FlagHoverTicks = 3, FlagProbeTicks = 4, FlagEventCap = 240, FlagMaxTiles = 225, FlagPrefabProbes = 3;
         private const int MapperWell = 330;   // MAPPER_WELL (game Enums.eMappers; KeyManager PlaceWell)
         private const float FlagSettleSeconds = 2f;
         private int flagX = -1, flagY = -1, flagSub, flagResult, flagPlayer, flagIndex, flagHovers, flagEngineMark, flagAllMark;
@@ -877,8 +877,9 @@ namespace ByzantineSelfTest
             flagValidationSub = flagBuildSub = flagSpawnSub = null;
         }
 
-        /// <summary>Player 1's Keep and up to 24 of its footprint tiles, edge tiles first (the crenelations), then inward,
-        /// each ring clockwise from the Keep's first tile.</summary>
+        /// <summary>Player 1's Keep and its footprint tiles (up to 225, a 15x15 Keep), edge tiles first (the crenelations),
+        /// then inward, each ring clockwise from the Keep's first tile. At about 40 engine ticks per second (rig camera tails:
+        /// 119 ticks in 3 s) and about 8 ticks per click, 225 tiles take under a minute.</summary>
         private bool PickKeepTiles(out string note)
         {
             flagTiles.Clear();
