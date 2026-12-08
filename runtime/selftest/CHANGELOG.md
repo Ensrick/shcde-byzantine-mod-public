@@ -1,5 +1,24 @@
 # Selftest changelog
 
+## 0.1.73 M1: the rally flag on the Keep (2026-12-07)
+
+- 0.1.70-0.1.72 on the rig (runs byz-20261207-150910-1b9111, -154752-fb3910, -160021-3e7ef8) clicked open ground near
+  the Keep in 7 attempts, direct calls and the game's own cursor path, and built nothing. The flag's build-menu text in
+  the game (`Assets/Text/crusader.txt`) says why: "Add flags and banners to your Keep, towers, gates and wall
+  crenelations to give them a personal touch." A flag needs a castle host.
+- The flag is now clicked on player 1's Keep through the game's own cursor path only: every footprint tile (up to
+  225, a 15x15 Keep), the edge (crenelation) ring first, then inward (`M1Rules.FootprintRings`), re-selected with the PlaceFlag1 call per tile,
+  4 ticks per click, until a STRUCT_FLAG* appears; then it is read again after 40 ticks. The direct-call attempts are
+  gone.
+- New buildings count in `NeedsInit` or `IsAlive` (a fresh placement starts `NeedsInit`; 0.1.70-0.1.72 counted only
+  `IsAlive`), and each row names its state. `M1Rules.FlagPlacedProblem` takes the host: one new flag of player 1 on the
+  Keep's footprint or one tile beside it, the clicked tile naming the flag or the Keep.
+- When no Keep tile takes the flag, two diagnostics run before the FAIL, neither counted as a pass: the Script
+  Extender's `CreatePrefab` of the same flag (free) on the first 3 Keep tiles, and a Well through the same cursor path
+  on open ground (does the path place anything at all?). New rows: `m1-flag-host`, `m1-flag-click`,
+  `m1-flag-control-prefab`, `m1-flag-control-well`. GuardTests: 15 new flag and ring cases. #204 fixture 0.1.19
+  (rebuild only).
+
 ## 0.1.72 M1: the rally flag through the game's own cursor path (2026-12-07)
 
 - 0.1.71 on the rig (run byz-20261207-154752-fb3910): three direct attempts built no flag; `IsPlacementBlocked` stayed

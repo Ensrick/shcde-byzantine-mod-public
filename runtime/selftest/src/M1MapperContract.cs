@@ -92,24 +92,29 @@ namespace ByzantineSelfTest.M1Mapper
             + (Changes > 0 ? $", {Changes} change(s), farthest {FarX},{FarY} ({FarDistance} from the start)" : "") + (Moved ? " MOVED" : "");
     }
 
-    /// <summary>0.1.70: a live building that was not alive (slot and global id) before the rally-flag placement.</summary>
+    /// <summary>0.1.70: a live building that was not alive (slot and global id) before the rally-flag placement. 0.1.73: live
+    /// means NeedsInit or IsAlive (a fresh placement starts NeedsInit); <see cref="State"/> records which.</summary>
     internal struct M1NewBuilding
     {
         internal int Slot;
         internal uint Global;
-        internal string Type;
+        internal string Type, State;
         internal int Owner, X, Y, Size;
         internal bool Covers(int x, int y) => x >= X && x < X + Math.Max(1, Size) && y >= Y && y < Y + Math.Max(1, Size);
-        public override string ToString() => $"building {Slot} (global {Global}) {Type} of player {Owner} at {X},{Y} size {Size}";
+        /// <summary>On the footprint or one tile beside it.</summary>
+        internal bool OnOrBeside(int x, int y) => x >= X - 1 && x <= X + Math.Max(1, Size) && y >= Y - 1 && y <= Y + Math.Max(1, Size);
+        public override string ToString() => $"building {Slot} (global {Global}) {Type} of player {Owner} at {X},{Y} size {Size}" + (string.IsNullOrEmpty(State) ? "" : " " + State);
     }
 
     internal static class M1Rules
     {
         /// <summary>0.1.70 (Serpens on #204, 2026-12-04: "the flag can actually be placed"): null when exactly one new live
-        /// STRUCT_FLAG* building exists, owned by <paramref name="owner"/>, whose footprint covers the placed tile, and the
-        /// tile's building id (SE GameTileManagerAPI.GetTileBuildingId, the 1-based slot) names it. Other new buildings
-        /// (the computer lord keeps building) are ignored.</summary>
-        internal static string FlagPlacedProblem(IList<M1NewBuilding> created, int owner, int x, int y, int tileBuilding, out M1NewBuilding flag)
+        /// STRUCT_FLAG* building exists, owned by <paramref name="owner"/>, and other new buildings (the computer lord keeps
+        /// building) are ignored. 0.1.73: a flag goes on a castle host (crusader.txt: "Add flags and banners to your Keep,
+        /// towers, gates and wall crenelations"), so the flag must lie on the <paramref name="host"/>'s footprint or one tile
+        /// beside it, and the clicked tile's building id (SE GameTileManagerAPI.GetTileBuildingId, the 1-based slot) must
+        /// name the flag or the host.</summary>
+        internal static string FlagPlacedProblem(IList<M1NewBuilding> created, int owner, int x, int y, int tileBuilding, M1NewBuilding host, out M1NewBuilding flag)
         {
             flag = default;
             var all = created ?? new List<M1NewBuilding>();
@@ -117,10 +122,25 @@ namespace ByzantineSelfTest.M1Mapper
             if (flags.Count != 1) return $"{flags.Count} new STRUCT_FLAG* building(s), expected 1 (new: {(all.Count == 0 ? "none" : string.Join("; ", all))})";
             var f = flags[0];
             if (f.Owner != owner) return $"the new flag belongs to player {f.Owner}, not {owner}: {f}";
-            if (!f.Covers(x, y)) return $"the new flag does not cover the placed tile {x},{y}: {f}";
-            if (tileBuilding != f.Slot) return $"tile {x},{y} names building {tileBuilding}, not the new flag {f.Slot}";
+            if (!host.OnOrBeside(f.X, f.Y)) return $"the new flag is not on the host ({host}): {f}";
+            if (tileBuilding != f.Slot && tileBuilding != host.Slot) return $"tile {x},{y} names building {tileBuilding}, neither the new flag {f.Slot} nor the host {host.Slot}";
             flag = f;
             return null;
+        }
+
+        /// <summary>0.1.73: the tiles of a size x size footprint at (x0, y0), outer ring first (the crenelations), then
+        /// inward; each ring clockwise from its first tile (top row, right column, bottom row, left column). Every tile once.</summary>
+        internal static IEnumerable<(int X, int Y)> FootprintRings(int x0, int y0, int size)
+        {
+            for (int r = 0; r < (size + 1) / 2; r++)
+            {
+                int lo = r, hi = size - 1 - r;
+                if (lo == hi) { yield return (x0 + lo, y0 + lo); yield break; }
+                for (int x = lo; x <= hi; x++) yield return (x0 + x, y0 + lo);
+                for (int y = lo + 1; y <= hi; y++) yield return (x0 + hi, y0 + y);
+                for (int x = hi - 1; x >= lo; x--) yield return (x0 + x, y0 + hi);
+                for (int y = hi - 1; y > lo; y--) yield return (x0 + lo, y0 + y);
+            }
         }
 
         internal const string Start = M1Kinds.Start, CamPre = M1Kinds.CamPre, CamPost = M1Kinds.CamPost, Done = M1Kinds.Done, Sdk = M1Kinds.Sdk;
