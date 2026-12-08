@@ -781,12 +781,24 @@ MAPPER_FLAG_TYPE0-8 family, one representative flag).
   calls. 0.1.73: a flag needs a castle host (the game's text: "Add flags and banners to your Keep, towers, gates and wall
   crenelations"), so it is clicked on player 1's Keep, edge tiles first, through the game's own cursor path (the
   cursor-tile and over-UI reads hooked to the tile, then `updateLeftMouseStateForEngine(1)`, so the stock
-  `preDLLCallActions` makes the hover and press before `DLL_RunTick`), one click per tile until a flag appears; PASS
-  when, 40 ticks later, exactly one new STRUCT_FLAG* (NeedsInit or IsAlive) of player 1 lies on the Keep and the clicked
-  tile names the flag or the Keep. Each click is recorded with `IsPlacementBlocked` and player 1's placement
-  validation, build and spawn events. If no tile takes it, a diagnostic `CreatePrefab` of the flag on the Keep and a
-  Well through the same cursor path run before the FAIL. The flag (or on failure the diagnostics) is the only committed
-  placement (disposable skirmish, never saved).
+  `preDLLCallActions` makes the hover and press before `DLL_RunTick`), one click per tile until a flag appears. 0.1.74:
+  a placed flag is a decoration projectile, not a building (native press branch: host check, then packet 0x45, whose
+  handler calls `c_game_projectile_spawn` with type 10, SE `ProjectileType.Flag1`), so 0.1.73's STRUCT_FLAG* search could
+  not see it. A click hits when SE's `OnProjectileSpawn` (Post) reports a type-10 spawn for player 1 at the clicked tile
+  (polled up to 12 ticks); PASS when, 40 ticks later, that is the only such spawn and exactly one new live type-10
+  projectile lies at the tile. Each click is recorded with the tile's logic flags, structure id and edge state, misc
+  display word (0x1000: a decoration is there), fly-grid id, `IsPlacementBlocked` and player 1's placement validation,
+  build, spawn and flag-spawn events. If no tile takes it, a Well through the same cursor path runs before the FAIL
+  (control). The flag (or on failure the Well) is the only committed placement (disposable skirmish, never saved).
+- M1 baseline (0.1.74, `-M1Baseline`; the lead's A/B for #204): the rig's own stack without the #204 RC or the SDK
+  candidate, and without the fixture (not built against, not copied). `M1 baseline` PASSes when the loaded APIShared
+  has no `APIShared.Presentation.MapperStartEvents` and no fixture is loaded or installed; then the same skirmish and
+  the same `M1 rally flag` selection, click and readback without the order checks (the selection must leave action 5,
+  sub-action 120). Runner lines: the SDK has no "observing" line and the rig hook-chain probe lists a ByzantineSdk
+  owner on `StartMapperItem`.
+
+      pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario M1 -M1Baseline -GamePath <rig game> -WorkLogClaim "<claim>" -Detach
+
 - M2 (S0 census, the disposable editor map, one `placeBuildingInteraction(MAPPER_GRANARY)`): `M2 editor mapper start`:
   the in-game order (starting < camera Pre < camera Post < completed, SDK OnStarted after the camera Post, one
   result). APIShared's camera broker notifies in the editor too (it needs only a native world and mission session;

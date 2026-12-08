@@ -83,9 +83,10 @@ namespace ByzantineSelfTest
         public int S5MaxUnits;   // 0: every plan step
         public bool S5ExtremeTroops;   // explicit stock setup opt-in; absent preserves native defaults
         public string S5PaidRecruitmentSha;   // explicit owned-run spec
+        public bool M1Baseline;   // 0.1.74: M1 baseline control without the #204 fixture (batch M1 only)
 
         public override string ToString() =>
-            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, s2CadenceObserver={S2CadenceObserver}, s3PrepareOnly={S3PrepareOnly}, s3Full={S3Full}, s3RetainedCargo={S3RetainedCargo}, s3MakeMap={S3MakeMap}, s3MakeSkirmishMap={S3MakeSkirmishMap}, s5Opponents={S5Opponents}, s5MaxUnits={S5MaxUnits}, s5ExtremeTroops={S5ExtremeTroops}, desktop={DesktopName ?? "-"})";
+            $"{Mode}: {Reason} (runDir={RunDir ?? "-"}, run={RunId ?? "-"}, scenario={Scenario ?? "-"}{(ScenarioDefaulted ? " default" : "")}, deadline={DeadlineSeconds}s, stall={StallMs}ms, graphicsStartup={GraphicsStartup}, s2CadenceObserver={S2CadenceObserver}, s3PrepareOnly={S3PrepareOnly}, s3Full={S3Full}, s3RetainedCargo={S3RetainedCargo}, s3MakeMap={S3MakeMap}, s3MakeSkirmishMap={S3MakeSkirmishMap}, s5Opponents={S5Opponents}, s5MaxUnits={S5MaxUnits}, s5ExtremeTroops={S5ExtremeTroops}, m1Baseline={M1Baseline}, desktop={DesktopName ?? "-"})";
     }
 
     internal static class SelfTestGuard
@@ -102,6 +103,7 @@ namespace ByzantineSelfTest
         public const int MaxS5MaxUnits = 20000;
         public const string FlagS5ExtremeTroops = "-byz-s5-extreme-troops";
         public const string FlagS5PaidRecruitment = "-byz-s5-paid-recruitment";
+        public const string FlagM1Baseline = "-byz-m1-baseline";
         public const int DefaultDeadlineSeconds = 400;
         public const int DefaultStallMs = 100;
         public const string EnvRun = "BYZ_SELFTEST_RUN";
@@ -224,6 +226,10 @@ namespace ByzantineSelfTest
                 if (s5PaidSha == null || !Regex.IsMatch(s5PaidSha, @"\A[0-9a-f]{64}\z", RegexOptions.CultureInvariant))
                     return Refuse(FlagS5PaidRecruitment + " must include the lowercase SHA-256 of the owned run's spec");
             }
+
+            int m1BaselineFlags = Count(args, FlagM1Baseline, out _);
+            if (m1BaselineFlags > 0 && (m1BaselineFlags != 1 || scenario != "M1" || !isBatchMode || graphicsStartup))
+                return Refuse(FlagM1Baseline + " requires a single declaration in batch M1");
 
             int deadlines = Count(args, FlagDeadline, out int deadlineAt);
             int deadline = DefaultDeadlineSeconds;
@@ -389,6 +395,7 @@ namespace ByzantineSelfTest
                 S5MaxUnits = s5MaxUnits,
                 S5ExtremeTroops = s5ExtremeFlags == 1,
                 S5PaidRecruitmentSha = s5PaidSha,
+                M1Baseline = m1BaselineFlags == 1,
             };
         }
 

@@ -145,7 +145,7 @@ namespace ByzantineSelfTest
             if (Decision.Scenario == "N1") Ev.Expect(ScenarioN1Naval.Expected);
             if (Decision.Scenario == "L1") Ev.Expect(ScenarioL1Landscape.Expected);
             if (CompanionSpec.For(Decision.Scenario) != null) Ev.Expect(CompanionSpec.For(Decision.Scenario).CheckVerdict);
-            if (Decision.Scenario == "M1") Ev.Expect(ScenarioM1MapperStart.ExpectedM1);
+            if (Decision.Scenario == "M1") Ev.Expect(Decision.M1Baseline ? ScenarioM1MapperStart.ExpectedM1Baseline : ScenarioM1MapperStart.ExpectedM1);
             if (Decision.Scenario == "M2") Ev.Expect(ScenarioM1MapperStart.ExpectedM2);
             if (Decision.S3PreparedProbe) Ev.Expect(S3PreparedIdentityProbe.CheckName);
             if (Decision.Scenario == "S1") Ev.Expect(ScenarioS1.CheckPerf02, ScenarioS1.CheckTab);

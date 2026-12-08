@@ -82,20 +82,31 @@ namespace ByzantineSelfTest.GuardTests
             T("native camera (0.1.65): samples follow every 8 ticks, not sooner", !M1Rules.TrajectorySampleDue(1, 7, 0, 40, 8) && M1Rules.TrajectorySampleDue(1, 8, 0, 40, 8));
             T("native camera (0.1.65): no sample past the cap", !M1Rules.TrajectorySampleDue(40, 500, 0, 40, 8));
             T("native camera: the row names changes and the farthest point", roundTrip.ToString().Contains("170 change(s), farthest 45,132 (219 from the start)") && !still.ToString().Contains("change(s)") && !still.Moved);
-            // 0.1.70: the rally flag readback; 0.1.73: on a castle host (the Keep at 100,100, size 7, slot 5)
-            M1NewBuilding Bd(int slot, string type, int owner, int x, int y, int size) => new M1NewBuilding { Slot = slot, Global = (uint)(1000 + slot), Type = type, Owner = owner, X = x, Y = y, Size = size };
-            var keepHost = Bd(5, "STRUCT_KEEP1", 1, 100, 100, 7);
-            T("flag: one owned STRUCT_FLAG1 on the Keep, the tile naming it, passes", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 100, 103, 1) }, 1, 100, 103, 41, keepHost, out M1NewBuilding fl) == null && fl.Slot == 41);
-            T("flag: the clicked tile may name the Keep", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 106, 106, 0) }, 1, 106, 106, 5, keepHost, out _) == null);
-            T("flag: one tile beside the Keep still counts as on it", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 99, 107, 1) }, 1, 100, 106, 5, keepHost, out _) == null);
-            T("flag: an AI building beside the flag is ignored", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(40, "STRUCT_HOVEL", 2, 300, 300, 3), Bd(41, "STRUCT_FLAG1", 1, 100, 100, 1) }, 1, 100, 100, 41, keepHost, out _) == null);
-            T("flag: no new building fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding>(), 1, 100, 103, 5, keepHost, out _)?.Contains("0 new STRUCT_FLAG") == true);
-            T("flag: a flag of another player fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 2, 100, 103, 1) }, 1, 100, 103, 41, keepHost, out _)?.Contains("belongs to player 2") == true);
-            T("flag: a flag off the Keep fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 140, 130, 1) }, 1, 100, 103, 41, keepHost, out _)?.Contains("not on the host") == true);
-            T("flag: two tiles beside the Keep fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 98, 103, 1) }, 1, 100, 103, 41, keepHost, out _)?.Contains("not on the host") == true);
-            T("flag: a tile naming neither the flag nor the Keep fails", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 100, 103, 1) }, 1, 100, 103, 7, keepHost, out _)?.Contains("names building 7, neither") == true);
-            T("flag: two new flags fail", M1Rules.FlagPlacedProblem(new List<M1NewBuilding> { Bd(41, "STRUCT_FLAG1", 1, 100, 103, 1), Bd(42, "STRUCT_FLAG2", 1, 101, 103, 1) }, 1, 100, 103, 41, keepHost, out _)?.Contains("2 new STRUCT_FLAG") == true);
-            T("flag: the row names the alive state", new M1NewBuilding { Slot = 41, Type = "STRUCT_FLAG1", Owner = 1, X = 1, Y = 2, Size = 1, State = "NeedsInit" }.ToString().EndsWith("size 1 NeedsInit"));
+            // 0.1.74: the rally flag is a decoration projectile (native packet 0x45 -> c_game_projectile_spawn, type 10 for mapper 120)
+            T("flag type: mappers 120..123 give projectile types 10..13, others none",
+                M1Rules.FlagProjectileType(120) == 10 && M1Rules.FlagProjectileType(123) == 13 && M1Rules.FlagProjectileType(124) == -1 && M1Rules.FlagProjectileType(330) == -1);
+            M1FlagSpawn Sp(int player, int type, int x, int y) => new M1FlagSpawn { Tick = 7, Player = player, Type = type, WorldX = x * 8, WorldY = y * 8, Elevation = 20, Return = 55 };
+            M1FlagProjectile Pr(int id, int type, int x, int y, string state = "IsAlive") => new M1FlagProjectile { Id = id, Global = (uint)(9000 + id), Type = type, Player = 1, WorldX = x * 8, WorldY = y * 8, CurrentX = -1, CurrentY = -1, State = state };
+            T("flag: one spawn and one new live projectile at the clicked tile pass",
+                M1Rules.FlagProjectileProblem(new List<M1FlagSpawn> { Sp(1, 10, 100, 103) }, new List<M1FlagProjectile> { Pr(55, 10, 100, 103) }, 1, 10, 100, 103, out M1FlagProjectile fp) == null && fp.Id == 55);
+            T("flag: the projectile's current tile also places it",
+                M1Rules.FlagProjectileProblem(new List<M1FlagSpawn> { Sp(1, 10, 100, 103) }, new List<M1FlagProjectile> { new M1FlagProjectile { Id = 3, Type = 10, WorldX = 0, WorldY = 0, CurrentX = 100, CurrentY = 103, State = "NeedsInit" } }, 1, 10, 100, 103, out _) == null);
+            T("flag: another player's flag spawn and an AI projectile elsewhere are ignored",
+                M1Rules.FlagProjectileProblem(new List<M1FlagSpawn> { Sp(2, 10, 300, 300), Sp(1, 10, 100, 103) }, new List<M1FlagProjectile> { Pr(54, 10, 300, 300), Pr(55, 10, 100, 103) }, 1, 10, 100, 103, out _) == null);
+            T("flag: no spawn fails and names it",
+                M1Rules.FlagProjectileProblem(new List<M1FlagSpawn>(), new List<M1FlagProjectile> { Pr(55, 10, 100, 103) }, 1, 10, 100, 103, out _)?.Contains("0 flag spawn(s) of type 10 for player 1 at 100,103") == true);
+            T("flag: a spawn at another tile fails",
+                M1Rules.FlagProjectileProblem(new List<M1FlagSpawn> { Sp(1, 10, 100, 104) }, new List<M1FlagProjectile> { Pr(55, 10, 100, 104) }, 1, 10, 100, 103, out _)?.Contains("tile 100,104") == true);
+            T("flag: another flag type fails",
+                M1Rules.FlagProjectileProblem(new List<M1FlagSpawn> { Sp(1, 11, 100, 103) }, new List<M1FlagProjectile> { Pr(55, 11, 100, 103) }, 1, 10, 100, 103, out _)?.StartsWith("0 flag spawn(s)") == true);
+            T("flag: a spawn without a live projectile fails",
+                M1Rules.FlagProjectileProblem(new List<M1FlagSpawn> { Sp(1, 10, 100, 103) }, new List<M1FlagProjectile> { Pr(55, 10, 100, 103, "MarkedForDeletion") }, 1, 10, 100, 103, out _)?.Contains("0 new live type-10 projectile(s)") == true);
+            T("flag: two spawns at the tile fail",
+                M1Rules.FlagProjectileProblem(new List<M1FlagSpawn> { Sp(1, 10, 100, 103), Sp(1, 10, 100, 103) }, new List<M1FlagProjectile> { Pr(55, 10, 100, 103) }, 1, 10, 100, 103, out _)?.StartsWith("2 flag spawn(s)") == true);
+            T("flag: two new live projectiles at the tile fail",
+                M1Rules.FlagProjectileProblem(new List<M1FlagSpawn> { Sp(1, 10, 100, 103) }, new List<M1FlagProjectile> { Pr(55, 10, 100, 103), Pr(56, 10, 100, 103) }, 1, 10, 100, 103, out _)?.StartsWith("2 new live") == true);
+            T("flag: the spawn row names the world and tile position", Sp(1, 10, 100, 103).ToString().Contains("world 800,824 (tile 100,103)"));
+            T("flag: the building row names the alive state", new M1NewBuilding { Slot = 41, Type = "STRUCT_WELL", Owner = 1, X = 1, Y = 2, Size = 3, State = "NeedsInit" }.ToString().EndsWith("size 3 NeedsInit"));
             // 0.1.73: Keep tiles, outer ring first, clockwise, each tile once
             var ring3 = M1Rules.FootprintRings(10, 20, 3).ToList();
             T("footprint rings: 3x3 gives the 8 edge tiles clockwise, then the centre",
@@ -116,6 +127,14 @@ namespace ByzantineSelfTest.GuardTests
                 T($"guard: {s} is a batch scenario", d.Mode == GuardMode.Active && d.Scenario == s);
                 T($"guard: {s} without batch refuses", SelfTestGuard.Decide(new[] { "game.exe", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", s }, false, getEnv, exists, null).Mode == GuardMode.RefuseAndQuit);
             }
+            // 0.1.74: the baseline control (no #204 fixture), batch M1 only, once
+            var bl = SelfTestGuard.Decide(new[] { "game.exe", "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "m1", SelfTestGuard.FlagM1Baseline }, true, getEnv, exists, null);
+            T("guard: M1 baseline is accepted and recorded", bl.Mode == GuardMode.Active && bl.Scenario == "M1" && bl.M1Baseline);
+            T("guard: M1 without the option is not a baseline", !SelfTestGuard.Decide(new[] { "game.exe", "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "m1" }, true, getEnv, exists, null).M1Baseline);
+            T("guard: the baseline option outside M1 refuses",
+                SelfTestGuard.Decide(new[] { "game.exe", "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "m2", SelfTestGuard.FlagM1Baseline }, true, getEnv, exists, null).Mode == GuardMode.RefuseAndQuit);
+            T("guard: the baseline option twice refuses",
+                SelfTestGuard.Decide(new[] { "game.exe", "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "m1", SelfTestGuard.FlagM1Baseline, SelfTestGuard.FlagM1Baseline }, true, getEnv, exists, null).Mode == GuardMode.RefuseAndQuit);
             Console.WriteLine($"M1MapperTests: {_passed} PASS, {_failed} FAIL");
             return (_passed, _failed);
         }

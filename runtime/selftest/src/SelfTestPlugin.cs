@@ -64,8 +64,8 @@ namespace ByzantineSelfTest
             _armed = true;
             // 0.1.35: before the S3 cargo fixture plugin's Awake (it depends on this plugin); an unrequested fixture stays inert.
             if (decision.S3RetainedCargo) S3Cargo.S3CargoHost.Request();
-            // 0.1.51: the #204 mapper-start fixture, before its Awake, only for M1/M2.
-            if (decision.Scenario == "M1" || decision.Scenario == "M2") M1Mapper.M1MapperHost.Request();
+            // 0.1.51: the #204 mapper-start fixture, before its Awake, only for M1/M2 (0.1.74: not for the M1 baseline control).
+            if ((decision.Scenario == "M1" && !decision.M1Baseline) || decision.Scenario == "M2") M1Mapper.M1MapperHost.Request();
             Logger.LogWarning($"[ByzSelfTest] {(decision.GraphicsStartup ? "PRIVATE-DESKTOP GRAPHICS STARTUP" : "BATCHMODE")} SELF-TEST RUN {decision.RunId}; NOT AN AUTHOR SESSION");
             try
             {

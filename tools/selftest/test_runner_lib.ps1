@@ -1206,6 +1206,13 @@ T 'runner: M1/M2 preflight, install and post-run startup checks are wired' (
     $runnerText.Contains("Copy-Item -LiteralPath `$mapperDll -Destination `$testPlugin") -and
     $runnerText.Contains("'M1/M2 SDK observes APIShared''s shared StartMapperItem hook (startup proof)'") -and
     $runnerText.Contains("Test-BuildProvenance `$repo `$mapperDll 'runtime/selftest-mapperstart'"))
+# 0.1.74: the M1 baseline control (lead's A/B for #204): M1 only, no fixture, the harness flag, the SDK's own hook checked
+T 'runner: -M1Baseline is M1-only, skips the fixture, passes -byz-m1-baseline and checks the SDK''s own hook' (
+    $runnerText.Contains("throw '-M1Baseline permits only -Scenario M1, without -MapperFixture.'") -and
+    $runnerText.Contains("if (`$M1Baseline) { `$scenarioArgsText += ' -byz-m1-baseline' }") -and
+    $runnerText.Contains("if (`$Scenario -in @('M1', 'M2') -and -not `$M1Baseline) {") -and
+    $runnerText.Contains("'M1 baseline: ByzantineSdk owns its own StartMapperItem hook (rig hook-chain probe)'") -and
+    $runnerText.Contains("M1Baseline = [bool]`$M1Baseline"))
 
 # ---- 0.1.66: scenarios H1 (Crusader DE Handicap's self-test driver) and T1 (Crusader DE Tweaker's self-test)
 T 'H1/T1 arguments: the result file in the run folder, T1 stage flags, nothing for other scenarios' (
