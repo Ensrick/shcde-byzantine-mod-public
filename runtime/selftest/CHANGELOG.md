@@ -1,5 +1,26 @@
 # Selftest changelog
 
+## 0.1.74 M1: the rally flag is a projectile; the M1 baseline control (2026-12-08)
+
+- 0.1.73 on the rig (run byz-20261208-000140-900ad7, #204 RC b4395da): selection order and result PASS, 49 Keep
+  clicks through the cursor path, no STRUCT_FLAG* building and no SE building event for the flag; the Well control
+  through the same path built a well. The native DLL (read-only) says why: the MAPPER_FLAG_TYPE0..3 press branch checks
+  the tile's host (an owned Keep or tower roof edge, owned gate, tower or crenelation) and the misc display bit 0x1000
+  (decoration there), then queues packet 0x45, whose handler calls `c_game_projectile_spawn` (SE's
+  BulkProjectileDetours signature) with type mapper - 110: a flag is projectile type 10 (SE `ProjectileType.Flag1`), not
+  a building. 0.1.73 could not see a placed flag.
+- A click now hits when SE's `ProjectileR3EventHooks.OnProjectileSpawn` (Post) reports a type-10 spawn for player 1 at
+  the clicked tile (world position / 8), polled every tick for up to 12 ticks; the readback after 40 ticks needs that
+  one spawn and exactly one new live type-10 projectile at the tile (census before the stage).
+  `M1Rules.FlagProjectileProblem` replaces `FlagPlacedProblem`. Every click row records the tile's logic flags,
+  structure id, edge state, misc display word, fly-grid id and height. The CreatePrefab diagnostic is gone (it is the
+  building route); the Well control stays.
+- `-M1Baseline` (runner) / `-byz-m1-baseline` (guard; batch M1 only, once): the lead's A/B control on the rig's own
+  stack. No #204 fixture is requested, built against or copied; `M1 baseline` checks the loaded APIShared has no
+  `MapperStartEvents`; then the skirmish and the rally flag without order checks. Runner lines check the SDK owns its
+  own StartMapperItem hook. GuardTests 1676 PASS (flag projectile rule, baseline guard); runner lib 420 PASS. #204
+  fixture 0.1.20 (rebuild only).
+
 ## 0.1.73 M1: the rally flag on the Keep (2026-12-07)
 
 - 0.1.70-0.1.72 on the rig (runs byz-20261207-150910-1b9111, -154752-fb3910, -160021-3e7ef8) clicked open ground near

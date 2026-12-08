@@ -93,7 +93,8 @@ namespace ByzantineSelfTest.M1Mapper
     }
 
     /// <summary>0.1.70: a live building that was not alive (slot and global id) before the rally-flag placement. 0.1.73: live
-    /// means NeedsInit or IsAlive (a fresh placement starts NeedsInit); <see cref="State"/> records which.</summary>
+    /// means NeedsInit or IsAlive (a fresh placement starts NeedsInit); <see cref="State"/> records which. 0.1.74: the flag
+    /// itself is a projectile (<see cref="M1FlagProjectile"/>); buildings describe the host and the Well control.</summary>
     internal struct M1NewBuilding
     {
         internal int Slot;
@@ -106,25 +107,52 @@ namespace ByzantineSelfTest.M1Mapper
         public override string ToString() => $"building {Slot} (global {Global}) {Type} of player {Owner} at {X},{Y} size {Size}" + (string.IsNullOrEmpty(State) ? "" : " " + State);
     }
 
+    /// <summary>0.1.74: one Script Extender ProjectileR3EventHooks.OnProjectileSpawn (Post) of a flag type. A placed flag
+    /// is a decoration projectile, not a building: the native press branch of MAPPER_FLAG_TYPE0..3 queues packet 0x45,
+    /// whose handler calls c_game_projectile_spawn(manager, 0, player, player, x * 8, y * 8, height, x * 8, y * 8, height,
+    /// type, 0) with type 10..13 (SE ProjectileType Flag1, Flag3, Flag2, CrusaderFlag) for mappers 120..123.</summary>
+    internal struct M1FlagSpawn
+    {
+        internal int Tick, Player, Type, WorldX, WorldY, Elevation;
+        internal long Return;
+        internal int TileX => WorldX / 8;
+        internal int TileY => WorldY / 8;
+        public override string ToString() => $"spawn t{Tick} type {Type} player {Player} world {WorldX},{WorldY} (tile {TileX},{TileY}) elevation {Elevation} ret {Return}";
+    }
+
+    /// <summary>0.1.74: a flag-type projectile record that was not there (id and global id) before the flag stage.</summary>
+    internal struct M1FlagProjectile
+    {
+        internal int Id, Type, Player, WorldX, WorldY, CurrentX, CurrentY;
+        internal uint Global;
+        internal string State;
+        internal bool Live => State != "None" && State != "MarkedForDeletion";
+        internal bool At(int x, int y) => (WorldX / 8 == x && WorldY / 8 == y) || (CurrentX == x && CurrentY == y);
+        public override string ToString() => $"projectile {Id} (global {Global}) type {Type} player {Player} world {WorldX},{WorldY} current {CurrentX},{CurrentY} {State}";
+    }
+
     internal static class M1Rules
     {
-        /// <summary>0.1.70 (Serpens on #204, 2026-12-04: "the flag can actually be placed"): null when exactly one new live
-        /// STRUCT_FLAG* building exists, owned by <paramref name="owner"/>, and other new buildings (the computer lord keeps
-        /// building) are ignored. 0.1.73: a flag goes on a castle host (crusader.txt: "Add flags and banners to your Keep,
-        /// towers, gates and wall crenelations"), so the flag must lie on the <paramref name="host"/>'s footprint or one tile
-        /// beside it, and the clicked tile's building id (SE GameTileManagerAPI.GetTileBuildingId, the 1-based slot) must
-        /// name the flag or the host.</summary>
-        internal static string FlagPlacedProblem(IList<M1NewBuilding> created, int owner, int x, int y, int tileBuilding, M1NewBuilding host, out M1NewBuilding flag)
+        /// <summary>0.1.74 flag type of a flag mapper (native press branch of MAPPER_FLAG_TYPE0..3: 10..13), else -1.</summary>
+        internal static int FlagProjectileType(int mapper) => mapper >= 120 && mapper <= 123 ? mapper - 110 : -1;
+
+        /// <summary>0.1.74 (Serpens on #204, 2026-12-04: "the flag can actually be placed"): null when exactly one flag
+        /// spawn of <paramref name="type"/> for <paramref name="owner"/> at the clicked tile was reported, and exactly one new
+        /// live projectile of that type lies at the clicked tile (its world position divided by 8, or its current tile).
+        /// New records elsewhere (the computer lord) are ignored; flag spawns of other players are ignored.</summary>
+        internal static string FlagProjectileProblem(IList<M1FlagSpawn> spawns, IList<M1FlagProjectile> created, int owner, int type, int x, int y, out M1FlagProjectile flag)
         {
             flag = default;
-            var all = created ?? new List<M1NewBuilding>();
-            var flags = all.Where(b => b.Type != null && b.Type.StartsWith("STRUCT_FLAG", StringComparison.Ordinal)).ToList();
-            if (flags.Count != 1) return $"{flags.Count} new STRUCT_FLAG* building(s), expected 1 (new: {(all.Count == 0 ? "none" : string.Join("; ", all))})";
-            var f = flags[0];
-            if (f.Owner != owner) return $"the new flag belongs to player {f.Owner}, not {owner}: {f}";
-            if (!host.OnOrBeside(f.X, f.Y)) return $"the new flag is not on the host ({host}): {f}";
-            if (tileBuilding != f.Slot && tileBuilding != host.Slot) return $"tile {x},{y} names building {tileBuilding}, neither the new flag {f.Slot} nor the host {host.Slot}";
-            flag = f;
+            var allSpawns = spawns ?? new List<M1FlagSpawn>();
+            var mine = allSpawns.Where(s => s.Player == owner && s.Type == type).ToList();
+            var here = mine.Where(s => s.TileX == x && s.TileY == y).ToList();
+            if (here.Count != 1)
+                return $"{here.Count} flag spawn(s) of type {type} for player {owner} at {x},{y}, expected 1 (player-{owner} flag spawns: {(mine.Count == 0 ? "none" : string.Join("; ", mine))})";
+            var all = created ?? new List<M1FlagProjectile>();
+            var live = all.Where(p => p.Type == type && p.Live && p.At(x, y)).ToList();
+            if (live.Count != 1)
+                return $"{live.Count} new live type-{type} projectile(s) at {x},{y}, expected 1 (new: {(all.Count == 0 ? "none" : string.Join("; ", all))})";
+            flag = live[0];
             return null;
         }
 

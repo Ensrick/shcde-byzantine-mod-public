@@ -113,6 +113,7 @@
 param(
     [ValidateSet('S0', 'S1', 'S2', 'S3', 'S4', 'S5', 'N1', 'L1', 'M1', 'M2', 'H1', 'T1')][string]$Scenario = 'S0',
     [string]$MapperFixture = '',     # 0.1.51, M1/M2: built #204 fixture DLL; default runtime\selftest-mapperstart\bin\Release\net481\ByzantineSelfTest.MapperStart.dll
+    [switch]$M1Baseline,             # 0.1.74, M1 only: the A/B baseline control on the rig's own stack, without the #204 fixture
     [switch]$L1AcceptedCells,        # L1 only (APIShared #203 profile): require the accepted-cell broker line, refuse an already-modified site
     [string]$HandicapDriver = '',    # 0.1.66, H1: the Handicap self-test driver DLL; default <repos>\CrusaderDEHandicap\tests\CrusaderDEHandicap.SelfTest\bin\Release\CrusaderDEHandicap.SelfTest.dll
     [switch]$HandicapApiSharedLifecycle,   # H1 only: UseApiSharedLifecycle = true in the run's Handicap settings (Handicap 1.3.10+)
@@ -198,6 +199,7 @@ if ($L1AcceptedCells -and ($Recover -or $Scenario -ne 'L1')) { throw '-L1Accepte
 if ($Scenario -eq 'L1' -and $GraphicsStartup) { throw '-Scenario L1 is batch only (Landscape Framework''s self-test requires -batchmode).' }
 if ($Scenario -in @('M1', 'M2') -and $GraphicsStartup) { throw '-Scenario M1/M2 are batch only.' }
 if ($MapperFixture -and ($Recover -or $Scenario -notin @('M1', 'M2'))) { throw '-MapperFixture permits only -Scenario M1 or M2.' }
+if ($M1Baseline -and ($Recover -or $Scenario -ne 'M1' -or $MapperFixture)) { throw '-M1Baseline permits only -Scenario M1, without -MapperFixture.' }
 if (($HandicapDriver -or $HandicapApiSharedLifecycle) -and ($Recover -or $Scenario -ne 'H1')) { throw '-HandicapDriver and -HandicapApiSharedLifecycle permit only -Scenario H1.' }
 if (($TweakerOnly -or $TweakerQuick -or $TweakerGameActionHook) -and ($Recover -or $Scenario -ne 'T1')) { throw '-TweakerOnly, -TweakerQuick and -TweakerGameActionHook permit only -Scenario T1.' }
 if ($TweakerOnly -and $TweakerQuick) { throw '-TweakerOnly and -TweakerQuick are mutually exclusive.' }
@@ -225,6 +227,8 @@ $scenarioArgs = if ($Recover) { '' } else { Get-ScenarioArguments $Scenario $S5O
 $scenarioArgsText = if ($scenarioArgs) { " $scenarioArgs" } else { '' }
 # 0.1.43 (naval-broker, #202 item 2): ByzantineNaval's test-only reachability census reads this game argument itself.
 $scenarioArgsText += Get-NavalCensusArgument ([bool]$NavalReachabilityCensus)
+# 0.1.74 (lead's A/B for #204): the harness runs M1 without the #204 fixture and its order checks.
+if ($M1Baseline) { $scenarioArgsText += ' -byz-m1-baseline' }
 # Actual runner only: capture before preflight/preparation, not its detached launcher or recovery.
 $runnerPreparationEntry = if (-not $Detach -and -not $Recover -and -not $DryRun) { Get-RunnerProcessMemorySnapshot } else { $null }
 
@@ -568,7 +572,15 @@ function Write-Verdict {
         catch { Add-RunnerLine 'FAIL' 'S5 paid recruitment witness' $_.Exception.Message }
     }
     # 0.1.51 (APIShared #204 step 1): the SDK observes APIShared's shared StartMapperItem hook and owns no detour on it.
-    if ($ctx.Scenario -in @('M1', 'M2')) {
+    $m1BaselineRun = $ctx.Contains('M1Baseline') -and $ctx.M1Baseline
+    if ($ctx.Scenario -eq 'M1' -and $m1BaselineRun) {
+        # 0.1.74 baseline control: the rig's own stack, so the SDK must own its StartMapperItem detour and not observe #204
+        $ms = Get-MapperStartupFindings (Join-Path $runDir 'LogOutput.log')
+        Add-RunnerLine $(if (-not $ms.Observing) { 'PASS' } else { 'FAIL' }) 'M1 baseline: the SDK does not observe a shared #204 hook' $(if ($ms.Observing) { 'LogOutput.log has the SDK''s "observing APIShared''s shared StartMapperItem hook" line: not the baseline stack' } else { 'no SDK "observing" line in LogOutput.log' })
+        if ($ms.ProbeSeen) { Add-RunnerLine $(if ($ms.SdkHooks.Count -ge 1) { 'PASS' } else { 'FAIL' }) 'M1 baseline: ByzantineSdk owns its own StartMapperItem hook (rig hook-chain probe)' $(if ($ms.SdkHooks.Count -ge 1) { "StartMapperItem hook owners: $($ms.Owners -join ', ')" } else { "no ByzantineSdk owner; owners: $(if ($ms.Owners.Count) { $ms.Owners -join ', ' } else { 'none recorded' })" }) }
+        else { Add-RunnerLine 'NOTE' 'M1 baseline hook-chain owners not checked: no rig hook-chain probe lines in LogOutput.log (rig profile only)' }
+    }
+    elseif ($ctx.Scenario -in @('M1', 'M2')) {
         $ms = Get-MapperStartupFindings (Join-Path $runDir 'LogOutput.log')
         Add-RunnerLine $(if ($ms.Observing -and -not $ms.Detour) { 'PASS' } else { 'FAIL' }) 'M1/M2 SDK observes APIShared''s shared StartMapperItem hook (startup proof)' $(if ($ms.Observing -and -not $ms.Detour) { 'LogOutput.log has "Mapper start: observing APIShared''s shared StartMapperItem hook (no SDK detour)"' } elseif ($ms.Detour) { 'the SDK fell back to its own StartMapperItem detour (APIShared MapperStartEvents unavailable)' } else { 'no SDK "Mapper start:" line in LogOutput.log (SDK 1.0.0.4 candidate installed?)' })
         if ($ms.ProbeSeen) { Add-RunnerLine $(if ($ms.SdkHooks.Count -eq 0) { 'PASS' } else { 'FAIL' }) 'M1/M2 no ByzantineSdk hook on StartMapperItem (rig hook-chain probe)' $(if ($ms.SdkHooks.Count -eq 0) { "StartMapperItem hook owners: $(if ($ms.Owners.Count) { $ms.Owners -join ', ' } else { 'none recorded' })" } else { $ms.SdkHooks -join ' | ' }) }
@@ -776,6 +788,7 @@ function New-Context([string]$run, [string]$runId) {
         Schema = 'byz-selftest-runner/1'; RunId = $runId; Run = $run; Scenario = $Scenario; StallMs = $StallMs; Session = $Session
         GraphicsStartup = [bool]$GraphicsStartup; LaunchMode = $(if ($GraphicsStartup) { 'G0-private-desktop-graphics-startup' } else { 'batch' }); LaunchArguments = $null; PrivateDesktop = $null
         PaidRecruitment = $S5PaidRecruitment; PaidRecruitmentSpecSha = $paidSpecSha
+        M1Baseline = [bool]$M1Baseline
         S2CadenceObserver = [bool]$S2CadenceObserver; S2CadenceRun = $(if ($S2CadenceObserver) { $runId } else { $null })
         S1DdsBodyPreflight = [bool]$S1DdsBodyPreflight; S1DdsBodyRun = $(if ($S1DdsBodyPreflight) { $runId } else { $null })
         S1DdsFactoryProfile = [bool]$S1DdsFactoryProfile; S1DdsFactoryRun = $(if ($S1DdsFactoryProfile) { $runId } else { $null })
@@ -999,7 +1012,11 @@ if ($S3RetainedCargo) {
         else { Pre 'S3 cargo fixture built from committed source' $false ($cargoProv.Detail + ' (AGENTS.md rule 3)') }
     }
 }
-if ($Scenario -in @('M1', 'M2')) {
+if ($M1Baseline) {
+    # 0.1.74: no fixture is installed; the harness checks the loaded APIShared has no MapperStartEvents, the runner the SDK's own hook
+    Pre 'M1 baseline: the #204 fixture is not installed (A/B control on the rig''s own stack)' $false 'ByzantineSelfTest.MapperStart.dll is neither required nor copied; the harness and the post-run lines check the stack' -Info
+}
+if ($Scenario -in @('M1', 'M2') -and -not $M1Baseline) {
     $mapperProblems = @(Get-MapperFixtureProblems $GamePath $mapperDll $pluginSha)
     if (Test-Path -LiteralPath $mapperDll -PathType Leaf) { $mapperSha = Get-FileSha256 $mapperDll }
     Pre 'M1/M2: #204 fixture built against this harness, the installed APIShared and the installed ByzantineSdk' ($mapperProblems.Count -eq 0) $(if ($mapperProblems.Count) { $mapperProblems -join '; ' } else { "$mapperDll (sha256 $mapperSha)" })
@@ -1009,10 +1026,10 @@ if ($Scenario -in @('M1', 'M2')) {
         elseif ($AllowUncommittedBuild) { Pre 'M1/M2 fixture built from committed source' $false ("-AllowUncommittedBuild: " + $mapperProv.Detail) -Info }
         else { Pre 'M1/M2 fixture built from committed source' $false ($mapperProv.Detail + ' (AGENTS.md rule 3)') }
     }
-    if ($Scenario -eq 'M1') {
-        $m1MapProblem = Get-S3CargoMapProblem $GamePath (Get-S3CargoMapPin (Join-Path $repo 'runtime/selftest/src/S3EconomicContract.cs'))
-        Pre 'M1 skirmish world: the stock map The Killing Plains with the pinned SHA-256' (-not $m1MapProblem) $(if ($m1MapProblem) { $m1MapProblem } else { 'StreamingAssets\Maps\The Killing Plains.map matches S3EconomicContract.CargoSkirmishMapSha256' })
-    }
+}
+if ($Scenario -eq 'M1') {
+    $m1MapProblem = Get-S3CargoMapProblem $GamePath (Get-S3CargoMapPin (Join-Path $repo 'runtime/selftest/src/S3EconomicContract.cs'))
+    Pre 'M1 skirmish world: the stock map The Killing Plains with the pinned SHA-256' (-not $m1MapProblem) $(if ($m1MapProblem) { $m1MapProblem } else { 'StreamingAssets\Maps\The Killing Plains.map matches S3EconomicContract.CargoSkirmishMapSha256' })
 }
 if ($Scenario -eq 'L1') {
     $lfProblem = Get-LandscapeFixtureProblem $GamePath
@@ -1294,7 +1311,7 @@ try {
     Copy-Item -LiteralPath $pluginInfo -Destination $testPlugin
     $ctx.InstalledPluginSha = Get-FileSha256 (Join-Path $testPlugin 'ByzantineSelfTest.dll')
     if ($ctx.InstalledPluginSha -cne $pluginSha) { throw 'Installed test plugin differs from the preflight-qualified DLL.' }
-    if ($Scenario -in @('M1', 'M2')) {
+    if ($Scenario -in @('M1', 'M2') -and -not $M1Baseline) {
         Copy-Item -LiteralPath $mapperDll -Destination $testPlugin
         if ((Get-FileSha256 (Join-Path $testPlugin 'ByzantineSelfTest.MapperStart.dll')) -cne $mapperSha) { throw 'Installed #204 mapper fixture differs from the preflight-qualified DLL.' }
         Lock-Record "installed the test-only #204 fixture ByzantineSelfTest.MapperStart.dll (sha256 $mapperSha) into BepInEx\plugins\ByzantineSelfTest for self-test run $runId; archived with that folder after the run"

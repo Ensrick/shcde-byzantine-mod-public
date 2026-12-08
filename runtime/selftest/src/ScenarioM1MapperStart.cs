@@ -28,11 +28,16 @@
 //         through the game's own cursor path (MainControls.getMouseMapTilePosition and FatControler.overNoesisGUI hooked
 //         to report the tile and "not over the UI", then the left-button-down call, so EditorDirector.preDLLCallActions
 //         makes the hover and press right before DLL_RunTick), footprint edge tiles first, re-selecting with the hotkey
-//         call per tile. PASS when exactly one new STRUCT_FLAG* (NeedsInit or IsAlive) of player 1 lies on the Keep and the
-//         clicked tile names the flag or the Keep, read again after 40 ticks. If no tile takes it: diagnostics only (SE
-//         CreatePrefab of the flag on the Keep; a Well through the same cursor path on open ground), then FAIL. Player 1's
-//         placement-validation, build and spawn events are recorded throughout. This placement is committed in the
-//         disposable skirmish (never saved).
+//         call per tile. 0.1.74: a placed flag is a decoration PROJECTILE, not a building (native press branch of
+//         MAPPER_FLAG_TYPE0: host check, then packet 0x45, whose handler calls c_game_projectile_spawn with type 10, SE
+//         ProjectileType Flag1), so 0.1.73 could not see it. PASS when SE's OnProjectileSpawn reported exactly one type-10
+//         spawn for player 1 at the clicked tile and, 40 ticks later, exactly one new live type-10 projectile lies there.
+//         Each clicked tile's logic flags, structure id, decoration bit and edge state are recorded. If no tile takes it:
+//         a Well through the same cursor path on open ground (control only), then FAIL. This placement is committed in
+//         the disposable skirmish (never saved).
+//   M1 baseline (0.1.74, -byz-m1-baseline; lead's A/B for #204): the rig's baseline stack without the #204 fixture
+//       (APIShared without MapperStartEvents, the SDK with its own StartMapperItem detour): the same skirmish and the
+//       same rally-flag selection, click and readback, without the order checks (nothing observes the start).
 //   M2  the harness editor map, then one editor start (placeBuildingInteraction(MAPPER_GRANARY)): the in-game order
 //       (starting < camera Pre < camera Post < completed, SDK OnStarted after the camera Post, one result); the camera
 //       broker notifies in the editor too (it needs only a native world and mission session; framework-stack).
@@ -40,9 +45,9 @@
 //   StartMapperItem.
 //
 // IMPORTANT FOR AI AGENTS: every placement started here is cancelled (MainControls.CurrentAction 0, mouse state
-// cleared); only the rally flag is placed (in the disposable skirmish; when it fails, a diagnostic flag prefab and
-// a Well); nothing is saved. The fixture plugin is the
-// only code that references APIShared and the SDK.
+// cleared); only the rally flag is placed (in the disposable skirmish; when it fails, a Well as the control); nothing
+// is saved. The fixture plugin is the only code that references APIShared and the SDK (the baseline check reads the
+// loaded APIShared assembly by reflection only).
 //
 using System;
 using System.Collections.Generic;
@@ -66,8 +71,11 @@ namespace ByzantineSelfTest
         internal const string CheckCamera = "M1 family-building camera: centring without the policy, none with SuppressCamera";
         internal const string CheckEditorStart = "M2 editor mapper start: MapperStartEvents and SDK OnStarted in the map editor";
         internal const string CheckFlag = "M1 rally flag: MAPPER_FLAG_TYPE0 selected and placed through the stock player route";
+        internal const string CheckBaseline = "M1 baseline: no #204 fixture, APIShared without MapperStartEvents";
         internal static readonly string[] ExpectedM1 = { CheckProbe, CheckSkirmish, CheckArming, CheckCamera, CheckFlag };
+        internal static readonly string[] ExpectedM1Baseline = { CheckBaseline, CheckSkirmish, CheckFlag };
         internal static readonly string[] ExpectedM2 = { CheckProbe, CheckEditorStart };
+        private const string MapperStartEventsType = "APIShared.Presentation.MapperStartEvents";   // #204's public type
 
         private const int Owner = 1, MapperBarracks = 87, MapperStores = 52, MapperGranary = 80, MapperArmoury = 81;
         private const int MapperFlag = 120;   // MAPPER_FLAG_TYPE0 (game Enums.eMappers; KeyManager PlaceFlag1)
@@ -77,7 +85,7 @@ namespace ByzantineSelfTest
         private enum Phase { Probe, Begin, WaitSkirmish, Arm, CameraBuildings, CameraNext, CameraTail, CameraStarted, Flag, FlagCursor, FlagSettle, EditorStart, Done }
 
         private readonly SelfTestRun run;
-        private readonly bool editor;
+        private readonly bool editor, baseline;
         private Phase phase;
         private IM1MapperProbe probe;
         private float waitUntil, loadStarted;
@@ -100,9 +108,12 @@ namespace ByzantineSelfTest
 
         internal ScenarioM1MapperStart(SelfTestRun owner, bool editorStage)
         {
-            run = owner; editor = editorStage;
-            run.Ev.Bz("registry", false, "topic", editor ? "m2-mapper-start" : "m1-mapper-start", "writer", "byzantine.selftest.mapperstart (APIShared #204 observers)",
-                "harness_writes", editor ? "one editor placeBuildingInteraction, cancelled" : "skirmish start, 15 stone, placeBuildingInteraction starts (cancelled), view centre moves, one rally flag placed on the Keep (0.1.73; on failure a diagnostic flag prefab and a Well)",
+            run = owner; editor = editorStage; baseline = !editorStage && owner.Decision.M1Baseline;
+            run.Ev.Bz("registry", false, "topic", editor ? "m2-mapper-start" : baseline ? "m1-mapper-start-baseline" : "m1-mapper-start",
+                "writer", baseline ? "none (baseline control: no #204 fixture)" : "byzantine.selftest.mapperstart (APIShared #204 observers)",
+                "harness_writes", editor ? "one editor placeBuildingInteraction, cancelled"
+                    : baseline ? "skirmish start, one rally flag placed on the Keep (on failure a Well as the control)"
+                    : "skirmish start, 15 stone, placeBuildingInteraction starts (cancelled), view centre moves, one rally flag placed on the Keep (on failure a Well as the control)",
                 "note", editor ? "no placement is committed; nothing is saved" : "only the rally flag is placed, in the disposable skirmish; nothing is saved");
         }
 
@@ -134,7 +145,7 @@ namespace ByzantineSelfTest
 
         private IEnumerable<string> Remaining()
         {
-            var all = editor ? ExpectedM2 : ExpectedM1;
+            var all = editor ? ExpectedM2 : baseline ? ExpectedM1Baseline : ExpectedM1;
             string current = CurrentCheck();
             return all.SkipWhile(c => c != current).Skip(1);
         }
@@ -143,7 +154,7 @@ namespace ByzantineSelfTest
         {
             switch (phase)
             {
-                case Phase.Probe: return CheckProbe;
+                case Phase.Probe: return baseline ? CheckBaseline : CheckProbe;
                 case Phase.Begin: case Phase.WaitSkirmish: return CheckSkirmish;
                 case Phase.Arm: return CheckArming;
                 case Phase.EditorStart: return CheckEditorStart;
@@ -176,6 +187,7 @@ namespace ByzantineSelfTest
 
         private void DoProbe()
         {
+            if (baseline) { DoBaselineProbe(); return; }
             probe = M1MapperHost.Probe;
             if (probe == null)
             {
@@ -185,6 +197,24 @@ namespace ByzantineSelfTest
             if (!probe.EnsureRegistered(out string detail)) { Fail(CheckProbe, detail + "; " + probe.Identity); return; }
             run.Ev.Pass(CheckProbe, detail + "; " + probe.Identity);
             phase = editor ? Phase.EditorStart : Phase.Begin;
+        }
+
+        // 0.1.74 baseline control: the #204 fixture must not be loaded and the loaded APIShared must not have #204's public
+        // MapperStartEvents (reflection over the loaded assembly only; the harness does not reference APIShared)
+        private void DoBaselineProbe()
+        {
+            if (M1MapperHost.Probe != null) { Fail(CheckBaseline, "the #204 fixture registered a probe in a baseline run: " + M1MapperHost.Probe.Identity); return; }
+            var api = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => string.Equals(a.GetName().Name, "APIShared", StringComparison.Ordinal));
+            if (api == null) { Fail(CheckBaseline, "no APIShared assembly is loaded"); return; }
+            Type events;
+            try { events = api.GetType(MapperStartEventsType, false); }
+            catch (Exception ex) { Fail(CheckBaseline, $"APIShared {api.GetName().Version}: type lookup threw {ex.GetType().Name}: {ex.Message}"); return; }
+            string where = $"APIShared {api.GetName().Version} ({Path.GetFileName(api.Location)})";
+            if (events != null) { Fail(CheckBaseline, $"{where} has {MapperStartEventsType}: this is not the baseline stack"); return; }
+            bool fixtureFile = File.Exists(Path.Combine(Path.GetDirectoryName(typeof(ScenarioM1MapperStart).Assembly.Location) ?? "", "ByzantineSelfTest.MapperStart.dll"));
+            if (fixtureFile) { Fail(CheckBaseline, "ByzantineSelfTest.MapperStart.dll is installed beside the harness in a baseline run"); return; }
+            run.Ev.Pass(CheckBaseline, $"{where} without {MapperStartEventsType}; no #204 fixture loaded or installed; the SDK's own StartMapperItem detour is checked by the runner");
+            phase = Phase.Begin;
         }
 
         // ---- skirmish (the S3 cargo world's route)
@@ -243,7 +273,7 @@ namespace ByzantineSelfTest
             string problem = SkirmishProblem(out string detail);
             if (!readyTicks.Observe(SelfTestDriver.Ticks, problem == null)) return;
             run.Ev.Pass(CheckSkirmish, $"{detail}; The Killing Plains through the stock RestartSkirmishGame route, briefing resumed {briefingResumes} time(s)");
-            phase = Phase.Arm;
+            phase = baseline ? Phase.Flag : Phase.Arm;
         }
 
         private string SkirmishProblem(out string detail)
@@ -560,15 +590,24 @@ namespace ByzantineSelfTest
         // (updateLeftMouseStateForEngine(1)) and the stock code makes the press. Each tile after the first is re-selected
         // with the PlaceFlag1 call, as a player pressing the hotkey again.
         //
-        // A new building counts in NeedsInit or IsAlive (a fresh placement starts NeedsInit). When one appears it is read
-        // again after 40 ticks: PASS needs exactly one new STRUCT_FLAG* of player 1 on the Keep (footprint grown by one
-        // tile) and the clicked tile naming the flag or the Keep. If no tile takes the flag, two diagnostics follow, neither
-        // counted as a pass: the Script Extender's CreatePrefab of the same flag (free) on the first Keep tiles, which says
-        // whether the engine accepts a flag there at all, and a Well through the same cursor path on open ground, which says
-        // whether the path places anything. Player 1's placement-validation, build and spawn events (and the count of all
-        // players' events) are recorded throughout. The placement is committed in the disposable skirmish (never saved).
+        // 0.1.74: a placed flag is a decoration projectile, not a building, which is why 0.1.70-0.1.73 never saw one
+        // (rig run byz-20261208-000140-900ad7 looked only for STRUCT_FLAG* buildings). The native DLL (read-only, CrusaderDE.dll
+        // 2026-08-24): DLL_MapAction -> FUN_18008aaf0 -> FUN_180090cd0, whose MAPPER_FLAG_TYPE0..3 branch on the press
+        // (constructingOnly false) asks FUN_18006b530 for the tile's host (an owned Keep or tower roof edge, an owned gate,
+        // tower or crenelation; negative = refused) and refuses a tile whose misc display bit 0x1000 is set (a decoration is
+        // there), then queues packet 0x45; its handler FUN_1800172b0 calls c_game_projectile_spawn (byte signature matches
+        // SE's BulkProjectileDetours) with type mapper - 110 (10 = SE ProjectileType Flag1) at world x * 8, y * 8.
+        //
+        // So a click counts as a hit when SE's OnProjectileSpawn (Post) reports a type-10 spawn for player 1 at the clicked
+        // tile (polled every tick for up to 12 ticks after the click: the packet runs on a later tick). The hit is read again
+        // after 40 ticks: PASS needs exactly that one spawn and exactly one new live type-10 projectile at the tile (census of
+        // type-10 projectiles before the stage). Every clicked tile's logic flags, structure id, misc display word, fly-grid
+        // id and edge state (a neighbour with another structure id) are recorded. If no tile takes the flag, a Well through
+        // the same cursor path on open ground says whether the path places anything (control, never a pass). Player 1's
+        // placement-validation, build and spawn events and flag spawns (and the count of all players' events) are recorded
+        // throughout. The placement is committed in the disposable skirmish (never saved).
 
-        private const int FlagSettleTicks = 40, FlagHoverTicks = 3, FlagProbeTicks = 4, FlagEventCap = 240, FlagMaxTiles = 225, FlagPrefabProbes = 3;
+        private const int FlagSettleTicks = 40, FlagHoverTicks = 3, FlagProbeTicks = 12, FlagEventCap = 240, FlagMaxTiles = 225;
         private const int MapperWell = 330;   // MAPPER_WELL (game Enums.eMappers; KeyManager PlaceWell)
         private const float FlagSettleSeconds = 2f;
         private int flagX = -1, flagY = -1, flagSub, flagResult, flagPlayer, flagIndex, flagHovers, flagEngineMark, flagAllMark;
@@ -576,14 +615,17 @@ namespace ByzantineSelfTest
         private long flagGoldBefore;
         private string flagEvents, flagKeepNote = "";
         private M1NewBuilding flagKeep;
-        private Dictionary<int, uint> flagBefore;
+        private Dictionary<int, uint> flagBefore, flagProjectilesBefore;
+        private readonly List<M1FlagSpawn> flagSpawns = new List<M1FlagSpawn>();
+        private int flagSpawnMark, flagType = -1;
+        private string flagTileState = "";
         private readonly List<(int X, int Y)> flagTiles = new List<(int, int)>();
         private readonly List<string> flagAttemptNotes = new List<string>();
         private readonly List<string> flagEngine = new List<string>();
         private readonly object flagEngineGate = new object();
         private bool flagBlockedHover, flagBlockedPress, flagControl;
         private string flagCursorNote = "";
-        private IDisposable flagValidationSub, flagBuildSub, flagSpawnSub;
+        private IDisposable flagValidationSub, flagBuildSub, flagSpawnSub, flagProjectileSub;
 
         // the cursor hooks (main thread: EditorDirector.Update reads both every frame)
         private delegate void TileOrig(global::MainControls self, ref float x, ref float y);
@@ -635,24 +677,38 @@ namespace ByzantineSelfTest
                 phase = Phase.Done;
                 return;
             }
+            flagType = M1Rules.FlagProjectileType(MapperFlag);
             flagBefore = AliveBuildings();
+            flagProjectilesBefore = FlagProjectiles().ToDictionary(p => p.Id, p => p.Global);
             flagGoldBefore = Gold();
             run.Ev.Json("type", "m1-flag-host", "keep", flagKeep.ToString(), "tiles", flagTiles.Count, "order", string.Join(" ", flagTiles.Select(t => $"{t.X},{t.Y}")),
-                "flagsBefore", string.Join("; ", Flags()), "note", flagKeepNote,
+                "flagProjectileType", flagType, "flagProjectilesBefore", flagProjectilesBefore.Count, "note", flagKeepNote,
                 "source", "crusader.txt: \"Add flags and banners to your Keep, towers, gates and wall crenelations to give them a personal touch.\"");
             FlagHook();
-            int from = probe.Count;
-            probe.SuppressCamera = false;
+            int from = baseline ? 0 : probe.Count;
+            if (!baseline) probe.SuppressCamera = false;
             ed.placeBuildingInteraction((global::Enums.eMappers)MapperFlag);   // KeyManager's PlaceFlag1 call
             int action = controls.CurrentAction;
             flagSub = controls.CurrentSubAction;
-            var evs = Events(from);
-            flagEvents = M1Rules.Describe(evs);
-            string problem = M1Rules.CheckInvocation(evs, MapperFlag, inGame: true, suppress: false, out flagResult);
-            run.Ev.Json("type", "m1-flag-select", "mapper", MapperFlag, "available", available, "action", action, "subAction", flagSub, "result", flagResult,
-                "events", flagEvents, "route", "KeyManager PlaceFlag1: IsMapperAvailable(120), then EditorDirector.placeBuildingInteraction(MAPPER_FLAG_TYPE0)");
-            if (problem != null) { Fail(CheckFlag, "selection: " + problem); return; }
-            if (flagResult < 0 || action != 5) { Fail(CheckFlag, $"selection: native result {flagResult}, MainControls action {action} (expected a result >= 0 and action 5); {flagEvents}"); return; }
+            if (baseline)
+            {
+                // baseline control: nothing observes the start; the selection must arm the flag (action 5, sub-action 120)
+                flagEvents = "baseline: no #204 observer";
+                flagResult = -1;   // not observable without #204
+                run.Ev.Json("type", "m1-flag-select", "mapper", MapperFlag, "available", available, "action", action, "subAction", flagSub, "baseline", true,
+                    "route", "KeyManager PlaceFlag1: IsMapperAvailable(120), then EditorDirector.placeBuildingInteraction(MAPPER_FLAG_TYPE0)");
+                if (action != 5 || flagSub != MapperFlag) { Fail(CheckFlag, $"baseline selection: MainControls action {action}, sub-action {flagSub} (expected 5 and {MapperFlag})"); return; }
+            }
+            else
+            {
+                var evs = Events(from);
+                flagEvents = M1Rules.Describe(evs);
+                string problem = M1Rules.CheckInvocation(evs, MapperFlag, inGame: true, suppress: false, out flagResult);
+                run.Ev.Json("type", "m1-flag-select", "mapper", MapperFlag, "available", available, "action", action, "subAction", flagSub, "result", flagResult,
+                    "events", flagEvents, "route", "KeyManager PlaceFlag1: IsMapperAvailable(120), then EditorDirector.placeBuildingInteraction(MAPPER_FLAG_TYPE0)");
+                if (problem != null) { Fail(CheckFlag, "selection: " + problem); return; }
+                if (flagResult < 0 || action != 5) { Fail(CheckFlag, $"selection: native result {flagResult}, MainControls action {action} (expected a result >= 0 and action 5); {flagEvents}"); return; }
+            }
             flagPlayer = ed.ActivePlayerID;
             flagIndex = 0;
             StartFlagClick();
@@ -671,8 +727,9 @@ namespace ByzantineSelfTest
                 if (controls.CurrentAction != 5) { FlagDiagnose($"tile {flagIndex + 1}: re-selection left MainControls action {controls.CurrentAction}, not 5"); return; }
                 flagSub = controls.CurrentSubAction;
             }
-            lock (flagEngineGate) { flagEngineMark = flagEngineTotal; flagAllMark = flagAllPlayers; }
+            lock (flagEngineGate) { flagEngineMark = flagEngineTotal; flagAllMark = flagAllPlayers; flagSpawnMark = flagSpawns.Count; }
             flagHovers = 0; flagBlockedHover = flagBlockedPress = false;
+            flagTileState = TileState(flagX, flagY);
             string why = ArmCursor(flagX, flagY);
             if (why != null) { FlagDiagnose($"tile {flagIndex + 1} {flagX},{flagY}: cursor path not run: {why}"); return; }
             cursorArmTick = SelfTestDriver.Ticks; cursorClickTick = -1;
@@ -723,33 +780,36 @@ namespace ByzantineSelfTest
                     $"mouse state for the engine after the click {ed.peekleftMouseStateForEngine()}";
                 return;
             }
-            if (ticks - cursorClickTick < FlagProbeTicks) return;
+            int since = ticks - cursorClickTick;
+            // a flag is a projectile spawned by packet 0x45 on a later tick: poll for it every tick, up to FlagProbeTicks
+            bool spawned = !flagControl && SpawnsSince(flagSpawnMark).Any(s => s.Player == Owner && s.Type == flagType && s.TileX == flagX && s.TileY == flagY);
+            if (!spawned && since < (flagControl ? 4 : FlagProbeTicks)) return;
             cursorArmed = false;
             flagBlockedPress = PlacementBlocked();
-            flagCursorNote += $", {ed.peekleftMouseStateForEngine()} {FlagProbeTicks} ticks later";
+            flagCursorNote += $", {ed.peekleftMouseStateForEngine()} {since} ticks later";
             var created = NewBuildings(flagBefore);
-            string want = flagControl ? "STRUCT_WELL" : "STRUCT_FLAG";
-            bool hit = created.Any(b => b.Type != null && b.Type.StartsWith(want, StringComparison.Ordinal));
+            bool hit = flagControl ? created.Any(b => b.Type != null && b.Type.StartsWith("STRUCT_WELL", StringComparison.Ordinal)) : spawned;
             string engine = FlagEngineSince();
+            string spawnRows = string.Join("; ", SpawnsSince(flagSpawnMark));
             run.Ev.Json("type", flagControl ? "m1-flag-control-well" : "m1-flag-click", "tile", flagIndex + 1, "x", flagX, "y", flagY, "player", flagPlayer,
-                "subAction", flagSub, "blockedAfterHover", flagBlockedHover, "blockedAfterPress", flagBlockedPress, "cursor", flagCursorNote,
-                "actionAfter", global::MainControls.instance.CurrentAction, "newBuildings", string.Join("; ", created), "hit", hit, "engine", engine,
+                "subAction", flagSub, "tileState", flagTileState, "blockedAfterHover", flagBlockedHover, "blockedAfterPress", flagBlockedPress, "cursor", flagCursorNote,
+                "actionAfter", global::MainControls.instance.CurrentAction, "flagSpawns", spawnRows, "newBuildings", string.Join("; ", created), "hit", hit, "ticksAfterClick", since, "engine", engine,
                 "route", "EditorDirector.Update -> MainControls.getMouseMapTilePosition (tile) -> preDLLCallActions hover PlaceMapperItem(sub, x, y, 0, ActivePlayerID, true, true, 0) each tick; " +
                     "updateLeftMouseStateForEngine(1) -> preDLLCallActions press PlaceMapperItem(sub, x, y, 0, ActivePlayerID, true, false, 1), clearMouseStateForEngine() -> DLL_RunTick(mouseOver = tile)");
             if (flagControl)
             {
-                flagAttemptNotes.Add($"control: a Well through the same cursor path at {flagX},{flagY}: {(hit ? "built (" + string.Join("; ", created.Where(b => b.Type.StartsWith(want, StringComparison.Ordinal))) + ")" : "nothing built")}; engine [{engine}]; {flagCursorNote}");
+                flagAttemptNotes.Add($"control: a Well through the same cursor path at {flagX},{flagY}: {(hit ? "built (" + string.Join("; ", created.Where(b => b.Type != null && b.Type.StartsWith("STRUCT_WELL", StringComparison.Ordinal))) + ")" : "nothing built")}; engine [{engine}]; {flagCursorNote}");
                 FlagFinish("no Keep tile took the flag through the stock player route; " + flagKeep + "; " + string.Join(" | ", flagAttemptNotes));
                 return;
             }
             if (hit)
             {
-                flagAttemptNotes.Add($"tile {flagIndex + 1} {flagX},{flagY}: a flag appeared {FlagProbeTicks} ticks after the click; {flagCursorNote}");
+                flagAttemptNotes.Add($"tile {flagIndex + 1} {flagX},{flagY} [{flagTileState}]: flag spawn {since} tick(s) after the click ({spawnRows}); {flagCursorNote}");
                 waitUntil = Time() + FlagSettleSeconds; waitTicks = SelfTestDriver.Ticks + FlagSettleTicks;
                 phase = Phase.FlagSettle;
                 return;
             }
-            if (flagAttemptNotes.Count < 6) flagAttemptNotes.Add($"tile {flagIndex + 1} {flagX},{flagY}: nothing; engine [{engine}]; {flagCursorNote}");
+            if (flagAttemptNotes.Count < 6) flagAttemptNotes.Add($"tile {flagIndex + 1} {flagX},{flagY} [{flagTileState}]: no flag spawn; flag spawns [{(spawnRows.Length == 0 ? "none" : spawnRows)}]; engine [{engine}]; {flagCursorNote}");
             flagIndex++;
             if (flagIndex < flagTiles.Count) { StartFlagClick(); return; }
             FlagDiagnose($"none of the {flagTiles.Count} Keep tile(s) took the flag");
@@ -758,42 +818,29 @@ namespace ByzantineSelfTest
         private void FlagSettle()
         {
             if (Time() < waitUntil || SelfTestDriver.Ticks < waitTicks) return;
-            var created = NewBuildings(flagBefore);
-            int tileBuilding = TileBuilding(flagX, flagY);
+            var created = FlagProjectiles().Where(p => !(flagProjectilesBefore.TryGetValue(p.Id, out uint g) && g == p.Global)).ToList();
+            var spawns = SpawnsSince(flagSpawnMark);
             long goldAfter = Gold();
-            string problem = M1Rules.FlagPlacedProblem(created, Owner, flagX, flagY, tileBuilding, flagKeep, out M1NewBuilding flag);
+            string tileAfter = TileState(flagX, flagY);
+            string problem = M1Rules.FlagProjectileProblem(spawns, created, Owner, flagType, flagX, flagY, out M1FlagProjectile flag);
             string engine = FlagEngineSince();
-            run.Ev.Json("type", "m1-flag-readback", "tile", flagIndex + 1, "x", flagX, "y", flagY, "tileBuilding", tileBuilding, "keep", flagKeep.ToString(),
-                "newBuildings", string.Join("; ", created), "goldBefore", flagGoldBefore, "goldAfter", goldAfter, "ticksAfter", FlagSettleTicks, "engine", engine, "verdict", problem ?? "placed");
-            string detail = $"selection: native result {flagResult}, action 5 (sub {flagSub}); {flagEvents}; clicked {flagX},{flagY} on {flagKeep} for player {flagPlayer} " +
-                $"(Keep tile {flagIndex + 1} of {flagTiles.Count}); after {FlagSettleTicks} ticks: {(problem == null ? flag.ToString() : string.Join("; ", created))}, tile names building {tileBuilding}; " +
-                $"gold {flagGoldBefore} -> {goldAfter}; engine [{engine}]; " + string.Join(" | ", flagAttemptNotes);
+            run.Ev.Json("type", "m1-flag-readback", "tile", flagIndex + 1, "x", flagX, "y", flagY, "keep", flagKeep.ToString(), "flagProjectileType", flagType,
+                "flagSpawns", string.Join("; ", spawns), "newFlagProjectiles", string.Join("; ", created), "tileStateBefore", flagTileState, "tileStateAfter", tileAfter,
+                "goldBefore", flagGoldBefore, "goldAfter", goldAfter, "ticksAfter", FlagSettleTicks, "engine", engine, "verdict", problem ?? "placed");
+            string selection = baseline ? $"baseline selection (no #204): action 5, sub-action {flagSub}" : $"selection: native result {flagResult}, action 5 (sub {flagSub}); {flagEvents}";
+            string detail = $"{selection}; clicked {flagX},{flagY} on {flagKeep} for player {flagPlayer} (Keep tile {flagIndex + 1} of {flagTiles.Count}); " +
+                $"after {FlagSettleTicks} ticks: {(problem == null ? flag.ToString() : "new flag projectiles: " + (created.Count == 0 ? "none" : string.Join("; ", created)))}; " +
+                $"tile before [{flagTileState}], after [{tileAfter}]; gold {flagGoldBefore} -> {goldAfter}; engine [{engine}]; " + string.Join(" | ", flagAttemptNotes);
             FlagFinish(problem == null ? null : problem + "; " + detail, detail);
         }
 
-        // no Keep tile took the flag: does the engine accept one there (CreatePrefab), and does the path place anything (Well)?
+        // no Keep tile took the flag: does the path place anything (a Well on open ground)? 0.1.74: the 0.1.73 CreatePrefab
+        // diagnostic is gone: CreatePrefab is the building route (c_game_player_build_structure), a flag is a projectile.
         private void FlagDiagnose(string why)
         {
             FlagUnhookCursor();
             Cancel();
             flagAttemptNotes.Add(why);
-            var prefab = new List<string>();
-            for (int i = 0; i < flagTiles.Count && i < FlagPrefabProbes; i++)
-            {
-                var (x, y) = flagTiles[i];
-                long result;
-                lock (run.EngineLock)
-                {
-                    try { result = GameBuildingManagerAPI.Instance.CreatePrefab(Owner, x, y, (eMappers)MapperFlag, 0, 0, true, false); }
-                    catch (Exception ex) { prefab.Add($"{x},{y} threw {ex.GetType().Name}"); continue; }
-                }
-                var made = NewBuildings(flagBefore).Where(b => b.Type != null && b.Type.StartsWith("STRUCT_FLAG", StringComparison.Ordinal)).ToList();
-                prefab.Add($"{x},{y} returned {result}, flags now {(made.Count == 0 ? "none" : string.Join("; ", made))}");
-                if (made.Count > 0) break;
-            }
-            run.Ev.Json("type", "m1-flag-control-prefab", "probes", string.Join(" | ", prefab),
-                "route", "GameBuildingManagerAPI.CreatePrefab(1, x, y, MAPPER_FLAG_TYPE0, 0, 0, free true, bypass false): diagnostic only, not the player route");
-            flagAttemptNotes.Add("diagnostic CreatePrefab of the flag on the Keep: " + string.Join(" | ", prefab));
             // the Well control through the same cursor path on open ground
             var ed = global::EditorDirector.instance;
             if (!PickGroundTile(out int gx, out int gy, out string groundNote)) { FlagFinish(string.Join(" | ", flagAttemptNotes) + "; Well control not run: " + groundNote); return; }
@@ -836,6 +883,75 @@ namespace ByzantineSelfTest
                 FlagNote(e.PlayerId, () => $"build {e.Phase} {e.Mappers} {e.TileX},{e.TileY} free {e.IsFree}"));
             flagSpawnSub = BuildingR3EventHooks.OnBuildingSpawn.Observable.Subscribe(e =>
                 FlagNote(e.PlayerId, () => $"spawn {e.Phase} {e.Building} {e.TileX},{e.TileY} ret {e.ReturnValue}"));
+            // 0.1.74: the flag is a projectile (packet 0x45 -> c_game_projectile_spawn, types 10..13); other types are ignored
+            flagProjectileSub = ProjectileR3EventHooks.OnProjectileSpawn.Observable.Subscribe(e =>
+            {
+                int type = (int)e.ProjectileType;
+                if (type < 10 || type > 13) return;
+                FlagNote(e.PlayerSourceId, () => $"projectile {e.Phase} type {type} ({e.ProjectileType}) world {e.SourceWorldTileX},{e.SourceWorldTileY} ret {e.ReturnValue}");
+                if (e.Phase != EventHookPhase.Post) return;
+                lock (flagEngineGate)
+                    if (flagSpawns.Count < FlagEventCap)
+                        flagSpawns.Add(new M1FlagSpawn { Tick = SelfTestDriver.Ticks, Player = e.PlayerSourceId, Type = type, WorldX = e.SourceWorldTileX, WorldY = e.SourceWorldTileY,
+                            Elevation = e.SourceElevation, Return = e.ReturnValue });
+            });
+        }
+
+        private List<M1FlagSpawn> SpawnsSince(int mark)
+        {
+            lock (flagEngineGate) return flagSpawns.Skip(mark).ToList();
+        }
+
+        // every flag-type projectile record (any owner, any state): id, global id, state, player, world and current tile
+        private List<M1FlagProjectile> FlagProjectiles()
+        {
+            var list = new List<M1FlagProjectile>();
+            if (flagType < 0) return list;
+            lock (run.EngineLock)
+            {
+                var api = GameProjectileManagerAPI.Instance;
+                var ids = new List<int>();
+                api.GetAllProjectiles(ids, null, (ProjectileType)(ushort)flagType);
+                foreach (int id in ids)
+                {
+                    if (!api.TryGetProjectileById(id, out GameProjectile* p) || p == null) continue;
+                    list.Add(new M1FlagProjectile { Id = id, Global = p->r_GlobalId, Type = (int)p->r_ProjectileType, Player = (int)p->r_PlayerSourceId, State = p->r_AliveState.ToString(),
+                        WorldX = p->r_SourceWorldTileX, WorldY = p->r_SourceWorldTileY, CurrentX = p->r_CurrentTileX, CurrentY = p->r_CurrentTileY });
+                }
+            }
+            return list;
+        }
+
+        // the native flag host check's inputs for one tile (SE GameTileManagerView): logic flags (IsElevated 0x10000000,
+        // IsBuilding 0x400, CrenelatedHigh 0x400000, CrenelatedLow 0x200), structure id, edge (a neighbour with another
+        // structure id), misc display word (0x1000: a decoration is there), fly-grid projectile id, height
+        private string TileState(int x, int y)
+        {
+            lock (run.EngineLock)
+            {
+                var tiles = GameTileManagerAPI.Instance;
+                int id = tiles.GetTileId(x, y);
+                if (!tiles.IsValidTileId(id)) return "invalid tile";
+                var view = tiles.TileManager;
+                int logic = view.LogicGrid[id];
+                int structure = view.StructureGrid[id];
+                bool edge = false;
+                for (int dy = -1; dy <= 1 && !edge; dy++)
+                    for (int dx = -1; dx <= 1; dx++)
+                    {
+                        if (dx == 0 && dy == 0) continue;
+                        int n = tiles.GetTileId(x + dx, y + dy);
+                        if (!tiles.IsValidTileId(n) || view.StructureGrid[n] != structure) { edge = true; break; }
+                    }
+                var bits = new List<string>();
+                if ((logic & 0x10000000) != 0) bits.Add("elevated");
+                if ((logic & 0x400) != 0) bits.Add("building");
+                if ((logic & 0x100) != 0) bits.Add("wall");
+                if ((logic & 0x400000) != 0) bits.Add("crenHigh");
+                if ((logic & 0x200) != 0) bits.Add("crenLow");
+                return $"logic 0x{logic:X8} ({(bits.Count == 0 ? "-" : string.Join("+", bits))}), structure {structure}{(edge ? " edge" : " inner")}, " +
+                    $"misc 0x{view.MiscDisplayGrid[id]:X4}, fly {view.FlyGrid[id]}, height {view.HeightGrid[id]}";
+            }
         }
 
         private void FlagNote(int player, Func<string> what)
@@ -873,8 +989,8 @@ namespace ByzantineSelfTest
         private void FlagUnhook()
         {
             FlagUnhookCursor();
-            flagValidationSub?.Dispose(); flagBuildSub?.Dispose(); flagSpawnSub?.Dispose();
-            flagValidationSub = flagBuildSub = flagSpawnSub = null;
+            flagValidationSub?.Dispose(); flagBuildSub?.Dispose(); flagSpawnSub?.Dispose(); flagProjectileSub?.Dispose();
+            flagValidationSub = flagBuildSub = flagSpawnSub = flagProjectileSub = null;
         }
 
         /// <summary>Player 1's Keep and its footprint tiles (up to 225, a 15x15 Keep), edge tiles first (the crenelations),
@@ -982,30 +1098,6 @@ namespace ByzantineSelfTest
             return list;
         }
 
-        // every live STRUCT_FLAG* on the map (any owner), for the record
-        private List<string> Flags()
-        {
-            var list = new List<string>();
-            lock (run.EngineLock)
-            {
-                var api = GameBuildingManagerAPI.Instance;
-                int span = api.GetBuildingsArray().Length;
-                for (int id = 1; id <= span; id++)
-                    if (api.TryGetBuildingById(id, out GameBuilding* b) && b != null && Live(b->r_AliveState) && b->r_BuildingType.ToString().StartsWith("STRUCT_FLAG", StringComparison.Ordinal))
-                        list.Add($"{id} {b->r_BuildingType} p{b->r_PlayerIdOwner} at {b->r_TilePositionXBegin},{b->r_TilePositionYBegin} size {b->r_OccupyTileGridSize}");
-            }
-            return list;
-        }
-
-        private int TileBuilding(int x, int y)
-        {
-            lock (run.EngineLock)
-            {
-                var tiles = GameTileManagerAPI.Instance;
-                int id = tiles.GetTileId(x, y);
-                return tiles.IsValidTileId(id) ? tiles.GetTileBuildingId(id) : -1;
-            }
-        }
 
         private long Gold()
         {
