@@ -1,0 +1,263 @@
+{
+  "schema": "border-rider-export-timings/1",
+  "date": "2026-12-09",
+  "baseline": {
+    "actions": 29,
+    "phase_facing_pairs": 13736,
+    "full_old_render_calls": {
+      "base_beauty": 27472,
+      "base_material_ids": 27472,
+      "base_semantic_audit": 13736,
+      "coat_beauty": 68680,
+      "shield_beauty": 82416,
+      "shield_material_ids": 82416
+    },
+    "full_old_render_calls_total": 302192,
+    "acts": {
+      "moving_aim_1": {
+        "lower_beauty": {
+          "wall_seconds": 142.8,
+          "blender_reported_seconds": 64.18999999999998,
+          "png_save_seconds": 4.080000000000001,
+          "sample_zero_to_finish_seconds": 19.779999999999998,
+          "renders": 512,
+          "last_phase": 63
+        },
+        "upper_beauty": {
+          "wall_seconds": 89.69999999999999,
+          "blender_reported_seconds": 64.85999999999999,
+          "png_save_seconds": 3.209999999999999,
+          "sample_zero_to_finish_seconds": 21.12,
+          "renders": 512,
+          "last_phase": 63
+        },
+        "lower_id": {
+          "wall_seconds": 117.30000000000001,
+          "blender_reported_seconds": 91.46999999999997,
+          "png_save_seconds": 2.090000000000001,
+          "sample_zero_to_finish_seconds": 6.0,
+          "renders": 512,
+          "last_phase": 63
+        },
+        "upper_id": {
+          "wall_seconds": 121.69999999999999,
+          "blender_reported_seconds": 95.64000000000001,
+          "png_save_seconds": 1.9000000000000012,
+          "sample_zero_to_finish_seconds": 6.359999999999998,
+          "renders": 512,
+          "last_phase": 63
+        }
+      },
+      "standing_aim_2": {
+        "lower_beauty": {
+          "wall_seconds": 131.6,
+          "blender_reported_seconds": 58.989999999999974,
+          "png_save_seconds": 2.559999999999999,
+          "sample_zero_to_finish_seconds": 17.95,
+          "renders": 512,
+          "last_phase": 63
+        },
+        "upper_beauty": {
+          "wall_seconds": 97.4,
+          "blender_reported_seconds": 72.09999999999998,
+          "png_save_seconds": 8.95,
+          "sample_zero_to_finish_seconds": 20.819999999999997,
+          "renders": 512,
+          "last_phase": 63
+        },
+        "lower_id": {
+          "wall_seconds": 127.0,
+          "blender_reported_seconds": 99.09000000000002,
+          "png_save_seconds": 7.429999999999995,
+          "sample_zero_to_finish_seconds": 5.249999999999999,
+          "renders": 512,
+          "last_phase": 63
+        },
+        "upper_id": {
+          "wall_seconds": 110.5,
+          "blender_reported_seconds": 84.34,
+          "png_save_seconds": 0.8300000000000004,
+          "sample_zero_to_finish_seconds": 3.9899999999999993,
+          "renders": 512,
+          "last_phase": 63
+        }
+      },
+      "standing_aim_3": {
+        "lower_beauty": {
+          "wall_seconds": 133.5,
+          "blender_reported_seconds": 59.10999999999998,
+          "png_save_seconds": 2.6000000000000005,
+          "sample_zero_to_finish_seconds": 18.070000000000004,
+          "renders": 512,
+          "last_phase": 63
+        },
+        "upper_beauty": {
+          "wall_seconds": 84.6,
+          "blender_reported_seconds": 60.85999999999997,
+          "png_save_seconds": 2.130000000000001,
+          "sample_zero_to_finish_seconds": 19.829999999999995,
+          "renders": 512,
+          "last_phase": 63
+        },
+        "lower_id": {
+          "wall_seconds": 116.6,
+          "blender_reported_seconds": 91.99,
+          "png_save_seconds": 1.7900000000000011,
+          "sample_zero_to_finish_seconds": 6.1899999999999995,
+          "renders": 512,
+          "last_phase": 63
+        },
+        "upper_id": {
+          "wall_seconds": 118.10000000000002,
+          "blender_reported_seconds": 93.60000000000002,
+          "png_save_seconds": 2.010000000000001,
+          "sample_zero_to_finish_seconds": 6.68,
+          "renders": 512,
+          "last_phase": 63
+        }
+      }
+    },
+    "old_process_launches_full": 754,
+    "frozen_scene_bytes_per_launch": 2357310747,
+    "old_full_stage_scene_hash_input_bytes": 1777412303238,
+    "existing_raw_pairs": 6144,
+    "unique_existing_png_file_hashes": {
+      "lower": 6144,
+      "upper": 6144,
+      "lower_id": 6144,
+      "upper_id": 6144
+    },
+    "moving_aim_1_semantic": {
+      "wall_seconds": 289.4,
+      "blender_reported_seconds": 189.23999999999992,
+      "png_save_seconds": 2.080000000000001,
+      "sample_zero_to_finish_seconds": 5.749999999999998,
+      "renders": 512,
+      "last_phase": 63
+    },
+    "closed_processes": [
+      {
+        "stage": "moving_aim_1/raw",
+        "elapsed_seconds": 476.58,
+        "minimum_available_memory_bytes": 11863359488
+      },
+      {
+        "stage": "moving_aim_1/finish",
+        "elapsed_seconds": 108.12,
+        "minimum_available_memory_bytes": 14010540032
+      },
+      {
+        "stage": "moving_aim_1/pack",
+        "elapsed_seconds": 6.02,
+        "minimum_available_memory_bytes": 14312882176
+      },
+      {
+        "stage": "moving_aim_1/semantic",
+        "elapsed_seconds": 294.36,
+        "minimum_available_memory_bytes": 13457330176
+      },
+      {
+        "stage": "standing_aim_2/raw",
+        "elapsed_seconds": 471.55,
+        "minimum_available_memory_bytes": 12755668992
+      },
+      {
+        "stage": "standing_aim_2/finish",
+        "elapsed_seconds": 127.78,
+        "minimum_available_memory_bytes": 14011432960
+      },
+      {
+        "stage": "standing_aim_2/pack",
+        "elapsed_seconds": 6.02,
+        "minimum_available_memory_bytes": 13899313152
+      },
+      {
+        "stage": "standing_aim_2/semantic",
+        "elapsed_seconds": 292.49,
+        "minimum_available_memory_bytes": 11452276736
+      },
+      {
+        "stage": "standing_aim_3/raw",
+        "elapsed_seconds": 456.62,
+        "minimum_available_memory_bytes": 11470274560
+      }
+    ],
+    "measured_beauty_wall_seconds_per_image": 0.2236328125,
+    "measured_mask_wall_seconds_per_image": 0.23193359375,
+    "illustrative_variant_render_hours": 14.695850694444445,
+    "projection_limit": "Extrapolation using old base per-image rates. No variant renderer timing, process startup, finish, packing, or game checks included."
+  },
+  "complete_action_shadow_benchmark": {
+    "action": "moving_aim_1",
+    "pairs": 512,
+    "same_filtered_shadow_pixels": true,
+    "same_rgba_finished_pixels": true,
+    "shadow_pixel_sha256": "210e8a6a707bfe10e8f1b35e710001fdc26a850156db593e5c1a991e1b9c2928",
+    "old_shadow_seconds": 147.6900723999861,
+    "unique_shadow_seconds": 53.6159328000067,
+    "old_shadow_median_seconds": 0.284827449999284,
+    "unique_shadow_median_seconds": 0.1041310499967949,
+    "six_composites_seconds": 0.9787869001374929,
+    "raster_speedup": 2.7545929854635975,
+    "six_coat_shadow_work_speedup": 16.231247990042817,
+    "scope": "Existing base art with six copies of the base beauty to test shadow reuse. No new colour variants rendered."
+  },
+  "archive_build": {
+    "raw_receipt_sha256": "fcf32af608690ec63a66da34f9d93029fe5ba4da30e6ae02b2225bbdd6cbd769",
+    "config": {
+      "source": "WGP:106, VSF:15-24: posed-mesh silhouette projected to (x + 0.035 z, y - 0.09 z), union rasterised at 3x, Lanczos down, black at alpha 149/255.",
+      "shear": [
+        0.035,
+        -0.09
+      ],
+      "alpha": 149,
+      "supersample": 3,
+      "exclude_objects": [
+        "Byzantine_Right_Hand_Spear",
+        "B2_Blood"
+      ],
+      "exclude_note": "the spear per the brief; the deaths' blood pool lies flat on the ground and casts nothing"
+    },
+    "canvas": [
+      384,
+      384
+    ],
+    "sha256": "f3bede31c21752b861f665f36ee28603fa814976caedc1853f8c576c5f5e804d",
+    "frames": 512,
+    "bytes": 1274962,
+    "seconds": 56.149253199997474
+  },
+  "legacy_vs_shared_shadow_coat_pack": {
+    "action": "moving_aim_1",
+    "frames": 512,
+    "lower_sprite_rgba_exact": true,
+    "atlas_color_and_mask_crops_exact": 1024,
+    "shadow_archive_bytes": 1274962,
+    "shadow_archive_sha256": "f3bede31c21752b861f665f36ee28603fa814976caedc1853f8c576c5f5e804d",
+    "seconds": 159.36947119999968,
+    "new_variant_colors_rendered": false,
+    "synthetic_pack_fixture": {
+      "frames": 512,
+      "changed_fixture_pixels": 1,
+      "source_table_exact": true,
+      "shared_mask_pages_byte_exact": true,
+      "pack_seconds": 5.085578199999873,
+      "fixture_and_pack_seconds": 5.368586299999151,
+      "legacy_finish_pack_seconds": 149.91846610000357,
+      "new_finish_pack_speedup": 29.479138891229187,
+      "identical_atlas_page_images": 2,
+      "legacy_frame_table_byte_exact": true
+    }
+  },
+  "docs_reference": "https://discord.com/channels/1560361902520139846/1579487193465098351/1579487193465098351",
+  "combined_id_native_run": false,
+  "latest_admission": {
+    "available_physical_gib": 9.21,
+    "available_commit_gib": 34.08,
+    "foreign_blender_processes": 2,
+    "old_physical_floor_gib": 12
+  },
+  "new_art_generated": false,
+  "export_completed": false,
+  "installed": false
+}

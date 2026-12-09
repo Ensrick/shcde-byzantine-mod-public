@@ -441,3 +441,6 @@ Shared helper source drift stopped R165. Exact original helper now bound only in
 ## Delivery R170 - 2026-12-08 (source-only)
 
 All29 approved source scene hashes verified unchanged. Save ownership, save-failure preservation, world/load presentation epochs and bounded corrected-sprite retention are source-verified (26106 assertions, including current installed metadata). [R170 delivery audit](production/r170/README.md) separates the remaining gates:11/29 historical complete base actions; standing_aim_3 assembled approval preserved but semantic gate pending;0/319 changed variant layers; all6 coats/7 round shields required; current DDS/Heraldry/residency integration pending; fresh SE currency gate OUTDATED2.14.6 vs2.15.2; native export resource floor unmet/alternate CPU route unqualified. No new render, install, silent game launch or author acceptance.
+## Export timing and coat finishing R171 - 2026-12-09
+
+Measured old work and verified a faster post-render route. The same full 512-frame coat-packing fixture took 5.09s versus 149.92s after the shared shadow archive build, with exact atlas pixels and frame table. [R171 timings](production/r171/README.md) include the separate pending render comparison. All required actions and appearance variants remain in scope. No new appearance render or installation.
