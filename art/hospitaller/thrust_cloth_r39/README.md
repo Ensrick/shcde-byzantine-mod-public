@@ -73,3 +73,15 @@ raw cloth settled by itself. The tested blend increased garment crossings, so
 geometry fit is open. For the action bank, use one verified combat-ready
 drape at the shared handoff and check both position and velocity plus armor
 and layer clearances across each transition.
+
+## R41 Left Shoulder Fit
+
+The left three-quarter close-up showed the white cross with the sleeve cutting
+through its lower edge. The first outward-only fit increased shield and fold
+contacts, so the correction follows the cross UV region and lifts it over the
+posed sleeve with a tapered border. Several upward/rearward directions were
+checked in the equipped scene. Trial D clears the emblem and board in the
+tested half-frame poses. The 123 hard pins, UV and material, cape, and
+body/equipment motion are preserved. The first and final mantle samples match.
+Arm crossings outside the emblem, and mantle/cloth-layer self and overlap
+checks, remain open. The review hides the shield to expose the emblem.

@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-09",
+  "issue": "X-ORDERS-03",
+  "state": "PROPOSED shield-side mantle fit",
+  "author_report": "I see the cross now, but his upper arm clips through it. Can you fix that before moving on?",
+  "scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\hospitaller-thrust-shoulder-r41\\fit_d\\inspection_frozen.blend",
+  "scene_sha256": "928a96a54ec61da467ece4818477d12d9b326290a62755e8fcb7364b1c485384",
+  "source_sha256": "b825add45a81ba6407dca92d525224bb9c17b964e8b8d047d723e3f99141ab00",
+  "stats": {
+    "arm_faces": 210,
+    "emblem_faces": 252,
+    "hard_pins": 123,
+    "margin": 0.028,
+    "direction": [
+      0.19,
+      0.43,
+      0.88
+    ],
+    "coherence": 0.32,
+    "maximum_displacement": 0.4690839648246765,
+    "changed_vertices": 353,
+    "baseline_peak": 91,
+    "corrected_peak": 45,
+    "baseline_emblem_peak": 71,
+    "corrected_emblem_peak": 0,
+    "start_before": {
+      "left_arm": 81,
+      "emblem_arm": 61,
+      "Helmet": 0,
+      "R9 board | templar_heater": 0,
+      "R39 | cloak": 103,
+      "self": 1
+    },
+    "start_after": {
+      "left_arm": 41,
+      "emblem_arm": 0,
+      "Helmet": 0,
+      "R9 board | templar_heater": 0,
+      "R39 | cloak": 104,
+      "self": 52
+    },
+    "baseline_totals": {
+      "left_arm": 11700,
+      "emblem_arm": 8676,
+      "Helmet": 69,
+      "R9 board | templar_heater": 0,
+      "R39 | cloak": 10307,
+      "self": 230
+    },
+    "corrected_totals": {
+      "left_arm": 5333,
+      "emblem_arm": 0,
+      "Helmet": 69,
+      "R9 board | templar_heater": 0,
+      "R39 | cloak": 10504,
+      "self": 4544
+    }
+  },
+  "half_frame_samples": 145,
+  "preserved_errors": {
+    "body_and_equipment": 0.0,
+    "cape": 0.0,
+    "mantle_join": 9.5367431640625e-07,
+    "mantle_join_step_change": 9.5367431640625e-07
+  },
+  "saved_readback_sha256": "5a980b71f819b7642055ba770ff06b293fa40d66b3676c085c15c4e7ffee5157",
+  "media": {
+    "candidate_sha256": "928a96a54ec61da467ece4818477d12d9b326290a62755e8fcb7364b1c485384",
+    "gif": "C:\\CodexArtReviews\\hospitaller-thrust-shoulder-r41\\thrust_shoulder_fit.gif",
+    "gif_sha256": "e91f53ae462eb1d22672c858ee51126ef307dcf29c01378db80b676165d81f1e",
+    "frames": [
+      121.0,
+      124.0,
+      127.0,
+      130.0,
+      133.0,
+      136.0,
+      139.0,
+      142.0,
+      145.0,
+      148.0,
+      151.0,
+      154.0,
+      157.0,
+      160.0,
+      163.0,
+      166.0,
+      169.0,
+      172.0,
+      175.0,
+      178.0,
+      181.0,
+      184.0,
+      187.0,
+      190.0,
+      193.0
+    ],
+    "frame_durations_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "views": [
+      "quarter"
+    ],
+    "states": [
+      "clothed"
+    ],
+    "crops": {
+      "quarter": [
+        77,
+        174,
+        339,
+        417
+      ]
+    },
+    "sheets": {
+      "quarter": {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-shoulder-r41\\sheets\\quarter.png",
+        "sha256": "bc4d63ae90330833826b30683f510d2c1ebd4246c19bd722a1ed90f5b10a5666"
+      }
+    },
+    "native_team_palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321"
+  },
+  "shield_hidden_for_review": true,
+  "scope": "Left upper-arm clearance on the sampled emblem panel; shield board checked in the equipped scene.",
+  "open": [
+    "Mantle contacts outside emblem panel",
+    "Mantle self and cloak layer intersections",
+    "Author visual verdict",
+    "Other attacks and action joins",
+    "Game export and review"
+  ]
+}
