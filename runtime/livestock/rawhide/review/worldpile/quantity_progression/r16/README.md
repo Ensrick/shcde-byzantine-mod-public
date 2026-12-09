@@ -1,11 +1,13 @@
 # Rawhide Stockpile contact correction, r16
 
-**Status: offline visual candidate; author review pending.** The author
-rejected r15 because its hides looked as though they floated above the
-Stockpile. No r15 sprites were installed, so there is no installed version or
-game-session log to preserve. The exact r15 source script remains in the
-repository; the new comparison reconstructs that baseline in
-`contact_before_after.png` in the disposable review directory.
+**Status: rejected by the author on 2026-12-09.** The author said the r16
+result "looks bad" and that a shadow beneath an unstacked hide is unnecessary.
+The earlier r15 also looked as though the hides floated above the Stockpile.
+Neither r15 nor r16 was installed, so there is no installed version or game
+session log for these trials. The source scripts and receipts remain frozen as
+reproducible failed candidates; do not promote or regenerate them as the next
+art direction. The alternative workflow investigation is in
+[XCARA_RESOURCE_ART_RESEARCH_2026-12-09.md](../../XCARA_RESOURCE_ART_RESEARCH_2026-12-09.md).
 
 The r15 script set each sheet's front tip 8/10/10/13 pixels above the native
 back/left/right/front sprite's bottom pivot. A broad oval shadow sat mostly
@@ -22,7 +24,9 @@ quantity rule are unchanged. No native Stockpile art is edited. The script
 checks that all 48 quantities differ and that each tile keeps its native
 width. The [receipt](receipt.json) records source and floor hashes plus the
 old/new pivot clearances. These checks establish repeatability and geometry;
-only the author's visual review can decide whether the pile now looks grounded.
+only the author's visual review can decide whether the pile looks grounded. The
+author rejected this visual result, so these numerical checks did not establish
+acceptable art.
 
 Reproduce from the repository root with a local Python environment containing
 Pillow and NumPy, after the required storage maintenance preflight:
