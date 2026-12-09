@@ -12,16 +12,16 @@ column meanings: [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md). Verdicts and 
 | 4 | Melee 2 | B3 Danish cut | Horizontal chop R21 (9186157b) | 3D-APPROVED: "Good! Next" | Render and install | [ ] |
 | 5 | Celebrate | B3 cheer | Victory cheer R1 (0f5d2d9f) | 3D-APPROVED: "Ok, good! next!" | Garment fit, then render | [ ] |
 | 6 | Death A (disease) | B3 backward fall | Melee death R4 (fd93c652) without the blood splatter | Decided by the author 2026-10-06 | Render from R4 without blood | [ ] |
-| 7 | Death C (melee) | B3 forward fall | Forward melee death R4 (fd93c652): eased chest-blow recoil, hang, slump, ragdoll fall; axe knocked loose | 3D-APPROVED 2026-10-06: "Excellent!" | Blood version R1 (96f7030a) awaiting verdict; phase mapping, render and install | [ ] |
+| 7 | Death C (melee) | B3 forward fall | [Relaxed arms R2](review_tools/danish_melee_soft_arms_r2/README.md) on approved forward fall R4 with the R1 blood effect | R1 blood preview returned for arm stiffness on 2026-12-09. R2 proposed for 3D review. | Review the arm motion and blood effects. Settle the melee source before production. | [ ] |
 | 8 | Death B (arrow) | B3 arrow death | Arrow death R2 (65680f6e): limp the instant the arrow hits, axe falls from his hands, back onto the shield | 3D-APPROVED 2026-10-06: "Excellent." | Render and install | [ ] |
 | 9 | Ladder climb | none | [Full R3 climb with tucked axe](review_tools/danish_held_climb_r3/README.md). Right hand grips below the head. Left hand and both feet climb two rungs. | 3D-APPROVED 2026-12-09. [Exact verdict](review_tools/danish_held_climb_r3/AUTHOR_APPROVAL_2026-12-09.json). The retained cloth and arm armor have some overlap. | Use the approved R3 climb. Final fitting and native ladder routing remain open. | [ ] |
 
 Native coverage in game: 8 of 8 blocks (placeholder art), 0 of 1 ladder block. Current-model
-motion decisions: all 9 required motions are approved or selected, including the R3 climb. The blood effect on the approved melee fall still awaits a verdict.
+motion decisions: R3 climb is approved. The melee arm correction and blood effect await review.
 
 ## What is left (2026-10-05)
 
-2. Melee death: blood version R1 for your verdict (the disease death is R4 without it).
+2. Melee death: review the relaxed-arm R2 with the original blood effect. The approved R4 disease source remains available.
 3. Ladder climb R3 was approved on 2026-12-09.
    Final sleeve and cloak fitting and native ladder routing remain open.
    Stance R3 feet were accepted on 2026-10-07 ("The feet appear fixed!").

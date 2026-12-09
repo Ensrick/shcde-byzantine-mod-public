@@ -1,0 +1,204 @@
+{
+  "state": "PROPOSED_3D_REVIEW_PENDING",
+  "recorded_utc": "2026-12-09T17:35:19.187146+00:00",
+  "source_author_report": "His arms are too stiff",
+  "manifest": {
+    "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\danish_melee_soft_arms_r2\\candidate.blend",
+    "candidate_sha256": "2ccd3cebbe71b7b950eeb3f9f2522b6553c86f88ecfd109aa27e94ab6c9e5436",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\review\\danish_melee_blood_r1\\Varangian_Danish_Melee_Death_Blood_R1.blend",
+    "source_sha256": "96f7030ab52befdca9b780ec91552582d823d4c11a314735fe84b56b27a69d60",
+    "calibration_sha256": "73ead6577627c90d2d670eb4d2741b3393b92f17fac5678ba8c656eb44774a7f",
+    "original_action": "Varangian_Danish_Forward_Fall_R4",
+    "active_action": "Varangian Danish melee fall R2 relaxed arms",
+    "release_frame": 30,
+    "frames": [
+      0,
+      162
+    ],
+    "fps": 30,
+    "arms": {
+      "r": {
+        "bend_min_33_to_43_before": 5.321236457816852,
+        "bend_min_33_to_43_after": 13.216685836446892,
+        "max_added_bend_deg": 28.0,
+        "control_bones": {
+          "Proximal": "VG_ANAT_ARM_R_Proximal",
+          "Hinge": "VG_ANAT_ARM_R_Hinge",
+          "Twist": "VG_ANAT_ARM_R_Twist",
+          "End": "VG_ANAT_ARM_R_End",
+          "EndDriver": "VG_ANAT_ARM_R_EndDriver"
+        },
+        "deform_chain": [
+          "upperarm_r",
+          "lowerarm_r",
+          "hand_r"
+        ]
+      },
+      "l": {
+        "bend_min_33_to_43_before": 11.358946099189708,
+        "bend_min_33_to_43_after": 14.094761295765387,
+        "max_added_bend_deg": 19.0,
+        "control_bones": {
+          "Proximal": "VG_ANAT_ARM_L_Proximal",
+          "Hinge": "VG_ANAT_ARM_L_Hinge",
+          "Twist": "VG_ANAT_ARM_L_Twist",
+          "End": "VG_ANAT_ARM_L_End",
+          "EndDriver": "VG_ANAT_ARM_L_EndDriver"
+        },
+        "deform_chain": [
+          "upperarm_l",
+          "lowerarm_l",
+          "hand_l"
+        ]
+      }
+    },
+    "author_review": "pending"
+  },
+  "delivery": {
+    "candidate_sha256": "2ccd3cebbe71b7b950eeb3f9f2522b6553c86f88ecfd109aa27e94ab6c9e5436",
+    "videos": {
+      "game": {
+        "path": "C:\\CodexArtReviews\\byzantine-varangian-danish-melee-soft-arms-r2\\melee_fall_game.mp4",
+        "sha256": "0fcd92c61abd07665330e5746ec0f66247ccc8b71047b59305c5bbfbc4c1e157",
+        "frames": 163,
+        "unique_images": 82,
+        "fps": 30,
+        "seconds": 5.433333333333334
+      },
+      "side": {
+        "path": "C:\\CodexArtReviews\\byzantine-varangian-danish-melee-soft-arms-r2\\melee_fall_side.mp4",
+        "sha256": "2c0608683ccd3f1e3bd4c9fbf1babe534781acc2ba203f9465d1140ecc710d0e",
+        "frames": 163,
+        "unique_images": 82,
+        "fps": 30,
+        "seconds": 5.433333333333334
+      }
+    },
+    "visual_sha256": "d93980578a5042b5d8cb3d249642b8897afa2ed98d6039f6b2c44560c5c893d3",
+    "removed_intermediates": 338,
+    "author_review": "pending"
+  },
+  "visual": {
+    "candidate_sha256": "2ccd3cebbe71b7b950eeb3f9f2522b6553c86f88ecfd109aa27e94ab6c9e5436",
+    "inspected_images": 164,
+    "views": [
+      "game",
+      "side"
+    ],
+    "banks": {
+      "banks/game/000-019.jpg": "91e6194fc7895006eedcfd0f7eaf851e9a85c059e7fd88645dddf50c71f977d5",
+      "banks/game/020-039.jpg": "6cb604c6cbf1ca306a17a362425deb908e1d5c23a156177b0ce8e599b10f546f",
+      "banks/game/040-059.jpg": "b985171aafa72b88bfcecea3a7f699108aa6ed9ff474fb84d3d92c7e7e2c25a0",
+      "banks/game/060-079.jpg": "97fd15a8f3123f349185e2a09b07863c34507952e5ee13e5c44cbab53b5e1ce3",
+      "banks/game/080-081.jpg": "d57e85cdcb222fec96d182a77f234cf9df2c4111bea4a78a206103ab1730c6c6",
+      "banks/side/000-019.jpg": "b84b7a64378815f261345cd1bce659daabed40a1c439505b7e1897269a99e8ad",
+      "banks/side/020-039.jpg": "eee288bef80ffe06de06ad5944c026ae5be552a7841335fcbef59f452c5cfbfa",
+      "banks/side/040-059.jpg": "b4e2e5c8b039df1c844cf828fe10108cd1ddede8c37d82aa096e3180cb948e1f",
+      "banks/side/060-079.jpg": "f8d441da8a91fb7eb02605e3959850f4be324e53d6b3a8c92952ee6ed7b6d5e1",
+      "banks/side/080-081.jpg": "72871db8b426030e2b84297050dad9ecf0b611ed75997206e45159583413348c"
+    },
+    "method": "Same-agent complete contact-sheet inspection at 220 pixels per image, plus selected native release images.",
+    "observed": "The weapon remains held during recoil. The arms fold unevenly after release and return to the original landing poses. Both views include the roll, blood and settled hold.",
+    "limits": "The side shield partly occludes the settled arms. Selected surface checks retain existing chest, axe and cloth contacts. This review does not certify continuous collision.",
+    "author_review": "pending"
+  },
+  "fit_and_check_hashes": {
+    "manifest.json": "f70fcbee82adebeb9d22e0748e92d4e437a06e3cdc417e41694449a9dd90f391",
+    "checks.json": "73813d09357ae1a06c0819f0ffee1c3bb9bc9e831958e585e1998a4c6bd740a9",
+    "fit.log": "e951233e45beed911cf5fa1859f726338eb9131d5f29f0c0aa8f2611ebbd15d8",
+    "verify.log": "bd906742399b0fdef401648323711a81e94e2260fa0653fa8ce5b24d35b257cb"
+  },
+  "failed_trials": {
+    "failed_floor_contact\\candidate.blend": "73435e92becd68b97c91a3c9eaebaca091024da54e7e4ba9e87ef66d1e131cb4",
+    "failed_floor_contact\\checks.json": "b0f43af65d18253f2947f633223fb8222db07e79eab95dcaac448088833634f2",
+    "failed_floor_contact\\fit.log": "4b21f07b57176f9b14095f32e4bdd5c1562300f8b5cc4f057f33b3c993d6fb2a",
+    "failed_floor_contact\\fit.py": "30e6e0944f2f227cd468d4884d687494b2ea8340a6b406301025cb794c407491",
+    "failed_floor_contact\\manifest.json": "8cb49ef77f74332c408e9c5c9fb3a66cc71ae086214a75173066a637c6762a43",
+    "failed_floor_contact\\verify.log": "cdcdaf22939ae2c4391d7f3338f0aa37cee3b02af614b4e422fc78f6de09b5ec",
+    "failed_floor_contact\\verify.py": "ee1ffd2ca2605d034a66a7c848e76c7a23841a21d0b60c7a79689d6c94c23522",
+    "failed_frame42\\candidate.blend": "d73c05c970f4b7d060b8a90bc8de36822ffc7fa1b0db8f0e14b46f84ba2974bb",
+    "failed_frame42\\checks.json": "5fe61b39d463b64542623509a7bb34689abc431b6f602f065a5fcb93c3b9e571",
+    "failed_frame42\\fit.log": "97ffe542e0b5b740cb4f4dbd8b9cc6c24e036010a318175f9dcbcc9a41fd5c14",
+    "failed_frame42\\fit.py": "6663c47b267e1c482726a62db84545c390fc41b2b567264b82c66925cc67fbda",
+    "failed_frame42\\manifest.json": "ff9e7a8cefbe77626e34730872121aff3d1170d9457451e147206c2b37c1467e",
+    "failed_frame42\\render.log": "e3ddcee02534c796ded37c7a0602913137e0f92fda55a240a8ebbf898ca4dda2",
+    "failed_frame42\\render.py": "db766ff3e7f5dac87240770231e265501e741abcf2d56f93f8229611708649e9",
+    "failed_frame42\\verify.log": "da08132f38cee5b1bdb267d941c87c9d5e9668148306a33ee7e0103b9f135ef6",
+    "failed_haft_clearance\\candidate.blend": "dd0d21c57dd58c653e8287bad364f6bde11b9ec45c11b975830caf724f6723be",
+    "failed_haft_clearance\\checks.json": "cb8d2b46743f96af9b339e3dea3132a8be684c78923177bb910d6e51add0e679",
+    "failed_haft_clearance\\fit.log": "6c496f58e5688540d9a69188c8cbaa94cbc90b57c47e30bb970a234864b0f0f3",
+    "failed_haft_clearance\\fit.py": "7e381b26fb4d6b72adcc09175bef000486b6a6a9afac2d31da13f47a4f5584fd",
+    "failed_haft_clearance\\manifest.json": "01723460f25eb4e1696a6c6d527161e8c83b4d283e81f3ddda3208833a62d8fc",
+    "failed_haft_clearance\\verify.log": "9fec6e7b3612a9725552deb314161d1859a79eb8b5d1626250b0dd00c96a13a4",
+    "failed_inventory\\verify.log": "851a76ecdacda353562caf69477852a056e572b6897a0728e357151a392b6507",
+    "failed_inventory\\verify.py": "95a3dc9f013b89ad11006ba401f437e58ae565250130c73bd11f02bf3301c0e6",
+    "failed_small_framing\\encode.log": "6d1124004f3f856c7f20472575c8656490d63f26289580fa6492426cbcecea9e",
+    "failed_small_framing\\media_inputs.json": "9c370430f58f80f952868e6d0e84a4e9a1a6f4aa012dc37c3e8042d476497fe4",
+    "failed_small_framing\\prepare.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "failed_small_framing\\prepare.py": "f7f7ad751fcce88d886d5ea4195ad3b4550dc478ffec40fd06e006d51d9b4b1a",
+    "failed_small_framing\\video_receipt.json": "a5bf3496e57ec96a6b2a97ef394e7ed40a6f3d20b228b54877a7490b29c0fbe3"
+  },
+  "prior_review": {
+    "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\review\\danish_melee_blood_r1\\Varangian_Danish_Melee_Death_Blood_R1.blend",
+    "candidate_sha256": "96f7030ab52befdca9b780ec91552582d823d4c11a314735fe84b56b27a69d60",
+    "source_receipt_sha256": "adf7f720104d760342a695609f2ea754c2d8fe3b0dd1dd35acbf8d4986378edf",
+    "historical_media_receipt_sha256": "c84f3636f2e6ccb41058a998e2a5a594e3a6d607cec8310904727cb15743bfe7",
+    "unchanged_gifs": {
+      "game": {
+        "path": "C:\\CodexArtReviews\\byzantine-varangian-danish-melee-blood-r1-20261209\\ragdoll_game.gif",
+        "sha256": "cb4d4261e518dcad3e59a68f6a4879e9cff0425cbff4effea805593bce4b1ba0",
+        "frames": 82,
+        "duration_ms": 4920,
+        "size": [
+          174,
+          238
+        ]
+      },
+      "close": {
+        "path": "C:\\CodexArtReviews\\byzantine-varangian-danish-melee-blood-r1-20261209\\ragdoll_close.gif",
+        "sha256": "ac409ded0f071c383e1d37afd1e0efa19f36118c74d8e50c1db47cf01180f4b2",
+        "frames": 82,
+        "duration_ms": 4920,
+        "size": [
+          254,
+          326
+        ]
+      },
+      "side": {
+        "path": "C:\\CodexArtReviews\\byzantine-varangian-danish-melee-blood-r1-20261209\\ragdoll_side.gif",
+        "sha256": "7ac1f863e6a583e233dd1f7a543983c0432c888049f5c22dc79e2c93eca2d520",
+        "frames": 82,
+        "duration_ms": 4920,
+        "size": [
+          233,
+          217
+        ]
+      }
+    },
+    "phase_sheet": "a7cd26213eaf270fe02dba4396b633896625473daa75739c64cde42d3cc38031",
+    "sampled_frames": [
+      0,
+      12,
+      24,
+      40,
+      52,
+      78,
+      120,
+      162
+    ],
+    "timing": "Original GIFs have 82 samples of the 163-frame action. GIF delay is 60 ms per image, yielding 4.92 seconds.",
+    "author_review": "pending"
+  },
+  "helpers": {
+    "common.py": "724da5af716957e42f96bb8d6e46acdecff3c211404caa258139612302825751",
+    "encode.py": "676733ea4683bb6b79013061d9634c5aaeaab893de4b2f08a8abe34e49174782",
+    "fit.py": "41f7d2b9612bdc81274cb92a3425cd0071f2564e37ff23e1a4d7390f53e612c9",
+    "launch.py": "d2a4e7784316d2978c11195f59482eaf92bd9a655302c87c98237fe69e6bab7a",
+    "package.py": "ee0b346ead7818f7dbb950c53d5fdd268d1170ec5ae0d0f5c6030655dcecea53",
+    "prepare.py": "55ba7bf8611ec61babcdc8df95f5a9d64bd8bcb15f64ebd8a2fccaab7ed72f85",
+    "README.md": "81b212b4676c4a7fca02d4e8a61e525e1fbdc2125f0fa0bd6b34fd76a66fa6b5",
+    "record_review.py": "17db00f22374436a07a0a0c3b9be96749cb1592ae5882653fea1b00609d59156",
+    "render.py": "db766ff3e7f5dac87240770231e265501e741abcf2d56f93f8229611708649e9",
+    "verify.py": "ee1ffd2ca2605d034a66a7c848e76c7a23841a21d0b60c7a79689d6c94c23522"
+  }
+}
