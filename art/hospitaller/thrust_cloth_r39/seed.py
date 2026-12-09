@@ -6,7 +6,6 @@ import sys
 from pathlib import Path
 
 import bpy
-import numpy as np
 
 
 def main():
@@ -18,6 +17,11 @@ def main():
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
     assert digest == '71539a506f7b3e8b2fcb89715976cd24ddf63d3a58099e244c4d22723f765a3e'
     bpy.ops.wm.open_mainfile(filepath=str(a.source), load_ui=False, use_scripts=False)
+    live = {bpy.data.objects['Templar'], *[bpy.data.objects['R26 | native '+r] for r in ('mantle', 'cloak')]}
+    for obj in list(bpy.context.scene.objects):
+        if obj not in live and obj.type == 'MESH':
+            bpy.data.objects.remove(obj, do_unlink=True)
+    bpy.data.orphans_purge(do_recursive=True)
     for obj in bpy.context.scene.objects:
         for mod in obj.modifiers:
             if mod.type in ('CLOTH', 'COLLISION'):

@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-09",
+  "issue": "X-ORDERS-03",
+  "state": "Diagnostic cloak-and-mantle preview, garment fit open",
+  "source_sha256": "8cdaa32ca45b73bde9d4396b5f4c804690b83897118c0c78cf6bdb504db3de54",
+  "candidate_sha256": "52fd05032266c5ac4838ee6dc014274d272bf008dd639793869b9ecef75c2271",
+  "scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\hospitaller-thrust-cloth-r39\\bake_a\\inspection_frozen.blend",
+  "source_pose_max_error": 0.0,
+  "checked_poses": 145,
+  "frozen_samples": 145,
+  "frozen_sample_errors": {
+    "mantle": {
+      "integer": 8.940696716308594e-07,
+      "interpolated": 1.952052116394043e-06
+    },
+    "cloak": {
+      "integer": 1.430511474609375e-06,
+      "interpolated": 2.7418136596679688e-06
+    }
+  },
+  "affected_contact_phases": 145,
+  "exact_native_samples": true,
+  "linear_interpolation_passed": false,
+  "contacts_sha256": "68cac808d823140c6a8338b718ec2105f7227b6a4bd143b50cb3f607bd12026e",
+  "cloth": [
+    {
+      "role": "mantle",
+      "seconds": 26.042464199999813,
+      "hard_pins": 123,
+      "vertices": 1425
+    },
+    {
+      "role": "cloak",
+      "seconds": 19.395078600002307,
+      "hard_pins": 41,
+      "vertices": 1353
+    }
+  ],
+  "media": {
+    "candidate_sha256": "52fd05032266c5ac4838ee6dc014274d272bf008dd639793869b9ecef75c2271",
+    "gif": "C:\\CodexArtReviews\\hospitaller-thrust-cloth-r39\\thrust_cloak_comparison.gif",
+    "gif_sha256": "2928a0516a320ef2650919ddb7ee9023aa8e7169ffafaa9e693fc3688e6a627c",
+    "frames": [
+      121.0,
+      124.0,
+      127.0,
+      130.0,
+      133.0,
+      136.0,
+      139.0,
+      142.0,
+      145.0,
+      148.0,
+      151.0,
+      154.0,
+      157.0,
+      160.0,
+      163.0,
+      166.0,
+      169.0,
+      172.0,
+      175.0,
+      178.0,
+      181.0,
+      184.0,
+      187.0,
+      190.0,
+      193.0
+    ],
+    "frame_durations_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "views": [
+      "game",
+      "right"
+    ],
+    "states": [
+      "clothed",
+      "bare"
+    ],
+    "crops": {
+      "game": [
+        59,
+        125,
+        252,
+        302
+      ],
+      "right": [
+        36,
+        132,
+        307,
+        307
+      ]
+    },
+    "sheets": {
+      "game": {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-cloth-r39\\sheets\\game.png",
+        "sha256": "3e33f9e238128f4142748ba84efee7ab4653cae17b9c1191f38e4c4bcd5c68b6"
+      },
+      "right": {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-cloth-r39\\sheets\\right.png",
+        "sha256": "019c6e724b3b2665f27c482dfbcdad40ff05e1146ad77f33594c6c09170af64b"
+      }
+    },
+    "native_team_palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321"
+  },
+  "preview_texture_limit": 1024,
+  "live_physics": false,
+  "jobs": {
+    "seed_patterns": {
+      "state": "COMPLETE",
+      "elapsed_seconds": 17.03099999999904,
+      "peak_resident_bytes": 3270901760,
+      "peak_commit_bytes": 3263721472,
+      "minimum_free_physical_observed": 8671678464,
+      "owned_job_closed": true
+    },
+    "bake_a_job": {
+      "state": "COMPLETE",
+      "elapsed_seconds": 100.17199999999866,
+      "peak_resident_bytes": 2789822464,
+      "peak_commit_bytes": 2804543488,
+      "minimum_free_physical_observed": 9145724928,
+      "owned_job_closed": true
+    },
+    "bake_b_job": {
+      "state": "COMPLETE",
+      "elapsed_seconds": 160.48399999999674,
+      "peak_resident_bytes": 2789658624,
+      "peak_commit_bytes": 2794315776,
+      "minimum_free_physical_observed": 8582692864,
+      "owned_job_closed": true
+    },
+    "bake_c_job": {
+      "state": "FAILED",
+      "elapsed_seconds": 103.18699999999808,
+      "peak_resident_bytes": 2789249024,
+      "peak_commit_bytes": 2801401856,
+      "minimum_free_physical_observed": 8591241216,
+      "owned_job_closed": true
+    },
+    "render_comparison_job": {
+      "state": "COMPLETE",
+      "elapsed_seconds": 185.31200000000536,
+      "peak_resident_bytes": 3003502592,
+      "peak_commit_bytes": 3398230016,
+      "minimum_free_physical_observed": 8572620800,
+      "owned_job_closed": true
+    }
+  },
+  "observed": [
+    "Shoulder clipping and a cape catch on the sword side.",
+    "Trial B increased mantle bunching. Trial C failed frozen sample equality."
+  ],
+  "remaining": [
+    "Garment fit",
+    "Full production views",
+    "Action joins",
+    "Native export and in-game review"
+  ]
+}
