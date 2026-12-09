@@ -1,0 +1,26 @@
+{
+  "scope": "Offline localization from the ordinal 3 raw checkpoint. Source and candidate media are separate. Saved-scene audit results, whole-action coverage and author review are outside this receipt.",
+  "source_checkpoint_frame": 330,
+  "source_checkpoint_sha256": "0f91026f4f1dc53736dd1bf361f5311febf608a163a27e6099a8b2140da7c2d2",
+  "audited_greeting_phases_inclusive": [0, 60],
+  "geometry_method": "Reconstructed 2 mm extruded shell from actual native midsurface vertices and the archived shell topology with angle weighted vertex normals. Maximum world vertex error against an archived actual Blender shell sample was 0.000064 mm. The reconstructed baseline helmet geometry reproduced all original physical shell pair IDs in the examined range, including zero-hit phases. Self crossings use the same two-sided triangle predicate and original-vertex adjacency exclusion as the saved audit.",
+  "observations": {
+    "helmet_crossings_reference_and_trial": [294, 0],
+    "nonadjacent_self_crossings_reference_and_trial": [0, 510],
+    "trial_self_crossing_phases_inclusive": [16, 60],
+    "opening_self_and_helmet_clear": true,
+    "pins_5_and_43_match_baseline": true,
+    "opening_all_vertex_delta_mm_median_p95_max": [15.493, 26.057, 50.407],
+    "opening_front_vertex_delta_mm_median_p95_max": [7.372, 25.071, 50.407],
+    "opening_extent_delta_mm_xyz": [12.883, -1.272, 1.924],
+    "phase_48_vertex_delta_mm_median_p95_max": [85.153, 123.619, 141.137],
+    "max_phase_0_to_60_hinge_54_210_degrees_reference_and_trial": [51.05, 178.84],
+    "opening_hinge_54_210_degrees_reference_and_trial": [21.53, 22.44],
+    "opening_hinge_170_423_degrees_reference_and_trial": [121.04, 73.05],
+    "dominant_shell_contacts": [
+      {"source_sheet_face": 1242, "source_sheet_vertices": [222, 209, 210], "rim_edge": [54, 55], "rim_owner_face": 1238, "shared_owner_vertex": 210},
+      {"source_sheet_face": 1808, "source_sheet_vertices": [210, 57, 223], "rim_edge": [55, 56], "rim_owner_face": 1240, "shared_owner_vertex": 210}
+    ]
+  },
+  "interpretation": "The first turn clears the helmet in this reconstructed sample, but the affected fabric folds onto its own hem from phase 16. Both dominant rim-owner faces share source vertex 210 with their opposing sheets. The thinner simulation ignores that shared fan as adjacent, while the rendered 2 mm rim collides in the actual shell. The tested combination changed both helmet response and local bending, so this trial alone does not isolate the cause of the new fold."
+}

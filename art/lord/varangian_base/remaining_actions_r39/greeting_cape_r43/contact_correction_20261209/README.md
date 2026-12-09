@@ -113,3 +113,21 @@ helmet-contact window, midpoint and ending. That removes 1,287 repeated
 actor traversals. The separate saved audit still covers all 433 authored
 phases and all 865 integer and half-frame replays. The solve records measured
 timings by phase so subsequent optimization can target the actual cost.
+
+The narrow solve completed with two other Blender processes present at its
+final admission check. The owned child ran for 606.64 seconds, peaked at
+1.994 GiB committed memory, and closed cleanly. The in-script time was 533.89
+seconds: 107.08 seconds through entry and initial static checks, 2.69 seconds
+for retiming and associated actor probes, 339.86 seconds for 673 actual steps,
+and 52.24 seconds through reopening and repeating static verification. The
+remaining time covered archive, replay construction, save and input checks.
+The saved candidate contains all 433 authored cape poses.
+
+The [early native checkpoint](NARROW_TRIAL_CHECKPOINT_EVIDENCE.json)
+preserved both clasps exactly and moved the opening drape by a median
+15.49 mm instead of the earlier 54.54 mm. The first turn cleared the
+original helmet region in the reconstructed shell, but the hem folded onto
+itself. An independent saved-scene audit measures the complete greeting.
+The isolated 3 mm helmet-margin probe keeps the new face-normal response,
+all 39 bending weights and the original 2 mm self distance. It ends at
+native frame 300 with the measured checkpoint, without saving a scene.
