@@ -195,6 +195,30 @@ The five-vertex variant remains a diagnostic. A localized clearance
 change needs to address the intervening surface and retain the two exact
 clasp points.
 
+## Helmet rim guide and additional cloth samples
+
+The [rim guide](helmet_rim_probe.py) adds one small hidden collider fitted
+to the affected helmet lip and bone-parented to the animated head. The
+original helmet and its 6 mm collider remain in place. The guide has a
+2 mm outer margin. Native readback recorded an intersection-free shell
+at entry and a maximum attachment coordinate error below 0.1 micrometre
+at phase 48. The [checkpoint](RIM_GUIDE_CHECKPOINT.json) matches all 241
+native settle and opening samples of the five-vertex trial bit for bit.
+The RAM watchdog closed the owned Blender job before the first recorded
+pose of the turn. This run does not measure an effect on the crossing.
+
+The [refined collar trial](refined_rim_probe.py) is an alternative
+response to the sparse triangle interiors. It places three free samples
+on the original textile using measured edge and face coordinates. The
+[mesh refinement](rim_refinement.py) keeps the original 1,413 vertices,
+the exact clasp positions and every unrelated face and UV. The transition
+adds one point along the existing boundary, leaving its curve unchanged.
+Offline checks cover child triangle orientation, coverage, manifold
+edges and UV inheritance. The candidate records Blender's actual revised
+2 mm entry surface before sampling the motion. A normal saved audit still
+has the original mesh-count contract. A successful refined probe needs
+a separately verified refined save and audit before visual review.
+
 ## Why the Lord job takes longer
 
 The concurrent bake used two CPU threads and a 3 GiB owned Job. Admission
