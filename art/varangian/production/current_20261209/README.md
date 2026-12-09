@@ -37,6 +37,12 @@ pairs, and independently decodes and measures every frame against the
 source. Keep inputs, frame tables, packed art and failed receipts. Remove
 the checked and reproducible frame intermediates after packing.
 
+The first complete bank is Danish axe, steel, with the bossed petal wheel.
+The 1,184 carrier entries cover exactly the same slot keys as the installed
+carrier table. The project's production manifest reader accepted every
+record. The matched 96-frame ladder bank passes separate DDS and
+shadow-free checks. These are offline checks on the staged atlas.
+
 ## Runtime status
 
 The appearance candidate uses the saved exact global ID to choose one of
@@ -45,12 +51,18 @@ fire-gilded armor, matching the Cataphract configuration. Repaints and load
 order use the same ID mapping. Each loadout needs all ten complete carrier
 atlases before it uses the variation. Existing editor ghosts use the base
 atlas. No separate appearance data goes into the save.
+The offline production build passed AbiCheck against Script Extender
+2.15.2.0 with no warnings. Its version is still the baseline version, so
+the assembly is a development candidate and needs release metadata before
+deployment.
 
 The game uses DDS and the live matching DLL receipt is
 `runtime/abi/receipts/20261203-184655.json` (Units 0.1.77.11). The older art
 installer reads a stale plugin inventory and expects PNG. The authenticated
 DDS deployment path needs a scoped current-art bundle. The installed DLL
 and native data have not been changed by this batch.
+The legacy installer's dry run stopped on the installed `assets/tab_active.png`
+inventory entry before reading the new atlas.
 
 The game carrier has no native ladder, sprint or leisurely fidget action.
 The ladder hook precedent is currently Hoplite-specific. The approved

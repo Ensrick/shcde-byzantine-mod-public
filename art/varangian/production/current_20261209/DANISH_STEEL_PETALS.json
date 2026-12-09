@@ -1,0 +1,141 @@
+{
+  "scope": "Danish axe / steel / petal wheel",
+  "art_and_appearance_commit": "a00b23bbae649b26fc30daa0c51b350e8762b142",
+  "packed": {
+    "loadout": "danish_axe",
+    "pattern": "petals",
+    "finish": "steel",
+    "samples": 16,
+    "source_index_sha256": "4e8b0ecf699b4f2910d81f13a54a6018df21704246c89c15dd68cddcdd612c53",
+    "carrier_frames": 1184,
+    "ladder_frames": 96,
+    "atlases": {
+      "atlases\\carrier\\Varangian\\danish_axe\\body_swordsman": {
+        "coverage.json": "ba30f7b60064564b7d9227e01d058f529a3d5c984dfb5cdf2e441a96c8af3543",
+        "frames.tsv": "1279b9b0bf63805316046f3bdbb2e0f0a8ac31b649790625303a8dfd73a3ee77",
+        "manifest.json": "6a3b56b1d2dc7c1aebac7d8950b2d7297341245313f4f8e201f63ba545a35a5e",
+        "page0.png": "e9881c677d9618caead1491b393b46974697c646c44bc5d85e14483b1d6400d9",
+        "page0_m.png": "7d331aa53d978eaec250f5c6d311d86152f1ef846d470677d7b2287ab825704c",
+        "page1.png": "fcc249bf3700deddef7f9f6c95c6ddb39056d7833821e935ff0444ba9485869c",
+        "page1_m.png": "10eea572db4d49e4bce133692c492960739924c9322ec73be6ff3297b44ff6e7",
+        "page2.png": "98c8d8682999723adf463f3f3356c68f21358406bf87027c32b3c7a8293c2426",
+        "page2_m.png": "d84abb36f06fbfba79a291e84a1f18dbb08afdd8a2586faddd8c26bb28d427fd"
+      },
+      "atlases\\ladder\\Varangian\\danish_axe\\body_swordsman": {
+        "frames.tsv": "7e0411cb2d374ae2cfbb7f7640cdb5bb640eed2e961ee0a96dea5ed8c1f6d69a",
+        "manifest.json": "ab4c26f1a1b07d6e8022e6ae7da7004ff663ab68b03109868aa5f84aede5c919",
+        "page0.png": "7dccbce57a5ed4b929c24f7375bc62cde9be2d587ff5068e0651c617e6a5c811",
+        "page0_m.png": "5cc52ab8baaacae9b82dce617ac974c98955367468e4317bec23b8ccaeeccf18"
+      }
+    }
+  },
+  "native_dds": {
+    "carrier": {
+      "file_hashes": {
+        "frames.tsv": "1279b9b0bf63805316046f3bdbb2e0f0a8ac31b649790625303a8dfd73a3ee77",
+        "manifest.json": "b055eff2667b6595ed6c387724fe210c6b77c58b861d4bc55d4022b665fcc2f2",
+        "page0.dds": "dfe7ecee63da7cf69726416e440f7a5c2602d2c73286144719c4a2fddfe4b0ae",
+        "page0_m.dds": "3a9d0ac770089a56b28cd988667bf2c89aeaf2544e835aea7340af4ccd2da1b2",
+        "page1.dds": "659f98f0fde242fd8eb5af381281d391b6998e0f5b4419b6c1dce923e01d2794",
+        "page1_m.dds": "5fb6492bdfc50e99045e99c17032eb8a496d704bb754d9d0f8ef0c4fc394c5bb",
+        "page2.dds": "45307127420b21362d92605aa99309658b106e249a064d63264a0dfbb5599867",
+        "page2_m.dds": "4ab8a9a593b702e1aacc56e33a7db454a6cc91082510a7cec4f39bbe27a2c932",
+        "quality.json": "d31517027f97852840094e993a6d46da6d72b26eb699472d768057d769a8e568"
+      },
+      "verification": {
+        "frames": 1184,
+        "failures": [],
+        "coverage": "Independent Pillow DDS decode and CPU shader comparisons",
+        "native_render_tested": false,
+        "rgba_alpha_max": 37.0,
+        "team_mask_p99_max": 12.0
+      }
+    },
+    "ladder": {
+      "file_hashes": {
+        "frames.tsv": "7e0411cb2d374ae2cfbb7f7640cdb5bb640eed2e961ee0a96dea5ed8c1f6d69a",
+        "manifest.json": "1321166af119b7b01644c0c1ccac3cb8dd8d486b6d33fa63fb7789f1ad1e9799",
+        "page0.dds": "78516cd6f37320417bc71bd732309ba715efd0e2b5a7b50d73bd12f5826ef01f",
+        "page0_m.dds": "f54ee291ce7b80b37e3ccd424037872acd4884c74ccd80d4ed154db9872effab",
+        "quality.json": "7fa928080e12f44873b87bcc96f69f74d4501fc127529e86c0c57ec873bb1231"
+      },
+      "verification": {
+        "frames": 96,
+        "failures": [],
+        "coverage": "Independent Pillow DDS decode and CPU shader comparisons",
+        "native_render_tested": false,
+        "rgba_alpha_max": 32.0,
+        "team_mask_p99_max": 12.0
+      }
+    }
+  },
+  "installed_carrier_slot_keys_exact": 1184,
+  "appearance": {
+    "unit_ids_tested": 100000,
+    "gilded_percentage": 14.36,
+    "save_codec_offline": true
+  },
+  "abi": {
+    "dll_sha256": "addd5f2c75ea4d1f7bad1c08b1392d7656973414a4c4c87d732eb0c720f95a60",
+    "report_sha256": "698f8a794377fe9b2afb4067457bf5dc6809f22d7f49d29611e9ea4fb28babe4",
+    "se_version": "2.15.2.0",
+    "passed": true,
+    "warnings": 0,
+    "build_is_uninstalled_development_candidate": true
+  },
+  "live": {
+    "version": "0.1.77.11",
+    "sha256": "6b064b9a47a23a530b23fd69dbf2770cb162db53b13cdbdde58b262331a32696",
+    "receipt": "runtime/abi/receipts/20261203-184655.json",
+    "dry_run": "Rejected stale installed inventory at assets/tab_active.png before reading the DDS atlas.",
+    "changed": false,
+    "launched": false
+  },
+  "render_admission": {
+    "samples": [
+      {
+        "utc": "2026-12-09T22:33:31.554977+00:00",
+        "available_physical": 8816807936,
+        "reserve": 8589934592,
+        "admission_bytes": 11274289152,
+        "available_commit": 31827935232,
+        "process_count": 390
+      },
+      {
+        "utc": "2026-12-09T22:33:41.555359+00:00",
+        "available_physical": 8023097344,
+        "reserve": 8589934592,
+        "admission_bytes": 11274289152,
+        "available_commit": 30782513152,
+        "process_count": 390
+      },
+      {
+        "utc": "2026-12-09T22:33:51.555894+00:00",
+        "available_physical": 8133492736,
+        "reserve": 8589934592,
+        "admission_bytes": 11274289152,
+        "available_commit": 30941138944,
+        "process_count": 390
+      },
+      {
+        "utc": "2026-12-09T22:34:01.556525+00:00",
+        "available_physical": 8137375744,
+        "reserve": 8589934592,
+        "admission_bytes": 11274289152,
+        "available_commit": 30915563520,
+        "process_count": 390
+      }
+    ],
+    "admitted": false,
+    "another_blender_pid_observed": 17740,
+    "scope": "Read-only physical RAM and commit checks for an additional render. Existing Danish render was already complete."
+  },
+  "pending": [
+    "Remaining appearance and loadout atlases",
+    "Native ladder permission and state route",
+    "Sprint and independent fidget routes",
+    "Scoped DDS install with authenticated current inventory",
+    "Installed background launch and gameplay verification",
+    "Author in-game review"
+  ]
+}
