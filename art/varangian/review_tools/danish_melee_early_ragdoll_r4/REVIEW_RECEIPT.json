@@ -1,0 +1,130 @@
+{
+  "state": "PROPOSED_3D_REVIEW_PENDING",
+  "recorded_utc": "2026-12-09T19:52:27.572701+00:00",
+  "source_author_report": "The whole body is a bit too stiff, we need to go to ragdoll sooner and let the ragdoll do it's job",
+  "manifest": {
+    "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\danish_melee_early_ragdoll_r4\\candidate.blend",
+    "candidate_sha256": "d61d2e929e2d3bb8c751b30acabd92ab6e2d05a6a4f1c97f951522b01f8f5ce9",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\danish_melee_held_recoil_r3\\candidate.blend",
+    "source_sha256": "39559a5bbbd9408dc384fb44a93e23126f4120deb259c5975c3c05f60d1b8242",
+    "frames": [
+      0,
+      162
+    ],
+    "fps": 30,
+    "author_review": "pending",
+    "bullet_authoring": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\danish_melee_early_ragdoll_r4\\R2_Bullet_Authoring.blend",
+    "bullet_sha256": "2fb39e5fabeee2da0aecc7ce68f010e159f42cc58377370df78d8ae60a0ae0c3",
+    "physics_sha256": "a33cb3156b526e50e12fe8ece138699984b792c4487d63c65bbed533acc683e8",
+    "cloth_sha256": "bb10d866d8675ddf08981c796949a25e6b17153a5def2bc6c8532805341aec3e",
+    "saved_checks_sha256": "8d3fe6f40bf0dd3d64a3ef7c7e43668ee14ddf6275f8af0a399880bbf06045e2",
+    "timing_sha256": "80efd222b36b6a17ec6ae8baf82ce6a2fb8db220533c6c29bdb32d87748d8445",
+    "release_frame": 18,
+    "collision_proxy_count": 22
+  },
+  "delivery": {
+    "candidate_sha256": "d61d2e929e2d3bb8c751b30acabd92ab6e2d05a6a4f1c97f951522b01f8f5ce9",
+    "videos": {
+      "game": {
+        "path": "C:\\CodexArtReviews\\byzantine-varangian-danish-melee-early-ragdoll-r4\\melee_fall_game.mp4",
+        "sha256": "1f69d3746ea0fc9fe2c66baa44ee00c2ae4eeddf2a288ac6c1b2a4ccc712a012",
+        "frames": 163,
+        "unique_images": 82,
+        "fps": 30,
+        "seconds": 5.433333333333334
+      },
+      "side": {
+        "path": "C:\\CodexArtReviews\\byzantine-varangian-danish-melee-early-ragdoll-r4\\melee_fall_side.mp4",
+        "sha256": "d8424a45d9ae8638c7c2f5b6ffb75a3f872407ede7d7fb293559e9080248840e",
+        "frames": 163,
+        "unique_images": 82,
+        "fps": 30,
+        "seconds": 5.433333333333334
+      }
+    },
+    "visual_sha256": "6f0465151923ae040c8b3f4540aa4e1008a3b5235e25688be7189dd913d582f3",
+    "removed_intermediates": 338,
+    "author_review": "pending"
+  },
+  "visual": {
+    "candidate_sha256": "d61d2e929e2d3bb8c751b30acabd92ab6e2d05a6a4f1c97f951522b01f8f5ce9",
+    "inspected_images": 164,
+    "views": [
+      "game",
+      "side"
+    ],
+    "bank_sha256": {
+      "game/000-019": "096b6695199b99d8cc2e9bfe2c0018b9a52bf247f7e0c2a55ce78dcb863bf48b",
+      "game/020-039": "b779b7ac54b9786623eb92fda42b014c4a78043706205533741795bda8b5eb33",
+      "game/040-059": "05f5a640c8e3ac6ea9d535ffa6b56a90a308183ae0612b0b5c5163c761d54c9a",
+      "game/060-079": "f6b62d3d12739c0d9a61d7d167f8015a12b691c065147890843a57ea7d17344f",
+      "game/080-081": "f5c34511cdcb83e088432872956c33c6b3dfe58f5134e2b80374fd31df07c726",
+      "side/000-019": "7ed9962ad1731aa261cd46e4fec1e73d97047f3ef173e5f354d9f488fcdfb300",
+      "side/020-039": "235a9b10340f96833e095b785afe563f776372d5e496a9440ae6f3b920dba5f0",
+      "side/040-059": "1c68f93864d636ec695851562afc5b7944529a47ca6980da88b5768790456e65",
+      "side/060-079": "6c14e2eff95e2371e5d0356875ce8fd2d55ccdcef8fc3f3d6db96114d1030d4a",
+      "side/080-081": "5c85576c995996b0692375e393fb093316f6b67357eeaea7e7f55268c9074ff7"
+    },
+    "opening": "Both banks show an early loss of support. The knees fold rapidly, then the chest pitches forward. There is no long upright recovery. The left hand drifts from the shaft before the right grip gives way.",
+    "landing": "The axe turns and bounces beside the arms as the body settles. The cloak follows the shoulder and lies under the shield. Sampled contacts show some axe-to-armor intersections during settling and cloak-to-armor contact.",
+    "hold": "The full settled hold and blood effect are visible in both views.",
+    "limits": "Every second source frame in the two camera angles. Author gameplay and visual acceptance remain pending.",
+    "author_review": "pending"
+  },
+  "timing": {
+    "source_sha256": "39559a5bbbd9408dc384fb44a93e23126f4120deb259c5975c3c05f60d1b8242",
+    "candidate_sha256": "d61d2e929e2d3bb8c751b30acabd92ab6e2d05a6a4f1c97f951522b01f8f5ce9",
+    "source_dynamic_frame": 19,
+    "candidate_dynamic_frame": 6,
+    "source_pelvis_drop_10cm_frame": 23.0,
+    "candidate_pelvis_drop_10cm_frame": 10.0,
+    "release_frame": 18,
+    "max_held_hand_movement_in_axe_space_m": {
+      "r": 6.690604782296314e-07,
+      "l": 0.045488865069078455
+    }
+  },
+  "validation": {
+    "sample_count": 343,
+    "ground_samples": 76,
+    "contact_samples": 55,
+    "native_limits_unchanged": true,
+    "limb_lengths_unchanged": true,
+    "minimum_visible_ground_height_m": [
+      0.0009997606240212918,
+      52.5,
+      "Varangian_Armour_BG"
+    ],
+    "max_normalized_quarter_frame_step": [
+      9.510536627709826,
+      20.5,
+      "middle_03_r"
+    ],
+    "corpse_body_hold_matrix_error": 7.748603820800781e-07
+  },
+  "fit_and_check_hashes": {
+    "manifest.json": "784d7bb55d8326df1922bf435cc2cbd5f3e7feb146a213c9c286e19db8471e7c",
+    "saved_checks.json": "8d3fe6f40bf0dd3d64a3ef7c7e43668ee14ddf6275f8af0a399880bbf06045e2",
+    "simulate.log": "d428bd29e868858aa4ef9e2ad10e8d3dd5cebe061d9f5ac0f110cfbfdad7a5c0",
+    "fit.log": "8773a2af1ad70a1b3dae99e3d20ab4255fc398953ee22cd04a73cf56410ea34e",
+    "build.log": "110da518d072ad9097808a3ed50914eef2c38ac6858babc010501af7880b0972",
+    "cloth.log": "300bb23bdb69ffb82eacba645d87955047739a10e38f54e9f60b1a08f3a14162",
+    "blood.log": "34e6c4c2f1fc56123d7d53acbe7cfb60df0c019501a8c13d92f3c4c3d8d1b386",
+    "verify.log": "626ead572f7e479bf10b0377037548e8c537de7d5cc6acce0005ff284028abc6"
+  },
+  "failed_trials": {},
+  "prior_review": {
+    "path": "art/varangian/review_tools/danish_melee_held_recoil_r3/REVIEW_RECEIPT.json",
+    "sha256": "b4a553ca90b3dd83275d2bf37c30326885b0da8806e7d3a7e0f089f9f8a587c1"
+  },
+  "helpers": {
+    "common.py": "8e559a42e1f5c077f00276d8777ba5a5eef0dc60b1ba4bd1ab61db1deb6d7722",
+    "launch.py": "c9c48a0bde8df1da36dc2005bc4887e15cdc108a3bf0b79f50b9b8434f71b4cf",
+    "physics_stages.py": "96741f2d82a97fa37e37137b86bf6e64ce0a7fb3f44e19784e4d8db0d7b77648",
+    "README.md": "bd48271f46796481f51b7f4391797900fa2a5548019c24722241cf5906c14c91",
+    "record_review.py": "0db0a5d8d6493fc317702bfb17612e6445869da3fa10ff9cd65713e36e201fb7",
+    "render.py": "1949f92bd877da62e0be9f19792ac2ce8f71359c3d5eeeca317e82475c976232",
+    "reuse_media.py": "9c33d492fe7128941b7836da7b502b80d72eb249af35f64194d712d0881dd05f",
+    "verify_timing.py": "62a3945785c1a36dc8429ce85caf19dd312b781fa5b3b9eda2dbbc357285a1d8"
+  }
+}

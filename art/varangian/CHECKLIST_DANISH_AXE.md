@@ -12,7 +12,7 @@ column meanings: [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md). Verdicts and 
 | 4 | Melee 2 | B3 Danish cut | Horizontal chop R21 (9186157b) | 3D-APPROVED: "Good! Next" | Render and install | [ ] |
 | 5 | Celebrate | B3 cheer | Victory cheer R1 (0f5d2d9f) | 3D-APPROVED: "Ok, good! next!" | Garment fit, then render | [ ] |
 | 6 | Death A (disease) | B3 backward fall | Melee death R4 (fd93c652) without the blood splatter | Decided by the author 2026-10-06 | Render from R4 without blood | [ ] |
-| 7 | Death C (melee) | B3 forward fall | [Held-axe recoil R3](review_tools/danish_melee_held_recoil_r3/README.md) with R2 arm follow-through and the R1 blood effect | Opening arm stiffness reported on R2 on 2026-12-09. R3 proposed for 3D review. | Review the opening recoil, fall and blood effects. | [ ] |
+| 7 | Death C (melee) | B3 forward fall | [Early ragdoll R4](review_tools/danish_melee_early_ragdoll_r4/README.md) with the blood effect adapted to the new landing | Whole-body stiffness reported on R3 on 2026-12-09. R4 proposed for 3D review. | Review the ragdoll transition, fall and blood effects. | [ ] |
 | 8 | Death B (arrow) | B3 arrow death | Arrow death R2 (65680f6e): limp the instant the arrow hits, axe falls from his hands, back onto the shield | 3D-APPROVED 2026-10-06: "Excellent." | Render and install | [ ] |
 | 9 | Ladder climb | none | [Full R3 climb with tucked axe](review_tools/danish_held_climb_r3/README.md). Right hand grips below the head. Left hand and both feet climb two rungs. | 3D-APPROVED 2026-12-09. [Exact verdict](review_tools/danish_held_climb_r3/AUTHOR_APPROVAL_2026-12-09.json). The retained cloth and arm armor have some overlap. | Use the approved R3 climb. Final fitting and native ladder routing remain open. | [ ] |
 
@@ -21,7 +21,7 @@ motion decisions: R3 climb is approved. The melee arm correction and blood effec
 
 ## What is left (2026-10-05)
 
-2. Melee death: review the held-axe recoil R3 with the R2 follow-through and R1 blood effect.
+2. Melee death: review the early ragdoll R4 and the blood effect on the new landing.
 3. Ladder climb R3 was approved on 2026-12-09.
    Final sleeve and cloak fitting and native ladder routing remain open.
    Stance R3 feet were accepted on 2026-10-07 ("The feet appear fixed!").
