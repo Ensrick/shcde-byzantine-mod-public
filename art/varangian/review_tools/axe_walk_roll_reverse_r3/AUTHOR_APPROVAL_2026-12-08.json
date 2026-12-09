@@ -1,0 +1,52 @@
+{
+  "recorded_utc": "2026-12-09T03:42:05.644007+00:00",
+  "author_date": "2026-12-08 America/Chicago",
+  "author_quote": "That looks good. What's next for the Varangian?",
+  "state": "3D-APPROVED_DISPLAYED_AXE_SHIELD_WALK_R3",
+  "candidate_commit": "783dab216d",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\axe_walk_roll_reverse_r3\\candidate_b.blend",
+  "candidate_sha256": "3fbaab93d59c2c9b4fdf986e5aeab321d0dd15dfb7ba4b50c3f949bc18741d89",
+  "original_receipt_sha256": "1c67fdbaba3300e6c4b490534acd0ad8907bde57cf74e663e49ac3b175581f1f",
+  "refresh_receipt_sha256": "714a138ed8263a386ffae557c5799ed10fbc9465faa547286c35810470dd1994",
+  "displayed_clips": {
+    "game": {
+      "path": "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-r3-20261208\\axe_walk_game.mp4",
+      "sha256": "03f34378465314b6fa9b4e0025cd4992fc2bbd53b00366dfeea6fa1421ae5ab8",
+      "candidate_sha256": "3fbaab93d59c2c9b4fdf986e5aeab321d0dd15dfb7ba4b50c3f949bc18741d89",
+      "frames": 180,
+      "fps": 30,
+      "seconds": 6,
+      "unique_native_frames": 60,
+      "loop_repetitions": 3,
+      "resolution": [
+        320,
+        384
+      ]
+    },
+    "quarter": {
+      "path": "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-r3-20261208\\axe_walk_quarter.mp4",
+      "sha256": "643e3a12d38a5b77c6cad1eb99127791cdd9b81d102a3f8a754929687d8c4e35",
+      "candidate_sha256": "3fbaab93d59c2c9b4fdf986e5aeab321d0dd15dfb7ba4b50c3f949bc18741d89",
+      "frames": 180,
+      "fps": 30,
+      "seconds": 6,
+      "unique_native_frames": 60,
+      "loop_repetitions": 3,
+      "resolution": [
+        320,
+        384
+      ]
+    }
+  },
+  "displayed_comparison": {
+    "path": "C:\\CodexArtReviews\\byzantine-varangian-axe-walk-r3-20261208\\comparison_side.jpg",
+    "sha256": "73cd9bc7e178e1f3559265c28000e87077bae1c5431b41f99282a77cdd29fbbc"
+  },
+  "scope": "Displayed full one-handed axe and shield walk with the 180-degree axe rotation from R2, including the fitted shield and cloak in the preview.",
+  "displayed_required_motion_approvals": {
+    "one_handed_axe_shield": "9/9",
+    "sword_shield": "9/9"
+  },
+  "next_animation": "Danish greataxe ladder climb. Hold the axe just below its head, close to the body, and climb with the left hand and both feet.",
+  "remaining": "Final equipment and garment fitting across the action set, sprite export, native routing, installation and in-game verification."
+}
