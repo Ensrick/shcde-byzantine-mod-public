@@ -46,7 +46,8 @@ under the same work directory. S1 disables sound and contains no paid hire.
   portraits, purchase targets and rally controls move together. The eighth slot
   is a Mameluk with a mounted portrait from the source art. The Arabian
   cloth and poles use eight bays while the original floor and ledger stay
-  in place. Only the local player's Arabian tent changes.
+  in place. The installed UI selects the local Arabian tent in
+  `INSIDE_MERCPOST` (44). The purchase queue can settle after the panel closes.
 - Uses a provisional 240-gold price. The SDK checks gold and peasant availability
   and reports the exact paid reservation. Only its global unit ID is added to the
   Mameluk save data. The regular Horse Archer and Border Rider keep their routes.
@@ -197,26 +198,17 @@ The current candidate compiles. Its 1,103 offline checks cover recording routes,
 save/load, appearance pools, all 64 bearing combinations for each shooting mode
 and independent progression of both clocks. All 20 decoded recordings match
 the private masters. The installed XAML and Preview/SDK metadata contracts pass
-on both stacks. The current DLL passes ABI against SE 2.14.6 and 2.15.2 with zero
-warnings. The captured live log also shows APIShared 0.73.4 supplying the voice
+on both stacks. The candidate ABI check passed against SE 2.15.2 with zero
+warnings. The earlier live log shows APIShared 0.73.4 supplying the voice
 dispatcher. The silence was observed with zero registered Mameluk identities,
 despite successful bank and bridge registration. A shared dependency upgrade
 alone does not fix that. Gameplay clicks, paid reservations, rendering and
 audible speech remain to be verified.
-The isolated S1 diagnostic was temporarily installed after preflight passed.
-The runner's final admission measured 9.38 GiB available RAM against a 9.50 GiB
-requirement and stopped before launching. Its verdict is FAIL because there is
-no APIShared launch-state snapshot when no process starts. The first rollback
-invocation used an unsupported argument. The receipt-only rollback then
-restored both rig files with matching hashes. Whole-rig ABI rechecked 35
-assemblies with the same 34 warnings. The live installation was untouched. The
-December 9 S1 read-only retry saw no Steam process. Its first pass used a
-100 GiB minimum for both drives. The second checked C: and D: separately using
-`FreeSpace`, then used the runner's common `-MinFreeDiskGB 20` floor. Both disk
-checks passed. With the Blender worker active, S1 measured 8.47 GiB available
-RAM against 9.50 required. The retry after rendering measured 13.86 GiB and
-passed all admission checks except the missing Steam process. The runner
-depends on an existing Steam session.
+
+Earlier S1 attempts were refused for 9.38 and 8.47 GiB available RAM against
+9.50 GiB required, or because Steam was closed. December 9 resumed with Steam
+running and paused the art export while verifying the game. The melee render
+reused its 141 completed, checksummed frames on restart.
 
 ## Release gates
 

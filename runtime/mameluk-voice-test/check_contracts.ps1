@@ -23,6 +23,15 @@ try {
     $vm=$game.MainModule.GetType('CrusaderDE.MainViewModel')
     $instance=$vm.Fields | Where-Object Name -eq 'instance'
     Require ($instance.IsStatic -and $instance.IsPrivate -and $instance.FieldType.FullName -eq $vm.FullName) 'MainViewModel.instance named private static self'
+    $modes=$game.MainModule.GetType('Enums/InBuildingModes')
+    $tentMode=$modes.Fields | Where-Object Name -eq 'INSIDE_MERCPOST'
+    $setup=$vm.Methods | Where-Object Name -eq 'setUpInbuilding'
+    $showTent=@($setup.Body.Instructions | Where-Object {
+        $_.Operand -and $_.Operand.ToString().EndsWith('::RefMercPostPanel') -and $_.Next.OpCode.Name -eq 'ldc.i4.2'
+    })
+    Require ($modes.IsEnum -and $tentMode.Constant -eq 44 -and $showTent.Count -eq 1 -and
+        $showTent[0].Previous.Previous.Previous.OpCode.Name -eq 'bne.un.s' -and
+        [int]$showTent[0].Previous.Previous.Previous.Previous.Operand -eq $tentMode.Constant) 'the installed UI shows the Arabian tent in INSIDE_MERCPOST (44)'
     $preview=Read-Assembly 'BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll'
     $bridge=$preview.MainModule.GetType('ByzantinePreview.ByzantineVoiceBridge')
     $resolve=$bridge.Methods | Where-Object Name -eq 'Resolve'

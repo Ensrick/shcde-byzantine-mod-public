@@ -57,8 +57,7 @@ namespace MamelukVoiceTest
             if (hiring == null) return;
 
             var vm = EditorPanel.VM();
-            int buildingId = CanPlay() && vm?.Show_HUD_Building == true && vm.HUDBuildingPanel?.RefMercPostPanel?.Visibility == Visibility.Visible
-                ? GameData.Instance.lastGameState.in_structure : 0;
+            int buildingId = SelectedTent(vm);
             if (!sprites.Available || !IsArabianTent(buildingId)) tentTile.Detach();
             else
             {
@@ -72,8 +71,16 @@ namespace MamelukVoiceTest
         {
             var vm = EditorPanel.VM();
             return vm != null && !vm.IsMapEditorMode && Director.instance?.SimRunning == true &&
-                GameData.Instance?.lastGameState != null && GameData.Instance.app_sub_mode == 1 &&
-                !GameNetworkAPI.IsMultiplayerGame();
+                GameData.Instance?.lastGameState != null && !GameNetworkAPI.IsMultiplayerGame();
+        }
+
+        private int SelectedTent(MainViewModel vm)
+        {
+            // The native Barracks and Arabian recruitment panels use different sub-modes.
+            if (vm == null || !CanPlay() || !vm.Show_HUD_Building ||
+                GameData.Instance.app_sub_mode != (int)global::Enums.InBuildingModes.INSIDE_MERCPOST ||
+                vm.HUDBuildingPanel?.RefMercPostPanel?.Visibility != Visibility.Visible) return 0;
+            return GameData.Instance.lastGameState.in_structure;
         }
 
         private bool IsArabianTent(int id)
@@ -88,10 +95,9 @@ namespace MamelukVoiceTest
 
         private void SubmitCurrentTent(MainViewModel vm)
         {
-            if (!ReferenceEquals(vm, EditorPanel.VM()) || !CanPlay() || !vm.Show_HUD_Building ||
-                vm.HUDBuildingPanel?.RefMercPostPanel?.Visibility != Visibility.Visible) return;
-            int id = GameData.Instance.lastGameState.in_structure;
-            if (hiring == null || !Ready || !sprites.Available) return;
+            if (!ReferenceEquals(vm, EditorPanel.VM()) || hiring == null || !Ready || !sprites.Available) return;
+            int id = SelectedTent(vm);
+            if (id <= 0) return;
             bool accepted = IsArabianTent(id) && hiring.RequestRecruitment(id, offer);
             Evidence("counter", $"key=Mameluk tent={id} queued={accepted} gold={Price}");
         }
