@@ -1,4 +1,4 @@
-# Arabian tent candidate, December 8, 2026
+# Arabian tent candidate, December 9, 2026
 
 **In development. The live game still has the 0.1.0.1 editor voice test.**
 
@@ -43,40 +43,99 @@ into palette-mask and colour atlases. Interrupted runs resume only from matching
 source, recipe and frame checksums. Raw files are removed after atlas readback.
 
 The relaxed and attentive scale/saber idles are packed, with 512 exact frame
-readbacks, team coverage and geometric ground shadows. The source-only riding
-bow and lamellar lance melee pilots ran successfully. The first attentive
-attempt stopped at the 5 GiB available RAM floor. Its retry completed with the
-same guard and the new checkpoint format. Each complete idle export took about
-15 minutes with one Blender thread and peaked at about 2.6 GiB.
-Solid chestnut pilots passed with both armour types, and the lamellar pilot
-resumed all eight frames from matching checkpoints in six seconds. Final banks need the five
-solid coats and the approved armour finishes. No bay coat is planned. The current
-moving-bow export couples the gait to shot phase. It still needs independently
-routed gait and shooting layers from the R116 proof before gameplay promotion.
+readbacks, team coverage and geometric ground shadows. Each took about 15
+minutes with a single Blender worker. The first attentive attempt reached the
+5 GiB available RAM floor. Its retry completed with the same guard and the new
+checkpoint format.
 
-The newer candidate compiles, and its 588 offline checks cover recording routes,
-save/load, appearance pools and frame direction. All 20 decoded recordings match
+`--team-aov` reads the model-authored team mask from a Cycles custom value pass
+alongside the ordinary colour render. The eight-facing rear-aim draw sample
+took 30.05 seconds, down from 44.83 seconds for the same inputs and two passes.
+Its colour bytes were identical and its team weights differed by at most two
+out of 255. The packed idle sample also kept exact colour, alpha and atlas
+coordinates. Transparent pixels carried no team weight. These timings cover
+one eight-facing pose each. [Blender 4.4 render passes](https://docs.blender.org/manual/en/4.4/render/layers/passes.html)
+
+The game selects the horse's gait from the lower native slot and the rider's
+shot and relative aim from the upper slot. The exporter uses the R116 native
+face partition, projects a pelvis anchor for each frame and packs the ground
+shadow with the horse and lower body. The game translates the upper sprite by
+the difference between the two anchors. At the same native pose and gait, the
+rear-aim layer test across eight facings rejoined within about 0.1/255 mean
+premultiplied RGB error from a full render. A few seam pixels differed more.
+The complete scale/lance aim-6 upper bank rendered 256 frames in 521 seconds
+and passed packed readback. A nine-field atlas row initially hit the old
+seven-field readback parser. The parser was corrected and repacked the verified
+source frames without rerendering.
+
+The matching lower bank rendered and packed 256 frames in all eight facings.
+The two banks allow 8,192 shot/gait/facing combinations within this one aim.
+At the measured draw pose, the saved anchors agree with the native Blender
+pelvis to within 0.000005 sprite pixels. The pelvis also rotates up to 12.22°
+during the reference gallop. Shift alone only matched 36–68% upper-silhouette
+intersection over union across the eight facings. A 2D rotation projection
+helped seven facings and reduced agreement in the remaining one. A second
+diagnostic stabilizes the complete upper pose around the pelvis in 3D,
+including the bow, string, arrow, lance and sling. For the same phase pair it
+raised overlap to 82–96% with the source upper layer shifted by its anchor.
+The saddle join was excluded from that number. This result warrants testing
+the join and approved wrapped-lance fit across the gait and shot boundaries.
+The `--steady-seat-probe` switch is confined to single-pose comparison. Keep
+the exported banks as proof and defer expanding upper tracks until that check.
+
+The lower packer now stamps each ordered integer shadow triangle only once.
+The eight test facings for one actual riding phase gave identical shadow pixels
+and took 4.04 seconds versus 10.13 seconds using the prior polygon loop. The
+standing pilot's entire packed colour page, mask page and frame table also
+matched the old path byte for byte.
+
+The current base catalogue defines 100 tracks across four armour/weapon
+loadouts. Seven actions in each loadout use a full sprite. Standing and riding
+bow actions each use eight independent upper aim tracks and one shared lower
+track. The approved solid chestnut material now binds to the actual baked horse
+surface for both shooting modes. The older idle checkpoints predate that
+binding proof. Full coverage of white, chestnut, dark brown, black and grey,
+plus the R118 armour finishes and trim, is still open. The R118 private scene
+library preserves those material choices for export.
+
+The current candidate compiles. Its 908 offline checks cover recording routes,
+save/load, appearance pools, all 64 bearing combinations for each shooting mode
+and independent progression of both clocks. All 20 decoded recordings match
 the private masters. The installed XAML and Preview/SDK metadata contracts pass
-on the live and rig stacks. Candidate ABI checks passed on SE 2.14.6 and 2.15.2;
-these checks do not exercise the live click, native reservation, renderer or audio.
+on both stacks. The current DLL passes ABI against SE 2.14.6 and 2.15.2 with zero
+warnings. The captured live log also shows APIShared 0.73.4 supplying the voice
+dispatcher. The silence was observed with zero registered Mameluk identities,
+despite successful bank and bridge registration. A shared dependency upgrade
+alone does not fix that. Gameplay clicks, paid reservations, rendering and
+audible speech remain to be verified.
 The isolated S1 diagnostic was temporarily installed after preflight passed.
 The runner's final admission measured 9.38 GiB available RAM against a 9.50 GiB
 requirement and stopped before launching. Its verdict is FAIL because there is
 no APIShared launch-state snapshot when no process starts. The first rollback
 invocation used an unsupported argument. The receipt-only rollback then
 restored both rig files with matching hashes. Whole-rig ABI rechecked 35
-assemblies with the same 34 warnings. The live installation was untouched.
+assemblies with the same 34 warnings. The live installation was untouched. The
+December 9 S1 read-only retry saw no Steam process. Its first pass used a
+100 GiB minimum for both drives. The second checked C: and D: separately using
+`FreeSpace`, then used the runner's common `-MinFreeDiskGB 20` floor. Both disk
+checks passed. With the Blender worker active, S1 measured 8.47 GiB available
+RAM against 9.50 required. The retry after rendering measured 13.86 GiB and
+passed all admission checks except the missing Steam process. The runner
+depends on an existing Steam session.
 
 ## Release gates
 
 The release script refuses incomplete atlases before producing an installable
-bundle. Finish the sprite export, move the mounted bow to independent clocks,
-review the in-game balance, and resolve the downloaded helmet wrap's missing
+bundle. Finish the sprite export and validate cross-gait compositing, review the
+in-game balance, and resolve the downloaded helmet wrap's missing
 licence evidence before a distributable build. The original wrap and costume
 remain in the private source scenes. No files have been written to either game
 installation for this candidate. Promotion to the live install also needs the
 author's named approval for the staged Script Extender 2.15.2 / APIShared 0.84.0
-cohort. Build from a commit, use the scoped install transaction, then verify
+cohort under the dependency maintenance agreement. The two versions are already
+on the isolated rig. [Script Extender 2.15.2](https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.15.2) · [APIShared releases](https://github.com/SHCDE-APIShared/APIShared/releases)
+
+Build from a commit, use the scoped install transaction, then verify
 G0 startup and the actual recruitment path. `check_log.py --paid` requires the
 eight controls, exact paid ID, actual clip readback, custom sprite assignment and
 a routed line. Silent checks cannot establish what the user hears in play.

@@ -161,7 +161,11 @@ namespace MamelukVoiceTest
                     int id=clickedUnit>0?clickedUnit:r.FirstSelectedLocal(chimpType);
                     bool exact=r.IsSpeaker(id);
                     __result=VoicePolicy.Route(__result,nativeFile,chimpType,exact);
-                    if(__result!=null){if(++r.routes<=24)r.log.LogInfo($"[MMVOX] route=custom slot={id} native={nativeFile} token={__result}");}
+                    if(__result!=null)
+                    {
+                        if(++r.routes<=24 && GameUnitManagerAPI.Instance.TryGetUnitById(id,out GameUnit* speaker) && speaker!=null)
+                            r.log.LogInfo($"[MMVOX] route=custom slot={id} global={speaker->r_GlobalId} native={nativeFile} token={__result}");
+                    }
                     else if(++r.defaults<=8)r.log.LogInfo("[MMVOX] route=native slot="+id+" carrier="+chimpType);
                 }
             }

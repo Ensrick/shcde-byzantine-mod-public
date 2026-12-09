@@ -11,13 +11,13 @@ namespace MamelukVoiceTest
 {
     internal sealed class MamelukSprites : IDisposable
     {
-        internal delegate uint Identity(int slot, out int speed, out bool selected, out MamelukLoadout loadout);
+        internal delegate uint Identity(int slot, out int speed, out bool selected, out int owner, out MamelukLoadout loadout);
         private sealed class Binding
         {
-            internal Sprite Lower, Upper, Assigned;
-            internal string Action;
-            internal Material Material;
-            internal Color Colour;
+            internal Sprite Lower, Upper, Assigned, AssignedUpper;
+            internal string Action, LowerAction;
+            internal Material Material, UpperMaterial;
+            internal Color Colour, UpperColour;
             internal bool UpperWasVisible;
             internal uint Global;
             internal bool Idle, Attentive;
@@ -29,8 +29,9 @@ namespace MamelukVoiceTest
         private readonly SpriteBank bank;
         private readonly Dictionary<Chimp, Binding> bindings = new Dictionary<Chimp, Binding>();
         private readonly HashSet<Chimp> pending = new HashSet<Chimp>();
+        private readonly HashSet<Sprite> visibleUpperSprites = new HashSet<Sprite>();
         private readonly HashSet<string> observed = new HashSet<string>();
-        private readonly HashSet<uint> confirmedFrame = new HashSet<uint>();
+        private readonly HashSet<string> confirmedFrame = new HashSet<string>();
         private readonly IDisposable interpolate, remove;
         private bool failed;
 
@@ -60,8 +61,16 @@ namespace MamelukVoiceTest
 
         internal void Flush()
         {
+            if (pending.Count == 0) return;
             foreach (Chimp chimp in pending) Paint(chimp);
             pending.Clear();
+            if (bank.HasExcessCorrections)
+            {
+                visibleUpperSprites.Clear();
+                foreach (var binding in bindings.Values)
+                    if (binding.AssignedUpper != null) visibleUpperSprites.Add(binding.AssignedUpper);
+                bank.TrimShifted(visibleUpperSprites);
+            }
         }
 
         private void OnPostRender(Camera camera)
@@ -72,7 +81,10 @@ namespace MamelukVoiceTest
                 Chimp chimp = entry.Key;
                 Binding binding = entry.Value;
                 if (chimp != null && chimp.sprRenderer != null && chimp.sprRenderer.isVisible &&
-                    ReferenceEquals(chimp.sprRenderer.sprite, binding.Assigned) && confirmedFrame.Add(binding.Global))
+                    ReferenceEquals(chimp.sprRenderer.sprite, binding.Assigned) &&
+                    (binding.AssignedUpper == null || (chimp.sprRenderer2 != null && chimp.sprRenderer2.isVisible &&
+                        ReferenceEquals(chimp.sprRenderer2.sprite, binding.AssignedUpper))) &&
+                    confirmedFrame.Add(binding.Global + "/" + binding.Action))
                     evidence("observed-outcome", $"key=Mameluk global={binding.Global} slot={chimp.objectID} " +
                         $"action={binding.Action} camera_assignment=true renderer_visible=true");
                 if (confirmedFrame.Count >= 32) return;
@@ -86,8 +98,8 @@ namespace MamelukVoiceTest
             {
                 if (chimp.file1 != 199 || chimp.file2 != 194 || chimp.sprRenderer2 == null)
                 { Restore(chimp); return; }
-                uint global = identity(chimp.objectID, out int speed, out bool selected, out MamelukLoadout loadout);
-                if (global == 0) { Restore(chimp); return; }
+                uint global = identity(chimp.objectID, out int speed, out bool selected, out int owner, out MamelukLoadout loadout);
+                if (global == 0 || owner < 0 || owner > 8) { Restore(chimp); return; }
                 string armour = loadout.Lamellar ? "lamellar_" : "scale_";
                 if (bindings.TryGetValue(chimp, out var binding) && binding.Global != global)
                 { Restore(chimp); binding = null; }
@@ -103,7 +115,20 @@ namespace MamelukVoiceTest
                 if (frame.Action == null) { Restore(chimp); return; }
 
                 string action = armour + frame.Action;
-                var sprite = bank.Get(action, frame, IsInUse, out Material material);
+                string lowerAction = frame.LowerAction == null ? null : armour + frame.LowerAction;
+                Func<string, bool> keep = track => track == action || track == lowerAction || IsInUse(track);
+                Sprite upperSprite = null;
+                Material upperMaterial = null;
+                Sprite sprite;
+                Material material;
+                if (lowerAction != null)
+                {
+                    var gait = new SpriteRoute.Frame(null, frame.LowerPhase, 32, frame.Facing);
+                    sprite = bank.Get(lowerAction, gait, keep, Vector2.zero, out material, out Vector2 liveSeat);
+                    Vector2 fixedSeat = bank.Seat(action, frame);
+                    upperSprite = bank.Get(action, frame, keep, liveSeat - fixedSeat, out upperMaterial, out _);
+                }
+                else sprite = bank.Get(action, frame, keep, Vector2.zero, out material, out _);
                 SpriteRenderer lower = chimp.sprRenderer, upper = chimp.sprRenderer2;
                 if (!bindings.ContainsKey(chimp)) bindings.Add(chimp, binding);
                 if (lower.sprite != binding.Assigned)
@@ -112,19 +137,30 @@ namespace MamelukVoiceTest
                     binding.Colour = lower.color;
                     binding.Material = lower.sharedMaterial;
                 }
-                if (upper.sprite != null) binding.Upper = upper.sprite;
+                if (upper.sprite != null && upper.sprite != binding.AssignedUpper)
+                {
+                    binding.Upper = upper.sprite;
+                    binding.UpperMaterial = upper.sharedMaterial;
+                    binding.UpperColour = upper.color;
+                }
                 binding.UpperWasVisible = upper.enabled;
 
-                int owner = chimp.colour2;
-                if (owner >= 0 && owner <= 8) owner = SpriteMapping.remapColours[owner];
-                spriteLoader.instance.GetGMMaterial((global::Enums.GM)194, owner, chimp.chopFeet, out Color tint, chimp.transparency);
+                // The horse's native colour is its coat. Both private layers use the current player palette.
+                int palette = SpriteMapping.remapColours[owner];
+                spriteLoader.instance.GetGMMaterial((global::Enums.GM)194, palette, chimp.chopFeet, out Color tint, chimp.transparency);
                 lower.sharedMaterial = material;
                 lower.color = tint;
                 binding.Action = action;
+                binding.LowerAction = lowerAction;
                 binding.Assigned = lower.sprite = sprite;
-                upper.sprite = null;
+                binding.AssignedUpper = upper.sprite = upperSprite;
+                if (upperSprite != null)
+                {
+                    upper.sharedMaterial = upperMaterial;
+                    upper.color = tint;
+                }
                 if (observed.Count < 64 && observed.Add(global + "/" + action))
-                    evidence("move", $"key=Mameluk global={global} slot={chimp.objectID} action={action} phase={frame.Phase} facing={frame.Facing} assigned={ReferenceEquals(lower.sprite, sprite)}");
+                    evidence("move", $"key=Mameluk global={global} slot={chimp.objectID} action={action} phase={frame.Phase} facing={frame.Facing} assigned={ReferenceEquals(lower.sprite, sprite)} gait={frame.LowerPhase}");
             }
             catch (Exception error)
             {
@@ -137,7 +173,7 @@ namespace MamelukVoiceTest
         private bool IsInUse(string action)
         {
             foreach (var binding in bindings.Values)
-                if (binding.Action == action) return true;
+                if (binding.Action == action || binding.LowerAction == action) return true;
             return false;
         }
 
@@ -151,9 +187,11 @@ namespace MamelukVoiceTest
                 chimp.sprRenderer.sharedMaterial = binding.Material;
                 chimp.sprRenderer.color = binding.Colour;
             }
-            if (chimp.sprRenderer2 != null && chimp.sprRenderer2.sprite == null)
+            if (chimp.sprRenderer2 != null && chimp.sprRenderer2.sprite == binding.AssignedUpper)
             {
                 chimp.sprRenderer2.sprite = binding.Upper;
+                chimp.sprRenderer2.sharedMaterial = binding.UpperMaterial;
+                chimp.sprRenderer2.color = binding.UpperColour;
                 chimp.sprRenderer2.enabled = binding.UpperWasVisible;
             }
         }
@@ -186,14 +224,17 @@ namespace MamelukVoiceTest
             internal Sprite[] Sprites;
             internal readonly List<UnityEngine.Object> Owned = new List<UnityEngine.Object>();
             internal readonly Dictionary<int, Tuple<Texture2D, Material>> Pages = new Dictionary<int, Tuple<Texture2D, Material>>();
+            internal readonly Dictionary<(int Frame, int X, int Y), Sprite> Shifted = new Dictionary<(int, int, int), Sprite>();
         }
         private long useClock;
+        internal bool HasExcessCorrections { get; private set; }
 
         private sealed class Row
         {
             internal int Page;
             internal Rect Rect;
             internal Vector2 Pivot;
+            internal Vector2 Seat;
         }
 
         internal SpriteBank(string root)
@@ -205,15 +246,17 @@ namespace MamelukVoiceTest
                 if (fields.Length != 2 || fields[0].Length > 48 || !System.Text.RegularExpressions.Regex.IsMatch(fields[0], "^[a-z0-9_]+$") ||
                     !int.TryParse(fields[1], out int phases) || phases < 1 || phases > 144) throw new InvalidDataException("Bad Mameluk catalog row.");
                 string action = fields[0];
+                bool split = action.EndsWith("_upper", StringComparison.Ordinal) || action.EndsWith("_lower", StringComparison.Ordinal);
                 var track = new Track { Phases = phases, Rows = new Row[phases * 8], Sprites = new Sprite[phases * 8] };
                 int index = 0;
                 foreach (string line in File.ReadLines(Path.Combine(root, action, "frames.tsv")))
                 {
                     string[] f = line.Split('\t');
-                    if (f.Length != 7 || index == track.Rows.Length) throw new InvalidDataException("Bad Mameluk frame row.");
+                    if (f.Length != (split ? 9 : 7) || index == track.Rows.Length) throw new InvalidDataException("Bad Mameluk frame row.");
                     var row = new Row { Page = Int(f[0]), Rect = new Rect(Int(f[1]), Int(f[2]), Int(f[3]), Int(f[4])), Pivot = new Vector2(Float(f[5]), Float(f[6])) };
                     if (row.Page < 0 || row.Page >= 40 || row.Rect.x < 0 || row.Rect.y < 0 || row.Rect.width < 1 || row.Rect.height < 1 ||
                         row.Pivot.x < 0 || row.Pivot.y < 0 || row.Pivot.x > 1 || row.Pivot.y > 1) throw new InvalidDataException("Mameluk frame bounds differ.");
+                    if (split) row.Seat = new Vector2(Float(f[7]), Float(f[8]));
                     track.Rows[index++] = row;
                 }
                 if (index != track.Rows.Length) throw new InvalidDataException("Incomplete Mameluk track " + action);
@@ -224,7 +267,9 @@ namespace MamelukVoiceTest
             {
                 string prefix = armour + weapon;
                 foreach (string action in new[] { "idle", "attentive", "walk", "gallop", "melee", "death", "arrow_death" }) Require(prefix + action);
-                for (int aim = 0; aim < 8; aim++) { Require(prefix + "standing_" + aim); Require(prefix + "riding_" + aim); }
+                Require(prefix + "standing_0_lower");
+                Require(prefix + "riding_0_lower");
+                for (int aim = 0; aim < 8; aim++) { Require(prefix + "standing_" + aim + "_upper"); Require(prefix + "riding_" + aim + "_upper"); }
             }
         }
 
@@ -241,12 +286,20 @@ namespace MamelukVoiceTest
             return n;
         }
 
-        internal Sprite Get(string action, SpriteRoute.Frame frame, Func<string, bool> inUse, out Material material)
+        internal Vector2 Seat(string action, SpriteRoute.Frame frame)
+        {
+            Track track = tracks[action];
+            return track.Rows[frame.Index(track.Phases)].Seat;
+        }
+
+        internal Sprite Get(string action, SpriteRoute.Frame frame, Func<string, bool> inUse, Vector2 offset,
+            out Material material, out Vector2 seat)
         {
             Track track = tracks[action];
             track.LastUse = ++useClock;
             int index = frame.Index(track.Phases);
             Row row = track.Rows[index];
+            seat = row.Seat;
             if (!track.Pages.TryGetValue(row.Page, out var page))
             {
                 Shader shader = Shader.Find("Unlit/TeamColour");
@@ -262,12 +315,45 @@ namespace MamelukVoiceTest
                 track.Pages.Add(row.Page, page = Tuple.Create(colour, material));
             }
             material = page.Item2;
-            if (track.Sprites[index] != null) return track.Sprites[index];
+            int x = Mathf.RoundToInt(offset.x), y = Mathf.RoundToInt(offset.y);
+            bool shifted = x != 0 || y != 0;
+            var key = (index, x, y);
+            if (!shifted && track.Sprites[index] != null) return track.Sprites[index];
+            if (shifted && track.Shifted.TryGetValue(key, out var existing)) return existing;
             if (row.Rect.xMax > page.Item1.width || row.Rect.yMax > page.Item1.height) throw new InvalidDataException("Mameluk frame exceeded its page.");
-            var sprite = Sprite.Create(page.Item1, row.Rect, row.Pivot, 64, 0, SpriteMeshType.FullRect);
+            var pivot = row.Pivot - new Vector2(x / row.Rect.width, y / row.Rect.height);
+            var sprite = Sprite.Create(page.Item1, row.Rect, pivot, 64, 0, SpriteMeshType.FullRect);
             sprite.name = "Mameluk_" + action + "_" + index;
             track.Owned.Add(sprite);
-            return track.Sprites[index] = sprite;
+            if (shifted)
+            {
+                track.Shifted.Add(key, sprite);
+                if (track.Shifted.Count > 256) HasExcessCorrections = true;
+            }
+            else track.Sprites[index] = sprite;
+            return sprite;
+        }
+
+        internal void TrimShifted(HashSet<Sprite> live)
+        {
+            HasExcessCorrections = false;
+            foreach (var track in tracks.Values)
+            {
+                if (track.Shifted.Count <= 256) continue;
+                var evict = new List<(int Frame, int X, int Y)>();
+                foreach (var row in track.Shifted)
+                {
+                    if (!live.Contains(row.Value)) evict.Add(row.Key);
+                    if (track.Shifted.Count - evict.Count <= 256) break;
+                }
+                foreach (var key in evict)
+                {
+                    Sprite sprite = track.Shifted[key];
+                    track.Shifted.Remove(key);
+                    track.Owned.Remove(sprite);
+                    UnityEngine.Object.Destroy(sprite);
+                }
+            }
         }
 
         private Texture2D Load(string path, string action, Track track, Func<string, bool> inUse)
@@ -301,6 +387,7 @@ namespace MamelukVoiceTest
             foreach (var item in track.Owned) if (item != null) UnityEngine.Object.Destroy(item);
             track.Owned.Clear();
             track.Pages.Clear();
+            track.Shifted.Clear();
             Array.Clear(track.Sprites, 0, track.Sprites.Length);
             bytes -= track.Bytes;
             track.Bytes = 0;

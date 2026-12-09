@@ -52,8 +52,16 @@ for (int target = 0; target < 8; target++)
     int expected = (horse - target + 8) % 8;
     var stopped = SpriteRoute.Resolve(945 + horse, 273 + 21 * 8 + target, false, true, false);
     var moving = SpriteRoute.Resolve(273 + horse, 273 + 21 * 8 + target, true, false, true);
-    Check(stopped.Action == "saber_standing_" + expected && stopped.Index(32) == 21 * 8 + horse);
-    Check(moving.Action == "lance_riding_" + expected && moving.Index(32) == 21 * 8 + horse);
+    Check(stopped.Action == "saber_standing_" + expected + "_upper" && stopped.Index(32) == 21 * 8 + horse);
+    Check(moving.Action == "lance_riding_" + expected + "_upper" && moving.Index(32) == 21 * 8 + horse);
+    Check(stopped.LowerAction == "saber_standing_0_lower" && stopped.LowerPhase == 0);
+    Check(moving.LowerAction == "lance_riding_0_lower" && moving.LowerPhase == 1);
+    var continuing = SpriteRoute.Resolve(273 + 7 * 8 + horse, 273 + 21 * 8 + target, false, false, true);
+    Check(continuing.Index(32) == moving.Index(32) && continuing.LowerPhase == 14);
+    var releasing = SpriteRoute.Resolve(273 + 7 * 8 + horse, 273 + 22 * 8 + target, false, false, true);
+    Check(releasing.LowerPhase == continuing.LowerPhase && releasing.Index(32) == continuing.Index(32) + 8);
+    var standingChange = SpriteRoute.Resolve(945 + 31 * 8 + horse, 273 + 21 * 8 + target, false, true, false);
+    Check(standingChange.Index(32) == stopped.Index(32) && standingChange.LowerPhase == 31);
 }
 Check(SpriteRoute.Resolve(128, 128, true, true, false).Index(32) == 255);
 Check(SpriteRoute.Resolve(128, 128, false, false, true).Action == "lance_gallop");

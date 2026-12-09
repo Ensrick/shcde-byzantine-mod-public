@@ -128,10 +128,11 @@ namespace MamelukVoiceTest
                 MyAudioManager.Instance.PlaySpeech(2, "*", "byzantinevoice://" + VoicePolicy.Prefix + name, true, true, false, false);
         }
 
-        private uint ReadVisualIdentity(int id, out int speed, out bool selected, out MamelukLoadout loadout)
+        private uint ReadVisualIdentity(int id, out int speed, out bool selected, out int owner, out MamelukLoadout loadout)
         {
             speed = 0;
             selected = false;
+            owner = -1;
             loadout = default;
             lock (gate)
             {
@@ -140,6 +141,7 @@ namespace MamelukVoiceTest
                 // The carrier uses the native movement bonus to distinguish a walk from a run.
                 speed = unchecked((short)unit->r_SpeedBonus);
                 selected = (ushort)unit->r_UnitSelected != 0;
+                owner = unit->r_ControllableForPlayerId;
                 return unit->r_GlobalId;
             }
         }

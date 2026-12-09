@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import sys
 
-from pack_sprites import discard_raw, pack, portrait, tracks, verified_track
+from pack_sprites import discard_raw, pack, portrait, track_source, tracks, verified_track
 
 GIB = 1024 ** 3
 
@@ -16,6 +16,8 @@ def main():
     for name in ('repo', 'design', 'preserved', 'blender', 'work'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--only', action='append', metavar='ARMOUR_WEAPON_ACTION')
+    parser.add_argument('--team-aov', action='store_true', help='Use the qualified same-render mask path.')
+    parser.add_argument('--max-new', type=int, help='Stop after packing this many missing tracks.')
     args = parser.parse_args()
     work = args.work.resolve(strict=True)
     repo = args.repo.resolve(strict=True)
@@ -27,6 +29,9 @@ def main():
     selected = set(args.only or ())
     if selected - {'_'.join(row) for row in tracks()}:
         parser.error('Unknown target track.')
+    if args.max_new is not None and args.max_new < 1:
+        parser.error('--max-new must be positive.')
+    packed = 0
 
     # The output stays on C:. One action is rendered/packed at a time, transient
     # frames are discarded after readback, and no shared-source files are written.
@@ -46,6 +51,7 @@ def main():
         if output.exists() or staged.exists():
             raise SystemExit(f'Inspect the partial packed output for {key} before resuming.')
         if not (interim / 'frames.json').is_file():
+            motion, split = track_source(action)
             resuming = interim.exists()
             if resuming and not (interim / 'export_recipe.json').is_file():
                 raise SystemExit(f'The interrupted {key} predates checksummed checkpoints. Preserve its files under a separate name before retrying.')
@@ -53,10 +59,14 @@ def main():
             command = [sys.executable, '-B', str(script), '--blender', str(args.blender),
                        '--log', str(work / f'{key}.try{attempt}.log'), '--seconds', '2400', '--',
                        '--repo', str(repo), '--design', str(args.design), '--preserved', str(args.preserved),
-                       '--output', str(interim), '--armour', armour, '--weapon', weapon, '--action', action,
+                       '--output', str(interim), '--armour', armour, '--weapon', weapon, '--action', motion,
                        '--persistent-data']
             if resuming:
                 command.append('--resume')
+            if args.team_aov:
+                command.append('--team-aov')
+            if split:
+                command.extend(['--split', split])
             logging = {'key': key, 'event': 'worker_start', 'command': command}
             # Keep the actual local input paths in the ignored work area only.
             with (work / 'export_progress.jsonl').open('a', encoding='utf8') as stream:
@@ -64,7 +74,7 @@ def main():
             subprocess.run(command, check=True)
         if not (interim / 'frames.json').is_file():
             raise SystemExit(f'Inspect the incomplete Blender worker output for {key} before resuming.')
-        receipt = pack(repo, interim, staged, pilot=False)
+        receipt = pack(interim, staged, pilot=False)
         verified_track(staged, armour, weapon, action)
         if key == 'scale_saber_idle' and not (folder / 'portrait.png').exists():
             portrait(interim, folder / 'portrait.png')
@@ -73,6 +83,9 @@ def main():
         with (work / 'export_progress.jsonl').open('a', encoding='utf8') as stream:
             stream.write(json.dumps({'key': key, 'event': 'packed', 'frames': len(receipt['frames'])}) + '\n')
         print(f'{key} packed and read back ({len(receipt["frames"])} frames)', flush=True)
+        packed += 1
+        if args.max_new == packed:
+            break
 
 
 if __name__ == '__main__':

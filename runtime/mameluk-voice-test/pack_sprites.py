@@ -4,11 +4,11 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import sys
 
 import numpy as np
 from PIL import Image, ImageFilter
 
+from shadow import shadow_coverage
 WIDTH = 1024
 HEIGHT = 1024
 
@@ -20,20 +20,23 @@ def digest(path):
 
 def tracks():
     actions = ('idle', 'attentive', 'walk', 'gallop', 'melee', 'death', 'arrow_death')
-    actions += tuple(f'{mode}_{aim}' for mode in ('standing', 'riding') for aim in range(8))
+    actions += tuple(f'{mode}_{aim}_upper' for mode in ('standing', 'riding') for aim in range(8))
+    actions += ('standing_0_lower', 'riding_0_lower')
     return [(armour, weapon, action) for armour in ('scale', 'lamellar')
             for weapon in ('saber', 'lance') for action in actions]
 
 
 def verified_track(folder, armour, weapon, action):
     receipt = json.loads((folder / 'receipt.json').read_text(encoding='utf8'))
-    assert (receipt['armour'], receipt['weapon'], receipt['action']) == (armour, weapon, action)
-    assert not receipt['pilot'] and receipt['exact_readback'] and receipt['team_pixels'] and receipt['shadow_only_pixels']
-    phases = 18 if action == 'melee' else 24 if action in ('death', 'arrow_death') else 32
+    motion, split = track_source(action)
+    assert (receipt['armour'], receipt['weapon'], receipt['action'], receipt.get('split')) == (armour, weapon, motion, split)
+    assert not receipt['pilot'] and receipt['exact_readback'] and receipt['team_pixels']
+    assert bool(receipt['shadow_only_pixels']) == (split != 'upper')
+    phases = 18 if motion == 'melee' else 24 if motion in ('death', 'arrow_death') else 32
     assert receipt['phases'] == phases
     assert receipt['frames'] == [f'{phase:03d}_{face}' for phase in range(phases) for face in range(8)]
     rows = (folder / 'frames.tsv').read_text(encoding='utf8').splitlines()
-    assert len(rows) == phases * 8 and all(len(row.split('\t')) == 7 for row in rows)
+    assert len(rows) == phases * 8 and all(len(row.split('\t')) == (9 if split else 7) for row in rows)
     for i, page in enumerate(receipt['pages']):
         assert set(page) == {f'page{i}.png', f'page{i}_m.png'}
         assert all(re.fullmatch(r'[0-9a-f]{64}', expected) and digest(folder / name) == expected
@@ -42,10 +45,13 @@ def verified_track(folder, armour, weapon, action):
     return receipt
 
 
-def pack(repo, raw, destination, pilot):
-    sys.path.insert(0, str(repo / 'art/cataphract/production/first_test_20261022'))
-    from fast_shadow import shadow_coverage
+def track_source(action):
+    if action.endswith(('_upper', '_lower')):
+        return tuple(action.rsplit('_', 1))
+    return action, None
 
+
+def pack(raw, destination, pilot):
     manifest = json.loads((raw / 'frames.json').read_text(encoding='utf8'))
     phases = manifest['phases']
     names = manifest['frames']
@@ -55,6 +61,7 @@ def pack(repo, raw, destination, pilot):
     else:
         assert names == [f'{phase:03d}_{face}' for phase in range(phases) for face in range(8)]
     pivot_x, pivot_y = manifest['ground_pivot']
+    split = manifest.get('split')
     shadow, depth = manifest['shadow'], manifest['mask']
     destination.mkdir(parents=True, exist_ok=False)
     page, mask_page = Image.new('RGBA', (WIDTH, HEIGHT)), Image.new('RGBA', (WIDTH, HEIGHT))
@@ -71,10 +78,10 @@ def pack(repo, raw, destination, pilot):
         mask_page.crop((0, 0, right, bottom)).save(mask_path, compress_level=3)
         with Image.open(colour_path) as read_colour, Image.open(mask_path) as read_mask:
             for row, pixels, mask_pixels in staged:
-                _, x, y, w, h, _, _ = row
+                x, y, w, h = row[1:5]
                 rect = (x, y, x + w, y + h)
                 assert read_colour.crop(rect).tobytes() == pixels and read_mask.crop(rect).tobytes() == mask_pixels
-                rows.append((number, x, bottom - y - h, w, h, row[5], row[6]))
+                rows.append((number, x, bottom - y - h, w, h, *row[5:]))
         staged.clear()
         pages.append({path.name: digest(path) for path in (colour_path, mask_path)})
 
@@ -87,15 +94,19 @@ def pack(repo, raw, destination, pilot):
         alpha = np.asarray(body.getchannel('A'))
         # Use the same evaluated, ground-projected polygon silhouette as the
         # existing production renderer. Colour and mask share final coverage.
-        with np.load(raw / f'{stem}_shadow.npz') as native:
-            name = str(native['topology'])
-            if name not in topologies:
-                topologies[name] = np.load(raw / name)
-            coverage = shadow_coverage(native['pts32'] / 32, topologies[name], body.size, shadow['supersample'])
-        layer = Image.new('RGBA', body.size)
-        shadow_alpha = coverage.point(lambda value: round(value * shadow['alpha'] / 255))
-        layer.putalpha(shadow_alpha)
-        colour = Image.alpha_composite(layer, body)
+        if split == 'upper':
+            shadow_alpha = Image.new('L', body.size)
+            colour = body
+        else:
+            with np.load(raw / f'{stem}_shadow.npz') as native:
+                name = str(native['topology'])
+                if name not in topologies:
+                    topologies[name] = np.load(raw / name)
+                coverage = shadow_coverage(native['pts32'] / 32, topologies[name], body.size, shadow['supersample'])
+            layer = Image.new('RGBA', body.size)
+            shadow_alpha = coverage.point(lambda value: round(value * shadow['alpha'] / 255))
+            layer.putalpha(shadow_alpha)
+            colour = Image.alpha_composite(layer, body)
         final_alpha = np.asarray(colour.getchannel('A'))
         mask_values = np.zeros((height, width, 4), dtype=np.uint8)
         mask_values[:, :, 0] = np.rint(team_raw[:, :, 0] * (alpha / np.maximum(final_alpha, 1)))
@@ -123,11 +134,15 @@ def pack(repo, raw, destination, pilot):
         page.paste(image, (left, top))
         mask_page.paste(linear_mask, (left, top))
         row = (number, left, top, w, h, (pivot_x - crop[0]) / w, (crop[3] - pivot_y) / h)
+        if split:
+            sx, sy = manifest['seat_anchors'][stem]
+            assert 0 < sx < width and 0 < sy < height
+            row += (round(sx - pivot_x, 5), round(sy - (height - pivot_y), 5))
         staged.append((row, image.tobytes(), linear_mask.tobytes()))
         left += w + 2
         shelf = max(shelf, h)
     flush()
-    assert len(rows) == len(names) and team_pixels and shadow_pixels
+    assert len(rows) == len(names) and team_pixels and bool(shadow_pixels) == (split != 'upper')
     (destination / 'frames.tsv').write_text(''.join('\t'.join(map(str, row)) + '\n' for row in rows), encoding='utf8')
     receipt = dict(manifest, pages=pages, exact_readback=True, team_pixels=team_pixels, shadow_only_pixels=shadow_pixels)
     (destination / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf8')
@@ -173,13 +188,13 @@ def discard_raw(raw, receipt):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    for key in ('repo', 'raw', 'out'):
+    for key in ('raw', 'out'):
         parser.add_argument('--' + key, required=True, type=Path)
     parser.add_argument('--pilot', action='store_true')
     parser.add_argument('--portrait', type=Path)
     parser.add_argument('--discard-raw', action='store_true')
     args = parser.parse_args()
-    result = pack(args.repo.resolve(), args.raw.resolve(), args.out.resolve(), args.pilot)
+    result = pack(args.raw.resolve(), args.out.resolve(), args.pilot)
     if args.portrait:
         portrait(args.raw.resolve(), args.portrait.resolve())
     if args.discard_raw:

@@ -28,7 +28,7 @@ def check(text,probe,paid=False):
             if not any(re.search(rf'key=Mameluk global={gid} slot={slot} action=\S+ camera_assignment=true renderer_visible=true', text)
                        for slot, gid, _ in reservations):
                 missing.append('paid unit assignment persisted through rendering')
-            if not any(f'[MMVOX] route=custom slot={slot} ' in text for slot, _, _ in reservations):
+            if not any(f'[MMVOX] route=custom slot={slot} global={gid} ' in text for slot, gid, _ in reservations):
                 missing.append('native order/selection resolved to the paid unit voice')
     if probe:
         for suffix in ['S1','S2','S3','S4','S5','S6','M1','M2','M3','M4','M5','ATKA1','ATKH1','ATKM1','ATKM2','ATKM3','ATKM4','Disband1','Moat1']:

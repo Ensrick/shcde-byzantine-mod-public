@@ -12,6 +12,7 @@ from pathlib import Path
 import sys
 
 import bpy
+from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Matrix, Vector
 import numpy as np
 
@@ -26,12 +27,22 @@ parser.add_argument('--pilot', action='store_true')
 parser.add_argument('--pilot-phase', type=int, default=0)
 parser.add_argument('--persistent-data', action='store_true')
 parser.add_argument('--resume', action='store_true')
+parser.add_argument('--team-aov', action='store_true', help='Use the experimental same-render team pass.')
+parser.add_argument('--split', choices=('upper', 'lower'), help='Isolate the anatomical shooting layer.')
+parser.add_argument('--gait-sample', type=int, help='Fixed lower clock for a controlled shot comparison.')
+parser.add_argument('--steady-seat-probe', action='store_true', help='Test upper-body stabilization on a fixed riding pose.')
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
 for path_name in ('repo', 'design', 'preserved', 'output'):
     setattr(args, path_name, getattr(args, path_name).resolve())
 design = args.design / 'art/mameluke'
 armour, weapon, action = args.armour, args.weapon, args.action
 root = args.output
+if args.split and not action.startswith(('standing_', 'riding_')):
+    parser.error('The anatomical layer split is specific to bow tracks.')
+if args.gait_sample is not None and not 0 <= args.gait_sample < 32:
+    parser.error('Gait sample must be in 0..31.')
+if args.steady_seat_probe and not (args.pilot and args.split == 'upper' and args.gait_sample is not None and action.startswith('riding_')):
+    parser.error('The steady-seat probe requires a fixed-gait upper riding pilot.')
 root.mkdir(parents=True, exist_ok=args.resume)
 sys.dont_write_bytecode = True
 
@@ -163,21 +174,78 @@ if action.startswith(('standing_', 'riding_')):
     metadata = next(entry for entry in read(f'design_r115/{case}_fast_actions.json') if entry['aim'] == aim)
     support = common.npz(verified(resolve(metadata['cache']), metadata['sha256']))
     assert np.array_equal(data['indices'], support['indices'])
-    if mode == 'riding':
-        clocks = helper('mameluk_export_clocks', 'design_r116/independent.py')
+    clocks = helper('mameluk_export_clocks', 'design_r116/independent.py')
     phases = 32
+    indices = list(data['indices'])
+    release = next((i for i in range(1, len(indices)) if data['arrow_visible'][i-1] and not data['arrow_visible'][i]), None)
+    if release is None:
+        raise ValueError('Source has no arrow release edge')
+
+    def shot_index(phase):
+        if phase <= 20:
+            return round(phase * (release - 1) / 20)
+        return release + round((phase - 21) * (len(indices) - 1 - release) / 10)
+
+    def gait_index(phase):
+        # An entire gallop occupies 24 source frames. For standing, sample
+        # the cached base over its loop, independently of the upper motion.
+        span = 24 if mode == 'riding' else int(base['indices'][-1]) + 1
+        target = phase * span / 32
+        return min(range(len(base['indices'])), key=lambda i: abs(int(base['indices'][i]) - target))
+
+    def steady_shot(shot, gait):
+        # Preserve the gait's lower pose and the shot's entire upper pose.
+        # Compensate only at their parent-child junction. Back-lance, bow and
+        # arrow follow the same upper transform as the original clipped pose.
+        baked, fitted, mount_offset, cache, carry = clocks.compose(context, data, base, donor, support, shot, gait, offset)
+        names = list(data['names'])
+        rig = context['rig']
+        spine = rig.pose.bones['spine_01']
+        upper = {spine.name, *(child.name for child in spine.children_recursive)}
+        pelvis = names.index(spine.parent.name)
+        rotation = np.eye(4)
+        rotation[:3, :3] = base['posed'][gait_index(0), pelvis, :3, :3] @ np.linalg.inv(base['posed'][gait, pelvis, :3, :3])
+        center = baked['posed'][0, pelvis, :3, 3]
+        rotation[:3, 3] = center - rotation[:3, :3] @ center
+        for i, name in enumerate(names):
+            if name in upper:
+                baked['posed'][0, i] = rotation @ baked['posed'][0, i]
+        i = names.index(spine.name)
+        baked['basis'][0, i] = np.array(spine.bone.convert_local_to_pose(
+            Matrix(baked['posed'][0, i]), spine.bone.matrix_local,
+            parent_matrix=Matrix(baked['posed'][0, pelvis]), parent_matrix_local=spine.parent.bone.matrix_local, invert=True))
+        world = np.array(rig.matrix_world)
+        around = world @ rotation @ np.linalg.inv(world)
+        baked['bow_vertices'] = clocks.transform(baked['bow_vertices'], around)
+        baked['string_vertices_0'] = clocks.transform(baked['string_vertices_0'], around)
+        baked['arrow_world'] = around @ baked['arrow_world']
+        for key in ('guide', 'sling', 'cuffs'):
+            fitted[key] = clocks.transform(fitted[key], around)
+        for key in ('sling', 'cuffs'):
+            cache[key] = clocks.transform(cache[key], around)
+        replay.apply(context, baked, fitted, around[:3, :3] @ mount_offset, cache, 0, weapon)
 
     def apply(phase):
-        # Preserve the release beat by sampling just before/after the actual
-        # arrow visibility edge on either side of the carrier's release phase.
-        indices = list(data['indices'])
-        release = next((i for i in range(1, len(indices)) if data['arrow_visible'][i-1] and not data['arrow_visible'][i]), None)
-        if release is None:
-            raise ValueError('Source has no arrow release edge')
-        if phase <= 20:
-            index = round(phase * (release - 1) / 20)
-        else:
-            index = release + round((phase - 21) * (len(indices) - 1 - release) / 10)
+        if args.split or args.gait_sample is not None:
+            shot = shot_index(phase if args.split == 'upper' else args.pilot_phase if args.pilot else 0)
+            sampled = args.gait_sample if args.gait_sample is not None else 0 if args.split == 'upper' else phase
+            gait = gait_index(sampled)
+            if args.steady_seat_probe:
+                steady_shot(shot, gait)
+            else:
+                clocks.apply(context, data, base, donor, support, shot, gait, offset, weapon)
+            if args.split and phase == (args.pilot_phase if args.pilot else 0):
+                split = helper('mameluk_export_layers', 'design_r116/layer_setup.py')
+                # Classify even the arrow if it is only visible at a later phase.
+                arrow = context['arrow']
+                old_visibility = arrow.hide_render
+                arrow.hide_render = False
+                try:
+                    split.partition(context)
+                finally:
+                    arrow.hide_render = old_visibility
+            return
+        index = shot_index(phase)
         if mode == 'riding':
             gait = min(range(len(base['indices'])), key=lambda i: abs(int(base['indices'][i]) - (phase * 3 % 24)))
             clocks.apply(context, data, base, donor, support, index, gait, offset, weapon)
@@ -233,15 +301,46 @@ else:
 
 # Keep the allowed Mameluk coat selection in the native shader. The approved
 # R118 helper removes the donor's white markings and keeps its hair and hooves.
-palette = helper('mameluk_export_palette', 'design_r118/variant_materials.py')
-palette.R = args.repo
-coat = palette.coat(args.coat)
+def apply_solid_coat():
+    palette = helper('mameluk_export_palette', 'design_r118/variant_materials.py')
+    palette.R = args.repo
+    canonical = bpy.data.objects['Kenchoo_Body_CC0_Gaits_PROOF']
+    copied = []
+    if action.startswith(('standing_', 'riding_')):
+        names = list(base['gear_names'])
+        if canonical.name not in names or len(names) != len(context['gear']):
+            raise ValueError('The cached horse geometry does not identify its coat surface.')
+        copied.append(context['gear'][names.index(canonical.name)])
+    else:
+        copied.extend(ob for ob in bpy.context.scene.objects if ob.type == 'MESH' and not ob.hide_render
+                      and ob != canonical and ('Kenchoo_Body' in ob.name or
+                      (len(ob.data.vertices) == len(canonical.data.vertices) and ob.data is canonical.data)))
+    coat = palette.coat(args.coat)
+    material = canonical.material_slots[0].material
+    attributes = ('R49_Horse_HairZone', 'R49_Horse_MuzzleZone', 'R49_Horse_HoofZone')
+    for horse in copied:
+        assert len(horse.data.vertices) == len(canonical.data.vertices), (horse.name, 'Coat topology differs')
+        horse.material_slots[0].link = 'OBJECT'
+        horse.material_slots[0].material = material
+        for name in attributes:
+            old = canonical.data.attributes[name]
+            values = np.empty(len(old.data), np.float32)
+            old.data.foreach_get('value', values)
+            dest = horse.data.attributes.get(name) or horse.data.attributes.new(name, 'FLOAT', 'POINT')
+            dest.data.foreach_set('value', values)
+    coat['copied_horse_surfaces'] = [horse.name for horse in copied]
+    return coat
+
+
+coat = apply_solid_coat()
 
 
 sys.path[:0] = [str(args.repo / path) for path in (
     'art/hoplite/sprites', 'art/cataphract/review/shield_masks_r101')]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import render_sprites as camera_tools
 from adapter import replace_principled
+import team_aov
 
 configuration_path = args.repo / 'art/cataphract/review/sprite_pilot_r96/sprite_config.json'
 config = json.loads(configuration_path.read_text(encoding='utf8'))
@@ -250,6 +349,8 @@ config['canvas'].update(width=canvas, height=canvas, pivot_px=[canvas // 2, 144]
 config['render'].update(threads=1, persistent_data=args.persistent_data)
 scene = bpy.context.scene
 camera_tools.setup_render(config, 8 if args.pilot else 12)
+if args.team_aov:
+    team_aov.install(scene, root)
 camera_tools.setup_lights(config, 'hoplite-b')
 camera = camera_tools.Camera(config)
 original_meshes = [ob for ob in scene.objects if ob.type in ('MESH', 'CURVE')]
@@ -262,6 +363,8 @@ source_record = record if 'record' in globals() else row
 identity = {'source': source.name, 'source_hash': source_record.get('scene_sha256') or source_record['sha256'],
             'armour': armour, 'weapon': weapon, 'action': action, 'coat': args.coat, 'phases': phases,
             'pilot': args.pilot, 'pilot_phase': args.pilot_phase,
+            'team_aov_sha256': hashlib.sha256(Path(team_aov.__file__).read_bytes()).hexdigest() if args.team_aov else None,
+            'split': args.split, 'gait_sample': args.gait_sample, 'steady_seat_probe': args.steady_seat_probe,
             'export_script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             'config_sha256': hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()}
 recipe = root / 'export_recipe.json'
@@ -286,9 +389,41 @@ def complete_frame(stem):
     return True
 
 
-def materials(source_material):
-    if source_material in material_pairs:
-        return material_pairs[source_material]
+def isolate_surface(tree, visible_part):
+    output = next(node for node in tree.nodes if node.type == 'OUTPUT_MATERIAL' and node.is_active_output)
+    surface = output.inputs['Surface']
+    original = surface.links[0].from_socket
+    camera_path = tree.nodes.new('ShaderNodeLightPath')
+    hide = tree.nodes.new('ShaderNodeMath')
+    hide.operation = 'MULTIPLY'
+    tree.links.new(camera_path.outputs['Is Camera Ray'], hide.inputs[0])
+    if visible_part is None:
+        face = tree.nodes.new('ShaderNodeAttribute')
+        face.attribute_name = 'R116_Upper_Face'
+        input_value = face.outputs['Fac']
+        if args.split == 'upper':
+            invert = tree.nodes.new('ShaderNodeMath')
+            invert.operation = 'SUBTRACT'
+            invert.inputs[0].default_value = 1.
+            tree.links.new(input_value, invert.inputs[1])
+            input_value = invert.outputs[0]
+        tree.links.new(input_value, hide.inputs[1])
+    else:
+        hide.inputs[1].default_value = float(visible_part != args.split)
+    # The lower stage reveals what is behind the rider. The upper stage
+    # preserves the original occlusion from saddle, horse and pelvic gear.
+    hidden = tree.nodes.new('ShaderNodeHoldout' if args.split == 'upper' else 'ShaderNodeBsdfTransparent')
+    mix = tree.nodes.new('ShaderNodeMixShader')
+    tree.links.new(hide.outputs[0], mix.inputs[0])
+    tree.links.new(original, mix.inputs[1])
+    tree.links.new(hidden.outputs[0], mix.inputs[2])
+    tree.links.new(mix.outputs[0], surface)
+
+
+def materials(source_material, part):
+    key = source_material, part
+    if key in material_pairs:
+        return material_pairs[key]
     beauty = source_material.copy()
     if not beauty.use_nodes:
         beauty.use_nodes = True
@@ -312,6 +447,12 @@ def materials(source_material):
         else:
             raise ValueError(f'Unknown Mameluk team tint: {source_material.name}')
         selector = next((node.name for node in tree.nodes if node.name.startswith('Sprite_Team_Mask_R')), None)
+    if args.team_aov:
+        team_aov.instrument(tree, selector, team)
+        if args.split:
+            isolate_surface(tree, part)
+        material_pairs[key] = (beauty,)
+        return material_pairs[key]
     mask = beauty.copy()
     if selector:
         tree = mask.node_tree
@@ -322,27 +463,63 @@ def materials(source_material):
         replace_principled(mask, color=(float(team), 0, 0, 1))
     elif team:
         raise ValueError(f'Missing mask shader: {source_material.name}')
-    material_pairs[source_material] = beauty, mask
-    return beauty, mask
+    if args.split:
+        isolate_surface(beauty.node_tree, part)
+        isolate_surface(mask.node_tree, part)
+    material_pairs[key] = beauty, mask
+    return material_pairs[key]
+
+
+def layer_part(obj):
+    if not args.split:
+        return None
+    if obj.type == 'CURVE':
+        return 'upper' if obj['R116_constant_upper'] else 'lower'
+    values = obj.data.attributes.get('R116_Upper_Face')
+    if values is None:
+        raise ValueError(f'No shooting layer for {obj.name}')
+    data = np.empty(len(values.data), dtype=np.float32)
+    values.data.foreach_get('value', data)
+    if np.all(data == 0):
+        return 'lower'
+    if np.all(data == 1):
+        return 'upper'
+    return None
 
 
 rows = []
 verified_topology = set()
+parts = {}
+seat_anchors = {}
+if args.split:
+    scene.cycles.transparent_max_bounces = 64
 assert not args.pilot or 0 <= args.pilot_phase < phases
 for phase in ([args.pilot_phase] if args.pilot else range(phases)):
     stems = [f'{phase:03d}_{facing}' for facing in range(8)]
     completed = {stem for stem in stems if complete_frame(stem)} if args.resume else set()
-    if len(completed) == len(stems):
+    if len(completed) == len(stems) and not (args.split and phase == (args.pilot_phase if args.pilot else 0)):
+        if args.split:
+            for stem in stems:
+                seat_anchors[stem] = json.loads((root / f'{stem}.verified').read_text(encoding='utf8'))['seat']
         rows.extend(stems)
         continue
-    apply(phase)
     for obj in original_meshes:
         if obj.name.lower() in ('ground', 'floor'):
             obj.hide_render = True
+    apply(phase)
+    if args.split:
+        pelvis = context['rig'].pose.bones['spine_01'].parent
+        seat = context['rig'].matrix_world @ pelvis.matrix.translation
     visible = [ob for ob in original_meshes if not ob.hide_render and ob.visible_camera]
     assert len(visible) > 20, 'Incomplete Mameluk appearance'
-    slots = [(slot, slot.link, slot.material, materials(slot.material))
-             for obj in visible for slot in obj.material_slots if slot.material]
+    for obj in visible:
+        if obj not in parts:
+            parts[obj] = layer_part(obj)
+    muted = [obj for obj in visible if args.split == 'lower' and parts[obj] == 'upper']
+    for obj in muted:
+        obj.visible_camera = False
+    slots = [(slot, slot.link, slot.material, materials(slot.material, parts[obj]))
+             for obj in visible if obj not in muted for slot in obj.material_slots if slot.material]
     # Project an evaluated geometric silhouette behind the mounted actor.
     # Exclude thin equipment and scene dressing from the ground stencil.
     shadow_meshes = []
@@ -376,29 +553,52 @@ for phase in ([args.pilot_phase] if args.pilot else range(phases)):
         staged_topology.replace(root / topology_name)
     with (root / topology_name).open('rb') as stream:
         topology_hash = hashlib.file_digest(stream, 'sha256').hexdigest()
+    if args.team_aov:
+        # The eight views use the same evaluated pose and material bindings.
+        for slot, _, _, pair in slots:
+            slot.link = 'OBJECT'
+            slot.material = pair[0]
     for facing in range(8):
         stem = stems[facing]
         rows.append(stem)
         if stem in completed:
+            if args.split:
+                seat_anchors[stem] = json.loads((root / f'{stem}.verified').read_text(encoding='utf8'))['seat']
             continue
         inverse_turn = Matrix.Rotation(math.radians((facing - 3) * 45), 4, 'Z')
         camera.cam.matrix_world = inverse_turn @ original_camera
         for light, world in original_lights:
             light.matrix_world = inverse_turn @ world
+        if args.split:
+            bpy.context.view_layer.update()
+            projected = world_to_camera_view(scene, camera.cam, seat)
+            seat_anchors[stem] = [projected.x * camera.W, projected.y * camera.H]
         rotated = shadow_vertices @ np.array(inverse_turn.to_3x3())
         height = np.maximum(rotated[:, 2] - config['ground_z'], 0)
         rotated[:, :2] += height[:, None] * np.array(config['shadow']['shear'])
         rotated[:, 2] = config['ground_z']
         points = np.rint(camera.to_px(rotated) * 32).astype(np.int32)
         np.savez_compressed(root / f'{stem}_shadow.npz', pts32=points, topology=topology_name)
-        for kind, render_pass in enumerate(('colour', 'mask')):
-            for slot, _, _, pair in slots:
-                slot.link = 'OBJECT'
-                slot.material = pair[kind]
-            camera_tools.set_view(scene, 'Standard' if kind == 0 else 'Raw')
+        if args.team_aov:
+            # A killed render can leave one incomplete compositor file. Only
+            # remove this worker's fixed-name output before redoing the frame.
+            for stale in root.glob('_current_team_*.exr'):
+                stale.unlink()
+        if args.team_aov:
             bpy.context.view_layer.update()
-            camera_tools.render_to(root / f'{stem}_{render_pass}.png')
+            camera_tools.render_to(root / f'{stem}_colour.png')
+            team_aov.capture(root, root / f'{stem}_colour.png', root / f'{stem}_mask.png')
+        else:
+            for kind, render_pass in enumerate(('colour', 'mask')):
+                for slot, _, _, pair in slots:
+                    slot.link = 'OBJECT'
+                    slot.material = pair[kind]
+                camera_tools.set_view(scene, 'Standard' if kind == 0 else 'Raw')
+                bpy.context.view_layer.update()
+                camera_tools.render_to(root / f'{stem}_{render_pass}.png')
         hashes = {topology_name: topology_hash}
+        if args.split:
+            hashes['seat'] = seat_anchors[stem]
         for name in (f'{stem}_colour.png', f'{stem}_mask.png', f'{stem}_shadow.npz'):
             with (root / name).open('rb') as stream:
                 hashes[name] = hashlib.file_digest(stream, 'sha256').hexdigest()
@@ -408,12 +608,15 @@ for phase in ([args.pilot_phase] if args.pilot else range(phases)):
     for slot, link, material, _ in slots:
         slot.link = link
         slot.material = material
+    for obj in muted:
+        obj.visible_camera = True
     print(f'Mameluk {action} phase {phase + 1}/{phases}', flush=True)
 
 manifest = dict(source=source.name, armour=armour, weapon=weapon, action=action,
                 source_hash=identity['source_hash'],
                 pilot=args.pilot, phases=phases, frames=rows, ground_pivot=[camera.px, camera.H-camera.py],
-                shadow=config['shadow'], mask=config['mask'], coat=coat)
+                shadow=config['shadow'], mask=config['mask'], coat=coat, split=args.split,
+                gait_sample=args.gait_sample, steady_seat_probe=args.steady_seat_probe, seat_anchors=seat_anchors)
 done = root / 'frames.json.tmp'
 done.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf8')
 done.replace(root / 'frames.json')

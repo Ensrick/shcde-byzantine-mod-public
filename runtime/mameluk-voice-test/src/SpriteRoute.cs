@@ -4,13 +4,15 @@ namespace MamelukVoiceTest
     {
         internal readonly struct Frame
         {
-            internal Frame(string action, int phase, int phases, int facing)
-            { Action = action; Phase = phase; Phases = phases; Facing = facing; }
+            internal Frame(string action, int phase, int phases, int facing, string lowerAction = null, int lowerPhase = 0)
+            { Action = action; Phase = phase; Phases = phases; Facing = facing; LowerAction = lowerAction; LowerPhase = lowerPhase; }
 
             internal string Action { get; }
             internal int Phase { get; }
             internal int Phases { get; }
             internal int Facing { get; }
+            internal string LowerAction { get; }
+            internal int LowerPhase { get; }
             internal int Index(int exportedPhases) =>
                 System.Math.Min(exportedPhases - 1, Phase * exportedPhases / Phases) * 8 + Facing;
         }
@@ -30,7 +32,10 @@ namespace MamelukVoiceTest
             {
                 // Source aim 1 is front-right. Native slot numbers rotate the other way.
                 int aim = (facing - (upper & 7) + 8) & 7;
-                return new Frame(weapon + (lower < 400 ? "riding_" : "standing_") + aim, (upper - 272) / 8, 32, facing);
+                bool riding = lower < 400;
+                string mode = weapon + (riding ? "riding_" : "standing_");
+                int gait = riding ? (lower - 272) / 8 * 2 + (alternate ? 1 : 0) : (lower - 944) / 8;
+                return new Frame(mode + aim + "_upper", (upper - 272) / 8, 32, facing, mode + "0_lower", gait);
             }
             if (lower >= 560 && lower < 752)
                 return new Frame(weapon + "death", (lower - 560) / 8, 24, facing);
