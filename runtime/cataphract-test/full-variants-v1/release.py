@@ -4,12 +4,14 @@ No command launches the game. A prepared bundle is not an installed/tested build
 Use the existing Python runtime; all environment changes belong to child processes.
 """
 from pathlib import Path
-import argparse, hashlib, json, os, subprocess, sys, time
+import argparse, hashlib, json, os, re, subprocess, sys, time
 
 H=Path(__file__).resolve().parent; R=H.parents[2]
 WORK=R/'_work/cataphract-full-variants-20261028'
 GAME=Path('C:/Program Files (x86)/Steam/steamapps/common/Stronghold Crusader Definitive Edition')
 PREFIX='BepInEx/plugins/ByzantineCataphractTest/'
+UNITS_DLL='BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll'
+UNITS_BINDING='variant-units.sha256'
 ENV=dict(os.environ,DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false',DOTNET_GENERATE_ASPNET_CERTIFICATE='false',MSBUILDDISABLENODEREUSE='1',DOTNET_CLI_TELEMETRY_OPTOUT='1')
 
 def read(p): return json.loads(Path(p).read_text(encoding='utf8'))
@@ -123,6 +125,13 @@ def fallback():
     actual={p.relative_to(art).as_posix() for p in art.rglob('*') if p.is_file()}
     if actual!=set(table)|{'sha256.tsv'}: raise ValueError('Fallback file domain changed')
     return root,{p.relative_to(root).as_posix():sha(p) for p in sorted(root.rglob('*')) if p.is_file()}
+
+def units_binding(q):
+    digest=q['dependencyPins'].get(UNITS_DLL)
+    if type(digest) is not str or re.fullmatch('[0-9a-f]{64}',digest) is None:
+        raise ValueError('Qualified Units assembly SHA-256 is missing or malformed')
+    return (digest+'\n').encode('ascii')
+
 def package(a):
     ref=committed(a.ref);q=qualification(a.qualification);bank,closed,rows=closed_bank(a.bank);v=read(a.verification)
     if v['status']!='OFFLINE_NATIVE_PACKETS_VERIFIED_GAME_PENDING' or v['bank']!=str(bank) or v['catalog_sha256']!=closed['catalog_sha256'] or v['checks_sha256']!=q['checks_sha256'] or v['qualification_sha256']!=sha(a.qualification) or v['rows']!=[list(row) for row in rows]:
@@ -141,14 +150,14 @@ def package(a):
     add(Path(q['dll']),'ByzantineCataphractTest.dll',q['dll_sha256'],q['sourceCommit'])
     add(Path(q['info']),'info.json',q['info_sha256'],q['sourceCommit'])
     for relative,digest in rows: add(bank/relative,'variants/'+relative,digest,closed['producer'])
-    units=q['dependencyPins']['BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll']
-    if (original/'art/units.sha256').read_text().strip()!=units:
-        # Fresh actual installed metadata checks in q guard this exact rebinding.
-        for relative,body in [('art/units.sha256',units+'\n'),('art/sha256.tsv',None)]:
-            dest=out/'ByzantineCataphractTest'/relative;dest.parent.mkdir(parents=True,exist_ok=True)
-            if body is None:
-                body=''.join((sha(out/'ByzantineCataphractTest/art/units.sha256') if line.split('\t')[1]=='units.sha256' else line.split('\t')[0])+'\t'+line.split('\t')[1]+'\n' for line in (original/relative).read_text(encoding='utf8').splitlines())
-            dest.write_text(body,encoding='utf8');staged.append({'target':PREFIX+relative,'source':dest.relative_to(out).as_posix(),'sha256':sha(dest),'replaces':baseline[relative],'sourceCommit':ref,'version':'0.2.0'})
+    # Both fallback artwork inventories retain their historical Units binding.
+    # The full-variant bridge consumes the independently qualified live digest.
+    binding=out/'ByzantineCataphractTest'/UNITS_BINDING
+    binding.write_bytes(units_binding(q))
+    row={'target':PREFIX+UNITS_BINDING,'source':binding.relative_to(out).as_posix(),
+         'sha256':sha(binding),'sourceCommit':q['sourceCommit'],'version':'0.2.0'}
+    if UNITS_BINDING in baseline: row['replaces']=baseline[UNITS_BINDING]
+    staged.append(row)
     write(out/'new-files.json',staged)
     if q['dependencyPins']!=pins() or baseline!=fallback()[1]: raise ValueError('Installation changed during packaging')
     write(out/'release.json',{'state':'PREPARED_NOT_INSTALLED_NATIVE_LAUNCH_PENDING','version':'0.2.0','sourceCommit':q['sourceCommit'],'packagerCommit':ref,'producerCommit':closed['producer'],'qualification':q,'qualification_sha256':sha(a.qualification),'verification_sha256':sha(a.verification),'baseline':baseline,'files':len(staged),'bytes':sum((out/r['source']).stat().st_size for r in staged),'install_plan_sha256':sha(out/'new-files.json'),'author_full_pool_acceptance':'PENDING'})
@@ -162,6 +171,10 @@ def install(a):
         source=bundle/row['source'];rel=Path(row['source']).as_posix()
         if not source.resolve().is_relative_to(bundle/'ByzantineCataphractTest') or row['target']!='BepInEx/plugins/'+rel or rel in actual or sha(source)!=row['sha256']: raise ValueError('Candidate file domain/hash changed')
         actual.add(rel)
+    binding=bundle/'ByzantineCataphractTest'/UNITS_BINDING
+    if (binding.relative_to(bundle).as_posix() not in actual
+            or binding.read_bytes()!=units_binding(release['qualification'])):
+        raise ValueError('Candidate Units binding differs from the qualified cohort')
     if actual!={p.relative_to(bundle).as_posix() for p in (bundle/'ByzantineCataphractTest').rglob('*') if p.is_file()}: raise ValueError('Candidate has unsealed files')
     if not a.dry_run and 'CLAIM CAT-FULL-VARIANTS-INSTALL' not in git('show','HEAD:WORK_LOG.md').decode('utf8'): raise ValueError('Commit the separate live-install claim before promotion')
     # Existing corpus is retained; only the new banks are copied into the game.

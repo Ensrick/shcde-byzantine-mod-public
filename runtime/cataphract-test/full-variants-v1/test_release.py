@@ -34,6 +34,13 @@ class Guards(unittest.TestCase):
         self.assertEqual(root,m.GAME/'BepInEx/plugins/ByzantineCataphractTest')
         self.assertGreaterEqual(len(before),234)
         self.assertEqual(before,m.fallback()[1])
+    def test_variant_dependency_binding_uses_exact_qualified_digest(self):
+        digest = m.sha(m.GAME / m.UNITS_DLL)
+        self.assertEqual(m.units_binding({"dependencyPins": {m.UNITS_DLL: digest}}),
+                         (digest + "\n").encode("ascii"))
+        for bad in (None, digest.upper(), digest + "\n", "a"*63):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "missing or malformed"):
+                m.units_binding({"dependencyPins": {m.UNITS_DLL: bad}})
     def test_unlisted_policy_evidence_blocks_release(self):
         path=O/'unlisted_policy';path.mkdir();raw=b'CATV1\n';(path/'catalog.tsv').write_bytes(raw);digest=hashlib.sha256(raw).hexdigest();(path/'catalog.sha256').write_text(digest+'\n')
         m.write(path/'CLOSED.json',{'state':'CLOSED_NATIVE_BANK_NOT_INSTALLED','actions':17,'banks':1360,'catalog_sha256':digest})

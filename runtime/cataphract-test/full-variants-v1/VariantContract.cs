@@ -91,6 +91,11 @@ internal static class VariantContract
         DdsYes(fallback.Parameters.Select(p=>p.ParameterType.FullName).SequenceEqual(new[]{"System.String","System.Boolean"}),"fallback constructor signature");
         DdsYes(store+3<b.Length&&Field(b[store+1],OpCodes.Ldsfld,runtime.FullName,"selectedArt")&&Field(b[store+2],OpCodes.Ldfld,selection.FullName,"Root")&&Field(b[store+3],OpCodes.Stsfld,runtime.FullName,"root")&&
             b.Count(i=>Field(i,OpCodes.Stsfld,runtime.FullName,"root"))==1,"retained selected root used once");
+        int units=CallIndex(b,Cat+"UnitsBridge",".ctor");
+        DdsYes(units>=5&&Arg(b[units-5],1)&&b[units-4].OpCode==OpCodes.Ldstr&&
+            (string)b[units-4].Operand=="variant-units.sha256"&&Called(b[units-3],"System.IO.Path","Combine")&&
+            Called(b[units-2],"System.IO.File","ReadAllText")&&Called(b[units-1],"System.String","Trim"),
+            "current Units binding is read from the package before creating the full-variant bridge");
 
         var tick=Code(DdsMethod(runtime,"Tick"));int open=CallIndex(tick,Cat+"ArtBank",".ctor");var ctor=(MethodReference)tick[open].Operand;
         DdsYes(ctor.Parameters.Select(p=>p.ParameterType.FullName).SequenceEqual(new[]{"System.String",Cat+"CatDdsBank/IPageIo","System.Nullable`1<System.Boolean>"}),"exact format-pinned ArtBank constructor");
@@ -101,12 +106,14 @@ internal static class VariantContract
     }
     private static void DdsNegatives(string path)
     {
-        foreach(string mutation in new[]{"helper","resolve","selected-local","bootstrap","begin-root","format","constructor","counters"})using(var a=AssemblyDefinition.ReadAssembly(path))
+        foreach(string mutation in new[]{"helper","resolve","selected-local","bootstrap","begin-root","units-binding","format","constructor","counters"})using(var a=AssemblyDefinition.ReadAssembly(path))
         {
             var runtime=DdsType(a,Cat+"Runtime");
             if(mutation=="helper")a.MainModule.Types.Remove(DdsType(a,"ByzantineTroopDds.DdsHeader"));
             else if(mutation=="begin-root")
             {var code=Code(DdsMethod(runtime,"Begin"));int store=Array.FindIndex(code,i=>Field(i,OpCodes.Stsfld,runtime.FullName,"selectedArt"));code[store-9].OpCode=OpCodes.Ldnull;code[store-9].Operand=null;}
+            else if(mutation=="units-binding")
+            {var code=Code(DdsMethod(runtime,"Begin"));int units=CallIndex(code,Cat+"UnitsBridge",".ctor");code[units-4].Operand="units.sha256";}
             else if(mutation=="format"||mutation=="constructor")
             {
                 var code=Code(DdsMethod(runtime,"Tick"));int open=CallIndex(code,Cat+"ArtBank",".ctor");
