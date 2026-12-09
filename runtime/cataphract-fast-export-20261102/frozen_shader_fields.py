@@ -5,8 +5,8 @@ Blender nor acquire decoded image size/channels/pixels. RNA identities and owner
 are checked locally; optional bpy adds Python RNA-type checks for callers that
 already have it. No Main discovery, custom-property access or setters are used.
 """
-import hashlib
 import math
+from frozen_packed_payload import packed_digest
 
 
 IMAGE_USER_FIELDS = (
@@ -173,13 +173,11 @@ def image_state(image, *, bpy=None):
         "Packed image entry differs from selected payload")
     size = _integer(packed.size, "packed size")
     _require(0 < size <= MAX_PACKED_BYTES, "Frozen packed image payload bound exceeded")
-    raw = packed.data
-    _require(isinstance(raw, (bytes, bytearray, memoryview)) and len(raw) == size,
-        "Packed payload length/type changed")
+    digest = packed_digest(image, packed, size=size)
     return dict(name=_text(image.name, "image name"), source=image.source, type=image.type,
         filepath=_text(image.filepath, "image filepath"), fake=_boolean(image.use_fake_user, "use_fake_user"),
         colorspace=_text(image.colorspace_settings.name, "colorspace", 256),
         alpha_mode=_text(image.alpha_mode, "alpha_mode", 64), **flags,
-        bytes=size, sha256=hashlib.sha256(raw).hexdigest(),
+        bytes=size, sha256=digest,
         packed_entry=dict(filepath=_text(entry.filepath, "packed filepath"),
             view=_integer(entry.view, "packed view"), tile_number=_integer(entry.tile_number, "packed tile")))

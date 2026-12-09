@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 import frozen_pose as native
+from frozen_packed_payload import catalogue_payload_witness
 
 SCHEMA = "cat-frozen-catalogue-input/1"
 RESOURCE_SCHEMA = "cat-frozen-catalogue-input/2"
@@ -265,6 +266,11 @@ def catalogue_fields(bpy, np, scene, materials):
     scene_fields sees only currently bound materials. Extending that witness
     explicitly is necessary for unused finish/coat roots saved in the library.
     """
+    with catalogue_payload_witness():
+        return _catalogue_fields(bpy, np, scene, materials)
+
+
+def _catalogue_fields(bpy, np, scene, materials):
     materials = tuple(materials.values() if isinstance(materials, dict) else materials)
     names = {m.name for m in materials}
     native.require(0 < len(materials) <= MAX_MATERIALS and len(names) == len(materials)

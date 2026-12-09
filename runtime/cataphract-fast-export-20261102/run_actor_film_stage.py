@@ -14,7 +14,7 @@ from hybrid_batch_probe import pin_sources, source_paths
 
 HERE, ROOT, WORK, GIB = stage.HERE, stage.ROOT, stage.WORK, stage.GIB
 WORKER = HERE / "catalogue_slice_probe.py"
-WORKER_SHA = "3649fbbf0a0031df10f5b5eaf9f770fc200d6219bb32df776c64ef2d6f309266"
+WORKER_SHA = "b8007db42f2e5dcb5f371bc067b092596fc26b3f9b2c8fd672f50900e140d48b"
 ARCHIVE = WORK / "full_catalogue_20261104T201802Z/numeric"
 HISTORICAL = WORK / "root/LATEST_ACTOR_SLICE.json"
 HISTORICAL_SHA = "ca9916b43d6fe96a608ed2154508d358db0441bdc5b9232da7fcb255a560e5c4"
@@ -48,7 +48,8 @@ def qualified_inputs(source):
     paths = source_paths() + [HERE / name for name in (
         "run_actor_film_stage.py", "run_tiny_render_stage.py", "catalogue_slice_probe.py",
         "output_census.py", "catalogue_gpu_probe.py", "catalogue_snapshot.py", "catalogue_pool.py",
-        "catalogue_thread_role.py", "frozen_catalogue.py", "frozen_pose.py", "frozen_shader_fields.py",
+        "catalogue_thread_role.py", "frozen_catalogue.py", "frozen_pose.py",
+        "frozen_shader_fields.py", "frozen_packed_payload.py",
         "pool_readback.py", "cycles_readback.py", "cycles_callback_probe.py", "shield_frozen_render.py",
         "gpu_safety_probe.py", "resource_safety.py", "work_envelope.py", "catalogue_film_scope.py",
         "supervise.py")] + [stage.supervise.SPEED / "profile_run.py", TINY_RESULT]
@@ -227,6 +228,10 @@ def main():
     need(stage.sha(restrictive) == stage.HOLD_SHA and json.loads(restrictive)["active"] is True,
          "Desktop safety incident authority changed")
     pins = qualified_inputs(source)
+    native_helpers = {name: pins[HERE/name] for name in (
+        "frozen_packed_payload.py", "frozen_shader_fields.py", "frozen_catalogue.py", "variant_materials.py")}
+    need(review.get("packedWitnessSourceSha256") == native_helpers,
+         "Independent review does not bind the exact packed texture witness and its consumers")
     scoped = released_hold(source, stage.sha(review_bytes))
     run = WORK / ("actor_film_stage_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
     control = WORK / "root" / run.name

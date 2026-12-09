@@ -11,6 +11,7 @@ import math
 from pathlib import Path
 import subprocess
 import sys
+from frozen_packed_payload import packed_digest
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -49,7 +50,7 @@ def _image(image):
     return dict(pointer=image.as_pointer(), name=image.name, source=image.source, filepath=image.filepath,
         colorspace=image.colorspace_settings.name, alpha_mode=image.alpha_mode,
         use_view_as_render=bool(image.use_view_as_render), dirty=bool(image.is_dirty),
-        packed_sha256=hashlib.sha256(packed.data).hexdigest() if packed else None)
+        packed_sha256=packed_digest(image, packed) if packed else None)
 
 
 def tree_state(tree):
