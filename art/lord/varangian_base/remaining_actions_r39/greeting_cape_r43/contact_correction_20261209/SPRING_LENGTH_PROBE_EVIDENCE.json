@@ -1,0 +1,29 @@
+{
+  "status": "REJECTED_AFTER_BOUNDED_CONTACT_COMPARISON",
+  "native_probe_receipt_sha256": "6282f79255f80b0236330734c3b052b8bec39e70bd7183e3d0c7adb9e4f6f3a2",
+  "checkpoint_sha256": "4d4c9e33f9a0cf37b9903e79b4aa508f3f644022108f8052d5e38effc3cae882",
+  "host_receipt_sha256": "296c69291dfed8698f762a84d87915bb2123f38996d0325fb715e180c61352c9",
+  "guardian_receipt_sha256": "c3a9b70873d331a7776e7c88e823a7ac81c343451db210637fb981c670cfa26d",
+  "native_samples": 301,
+  "geometry_comparison_on_authored_phases_inclusive": [0, 60],
+  "initial_native_mesh_matches_narrow_trial_exactly": true,
+  "native_step_1_vertex_210_delta_vs_narrow_trial_mm": 8.925,
+  "affected_spring_edges": 20,
+  "maximum_edge_length_ratio": 1.0560835667692212,
+  "opening_helmet_and_self_crossings": [0, 1],
+  "same_reconstructed_shell_method_helmet_and_self_crossings": {
+    "approved_reference": [294, 0],
+    "narrow_6_mm": [0, 510],
+    "margin_3_mm": [24, 298],
+    "local_spring_length": [144, 1165]
+  },
+  "new_helmet_contact_phases_inclusive": [47, 54],
+  "phases_with_self_contact": 60,
+  "affected_right_hinge_max_degrees": 171.82,
+  "reference_right_hinge_max_degrees": 51.05,
+  "owned_child_seconds": 277.0510243,
+  "owned_child_exit_code": 0,
+  "owned_child_exit_proven_and_disposed": true,
+  "native_save_count": 0,
+  "scope": "First-second diagnostic using the same calibrated 2 mm shell reconstruction and helmet target. This probe changed actual motion and made both contact classes worse than the 6 mm trial. No full saved audit, art acceptance or export."
+}

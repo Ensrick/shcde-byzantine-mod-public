@@ -164,6 +164,25 @@ points in the affected fan. All other vertices get weight 1 and retain
 their existing spring-length factor. The helmet and the rest of its
 settings match the 6 mm candidate.
 
+The [Lord spring-length probe](SPRING_LENGTH_PROBE_EVIDENCE.json)
+confirmed the change reached the solver and preserved the exact starting
+mesh. It affected 20 edges and changed their effective lengths by up to
+5.61%. The first second measured 144 helmet crossings and 1,165 self
+crossings with the same reconstructed shell method used for the earlier
+probes. Both counts are worse than the 6 mm comparison. The process
+closed cleanly without a scene save. This rules out promoting the local
+spring-length variant.
+
+The tested margins, stiffness map and spring-length change all moved the
+problem among the shortened fabric folds. The next geometry experiment
+should re-space the compressed panels in the simulation mesh itself while
+matching the approved exterior seam. The original pattern code compressed
+the front depth toward 15%. The measured left fold includes four faces at
+15.5–15.8% of their pre-tailoring areas. Keep the proven zero-contact R42
+drape as a structural comparison, and keep the R43 fit as the appearance
+reference. Any revised mesh needs an actual 2 mm entry check, short
+native probe, and full saved audit before the three-angle review.
+
 ## Why the Lord job takes longer
 
 The concurrent bake used two CPU threads and a 3 GiB owned Job. Admission
