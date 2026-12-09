@@ -491,11 +491,24 @@ rows = []
 verified_topology = set()
 parts = {}
 seat_anchors = {}
+frame_aliases = {}
+first_gait_phase = {}
 if args.split:
     scene.cycles.transparent_max_bounces = 64
 assert not args.pilot or 0 <= args.pilot_phase < phases
 for phase in ([args.pilot_phase] if args.pilot else range(phases)):
     stems = [f'{phase:03d}_{facing}' for facing in range(8)]
+    if args.split == 'lower' and not args.pilot:
+        # The lower layer's pose and its shadow use the same fixed shot and
+        # sampled gait. Repeated source indices have identical render inputs.
+        source_phase = first_gait_phase.setdefault(gait_index(phase), phase)
+        if source_phase != phase:
+            for facing, stem in enumerate(stems):
+                source_stem = f'{source_phase:03d}_{facing}'
+                frame_aliases[stem] = source_stem
+                seat_anchors[stem] = seat_anchors[source_stem]
+            rows.extend(stems)
+            continue
     completed = {stem for stem in stems if complete_frame(stem)} if args.resume else set()
     if len(completed) == len(stems) and not (args.split and phase == (args.pilot_phase if args.pilot else 0)):
         if args.split:
@@ -616,7 +629,8 @@ manifest = dict(source=source.name, armour=armour, weapon=weapon, action=action,
                 source_hash=identity['source_hash'],
                 pilot=args.pilot, phases=phases, frames=rows, ground_pivot=[camera.px, camera.H-camera.py],
                 shadow=config['shadow'], mask=config['mask'], coat=coat, split=args.split,
-                gait_sample=args.gait_sample, steady_seat_probe=args.steady_seat_probe, seat_anchors=seat_anchors)
+                gait_sample=args.gait_sample, steady_seat_probe=args.steady_seat_probe, seat_anchors=seat_anchors,
+                frame_aliases=frame_aliases)
 done = root / 'frames.json.tmp'
 done.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf8')
 done.replace(root / 'frames.json')

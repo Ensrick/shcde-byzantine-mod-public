@@ -37,6 +37,10 @@ def verified_track(folder, armour, weapon, action):
     assert receipt['frames'] == [f'{phase:03d}_{face}' for phase in range(phases) for face in range(8)]
     rows = (folder / 'frames.tsv').read_text(encoding='utf8').splitlines()
     assert len(rows) == phases * 8 and all(len(row.split('\t')) == (9 if split else 7) for row in rows)
+    aliases = verified_aliases(receipt)
+    if aliases:
+        row_by_name = dict(zip(receipt['frames'], rows))
+        assert all(row_by_name[stem] == row_by_name[source] for stem, source in aliases.items())
     for i, page in enumerate(receipt['pages']):
         assert set(page) == {f'page{i}.png', f'page{i}_m.png'}
         assert all(re.fullmatch(r'[0-9a-f]{64}', expected) and digest(folder / name) == expected
@@ -51,6 +55,18 @@ def track_source(action):
     return action, None
 
 
+def verified_aliases(manifest):
+    aliases = manifest.get('frame_aliases', {})
+    if aliases:
+        assert manifest['split'] == 'lower' and not manifest['pilot']
+        indices = {stem: i for i, stem in enumerate(manifest['frames'])}
+        seats = manifest['seat_anchors']
+        for stem, source in aliases.items():
+            assert source not in aliases and indices[source] < indices[stem]
+            assert stem[-1] == source[-1] and seats[stem] == seats[source]
+    return aliases
+
+
 def pack(raw, destination, pilot):
     manifest = json.loads((raw / 'frames.json').read_text(encoding='utf8'))
     phases = manifest['phases']
@@ -62,11 +78,12 @@ def pack(raw, destination, pilot):
         assert names == [f'{phase:03d}_{face}' for phase in range(phases) for face in range(8)]
     pivot_x, pivot_y = manifest['ground_pivot']
     split = manifest.get('split')
+    aliases = verified_aliases(manifest)
     shadow, depth = manifest['shadow'], manifest['mask']
     destination.mkdir(parents=True, exist_ok=False)
     page, mask_page = Image.new('RGBA', (WIDTH, HEIGHT)), Image.new('RGBA', (WIDTH, HEIGHT))
     number, left, top, shelf = 0, 2, 2, 0
-    rows, pages, staged = [], [], []
+    rows, pages, staged = {}, [], []
     topologies = {}
     team_pixels = shadow_pixels = 0
 
@@ -77,15 +94,17 @@ def pack(raw, destination, pilot):
         page.crop((0, 0, right, bottom)).save(colour_path, compress_level=3)
         mask_page.crop((0, 0, right, bottom)).save(mask_path, compress_level=3)
         with Image.open(colour_path) as read_colour, Image.open(mask_path) as read_mask:
-            for row, pixels, mask_pixels in staged:
+            for stem, row, pixels, mask_pixels in staged:
                 x, y, w, h = row[1:5]
                 rect = (x, y, x + w, y + h)
                 assert read_colour.crop(rect).tobytes() == pixels and read_mask.crop(rect).tobytes() == mask_pixels
-                rows.append((number, x, bottom - y - h, w, h, *row[5:]))
+                rows[stem] = (number, x, bottom - y - h, w, h, *row[5:])
         staged.clear()
         pages.append({path.name: digest(path) for path in (colour_path, mask_path)})
 
     for stem in names:
+        if stem in aliases:
+            continue
         with Image.open(raw / f'{stem}_colour.png') as source, Image.open(raw / f'{stem}_mask.png') as mask:
             body = source.convert('RGBA')
             team_raw = np.asarray(mask.convert('RGBA'))
@@ -138,12 +157,13 @@ def pack(raw, destination, pilot):
             sx, sy = manifest['seat_anchors'][stem]
             assert 0 < sx < width and 0 < sy < height
             row += (round(sx - pivot_x, 5), round(sy - (height - pivot_y), 5))
-        staged.append((row, image.tobytes(), linear_mask.tobytes()))
+        staged.append((stem, row, image.tobytes(), linear_mask.tobytes()))
         left += w + 2
         shelf = max(shelf, h)
     flush()
-    assert len(rows) == len(names) and team_pixels and bool(shadow_pixels) == (split != 'upper')
-    (destination / 'frames.tsv').write_text(''.join('\t'.join(map(str, row)) + '\n' for row in rows), encoding='utf8')
+    assert len(rows) + len(aliases) == len(names) and team_pixels and bool(shadow_pixels) == (split != 'upper')
+    (destination / 'frames.tsv').write_text(
+        ''.join('\t'.join(map(str, rows[aliases.get(stem, stem)])) + '\n' for stem in names), encoding='utf8')
     receipt = dict(manifest, pages=pages, exact_readback=True, team_pixels=team_pixels, shadow_only_pixels=shadow_pixels)
     (destination / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf8')
     return receipt
@@ -172,7 +192,10 @@ def discard_raw(raw, receipt):
     journaled = (raw / 'export_recipe.json').is_file()
     if journaled:
         expected.add('export_recipe.json')
+    aliases = verified_aliases(receipt)
     for stem in receipt['frames']:
+        if stem in aliases:
+            continue
         name = f'{stem}_shadow.npz'
         with np.load(raw / name) as native:
             topology = str(native['topology'])

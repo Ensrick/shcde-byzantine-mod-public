@@ -98,6 +98,47 @@ binding proof. Full coverage of white, chestnut, dark brown, black and grey,
 plus the R118 armour finishes and trim, is still open. The R118 private scene
 library preserves those material choices for export.
 
+### Comparison with the expansion units
+
+The SHC2 Ranger started with a 1,852-triangle game mesh, matching donor
+motions and texture UVs. Its early 280-frame colour/mask export took 97 seconds.
+The complete Ranger candidate logged 1,232 animation entries, 1,094 unique
+render outputs and 15 minutes 19 seconds with four CPU threads, 64 samples and
+mostly 256-pixel canvases. Another full Ranger run took about 28 minutes.
+The Stronghold 2 Hobilar is a better mounted reference. Its five primary
+Blender job logs total 60 minutes 18 seconds for 944 unique poses, before
+finishing. Exact matching poses filled 2,080 game names.
+[Ranger source inventory](../../../ranger-sprite-prototype/ASSET_PROGRESS.md) · [Hobilar exact pose plan](../../../ranger-sprite-prototype/HOBILAR_KNIGHT_TARGET_RENDER.md)
+
+The Mameluk catalogue originally requested 24,640 frame slots, including
+16,384 upper-body shooting slots. There are four armour/weapon loadouts and
+eight relative bow aims per movement mode. It uses one CPU render thread.
+The sampled lower-layer stencil projects about 821,000 triangles. Actual
+Blender render/save took 492 of 632 seconds in the first lower bank and 391
+of 521 seconds in the upper bank. Lower-bank packing added about five minutes
+with the old triangle loop. The heavier character and materials and the number
+of output poses dominate. Reducing ray samples alone leaves scene setup and
+shadow processing intact.
+
+Take exact pose reuse from the Hobilar exporter. Lower shooting slots that
+resolve to the same source gait, at the same facing and fixed shot/loadout,
+now share one render and one atlas rectangle. The upper-body tracks remain
+separate while the shot pose itself changes. The measured lower bank has
+64 distinct packed results across 256 scheduled slots. The exporter uses
+72 renders and 184 aliases. It keeps a separate source sample at the gait
+closure because its source rider pose data differs even though the final
+lower-layer pixels match. Blender time fell from 632 to 152 seconds. The new
+render-and-pack took 202 seconds in total, down from about 15 minutes 34 seconds
+with the old render and triangle loop. All 256 decoded colour/mask crops,
+pivots and anchors matched the prior bank exactly. The atlas went from five
+colour/mask pairs to two. This benchmark covers one lower layer.
+
+For the next larger speed gain,
+benchmark a sprite-specific simplified asset copy with baked detail and the
+same poses/masks, or batch the eight views with shared scene setup. Compare
+the full in-motion quality and resource use before changing the renderer.
+Keep the first playable build separate from the full optional palette matrix.
+
 The current candidate compiles. Its 908 offline checks cover recording routes,
 save/load, appearance pools, all 64 bearing combinations for each shooting mode
 and independent progression of both clocks. All 20 decoded recordings match
