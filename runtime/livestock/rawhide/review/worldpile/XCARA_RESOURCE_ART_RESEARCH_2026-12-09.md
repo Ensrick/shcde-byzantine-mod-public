@@ -51,10 +51,18 @@ for any next candidate:
    a detached cast shadow beneath it.
 2. At native scale, each hide must read as a distinct animal hide, with game-like
    material contrast, lighting and clean edges, without camouflage or blur.
-3. Four neighboring native tiles must form one coherent 2x2 pile with aligned
+3. Center each hide within its **own** Stockpile quarter. The native 64-pixel
+   sprites have horizontal centers at `back=64`, `left=32`, `right=96`,
+   `front=64` on the 128-pixel composite. The r16 script places them at
+   `64, 41, 87, 64`: its left hide is 9 pixels right of center and its right
+   hide is 9 pixels left of center. The deliberate inward shift tightened the
+   group but visibly displaced those two piles. Keep the native tile centers
+   as anchors; inspect the **visible** hide silhouette as well as the image
+   rectangle, since an asymmetric hide may have a different visual center.
+4. Four neighboring native tiles must form one coherent 2x2 pile with aligned
    edges and depth. The current design target is four positions of up to 12
    hides each, 48 total, with one layer per four hides.
-4. Judge in the actual game renderer and next to native resources before
+5. Judge in the actual game renderer and next to native resources before
    approving a new art direction; a synthetic board alone is insufficient.
 
 ## Next technical proof

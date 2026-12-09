@@ -2,6 +2,10 @@
 
 **Status: rejected by the author on 2026-12-09.** The author said the r16
 result "looks bad" and that a shadow beneath an unstacked hide is unnecessary.
+The author also found that some hides are not centered within their individual
+Stockpile quarters. The left and right hide image centers are 9 pixels inward
+from their native tile centers; see the linked investigation for the measured
+coordinates. This is a source-placement defect, not merely a lighting issue.
 The earlier r15 also looked as though the hides floated above the Stockpile.
 Neither r15 nor r16 was installed, so there is no installed version or game
 session log for these trials. The source scripts and receipts remain frozen as
