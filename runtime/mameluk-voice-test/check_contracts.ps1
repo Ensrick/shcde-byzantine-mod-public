@@ -53,5 +53,10 @@ try {
         Require ($arabian.Count -eq 7 -and (($arabian.CommandParameter -join ',') -eq ($expected -join ','))) 'installed Arabian tent has seven original purchase controls in order'
         $starts=@($bedouin | ForEach-Object { [int](($_.Margin -split ',')[0]) } | Sort-Object)
         Require ($bedouin.Count -eq 8 -and ($starts -join ',') -eq '5,74,143,212,281,350,419,488') 'installed Bedouin template has eight 69-unit slots'
+        foreach($name in 'MercPostPanel','BedouinStockadePanel') {
+            $panel=$xaml.SelectSingleNode("//*[local-name()='Grid' and @Name='$name']")
+            $backdrop=$panel.SelectNodes('./*[local-name()="Image" and @Width="800" and @Height="195"]')
+            Require ($panel.Width -eq '800' -and $panel.Height -eq '195' -and $backdrop.Count -eq 1) "$name has a single native 800 by 195 backdrop"
+        }
     } else { Write-Output 'UNOBSERVED installed XAML override absent; require gameplay tent layout readback' }
 } finally {foreach($a in $assemblies){$a.Dispose()}}

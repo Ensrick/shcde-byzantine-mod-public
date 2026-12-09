@@ -17,6 +17,7 @@ def main():
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--only', action='append', metavar='ARMOUR_WEAPON_ACTION')
     parser.add_argument('--team-aov', action='store_true', help='Use the qualified same-render mask path.')
+    parser.add_argument('--core', action='store_true', help='Render the lightweight scale kit with both weapons at the core frame schedule.')
     parser.add_argument('--max-new', type=int, help='Stop after packing this many missing tracks.')
     args = parser.parse_args()
     work = args.work.resolve(strict=True)
@@ -27,7 +28,8 @@ def main():
     folder = work / 'art'
     folder.mkdir(exist_ok=True)
     selected = set(args.only or ())
-    if selected - {'_'.join(row) for row in tracks()}:
+    catalogue = tracks(args.core)
+    if selected - {'_'.join(row) for row in catalogue}:
         parser.error('Unknown target track.')
     if args.max_new is not None and args.max_new < 1:
         parser.error('--max-new must be positive.')
@@ -35,13 +37,15 @@ def main():
 
     # The output stays on C:. One action is rendered/packed at a time, transient
     # frames are discarded after readback, and no shared-source files are written.
-    for armour, weapon, action in tracks():
+    for armour, weapon, action in catalogue:
         key = '_'.join((armour, weapon, action))
         if selected and key not in selected:
             continue
         output = folder / key
         if (output / 'receipt.json').is_file():
-            verified_track(output, armour, weapon, action)
+            receipt = verified_track(output, armour, weapon, action)
+            if args.core and (receipt.get('schedule') != 'core' or not receipt.get('light_mesh_recipe')):
+                raise ValueError(f'Core export requires a fresh lightweight checkpoint for {key}.')
             print(f'{key} verified from checkpoint', flush=True)
             continue
         if shutil.disk_usage(work).free < 106 * GIB:
@@ -63,7 +67,9 @@ def main():
                        '--persistent-data']
             if resuming:
                 command.append('--resume')
-            if args.team_aov:
+            if args.core:
+                command.extend(['--core', '--light-mesh'])
+            if args.team_aov or args.core:
                 command.append('--team-aov')
             if split:
                 command.extend(['--split', split])

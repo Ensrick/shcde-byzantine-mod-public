@@ -1,3 +1,13 @@
+## 0.2.1 (2026-12-09)
+
+- Fit the Mameluk and the seven ordinary recruits into an eight-bay Arabian
+  tent. Use the Bedouin pitch and the Arabian tent cloth and ledger artwork.
+- Render a lighter scale kit for the first playable bank, with a solid chestnut
+  horse and both weapons. Hold selected game slots on exact sampled source
+  poses, keeping the visible arrow release and grounded death endpoints.
+- Route the actor's recordings through the exact paid identity. Ordinary
+  Horse Archer speech keeps its established route. Gameplay verification pending.
+
 ## 0.1.0.1 (2026-11-26)
 
 - Add info.json: GUID MamelukVoiceTest (the BepInEx GUID), NetworkMode 0 (Clientside),

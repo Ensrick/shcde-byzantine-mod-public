@@ -96,11 +96,11 @@ namespace MamelukVoiceTest
             if (failed || chimp == null || chimp.sprRenderer == null) return;
             try
             {
-                if (chimp.file1 != 199 || chimp.file2 != 194 || chimp.sprRenderer2 == null)
+                if (chimp.file1 != 199 || chimp.sprRenderer2 == null)
                 { Restore(chimp); return; }
                 uint global = identity(chimp.objectID, out int speed, out bool selected, out int owner, out MamelukLoadout loadout);
                 if (global == 0 || owner < 0 || owner > 8) { Restore(chimp); return; }
-                string armour = loadout.Lamellar ? "lamellar_" : "scale_";
+                string armour = bank.Armour(loadout.Lamellar);
                 if (bindings.TryGetValue(chimp, out var binding) && binding.Global != global)
                 { Restore(chimp); binding = null; }
                 binding = binding ?? new Binding { Global = global };
@@ -111,7 +111,9 @@ namespace MamelukVoiceTest
                 binding.Attentive = selected;
                 binding.LastTick = tick;
                 int idlePhase = idle ? Math.Max(0, tick - binding.IdleStart) % 144 * 32 / 144 : -1;
-                var frame = SpriteRoute.Resolve(chimp.image1, chimp.image2, chimp.altFrame1Set, speed == 0, loadout.Lance, selected, idlePhase);
+                // Native non-shooting states may omit the upper layer entirely.
+                int nativeUpper = chimp.file2 == 194 ? chimp.image2 : 0;
+                var frame = SpriteRoute.Resolve(chimp.image1, nativeUpper, chimp.altFrame1Set, speed == 0, loadout.Lance, selected, idlePhase);
                 if (frame.Action == null) { Restore(chimp); return; }
 
                 string action = armour + frame.Action;
@@ -142,8 +144,8 @@ namespace MamelukVoiceTest
                     binding.Upper = upper.sprite;
                     binding.UpperMaterial = upper.sharedMaterial;
                     binding.UpperColour = upper.color;
+                    binding.UpperWasVisible = upper.enabled;
                 }
-                binding.UpperWasVisible = upper.enabled;
 
                 // The horse's native colour is its coat. Both private layers use the current player palette.
                 int palette = SpriteMapping.remapColours[owner];
@@ -156,6 +158,7 @@ namespace MamelukVoiceTest
                 binding.AssignedUpper = upper.sprite = upperSprite;
                 if (upperSprite != null)
                 {
+                    upper.enabled = lower.enabled;
                     upper.sharedMaterial = upperMaterial;
                     upper.color = tint;
                 }
@@ -215,6 +218,7 @@ namespace MamelukVoiceTest
         private readonly Dictionary<string, Track> tracks = new Dictionary<string, Track>(StringComparer.Ordinal);
         private const long ByteBudget = 256L * 1024 * 1024;
         private long bytes;
+        private readonly bool lamellar;
 
         private sealed class Track
         {
@@ -262,7 +266,8 @@ namespace MamelukVoiceTest
                 if (index != track.Rows.Length) throw new InvalidDataException("Incomplete Mameluk track " + action);
                 tracks.Add(action, track);
             }
-            foreach (string armour in new[] { "scale_", "lamellar_" })
+            lamellar = tracks.ContainsKey("lamellar_saber_idle");
+            foreach (string armour in lamellar ? new[] { "scale_", "lamellar_" } : new[] { "scale_" })
             foreach (string weapon in new[] { "saber_", "lance_" })
             {
                 string prefix = armour + weapon;
@@ -272,6 +277,8 @@ namespace MamelukVoiceTest
                 for (int aim = 0; aim < 8; aim++) { Require(prefix + "standing_" + aim + "_upper"); Require(prefix + "riding_" + aim + "_upper"); }
             }
         }
+
+        internal string Armour(bool wantsLamellar) => wantsLamellar && lamellar ? "lamellar_" : "scale_";
 
         private void Require(string action)
         {

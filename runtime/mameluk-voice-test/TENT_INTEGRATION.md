@@ -1,6 +1,13 @@
 # Arabian tent candidate, December 9, 2026
 
-**In development. The live game still has the 0.1.0.1 editor voice test.**
+**Core candidate in development. The live game still has the 0.1.0.1 editor voice test.**
+
+The author approved Script Extender 2.15.2 and APIShared 0.84.0 for this test.
+The coordinated live install completed at 2:03 PM Central with the required
+LandscapeAnimals 0.2.3.5 rebuild. Whole-install ABI checked 34 assemblies with
+zero errors and 34 existing warnings. Rollback details are in the local
+cohort receipt under the owned Mameluk core work directory. Steam was closed
+when inspected, so the actual updated live startup remains unverified.
 
 The captured play-session log identifies the installed DLL as `85858369…`. It
 loaded the 20-clip bank and bound the voice bridge. The editor button attached,
@@ -19,8 +26,9 @@ remains a candidate fix to verify on the rig.
 
 - Copies the Bedouin row's 69-unit horizontal pitch. The Arabian tent's seven
   portraits, purchase targets and rally controls move together. The eighth slot
-  is a Mameluk with a mounted portrait from the source art. Only the local
-  player's Arabian tent changes.
+  is a Mameluk with a mounted portrait from the source art. The Arabian
+  cloth and poles use eight bays while the original floor and ledger stay
+  in place. Only the local player's Arabian tent changes.
 - Uses a provisional 240-gold price. The SDK checks gold and peasant availability
   and reports the exact paid reservation. Only its global unit ID is added to the
   Mameluk save data. The regular Horse Archer and Border Rider keep their routes.
@@ -34,6 +42,33 @@ remains a candidate fix to verify on the rig.
   Health, attack and defensive balance are still at the carrier's values.
 
 ## Export and verification
+
+The first playable catalogue uses one scale-mail appearance and one solid
+chestnut coat, with both saber and lance. It retains relaxed and attentive
+idle, walk and gallop, both melee sequences per weapon, both deaths, and
+eight relative bow directions for standing and riding. The normal game clock
+still requests every slot. The core atlas uses a reduced sample schedule with
+explicit held slots and both sides of the arrow release edge. The armour
+and horse finish matrix remains deferred.
+
+The light export makes copies of the helmet shell, wrap and shield mesh in
+memory, and reduces those three meshes from 536,042 to 96,486 triangles
+while retaining original material slots and UV layers. Source rigs, mesh
+files and animation keys stay intact. At one rear gallop draw pose,
+eight-facing silhouette IoU was 99.81–100% and mean visible premultiplied
+RGB error was 1.52–2.64 out of 255. The seven warmed Blender render/save
+operations averaged 0.78 seconds versus 1.22 previously. The full eight-view
+pilot was 25.78 versus 25.30 seconds including cold setup and proxy creation.
+The broad initial attempt also spent several minutes simplifying another
+asset before drawing a frame. The recipe is now limited to the compared
+rigid parts. [Blender 4.4 Decimate Modifier](https://docs.blender.org/manual/en/4.4/modeling/modifiers/generate/decimate.html)
+
+Render a private core bank using `export_bank.py --core` with the same
+path arguments required by the full bank. Use `--only` or `--max-new`
+to bound work under the existing memory guard. The release uses
+`release.py --core` and requires all 50 tracks, the portrait and the
+eight-bay tent texture. The core verifier keeps the phase counts intact
+and checks the matching source atlas rectangles for skipped samples.
 
 `export_bank.py` replays the hash-pinned private scenes and accepts `--only`
 for bounded actions. Run it with the repository, private design checkout,
@@ -170,11 +205,11 @@ The release script refuses incomplete atlases before producing an installable
 bundle. Finish the sprite export and validate cross-gait compositing, review the
 in-game balance, and resolve the downloaded helmet wrap's missing
 licence evidence before a distributable build. The original wrap and costume
-remain in the private source scenes. No files have been written to either game
-installation for this candidate. Promotion to the live install also needs the
-author's named approval for the staged Script Extender 2.15.2 / APIShared 0.84.0
-cohort under the dependency maintenance agreement. The two versions are already
-on the isolated rig. [Script Extender 2.15.2](https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.15.2) · [APIShared releases](https://github.com/SHCDE-APIShared/APIShared/releases)
+remain in the private source scenes. The dependency install contains no
+Mameluk candidate assets. The playable Mameluk handoff requires the completed
+core or full sprite bank and launch verification.
+Script Extender 2.15.2 and APIShared 0.84.0 are now installed on both the
+live installation and the isolated rig. [Script Extender 2.15.2](https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.15.2) · [APIShared releases](https://github.com/SHCDE-APIShared/APIShared/releases)
 
 Build from a commit, use the scoped install transaction, then verify
 G0 startup and the actual recruitment path. `check_log.py --paid` requires the

@@ -24,7 +24,7 @@ namespace MamelukVoiceTest
         private RecruitmentOffer offer;
         private IDisposable hybrid;
         private MamelukSprites sprites;
-        private byte[] portrait;
+        private byte[] portrait, panelArt;
         private bool attemptedRecruitment;
         internal bool ArtAvailable => sprites?.Available == true;
         internal void PaintUnits() => sprites?.Flush();
@@ -44,6 +44,7 @@ namespace MamelukVoiceTest
                     throw new InvalidOperationException("Mameluk requires the SDK recruitment service and a positive price.");
 
                 portrait = File.ReadAllBytes(Path.Combine(art, "portrait.png"));
+                panelArt = File.ReadAllBytes(Path.Combine(art, "arabian-tent.png"));
                 sprites = new MamelukSprites(art, ReadVisualIdentity, Evidence);
                 hybrid = HybridUnits.RegisterIdentityProvider("arabian:mameluk", ReadHybridIdentity, new HybridSettings());
                 offer = new RecruitmentOffer("arabian:mameluk", eChimps.CHIMP_TYPE_ARAB_HORSEMAN, Price,
@@ -61,7 +62,7 @@ namespace MamelukVoiceTest
             if (!sprites.Available || !IsArabianTent(buildingId)) tentTile.Detach();
             else
             {
-                tentTile.Update(vm, portrait, Price, () => SubmitCurrentTent(vm), log);
+                tentTile.Update(vm, portrait, panelArt, Price, () => SubmitCurrentTent(vm), log);
                 tentTile.RefreshAffordability(buildingId, () => hiring.CanRecruit(buildingId, offer));
             }
             PlayPaidSpeech();
@@ -167,17 +168,19 @@ namespace MamelukVoiceTest
         private Grid parent;
         private Button button;
         private ToggleButton mamelukPortrait;
+        private Image tentBackdrop;
+        private ImageSource originalBackdrop, installedBackdrop;
         private static readonly string[] Arabian = { "CHIMP_TYPE_ARAB_BOW", "CHIMP_TYPE_ARAB_SLAVE", "CHIMP_TYPE_ARAB_SLINGER",
             "CHIMP_TYPE_ARAB_ASSASIN", "CHIMP_TYPE_ARAB_HORSEMAN", "CHIMP_TYPE_ARAB_SWORDSMAN", "CHIMP_TYPE_ARAB_GRENADIER" };
         private static readonly string[] Rally = { "MAPPER_PLACE_ASSEMBLY_POINTM1", "MAPPER_PLACE_ASSEMBLY_POINTM3",
             "MAPPER_PLACE_ASSEMBLY_POINTM5", "MAPPER_PLACE_ASSEMBLY_POINTM4", "MAPPER_PLACE_ASSEMBLY_POINTM2",
             "MAPPER_PLACE_ASSEMBLY_POINTM7", "MAPPER_PLACE_ASSEMBLY_POINTM6" };
-        private readonly Dictionary<FrameworkElement, Tuple<Transform, Transform>> transforms =
-            new Dictionary<FrameworkElement, Tuple<Transform, Transform>>();
+        private readonly Dictionary<FrameworkElement, Tuple<Transform, Transform, Thickness, Thickness>> transforms =
+            new Dictionary<FrameworkElement, Tuple<Transform, Transform, Thickness, Thickness>>();
         private int lastBuildingId;
         private float refreshAt;
 
-        internal void Update(MainViewModel vm, byte[] portrait, int gold, Action buy, BepInEx.Logging.ManualLogSource log)
+        internal void Update(MainViewModel vm, byte[] portrait, byte[] panelArt, int gold, Action buy, BepInEx.Logging.ManualLogSource log)
         {
             HUD_Buildings hud = vm.HUDBuildingPanel;
             if (parent == hud.RefMercPostPanel) return;
@@ -202,7 +205,13 @@ namespace MamelukVoiceTest
                 throw new InvalidOperationException("The native Bedouin recruitment controls do not form the expected eight-slot row.");
 
             ImageSource source = vm.LoadImageFile(portrait) ?? throw new InvalidDataException("Mameluk portrait could not be loaded.");
+            Image backdrop = panel.Children.OfType<Image>().FirstOrDefault(item => item.Width == panel.Width && item.Height == panel.Height)
+                ?? throw new InvalidOperationException("The Arabian tent backdrop was not found.");
+            ImageSource background = vm.LoadImageFile(panelArt) ?? throw new InvalidDataException("The eight-slot Arabian artwork could not be loaded.");
             parent = panel;
+            tentBackdrop = backdrop;
+            originalBackdrop = backdrop.Source;
+            installedBackdrop = backdrop.Source = background;
             for (int i = 0; i < vanilla.Length; i++)
             {
                 float left = first + i * pitch;
@@ -211,16 +220,16 @@ namespace MamelukVoiceTest
                 float artWidth = Math.Max(art.ActualWidth, 1);
                 float artHeight = Math.Max(art.ActualHeight, 1);
                 float scale = Math.Min(1, (width - 2) / artWidth);
-                Fit(hit, left, width / hit.Width, 1, 0);
-                Fit(art, left + (width - artWidth * scale) / 2, scale, scale, artHeight * (1 - scale));
-                Fit(rallies[i], left + width - rallies[i].Width, 1, 1, 0);
+                Fit(hit, left, width / hit.Width, 1, 0, bedouin[i].Margin.Bottom);
+                Fit(art, left + (width - artWidth * scale) / 2, scale, scale, artHeight * (1 - scale), bedouin[i].Margin.Bottom);
+                Fit(rallies[i], left + 45, 1, 1, 0, rallies[i].Margin.Bottom);
             }
             mamelukPortrait = new ToggleButton
             {
                 Name = "RecruitMamelukPortrait", Style = vanilla[0].Style, Width = width - 4, Height = 102,
                 IsHitTestVisible = false, HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Bottom,
-                Margin = new Thickness(first + 7 * pitch + 2, 0, 0, purchases[0].Margin.Bottom)
+                Margin = new Thickness(first + 7 * pitch + 2, 0, 0, bedouin[7].Margin.Bottom)
             };
             PropEx.SetSprite1(mamelukPortrait, source);
             PropEx.SetSprite2(mamelukPortrait, source);
@@ -231,9 +240,9 @@ namespace MamelukVoiceTest
             button = new Button
             {
                 Name = "RecruitMameluk", Style = purchases[0].Style, ToolTip = $"Mameluk · {gold} gold",
-                Width = width, Height = purchases[0].Height,
+                Width = width, Height = bedouin[7].Height,
                 HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom,
-                Margin = new Thickness(first + 7 * pitch, 0, 0, purchases[0].Margin.Bottom)
+                Margin = new Thickness(first + 7 * pitch, 0, 0, bedouin[7].Margin.Bottom)
             };
             button.MouseEnter += (_, __) => mamelukPortrait.IsChecked = true;
             button.MouseLeave += (_, __) => mamelukPortrait.IsChecked = false;
@@ -246,14 +255,17 @@ namespace MamelukVoiceTest
         private static Button ByCommand(IEnumerable<Button> group, string key) =>
             group.SingleOrDefault(item => string.Equals(item.CommandParameter?.ToString(), key, StringComparison.Ordinal));
 
-        private void Fit(FrameworkElement control, float left, float sx, float sy, float dy)
+        private void Fit(FrameworkElement control, float left, float sx, float sy, float dy, float bottom)
         {
             var original = control.RenderTransform;
+            var before = control.Margin;
+            var after = new Thickness(before.Left, before.Top, before.Right, bottom);
             var fitted = new TransformGroup();
             if (original != null) fitted.Children.Add(original);
             fitted.Children.Add(new ScaleTransform(sx, sy));
-            fitted.Children.Add(new TranslateTransform(left - control.Margin.Left, dy));
-            transforms.Add(control, Tuple.Create(original, (Transform)fitted));
+            fitted.Children.Add(new TranslateTransform(left - before.Left, dy));
+            transforms.Add(control, Tuple.Create(original, (Transform)fitted, before, after));
+            control.Margin = after;
             control.RenderTransform = fitted;
         }
 
@@ -268,8 +280,15 @@ namespace MamelukVoiceTest
         internal void Detach()
         {
             foreach (var pair in transforms)
+            {
                 if (ReferenceEquals(pair.Key.RenderTransform, pair.Value.Item2)) pair.Key.RenderTransform = pair.Value.Item1;
+                if (pair.Key.Margin.Equals(pair.Value.Item4)) pair.Key.Margin = pair.Value.Item3;
+            }
             transforms.Clear();
+            if (tentBackdrop != null && ReferenceEquals(tentBackdrop.Source, installedBackdrop))
+                tentBackdrop.Source = originalBackdrop;
+            tentBackdrop = null;
+            originalBackdrop = installedBackdrop = null;
             if (button != null) parent?.Children.Remove(button);
             if (mamelukPortrait != null) parent?.Children.Remove(mamelukPortrait);
             button = null;

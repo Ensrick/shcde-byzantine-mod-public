@@ -8,20 +8,25 @@ from pathlib import Path
 from pack_sprites import digest, tracks, verified_track
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--repo',required=True);p.add_argument('--audio-repo',required=True);p.add_argument('--game',required=True);p.add_argument('--out',required=True);p.add_argument('--ref',required=True);p.add_argument('--art',required=True);p.add_argument('--dotnet',default='dotnet');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--repo',required=True);p.add_argument('--audio-repo',required=True);p.add_argument('--game',required=True);p.add_argument('--out',required=True);p.add_argument('--ref',required=True);p.add_argument('--art',required=True);p.add_argument('--dotnet',default='dotnet');p.add_argument('--core',action='store_true');a=p.parse_args()
     repo=Path(a.repo).resolve();audio=Path(a.audio_repo).resolve();game=Path(a.game).resolve();out=Path(a.out).resolve()
     art_inputs=Path(a.art).resolve()
     source_tracks = {}
-    for armour, weapon, action in tracks():
+    for armour, weapon, action in tracks(a.core):
         track = f'{armour}_{weapon}_{action}'
         src = art_inputs / track
         if not (src / 'receipt.json').is_file():
             p.error(f'Export incomplete: {track}')
         receipt = verified_track(src, armour, weapon, action)
+        if a.core and (receipt.get('schedule') != 'core' or not receipt.get('light_mesh_recipe')):
+            p.error(f'Core release requires a verified lightweight bank: {track}')
         source_tracks[track] = (src, receipt)
     portrait = art_inputs / 'portrait.png'
+    panel = art_inputs / 'arabian-tent.png'
     if not portrait.is_file():
         p.error('Missing verified tent portrait')
+    if not panel.is_file():
+        p.error('Missing eight-slot Arabian tent background')
     out.mkdir(parents=True,exist_ok=False)
     env=dict(os.environ,DOTNET_CLI_HOME=str(out/'dotnet-home'),DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false',DOTNET_GENERATE_ASPNET_CERTIFICATE='false',MSBUILDDISABLENODEREUSE='1')
     sha=lambda b:hashlib.sha256(b).hexdigest()
@@ -69,6 +74,7 @@ def main():
         catalog.append(f"{track}\t{receipt['phases']}")
     (art/'catalog.tsv').write_text('\n'.join(catalog)+'\n',encoding='utf8')
     shutil.copyfile(portrait,art/'portrait.png')
+    shutil.copyfile(panel,art/'arabian-tent.png')
     installed=game/'BepInEx/plugins/MamelukVoiceTest'
     rows=[]
     for f in sorted(plugin.rglob('*')):

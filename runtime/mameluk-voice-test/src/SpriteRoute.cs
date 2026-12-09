@@ -21,7 +21,7 @@ namespace MamelukVoiceTest
             bool attentive = false, int idlePhase = -1)
         {
             int lower = lowerImage - 1, upper = upperImage - 1;
-            if (lower < 0 || upper < 0) return default;
+            if (lower < 0) return default;
             int facing = lower & 7;
             string weapon = lance ? "lance_" : "saber_";
             if (lower < 128)

@@ -18,11 +18,11 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def tracks():
+def tracks(core=False):
     actions = ('idle', 'attentive', 'walk', 'gallop', 'melee', 'death', 'arrow_death')
     actions += tuple(f'{mode}_{aim}_upper' for mode in ('standing', 'riding') for aim in range(8))
     actions += ('standing_0_lower', 'riding_0_lower')
-    return [(armour, weapon, action) for armour in ('scale', 'lamellar')
+    return [(armour, weapon, action) for armour in (('scale',) if core else ('scale', 'lamellar'))
             for weapon in ('saber', 'lance') for action in actions]
 
 
@@ -58,12 +58,14 @@ def track_source(action):
 def verified_aliases(manifest):
     aliases = manifest.get('frame_aliases', {})
     if aliases:
-        assert manifest['split'] == 'lower' and not manifest['pilot']
+        assert not manifest['pilot'] and (manifest['split'] == 'lower' or manifest.get('schedule') == 'core')
         indices = {stem: i for i, stem in enumerate(manifest['frames'])}
         seats = manifest['seat_anchors']
         for stem, source in aliases.items():
             assert source not in aliases and indices[source] < indices[stem]
-            assert stem[-1] == source[-1] and seats[stem] == seats[source]
+            assert stem[-1] == source[-1]
+            if manifest['split']:
+                assert seats[stem] == seats[source]
     return aliases
 
 
@@ -196,11 +198,13 @@ def discard_raw(raw, receipt):
     for stem in receipt['frames']:
         if stem in aliases:
             continue
-        name = f'{stem}_shadow.npz'
-        with np.load(raw / name) as native:
-            topology = str(native['topology'])
-        assert len(topology) == 20 and topology.endswith('.npy') and all(c in '0123456789abcdef' for c in topology[:16])
-        expected.update({name, topology, f'{stem}_colour.png', f'{stem}_mask.png'})
+        expected.update({f'{stem}_colour.png', f'{stem}_mask.png'})
+        if receipt.get('shadow_exported', True):
+            name = f'{stem}_shadow.npz'
+            with np.load(raw / name) as native:
+                topology = str(native['topology'])
+            assert len(topology) == 20 and topology.endswith('.npy') and all(c in '0123456789abcdef' for c in topology[:16])
+            expected.update({name, topology})
         if journaled:
             expected.add(f'{stem}.verified')
     assert receipt['exact_readback'] and {item.name for item in raw.iterdir()} == expected
