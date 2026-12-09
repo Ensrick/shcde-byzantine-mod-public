@@ -55,3 +55,21 @@ sampled cape/body contacts but worsened cape self crossings and failed the
 existing frozen playback tolerance. The paired diagnostic uses the first bake,
 which passed its playback check and retains visible shoulder clipping and
 occasional cape catching. It is for author review before another fit.
+
+## R40 Thrust Handoff
+
+The author liked the motion and identified the abrupt return and gray cloth.
+The garment builder had retained the cloth material but rebuilt its UV data
+under a generic name. Both materials sample Tabard cloth UV and the mantle
+also samples Mantle emblem UV. The corrected scene and future bakes restore
+these named maps from the existing garment meshes, checking vertex
+correspondence across triangulation.
+
+The cloth eases out of the shared drape on entry and returns to it over the
+existing recovery. Its endpoint shape and first/last displacement match
+exactly in the baked samples. The original strike samples are retained.
+This is an authored cloth blend based on the simulation, not a claim that the
+raw cloth settled by itself. The tested blend increased garment crossings, so
+geometry fit is open. For the action bank, use one verified combat-ready
+drape at the shared handoff and check both position and velocity plus armor
+and layer clearances across each transition.

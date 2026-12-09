@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-09",
+  "issue": "X-ORDERS-03",
+  "status": "PROPOSED matched thrust cloth handoff and restored texture preview",
+  "author_response": "This looks good",
+  "author_scope": "R39 general motion, with explicit settling and gray cloth corrections.",
+  "original_gif": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\hospitaller-thrust-join-r40\\approved_motion_reference_r39.gif",
+    "sha256": "2928a0516a320ef2650919ddb7ee9023aa8e7169ffafaa9e693fc3688e6a627c"
+  },
+  "scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\hospitaller-thrust-join-r40\\scene_corrected\\inspection_frozen.blend",
+  "scene_sha256": "b825add45a81ba6407dca92d525224bb9c17b964e8b8d047d723e3f99141ab00",
+  "blender": "5.2.0 LTS fbe6228777e7",
+  "join": {
+    "source_scene_sha256": "52fd05032266c5ac4838ee6dc014274d272bf008dd639793869b9ecef75c2271",
+    "entry_ease_end": 131,
+    "recovery_start": 169,
+    "settled": 190,
+    "garments": {
+      "mantle": {
+        "uv_layers": {
+          "Tabard cloth UV": [
+            [
+              0.3799999952316284,
+              0.11999999731779099
+            ],
+            [
+              0.580000102519989,
+              0.36000004410743713
+            ]
+          ],
+          "Mantle emblem UV": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0000001192092896,
+              1.0000001192092896
+            ]
+          ]
+        },
+        "source_join": {
+          "rms": 0.08934693038463593,
+          "maximum": 0.29360806941986084
+        },
+        "corrected_join": {
+          "rms": 0.0,
+          "maximum": 0.0
+        },
+        "last_step": {
+          "rms": 0.0,
+          "maximum": 0.0
+        },
+        "first_step": {
+          "rms": 0.0,
+          "maximum": 0.0
+        },
+        "maximum_step_before": 0.2754577398300171,
+        "maximum_step_after": 0.2754577398300171
+      },
+      "cloak": {
+        "uv_layers": {
+          "Tabard cloth UV": [
+            [
+              0.3799999952316284,
+              0.11999999731779099
+            ],
+            [
+              0.5799999833106995,
+              0.36000001430511475
+            ]
+          ]
+        },
+        "source_join": {
+          "rms": 0.7588322162628174,
+          "maximum": 2.1807808876037598
+        },
+        "corrected_join": {
+          "rms": 0.0,
+          "maximum": 0.0
+        },
+        "last_step": {
+          "rms": 0.0,
+          "maximum": 0.0
+        },
+        "first_step": {
+          "rms": 0.0,
+          "maximum": 0.0
+        },
+        "maximum_step_before": 0.393058180809021,
+        "maximum_step_after": 0.393058180809021
+      }
+    },
+    "body_endpoint_error": 0.0,
+    "scope": "Offline fitted recovery from existing native samples."
+  },
+  "media": {
+    "candidate_sha256": "b825add45a81ba6407dca92d525224bb9c17b964e8b8d047d723e3f99141ab00",
+    "gif": "C:\\CodexArtReviews\\hospitaller-thrust-join-r40\\thrust_cloth_recovery.gif",
+    "gif_sha256": "78a6459213a63be4c91ab4d02af5d3fbe82b48d263c9c89c9446879a0bd48541",
+    "frames": [
+      121.0,
+      124.0,
+      127.0,
+      130.0,
+      133.0,
+      136.0,
+      139.0,
+      142.0,
+      145.0,
+      148.0,
+      151.0,
+      154.0,
+      157.0,
+      160.0,
+      163.0,
+      166.0,
+      169.0,
+      172.0,
+      175.0,
+      178.0,
+      181.0,
+      184.0,
+      187.0,
+      190.0,
+      193.0
+    ],
+    "frame_durations_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "views": [
+      "game",
+      "right"
+    ],
+    "states": [
+      "clothed",
+      "bare"
+    ],
+    "crops": {
+      "game": [
+        59,
+        125,
+        252,
+        302
+      ],
+      "right": [
+        61,
+        132,
+        307,
+        307
+      ]
+    },
+    "sheets": {
+      "game": {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-join-r40\\sheets\\game.png",
+        "sha256": "b74e98d632a9b451a3f31445c39394143d0ebf10a3d29572fd9738dcad0ee6cf"
+      },
+      "right": {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-join-r40\\sheets\\right.png",
+        "sha256": "12f35de5fb95ab674d1e0334b7aacc4621eed857b751e20f8ccf844844826e7a"
+      }
+    },
+    "native_team_palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321"
+  },
+  "readback": {
+    "sample_errors": {
+      "mantle": {
+        "integer": 8.940696716308594e-07,
+        "interpolated": 1.952052116394043e-06
+      },
+      "cloak": {
+        "integer": 1.430511474609375e-06,
+        "interpolated": 2.7418136596679688e-06
+      }
+    },
+    "linear_interpolation_passed": false,
+    "original_surface_counts": {
+      "sampled_phases": 145,
+      "affected_phases": 145,
+      "layer_pairs": 8211,
+      "self_pairs": {
+        "mantle": 217,
+        "cloak": 18
+      }
+    },
+    "joined_surface_counts": {
+      "sampled_phases": 145,
+      "affected_phases": 145,
+      "layer_pairs": 10307,
+      "self_pairs": {
+        "mantle": 230,
+        "cloak": 148
+      }
+    }
+  },
+  "open": [
+    "Cloth contact fit and half-frame interpolation precision",
+    "Shared ready-idle and other attack connectors",
+    "Full export and game review"
+  ]
+}

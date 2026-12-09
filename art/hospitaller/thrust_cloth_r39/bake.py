@@ -19,6 +19,7 @@ from feedback import self_pairs
 SOURCE_SHA = '8cdaa32ca45b73bde9d4396b5f4c804690b83897118c0c78cf6bdb504db3de54'
 START, END, WARMUP = 121, 193, 36
 ROLES = ('mantle', 'cloak')
+GARMENT_UV_REFERENCES = {'mantle': 'R23 | frozen native mantle', 'cloak': 'R21 | frozen native cloak'}
 
 
 def dump(path, data):
@@ -41,6 +42,33 @@ def coordinates(obj):
     values = np.empty(len(obj.data.vertices)*3, np.float32)
     obj.data.vertices.foreach_get('co', values)
     return values.reshape(-1, 3)
+
+
+def restore_uv(mesh, reference):
+    """Transfer named UVs by vertex across the cloth triangulation."""
+    assert len(mesh.vertices) == len(reference.vertices)
+    current = np.asarray([list(v.uv) for v in mesh.uv_layers.active.data])
+    vertex_indices = np.array([loop.vertex_index for loop in mesh.loops])
+    restored = {}
+    for source_uv in reference.uv_layers:
+        by_vertex = {}
+        for loop, point in zip(reference.loops, source_uv.data, strict=True):
+            first = by_vertex.setdefault(loop.vertex_index, tuple(point.uv))
+            assert np.max(np.abs(np.asarray(first) - point.uv)) < 2e-6
+        assert len(by_vertex) == len(mesh.vertices)
+        uv = np.asarray([by_vertex[index] for index in vertex_indices], dtype=np.float32)
+        if source_uv.name == 'Tabard cloth UV':
+            assert np.max(np.abs(uv - current)) < 2e-6, 'Garment vertex correspondence differs'
+            layer = mesh.uv_layers.active
+            layer.name = source_uv.name
+        else:
+            layer = mesh.uv_layers.new(name=source_uv.name, do_init=False)
+        layer.data.foreach_set('uv', uv.ravel())
+        restored[layer.name] = [uv.min(axis=0).tolist(), uv.max(axis=0).tolist()]
+    required = {node.uv_map for mat in mesh.materials for node in mat.node_tree.nodes
+                if node.type == 'UVMAP' and node.uv_map}
+    assert required <= restored.keys(), required
+    return restored
 
 
 def freeze(obj, samples, first, step=1):
@@ -101,6 +129,7 @@ def garment(scene, rig, role, pattern, register, material, contacts, effects, tr
     uv = mesh.uv_layers.new(name='UVMap')
     uv.data.foreach_set('uv', np.asarray(pattern['uv'], dtype=np.float32).ravel())
     mesh.materials.append(material)
+    restore_uv(mesh, bpy.data.objects[GARMENT_UV_REFERENCES[role]].data)
     mesh.polygons.foreach_set('use_smooth', [True]*len(mesh.polygons))
     obj = bpy.data.objects.new('R39 | ' + role, mesh)
     scene.collection.objects.link(obj)
