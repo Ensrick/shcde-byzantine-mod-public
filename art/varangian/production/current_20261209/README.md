@@ -23,10 +23,12 @@ scene. Production rendering opens the exact scenes without saving them.
   action. Disease excludes all blood objects. The initial impact timing is
   retained approximately, then the fall is compressed to the carrier's
   one-shot frame window. The last frame holds the fully settled body.
-- Petals retain the boss. Chi-Rho, crescent and star, four-disc cross and
-  diamond ring use the bossless board. The R2 UV mask limits team tint to the
-  authored paint regions. Fire-gilded uses the approved helmet shell and
-  the existing silver-trim material recipe.
+- The petal wheel and diamond ring retain the original round boss. Chi-Rho,
+  crescent and star, and four-disc cross use the bossless board. The diamond
+  ring reuses the approved petal shield's paint opening. The nearest diamond
+  pigment is 92 mm from the boss in the reference geometry. The R2 UV mask
+  limits team tint to the authored paint regions. Fire-gilded uses the
+  approved helmet shell and the existing silver-trim material recipe.
 
 `export.py <loadout> <pattern> <finish>` renders and finishes one bank at a
 time. Run the working-reserve check on the actual output volume first. The
@@ -63,6 +65,10 @@ DDS deployment path needs a scoped current-art bundle. The installed DLL
 and native data have not been changed by this batch.
 The legacy installer's dry run stopped on the installed `assets/tab_active.png`
 inventory entry before reading the new atlas.
+`stage_carrier.py` stages the verified default appearance for the maintained
+exact-hash installer. Its Danish axe dry run passed on the current install.
+That bundle contains the steel petal wheel. The corrected diamond appearance
+requires its own qualified banks and the appearance route.
 
 The game carrier has no native ladder, sprint or leisurely fidget action.
 The ladder hook precedent is currently Hoplite-specific. The approved

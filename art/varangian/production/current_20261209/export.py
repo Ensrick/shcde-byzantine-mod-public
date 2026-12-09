@@ -52,6 +52,10 @@ def render_block(args, job, state):
         command(STUDIO/'finish_sprites.py','--raw',job/'raw','--out',job/'finished','--groups',name)
     manifest = read(processed/'frames.json')
     assert manifest['appearance']['pattern']==args.pattern and manifest['appearance']['finish']==args.finish
+    if args.pattern=='diamond':
+        assert manifest['appearance'].get('shield') == {
+            'boss': True, 'board_vertices': 851, 'paint_surface': 'Varangian shield paint | annulus',
+        }, 'Diamond bank predates the requested boss. Preserve it and render the corrected bank.'
     assert manifest['render']['samples']==args.samples
     assert read(processed/'clipping.json')==[]
     assert all(r['team_on_shadow_only']==0 and r['raw_mask_alpha_max_diff']<=2 for r in manifest['frames'])
@@ -66,21 +70,24 @@ def render_block(args, job, state):
 def pack_atlas(args, job, kind, frames, max_slot):
     unit = f'Varangian/{args.loadout}'
     target = job/'atlases'/kind/unit/'body_swordsman'
-    if (target/'manifest.json').exists():
-        return target
     staged = PACK_STAGE/args.loadout/args.pattern/args.finish/kind
-    packed = staged/unit/'body_swordsman'
+    packed = target if (target/'manifest.json').is_file() else staged/unit/'body_swordsman'
     if not (packed/'manifest.json').is_file():
         command(PACKER, '--unit', unit, '--replace', frames, '--max-slot', max_slot,
                 '--out', staged, '--preserve-team-colour', '--page-size', 2048)
     manifest = read(packed/'manifest.json')
     assert manifest['unit']==unit and manifest['roundTrip']=='every crop read back identical'
+    expected = {file.parent.name:sha(file) for file in frames.glob('*/frames.json')}
+    recorded = {row['group']:row['framesJsonSha256'].lower() for row in manifest['replacements']}
+    if recorded != expected:
+        raise ValueError(f'Packed atlas came from different finished frames. Preserve the old atlas at {packed}.')
     assert sha(packed/'frames.tsv')==manifest['framesSha256'].lower()
     for page in manifest['pages']:
         assert sha(packed/page['name'])==page['sha256'].lower()
         assert sha(packed/page['mask'])==page['maskSha256'].lower()
-    target.parent.mkdir(parents=True,exist_ok=True)
-    packed.rename(target)
+    if packed != target:
+        target.parent.mkdir(parents=True,exist_ok=True)
+        packed.rename(target)
     return target
 
 
@@ -109,6 +116,8 @@ def main():
     job = WORK/'banks'/args.loadout/args.pattern/args.finish
     if (job/'packed.json').exists():
         receipt = read(job/'packed.json')
+        if args.pattern=='diamond':
+            assert receipt.get('shield_boss') is True, 'Packed diamond bank predates the requested boss.'
         assert receipt['samples']==args.samples and receipt['source_index_sha256']==sha(WORK/'inputs.json')
         for directory, hashes in receipt['atlases'].items():
             assert all(sha(job/directory/name)==digest for name, digest in hashes.items())
@@ -140,6 +149,7 @@ def main():
     assert len(rows)==96 and all(row['alt']=='0' for row in rows)
     assert {int(row['slot']) for row in rows}==set(range(1088,1184))
     write(job/'packed.json',dict(loadout=args.loadout,pattern=args.pattern,finish=args.finish,
+          shield_boss=manifests['walk']['appearance'].get('shield',{}).get('boss'),
           samples=args.samples,source_index_sha256=sha(WORK/'inputs.json'),
           carrier_frames=read(carrier/'manifest.json')['frames'],ladder_frames=len(rows),
           atlases={str(folder.relative_to(job)):{path.name:sha(path) for path in folder.iterdir()

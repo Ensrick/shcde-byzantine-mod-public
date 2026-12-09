@@ -16,6 +16,8 @@ sys.path[:0] = [str(SPRITES),str(ROOT/'runtime/preview/tools'),str(ROOT/'art/hop
 import render_sprites as rs
 import unit_varangian as slots
 
+BOSSED_PATTERNS = frozenset(('petals', 'diamond'))
+
 # This legacy script executes main on import. Load its shared geometry only.
 import types
 identity = ROOT/'runtime/preview/tools/render_identity_sprites.py'
@@ -63,16 +65,17 @@ def apply_shield(inventory,pattern,library):
     board = bpy.data.objects[boards[0]]
     source = board.data
     material_name = f'Varangian {pattern} | neutral'
-    surface_name = 'Varangian shield paint | '+('annulus' if pattern=='petals' else 'full face')
+    keeps_boss = pattern in BOSSED_PATTERNS
+    surface_name = 'Varangian shield paint | '+('annulus' if keeps_boss else 'full face')
     with bpy.data.libraries.load(str(library),link=False) as (src,dst):
         dst.meshes = [surface_name]
-        if pattern!='petals':
+        if not keeps_boss:
             dst.meshes.append('Varangian round shield | bossless')
         dst.materials = [material_name,'Varangian matching fire-gilded helmet shell']
     material, helmet = dst.materials
     assert material is not None and helmet is not None and all(dst.meshes)
     scale = max(v.co.length for v in source.vertices)/.436
-    if pattern!='petals':
+    if not keeps_boss:
         board.data = dst.meshes[1]
         board.data.transform(Matrix.Scale(scale,4))
         assert len(board.data.vertices)==384
@@ -85,7 +88,9 @@ def apply_shield(inventory,pattern,library):
     paint.matrix_parent_inverse = Matrix.Identity(4)
     paint.matrix_basis = Matrix.Scale(scale,4)
     paint.data.materials[0] = material
-    return helmet
+    assert (board.data.as_pointer() == source.as_pointer()) == keeps_boss
+    return helmet, dict(boss=keeps_boss, board_vertices=len(board.data.vertices),
+                        paint_surface=surface_name)
 
 
 def gild(helmet):
@@ -168,7 +173,7 @@ def main():
                                args.state=='deathA' and 'blood' in obj.name.lower()):
             obj.hide_render = True
     inventory = read(WORK/'inventory.json')[item['scene']]
-    helmet = apply_shield(inventory,args.pattern,library)
+    helmet, shield = apply_shield(inventory,args.pattern,library)
     if args.finish=='gilded':
         gild(helmet)
     geometry = renderer.Geometry(cfg,cam,('Ground','Melee death blood','Overnight melee blood',
@@ -225,10 +230,11 @@ def main():
     write(folder/'frames.json',dict(schema='preview_unit_raw/1',unit=f'Varangian/{args.loadout}',
           file='body_swordsman',group=block,frames=frames,camera=cam.info(),
           shadow=cfg['shadow'],mask=cfg['mask'],lighting=lights,gear=gear.report(),
-          appearance=dict(pattern=args.pattern,finish=args.finish,library_sha256=sha(library)),
+          appearance=dict(pattern=args.pattern,finish=args.finish,library_sha256=sha(library),shield=shield),
           source_action_range=[lo,hi],source_fps=inventory['fps'],blood_objects=blood_objects,
           render=dict(cfg['render'],samples=args.samples),atlas_pixels_per_unit=cfg['atlas']['pixels_per_unit']))
     print('Completed',block,args.pattern,args.finish,len(frames),flush=True)
 
 
-main()
+if __name__=='__main__':
+    main()
