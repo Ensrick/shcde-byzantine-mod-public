@@ -1,6 +1,6 @@
 # Cataphract full-variant continuation — current entry point
 
-Updated 2026-12-08. The objective remains all approved variants in game, with
+Updated 2026-12-09. The objective remains all approved variants in game, with
 approved animations unchanged. **The full-variant upgrade is not installed.**
 Do not use the October continuation command or its historical PIDs as a resume
 plan. The previous contents of this file remain available in Git history.
@@ -79,10 +79,42 @@ Evidence and limits: [resume review](../../cataphract-fast-export-20261102/resum
    whole-action multi-facing review and full actual-packet verification. Keep
    the original approved animation timing and appearance pools intact.
 5. Requalify the full-variant runtime against the **actual current dependency
-   cohort**. The October SE2.14.3/DLL qualification is historical. Install only
-   committed outputs under the maintained lock/journal/rollback, run full native
-   ABI after writes, and verify the actual installed candidate through supported
+   cohort** if it changes. The December 9 offline qualification ran against
+   Script Extender 2.15.2 and ByzantineUnits 0.1.77.11. Install only committed
+   outputs under the maintained lock, journal and rollback procedure. Run full
+   native ABI after writes and verify the installed candidate through supported
    silent native runs before handing it to the author.
 
-No balance, audio, UI, dependency update, desktop automation, installation,
-normal game launch or author acceptance is part of this resume audit.
+## December 9 native and runtime checks
+
+The [small native render](../../cataphract-fast-export-20261102/resume_20261208/TINY_CPU_RENDER_RESULT.json)
+completed three actual 4×4 Blender render calls. The supervisor's owned Job
+closed at a measured peak of 162,947,072 bytes of commit and the original
+restrictive hold was restored byte for byte. This confirmed the launch and
+cleanup path for the asset-free fixture.
+
+The [reviewed actor stage](../../cataphract-fast-export-20261102/resume_20261208/ACTOR_FILM_RENDER_REVIEW.json)
+binds the approved phase 96 Cataphract source, one film with 11 views, exact
+execution inputs and fresh host/GPU checks. Run
+`actor_film_stage_20261209T201516Z` loaded the snapshot and entered canonical
+verification. Its supervisor stopped on a newly active conflicting renderer
+before sampling. The owned Job closed and the restrictive hold was restored.
+Keep the failed stage/log files under `_work/cataphract-fast-export-20261102`.
+Wait for the reviewed no-conflict and headroom checks before retrying.
+
+The phase 1 TEAM adapter now selects the unchanged original 30-context film for
+either affected facing and captures one sample before encoding. Ten offline
+checks passed through the existing planner and encoder. It needs its own
+bounded native launch and actual original/current observations. The 11-view
+phase 96 stage supplies no resource or quality acceptance for that larger film.
+
+The [committed offline runtime qualification](../../../_work/cataphract-full-variants-20261028/runtime_checks_8/qualification.json)
+used source `479339d864214f61016be9ed7412b1c9dbd2250f`, exported 71
+tracked files and pinned 244 installed DLLs. Candidate SHA-256
+`9b40cf3707066998784c3f5fe33b3ad997d34c98e1433b2edbdb919a9b628e6e`.
+All nine steps passed, including zero-warning builds, compiled binding and
+state checks, all 370 SE pattern locations and the candidate ABI. The new
+release binding belongs to the full-variant package and preserves both
+accepted fallback art inventories. The complete banks, actual-packet
+verification, installation, silent native verification and author acceptance
+remain pending.
