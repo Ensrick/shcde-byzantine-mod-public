@@ -59,10 +59,13 @@ save/load, appearance pools and frame direction. All 20 decoded recordings match
 the private masters. The installed XAML and Preview/SDK metadata contracts pass
 on the live and rig stacks. Candidate ABI checks passed on SE 2.14.6 and 2.15.2;
 these checks do not exercise the live click, native reservation, renderer or audio.
-The isolated S1 install dry run passed. One read-only launch preflight passed
-briefly at 9.71 GiB available RAM. The fresh preflight immediately before the
-transaction refused at 9.01 GiB against a 9.50 GiB requirement. No rig file was
-installed and no game process launched.
+The isolated S1 diagnostic was temporarily installed after preflight passed.
+The runner's final admission measured 9.38 GiB available RAM against a 9.50 GiB
+requirement and stopped before launching. Its verdict is FAIL because there is
+no APIShared launch-state snapshot when no process starts. The first rollback
+invocation used an unsupported argument. The receipt-only rollback then
+restored both rig files with matching hashes. Whole-rig ABI rechecked 35
+assemblies with the same 34 warnings. The live installation was untouched.
 
 ## Release gates
 
