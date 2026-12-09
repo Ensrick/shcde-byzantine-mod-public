@@ -1,6 +1,30 @@
 # Arabian tent candidate, December 9, 2026
 
-**Core candidate in development. The live game still has the 0.1.0.1 editor voice test.**
+**Core build 0.2.1 installed locally. Silent graphics startup passed.**
+
+The Steam install received the 50 verified animation tracks, eight-bay panel,
+portrait and runtime at 5:05 PM Central on December 9. The build uses the scale
+kit and chestnut coat with saber and lance loadouts. The 20 human recordings
+match the private masters. The scoped installer verified 355 candidate files
+and preserved 5,428 other plugin and config files. Whole-install ABI passed
+with 34 assemblies and 34 existing warnings. The installed DLL is
+`2f8d4d05783cff3dfd0977bd3d96187991a1e377ee0923c5b36a91cf0b216019` from
+`422133b435e36d0b9992010436c7f564e6f8153d`. The rollback receipt is
+`live-core-install/20261209-170431.json` under the owned Mameluk core work folder.
+
+`live-core-graphics/run-20261209-170532` tested that exact Steam install.
+The game loaded the private animation catalogue and exact identity provider,
+reached the menu 16.2 seconds after arming, and recorded 78 Unity Updates and
+60 later Present callbacks. It exited normally with zero desktop window hits.
+Peak committed job memory was 8.44 GB and game working set 4.03 GB. The
+runner verified 5,736 plugin and config hashes. This run had sound disabled.
+
+The follow-up paid skirmish on this exact build is pending. The maintained S5
+runner refused before launch on each admission retry. It requires 9.50 GiB
+available RAM and measured 7.10 GiB on the last retry. The previously isolated
+S5 paid-path proof below used the same recruitment and dialogue implementation
+with carrier graphics. No audible playback or live skirmish sprite acceptance
+has been recorded.
 
 The author approved Script Extender 2.15.2 and APIShared 0.84.0 for this test.
 The coordinated live install completed at 2:03 PM Central with the required
@@ -97,11 +121,12 @@ track at a time, writes checksums for completed frames and packs eight direction
 into palette-mask and colour atlases. Interrupted runs resume only from matching
 source, recipe and frame checksums. Raw files are removed after atlas readback.
 
-The relaxed and attentive scale/saber idles are packed, with 512 exact frame
-readbacks, team coverage and geometric ground shadows. Each took about 15
-minutes with a single Blender worker. The first attentive attempt reached the
-5 GiB available RAM floor. Its retry completed with the same guard and the new
-checkpoint format.
+The original full-quality scale/saber idles produced 512 frame readbacks, team
+coverage and geometric ground shadows. Each took about 15 minutes with a
+single Blender worker. The first attentive attempt reached the 5 GiB available
+RAM floor. Its retry completed after memory recovered and reused the verified
+checkpoints. The December 9 core bank qualified all 50 tracks, including both
+weapons and both independently clocked bow layers.
 
 `--team-aov` reads the model-authored team mask from a Cycles custom value pass
 alongside the ordinary colour render. The eight-facing rear-aim draw sample
@@ -218,13 +243,10 @@ reused its 141 completed, checksummed frames on restart.
 
 ## Release gates
 
-The release script refuses incomplete atlases before producing an installable
-bundle. Finish the sprite export and validate cross-gait compositing, review the
-in-game balance, and resolve the downloaded helmet wrap's missing
-licence evidence before a distributable build. The original wrap and costume
-remain in the private source scenes. The dependency install contains no
-Mameluk candidate assets. The playable Mameluk handoff requires the completed
-core or full sprite bank and launch verification.
+The release script requires all atlas tracks before producing a local bundle.
+Validate cross-gait compositing and review balance in a skirmish. The original
+wrap and costume remain in the private source scenes. A distributable build
+also requires licence evidence for the downloaded helmet wrap.
 Script Extender 2.15.2 and APIShared 0.84.0 are now installed on both the
 live installation and the isolated rig. [Script Extender 2.15.2](https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.15.2) · [APIShared releases](https://github.com/SHCDE-APIShared/APIShared/releases)
 

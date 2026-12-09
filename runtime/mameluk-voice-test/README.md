@@ -1,7 +1,11 @@
-# Mameluk dialogue: isolated editor voice test
+# Mameluk cavalry
 
-The instructions below describe installed version 0.1.0.1. For the playable
-Arabian tent candidate and work remaining, see [Tent integration](TENT_INTEGRATION.md).
+Version 0.2.1 adds the Mameluk in the Arabian tent's eighth slot. See the
+[current installation and verification record](TENT_INTEGRATION.md).
+
+## Earlier editor voice prototype
+
+The notes below describe version 0.1.0.1.
 
 This adds **Place Mameluk (voice test)** below the existing developer buttons on
 the editor's troop pages. The unit temporarily uses **Horse Archer art and native
