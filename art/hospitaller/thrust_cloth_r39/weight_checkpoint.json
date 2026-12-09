@@ -1,0 +1,216 @@
+{
+  "issue": "X-ORDERS-03",
+  "date": "2026-12-09",
+  "status": "Proposed drape review",
+  "author_feedback": "Seems like the cape isn't really hanging naturally and the force of the movement has too strong an effect on the cloth, we might need to re-review all cloth.",
+  "scene": "_work/hospitaller-thrust-weight-r45/fit/inspection_frozen.blend",
+  "sha256": "207fabb74424fbc9e184e113f2cf731de3082a0c3bfe213b935bb607e8b9bb93",
+  "fit": {
+    "source_sha256": "248410b8b6fc777a9bed0ca06c4ed79478b19b38e5764db2a5b0f6927ac9629f",
+    "preset": "lagged",
+    "contacts": {
+      "Belt_Buckle": 0,
+      "Foot R1 | body": 569,
+      "Foot R1 | body | free": 72,
+      "Foot R1 | short sheath": 0,
+      "Foot R6 | Blade_low": 0,
+      "Foot R6 | Guard_low": 0,
+      "Foot R6 | Hild_low": 0,
+      "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+      "Helmet": 0,
+      "R39 | mantle": 10701,
+      "R39 | mantle | free": 6209,
+      "R6 shield | templar_heater | Handle": 0,
+      "R6 shield | templar_heater | Strap": 0,
+      "R9 board | templar_heater": 0,
+      "R9 board | templar_heater | Studs": 0,
+      "R9 board | templar_heater | Studs_Middle": 0,
+      "R9 support | templar_heater | Handle 0": 0,
+      "R9 support | templar_heater | Handle 1": 0,
+      "R9 support | templar_heater | Strap 0": 0,
+      "R9 support | templar_heater | Strap 1": 0,
+      "self": 23
+    },
+    "motion": {
+      "source": {
+        "peak_local_hem_excursion": 0.9155758255487162,
+        "p95_local_hem_speed": 0.0789448762146988,
+        "peak_sword_side_rise": 0.5128859988501064,
+        "minimum_world_down_alignment": 0.9192341550967954
+      },
+      "candidate": {
+        "peak_local_hem_excursion": 0.3164745584472744,
+        "p95_local_hem_speed": 0.07172438853842815,
+        "peak_sword_side_rise": 0.11096345416124409,
+        "minimum_world_down_alignment": 0.9668784208159209
+      }
+    },
+    "protected": [
+      "75f0f47f821d101d20c9997aceffd39316a8898d0e7651bab2de7d34f60068fa",
+      "c43bcd6aa798e33e9e6335ba135fe4a2de1529313e6899ac46cd87dcc4a6c118"
+    ],
+    "fixed_pins": 41,
+    "samples": 145
+  },
+  "baseline_contacts": {
+    "Belt_Buckle": 0,
+    "Foot R1 | body": 556,
+    "Foot R1 | body | free": 125,
+    "Foot R1 | short sheath": 0,
+    "Foot R6 | Blade_low": 0,
+    "Foot R6 | Guard_low": 0,
+    "Foot R6 | Hild_low": 0,
+    "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+    "Helmet": 0,
+    "R39 | mantle": 8217,
+    "R39 | mantle | free": 4693,
+    "R6 shield | templar_heater | Handle": 0,
+    "R6 shield | templar_heater | Strap": 0,
+    "R9 board | templar_heater": 0,
+    "R9 board | templar_heater | Studs": 0,
+    "R9 board | templar_heater | Studs_Middle": 0,
+    "R9 support | templar_heater | Handle 0": 0,
+    "R9 support | templar_heater | Handle 1": 0,
+    "R9 support | templar_heater | Strap 0": 0,
+    "R9 support | templar_heater | Strap 1": 0,
+    "self": 97
+  },
+  "saved_contact_report_sha256": "4246aafcc238d64c0650376643d903353f4b7fe9aeab1cd923733ac0f9588706",
+  "media": {
+    "candidate_sha256": "207fabb74424fbc9e184e113f2cf731de3082a0c3bfe213b935bb607e8b9bb93",
+    "gif": "C:\\CodexArtReviews\\hospitaller-thrust-weight-r45\\weighted_thrust.gif",
+    "gif_sha256": "196ecf5e418ebcecb125230e994ffc201998c2e248c755b72951a7d517f38e30",
+    "frames": [
+      121.0,
+      125.0,
+      129.0,
+      133.0,
+      137.0,
+      141.0,
+      145.0,
+      149.0,
+      153.0,
+      157.0,
+      161.0,
+      165.0,
+      169.0,
+      173.0,
+      177.0,
+      181.0,
+      185.0,
+      189.0,
+      193.0
+    ],
+    "frame_durations_ms": [
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130
+    ],
+    "views": [
+      "right",
+      "rear_quarter"
+    ],
+    "states": [
+      "clothed"
+    ],
+    "crops": {
+      "right": [
+        79,
+        143,
+        333,
+        332
+      ],
+      "rear_quarter": [
+        94,
+        148,
+        301,
+        337
+      ]
+    },
+    "sheets": {
+      "right": {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-weight-r45\\sheets\\right.png",
+        "sha256": "b9c0b7be0d8766833aa1b1b6a05995990a37a43aee2c6597f63f5f9dc11d5d81"
+      },
+      "rear_quarter": {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-weight-r45\\sheets\\rear_quarter.png",
+        "sha256": "f6dd955570dfef7777a9c731c3c837b541c5385609a067196b1a8642975d62a9"
+      }
+    },
+    "native_team_palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321"
+  },
+  "comparison": {
+    "path": "C:\\CodexArtReviews\\hospitaller-thrust-weight-r45\\thrust_cape_comparison.gif",
+    "sha256": "810b64bf747ce6bb1efac8ef36e6c78c4ac476c60716822518d6974546220278",
+    "frames": [
+      121.0,
+      125.0,
+      129.0,
+      133.0,
+      137.0,
+      141.0,
+      145.0,
+      149.0,
+      153.0,
+      157.0,
+      161.0,
+      165.0,
+      169.0,
+      173.0,
+      177.0,
+      181.0,
+      185.0,
+      189.0,
+      193.0
+    ],
+    "frame_durations_ms": [
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130
+    ],
+    "sources": [
+      "889acb0ef24a31d21ec5955979fb4897636150d794c4f1c613bacda3b24b4a71",
+      "196ecf5e418ebcecb125230e994ffc201998c2e248c755b72951a7d517f38e30"
+    ]
+  },
+  "review_inventory": "art/hospitaller/CLOTH_REVIEW.md",
+  "remaining": [
+    "Mantle/cape overlap increased",
+    "Small residual body and self contacts",
+    "Author visual review",
+    "Other action cloth and joins",
+    "Game export"
+  ]
+}

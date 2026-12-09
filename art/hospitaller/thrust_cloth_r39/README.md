@@ -132,3 +132,20 @@ scabbard or shield hardware in the sampled poses. Some contact remains at
 the sewn overlap, through the mantle and along the free edge. Cape
 self-intersections increased from 88 to 97. The rear three-quarter and
 sword-side review is linked in `cape_checkpoint.json`.
+
+## R45 Weighted Cape
+
+The author found the R44 cape too reactive and its drape unnatural. R45
+adds a lower ready shape and a delayed, damped swing, with partial gravity
+alignment as the torso pitches. The sword-side shoulder keeps local
+support to clear the moving arm. This is a reversible edit of the baked
+cape. The mantle samples, hard-sewn points, UVs, body motion and equipment
+are protected.
+
+In the saved 145-pose audit, peak hem excursion falls from .916 to .316
+local units and sword-side lift from .513 to .111. The cape clears the sword,
+scabbard and shield fittings. Free cape/body crossings fall from 125 to 72,
+and cape self crossings from 97 to 23. Cape/mantle crossings increase from
+8,217 to 10,701, so the layer fit remains open. See the matched appearance
+comparison in `weight_checkpoint.json` and the separate
+[cloth review inventory](../CLOTH_REVIEW.md).
