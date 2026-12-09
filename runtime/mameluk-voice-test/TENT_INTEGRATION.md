@@ -42,11 +42,12 @@ track at a time, writes checksums for completed frames and packs eight direction
 into palette-mask and colour atlases. Interrupted runs resume only from matching
 source, recipe and frame checksums. Raw files are removed after atlas readback.
 
-One complete 32-phase scale/saber idle packed into five colour/mask pairs with
-256 exact frame readbacks, working team coverage and a geometric ground shadow.
-The source-only riding bow and lamellar lance melee pilots ran successfully. The
-next full render stopped at the 5 GiB available RAM floor. The first complete
-export took about 15 minutes with one Blender thread, peaking at about 2.6 GiB.
+The relaxed and attentive scale/saber idles are packed, with 512 exact frame
+readbacks, team coverage and geometric ground shadows. The source-only riding
+bow and lamellar lance melee pilots ran successfully. The first attentive
+attempt stopped at the 5 GiB available RAM floor. Its retry completed with the
+same guard and the new checkpoint format. Each complete idle export took about
+15 minutes with one Blender thread and peaked at about 2.6 GiB.
 Solid chestnut pilots passed with both armour types, and the lamellar pilot
 resumed all eight frames from matching checkpoints in six seconds. Final banks need the five
 solid coats and the approved armour finishes. No bay coat is planned. The current
@@ -58,9 +59,10 @@ save/load, appearance pools and frame direction. All 20 decoded recordings match
 the private masters. The installed XAML and Preview/SDK metadata contracts pass
 on the live and rig stacks. Candidate ABI checks passed on SE 2.14.6 and 2.15.2;
 these checks do not exercise the live click, native reservation, renderer or audio.
-The rig's S1 dry runs refused to launch. The most recent measured 8.25 GiB free
-RAM versus the 9.50 GiB requirement and an 11.7 GiB available job cap versus the
-required 12 GiB. No rig file was installed and no game process launched.
+The isolated S1 install dry run passed. One read-only launch preflight passed
+briefly at 9.71 GiB available RAM. The fresh preflight immediately before the
+transaction refused at 9.01 GiB against a 9.50 GiB requirement. No rig file was
+installed and no game process launched.
 
 ## Release gates
 
