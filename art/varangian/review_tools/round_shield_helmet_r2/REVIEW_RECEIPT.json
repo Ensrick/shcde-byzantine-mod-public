@@ -1,0 +1,167 @@
+{
+  "recorded_utc": "2026-12-09T20:31:36.710349+00:00",
+  "author_review": "pending",
+  "author_feedback": [
+    "The color on the shield is too light and the only shield design that works there is the petals on the flower",
+    "You're going to need to take designs from the other shields we have and remove the bosse on the front of the shield for some like the chi rho",
+    "Fire gilded looks good, but the helmet doesn't match",
+    "Do we have proper PBR materials on the helmet and not the armor for most of these?"
+  ],
+  "texture": {
+    "variants": {
+      "petals": {
+        "art": "art/shared_gear/shield_icons/varangian_petals.png",
+        "art_sha256": "9aa098aff51dccc76860b830a676a47ada20d41ca4d9dc1058cec8ef8ff2565d",
+        "files": {
+          "petals_red.png": "af49b3f808de58014765fcd5fdecd30eee36c8527f2378dbf77975ed606f98ba",
+          "petals_blue.png": "3ac0ece28ed8bc9330ee1a015b2ea27c7d6ac884618cfe0688bccc8a6b6fb7ef",
+          "petals_neutral.png": "81e2e64dcc9dc1c1e0d22f895a7e690b56e9d930fdb265376730da72319195c5",
+          "petals_before_red.png": "3141dcc37b6e2cbb935f52bd544a3ad2c1779a67b9cbe25590c901655f5f217b",
+          "petals_mask.png": "d1df6045baf923bab7524c54fb327ebc0c53be65a86a879c6c911d1ecf0639db",
+          "petals_roughness.png": "f0f7f95ebf24225b37ca113cded9249c3594db74447129f1381cc06ff78dedc7"
+        },
+        "boss": true
+      },
+      "chi_rho": {
+        "art": "art/sentinel/shield_patterns_r11/_source/Red_Chi_Rho_sign.png",
+        "art_sha256": "63f4ea3c9e1feddef0315feb1872fc732e7ce511e23697b4cd3e25061771ffa1",
+        "files": {
+          "chi_rho_red.png": "7bf6b7de3baa45e4937877c5409772c8ac846a3b859c3683c13a30103ea52e4c",
+          "chi_rho_blue.png": "97201a00674856cc9a0a96406b05579493b46558cb41168bc48815b7e16fac42",
+          "chi_rho_neutral.png": "c0e27ac171dabe3d69576f9ec9a7df7a239256cc36500599e56637fb16e4180e",
+          "chi_rho_mask.png": "431cbd12f7a4b02d2b479874874c54bd631c53c03e9c4284f79ca8c5261e40ef",
+          "chi_rho_roughness.png": "5da1d32f68ee9228b1c13abc062e2e47abafc20b843080ec58c27e8907f565ce"
+        },
+        "boss": false
+      },
+      "crescent": {
+        "art": "art/sentinel/shield_patterns_r12/artwork/crescent_star.png",
+        "art_sha256": "225545e961f5af3567a34d7ba2b684b7a47698ccb13f507bb8f2e9057e402bc8",
+        "files": {
+          "crescent_red.png": "6dec0c2ab1629df0a5a933adddd7fad0b76436a3f8d6be9af1db19aa62edc57c",
+          "crescent_blue.png": "b91b0598bf767cb0064775c7651536f01d329c38aeda4d4df99c9be3225ffe34",
+          "crescent_neutral.png": "c016f0204c47cd842453360a40d7c87d360a7b37ae791cbfdaf1ba63090363ed",
+          "crescent_mask.png": "21330cffd4895ed22b786775f763f3277046cea920335e43f55ccd64f87c81ab",
+          "crescent_roughness.png": "74fb09db661972f33add22ba6934bd577746d25fd1b7755a1e8e563b08eb74cc"
+        },
+        "boss": false
+      },
+      "four_discs": {
+        "art": "art/sentinel/shield_patterns_r12/artwork/four_discs_cross.png",
+        "art_sha256": "d853d0d91a8a777aac9acc08fe2a9149be357f3b6c480e0155f02e149b80cbef",
+        "files": {
+          "four_discs_red.png": "ff670e7d16740e8c6292050bb79a682e4031cb285e23cbd3a9ed8d2a8efda28d",
+          "four_discs_blue.png": "5f440d903142a4dc3ca82241b47aa04f0c48ee2e812c45149e3d3c0ea5cc8911",
+          "four_discs_neutral.png": "b7126e348b2e6071d7ad53d833d2b06fa5a92801a9a5674b0f278987b21cdf90",
+          "four_discs_mask.png": "e9ee762ffa565627cd7eff72fd92f82152ce6d2423bc65fe8f5df9745cfa6d0e",
+          "four_discs_roughness.png": "7f0851f60e38a8e43bbf79d8a04a9af0c02b8b055c6415b197f7f5aa32109789"
+        },
+        "boss": false
+      },
+      "diamond": {
+        "art": "art/sentinel/shield_patterns_r15/artwork/diamond_ring.png",
+        "art_sha256": "736ed62f885aab8c4f73f5745fdf3a38067560db362b4bd6af369e37a2fa3950",
+        "files": {
+          "diamond_red.png": "4e8bf46ccde29ef4e5b4684cba2c85556749d66ae4ea01e9656a64e461ab6694",
+          "diamond_blue.png": "0f0f801920e88f015c9134fcf5f0c995eb406ccb60fc757dd7fe289d5cec80e9",
+          "diamond_neutral.png": "cb3cba178a124fe56018573f7c711639b2ce8d0eca13aa2c1111238d564494af",
+          "diamond_mask.png": "9b71066995661d881b71f815065a3f8496ee5979f40191dbcb6cda229c61989b",
+          "diamond_roughness.png": "23f403607fd053d23affdfa1ed6d469649e4e3f729faac89392e02e28826a866"
+        },
+        "boss": false
+      }
+    },
+    "palette": {
+      "red": [
+        106,
+        19,
+        26
+      ],
+      "blue": [
+        20,
+        67,
+        103
+      ],
+      "neutral": [
+        110,
+        110,
+        110
+      ]
+    },
+    "prior_srgb_red": [
+      141,
+      27,
+      36
+    ]
+  },
+  "render": {
+    "source_sha256": "d61d2e929e2d3bb8c751b30acabd92ab6e2d05a6a4f1c97f951522b01f8f5ce9",
+    "files": {
+      "helmet_before": "b380750b3a5da84b767e057fd245358aff35f768dbdaac093473da368f4b54db",
+      "helmet_after": "d4271a90286d8aefa47148f565b03a58423df56ed1233c1777fa443b772a537b",
+      "helmet_quarter": "960bac53374368ed6d3d059515b9e51ba87e286e174680a7b788427e87495010",
+      "petal_previous": "816295a3a19e0aaae37c2bcae108bcd07b5552dc18299be2ec29b65ca5b6b2c8",
+      "petals_red": "4fab17819ad2bacd6845bda493729e5207d633ff373211631d121aa137318f05",
+      "petals_blue": "0e6d00559951940393a4c7b4dab1ac02c508ab4dafc47283dfa3f07da10cd1bd",
+      "chi_rho_red": "586c7f58c3b372132751f9c0a7ad5d6d33e69a467304115d7ee799567b956ecb",
+      "chi_rho_blue": "d195bbe7aaed169ee8d77e9e0bbe4b5b0e1e0c67a671158cb8e133fa74ec61e0",
+      "crescent_red": "0b0a2ce6947ac17b1fdf6d4e2aa94721723050cb05e82be98d238745b8890e0c",
+      "crescent_blue": "918a02c2c99f10c5ea9c8209520db00b05ad8c13e5d4bb41cc16e6397ecbca71",
+      "four_discs_red": "d7437ca82328cce5c0663a25ef1f1e1953f74a6b246bdca36ee7b5cfb2cdaf7b",
+      "four_discs_blue": "43ad1ca5af37cd71852ca0d3e00df1b16cd6f64604cd3a50e0a804cd6b3a8cb5",
+      "diamond_red": "cf351fa4ea784f86225d9f13520164dc602772d505c312f50854e18d3c9cf374",
+      "diamond_blue": "9c77560a5b2730cab1c96cd833d665907f15ac34e68c36d8fdcb043d2eb7aa7a",
+      "chi_rho_angle": "fc8eb9fd9e714d6a8480136e00658b74cafbf7060846db66579a95cef03588cc"
+    },
+    "boss_removal": {
+      "source_vertices": 851,
+      "removed_vertices": 467,
+      "retained_vertices": 384,
+      "retained_uv": true
+    },
+    "library_sha256": "d6277fbfcf8e4eff1386ea0f806a9ea8e0fafc2727438ba46d785e2708bfae46",
+    "helmet_shell": {
+      "roughness_range": [
+        0.34,
+        0.51
+      ],
+      "metallic": 0.86,
+      "surface": "warm gold albedo and procedural roughness on the shell, original silver trim and mail"
+    }
+  },
+  "media": {
+    "source_sha256": "d61d2e929e2d3bb8c751b30acabd92ab6e2d05a6a4f1c97f951522b01f8f5ce9",
+    "images": {
+      "shield_comparison.jpg": "e5ca1b5517189da0e0a2c6f00f921cdb9711456759ed519d118b7b5f85a46eb0",
+      "gilded_helmet.jpg": "f55a09047b77749c3ff71d052e87684bf8e4e7b63597f0f7a6fff72cb3ae4a02"
+    }
+  },
+  "verify": {
+    "candidate_library": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\round_shield_helmet_r2\\review_materials.blend",
+    "candidate_sha256": "7c1d81d0af7781f0e6e6981b79568f94beb07b5f739da9d3cde138899814d867",
+    "retained_board_and_rim_faces": 384,
+    "removed_boss_faces": 496,
+    "original_vertices": 851,
+    "retained_vertices": 384,
+    "packed_paint_materials": [
+      "petals",
+      "chi_rho",
+      "crescent",
+      "four_discs",
+      "diamond"
+    ],
+    "limits": "Static review library. The field masks are authored; sprite team-color routing and in-game variant selection are pending."
+  },
+  "source_material_audit_sha256": "c8d2d5ac63fce97729341a41954f3588c71d08977b77bee872604ecefe1b5478",
+  "visual": "Opened both comparison sheets. Inspected all 15 rendered samples including the centered and angled Chi-Rho, deeper red and blue fields, and the full gilded chest beside the helmet shell and trim.",
+  "scripts": {
+    "common.py": "c0fc32598445b442f6501938403cb44816b657efc468b6e259ef394f313389c3",
+    "prepare.py": "c268048e3ff6224e392ab370179f2dce36de953d9e662f1213b08dc14b7d2709",
+    "probe.py": "03ad56aea955daa8454fb39d26f514b94f9da9b59c93ed46f19546913839d513",
+    "README.md": "7ff4e6537603a6fb12af83cd21855eae88a6babb046e802a0f28b5b71cd68a21",
+    "render.py": "8c60bb856012c5f4c27aaffd7372e7189e08c9f2df033bb4257a0a5ac96287e8",
+    "run.py": "c003ab93d8fb86ea76842ee88e3c3cda70e7fcdc85ede5ef7f7b8a8cb10f9f76",
+    "sheet.py": "8580881b97bdbfeff66f695e2ea41c05ad98d7acd99b1e129564ace3730b2e03",
+    "verify.py": "0bb00dc724e1e5ee4b3b049be55884517630f137bcffe28d28d3fb2847ab43de"
+  }
+}
