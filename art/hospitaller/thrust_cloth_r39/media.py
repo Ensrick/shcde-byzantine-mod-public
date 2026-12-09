@@ -1,4 +1,4 @@
-"""Finish a matched, looping game-angle and side comparison from native RGB."""
+"""Finish a looping cloth review from matched native RGB passes."""
 import argparse
 import hashlib
 import json
@@ -21,16 +21,19 @@ def main():
     p.add_argument('--receipt', type=Path, required=True)
     p.add_argument('--palette', type=Path, required=True)
     p.add_argument('--sheets', type=Path, required=True)
+    p.add_argument('--clothed-only', action='store_true')
     a = p.parse_args()
     report = json.loads((a.render/'render.json').read_text())
     assert report['engine'] == 'CYCLES' and not report['live_physics']
     assert digest(a.palette) == 'b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321'
     team = np.array(json.loads(a.palette.read_text())['colours'][1]['rgb'])
     views = report['views']
-    states = report['states']
+    assert report['states'] == ['clothed', 'bare']
+    states = ['clothed'] if a.clothed_only else report['states']
     frames = report['frames']
     assert frames[0] == 121 and frames[-1] == 193 and len(frames) >= 19
-    assert views == ['game', 'right'] and states == ['clothed', 'bare']
+    labels = {'game': 'Game', 'right': 'Side', 'rear': 'Rear'}
+    assert views and len(set(views)) == len(views) and set(views) <= labels.keys()
     width, height = report['dimensions']
     panels = {}
     crops = {}
@@ -59,16 +62,17 @@ def main():
     font = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 15)
     animation = []
     for index in range(len(frames)):
-        page = Image.new('RGB', (2*panel_width,2*(panel_height+26)), BG)
+        page = Image.new('RGB', (len(states)*panel_width,len(views)*(panel_height+26)), BG)
         draw = ImageDraw.Draw(page)
         for row,view in enumerate(views):
             for column,state in enumerate(states):
                 panel = panels[state,view,index].crop(crops[view])
                 x,y = column*panel_width,row*(panel_height+26)
                 page.paste(panel,(x+(panel_width-panel.width)//2,y+26))
-                angle = 'Game' if view=='game' else 'Side'
+                angle = labels[view]
                 outfit = 'with cloth' if state=='clothed' else 'without cloth'
-                draw.text((x+8,y+5),f'{angle}: {outfit}',font=font,fill='#e9ebec')
+                label = angle if a.clothed_only else f'{angle}: {outfit}'
+                draw.text((x+8,y+5),label,font=font,fill='#e9ebec')
         animation.append(page)
     palette = Image.new('RGB', (animation[0].width,animation[0].height*5))
     for index,at in enumerate(np.linspace(0,len(frames)-1,5,dtype=int)):
