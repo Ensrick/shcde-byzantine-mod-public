@@ -239,6 +239,7 @@ one native Arabian tent when the test map has none, sets the test map's
 managed selection and calls the native panel setup. It then calls the same
 submission method as the eighth button. The SDK's paid reservation, carrier
 conversion and shipped voice lookup are exercised. Batch mode disables actual
-sound and may not report camera visibility, so use the probe result alongside
-the full graphics and paid log checks. The current candidate has not run this
-probe yet.
+sound and may not report camera visibility. `check_log.py --paid-batch`
+verifies the shared reservation, decoded clip and paid unit voice route.
+Use the full graphics and paid log checks separately. The current candidate
+has not run this probe yet.
