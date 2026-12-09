@@ -44,8 +44,10 @@ def stage(game, receipt, output):
             ['git', 'diff', '--name-only', 'HEAD', '--', relative], cwd=ROOT).strip():
         raise ValueError('A committed, clean art receipt is required')
     approved = read(receipt)
+    if approved.get('visual_gate', {}).get('carrier_passed') is not True:
+        raise ValueError('Candidate requires a passing carrier visual check')
     preimage = approved['live']
-    if sha(game / UNITS / 'ByzantineUnits.dll') != preimage['sha256']:
+    if sha(game / UNITS / 'ByzantineUnits.dll') != preimage['sha256'].lower():
         raise ValueError('The live Units DLL has changed since the recorded baseline')
     packed = approved['packed']
     loadout = packed['loadout']
@@ -54,7 +56,9 @@ def stage(game, receipt, output):
         raise ValueError('Expected a full default carrier atlas using steel and the petal shield')
     unit = f'Varangian/{loadout}'
     disk_atlas = UNITS / 'units' / unit / 'body_swordsman'
-    candidate = WORK / 'banks' / loadout / 'petals/steel/native_dds/carrier'
+    candidate = (WORK / approved['carrier_dds_directory']).resolve()
+    if not candidate.is_relative_to(WORK.resolve()):
+        raise ValueError('Qualified DDS files must remain in the owned staging directory')
     old = game / disk_atlas
     old_manifest, new_manifest = (read(folder / 'manifest.json') for folder in (old, candidate))
     if any(manifest['unit'] != unit or manifest['file'] != 'body_swordsman'

@@ -31,7 +31,13 @@ class MaskPass:
     def __init__(self,materials):
         self.outputs = []
         for material in materials:
-            material.use_nodes = True
+            # Cycles falls back to white for the old diffuse-only melee blood.
+            # Preserve the saved diffuse color when creating the node graph.
+            if not material.use_nodes:
+                diffuse = tuple(material.diffuse_color)
+                material.use_nodes = True
+                shader = next(node for node in material.node_tree.nodes if node.type=='BSDF_PRINCIPLED')
+                shader.inputs['Base Color'].default_value = diffuse
             tree = material.node_tree
             output = next((node for node in tree.nodes if node.type=='OUTPUT_MATERIAL'
                            and node.is_active_output),None)

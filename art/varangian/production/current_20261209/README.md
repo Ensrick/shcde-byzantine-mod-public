@@ -67,8 +67,13 @@ The legacy installer's dry run stopped on the installed `assets/tab_active.png`
 inventory entry before reading the new atlas.
 `stage_carrier.py` stages the verified default appearance for the maintained
 exact-hash installer. Its Danish axe dry run passed on the current install.
-That bundle contains the steel petal wheel. The corrected diamond appearance
-requires its own qualified banks and the appearance route.
+Subsequent sprite inspection caught a white blood pool in 32 melee frames.
+The staged atlas remains as failure evidence. The production renderer now
+preserves diffuse-only material colors when creating the team-mask node
+graph. A rebuilt and visually checked atlas needs a new release receipt.
+The corrected diamond appearance requires its own qualified banks and the
+appearance route. The live silent graphics preflight also stopped for RAM,
+with 4.95 GiB available against the runner's 8.50 GiB requirement.
 
 The game carrier has no native ladder, sprint or leisurely fidget action.
 The ladder hook precedent is currently Hoplite-specific. The approved

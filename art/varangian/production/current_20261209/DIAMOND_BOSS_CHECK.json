@@ -11,5 +11,58 @@
     "diamond",
     "petals"
   ],
-  "scope": "Frozen Danish geometry and diamond artwork radii. Renderer and game playback pending."
+  "scope": "Frozen geometry and three native sprite samples. Complete diamond atlases, runtime selection and author in-game review pending.",
+  "native_probe": {
+    "animation": "sword_shield_idle",
+    "finish": "steel",
+    "visibility": "Three selected render poses. Viewed the outward three-quarter crop in beauty and team mask.",
+    "appearance": {
+      "pattern": "diamond",
+      "finish": "steel",
+      "library_sha256": "7c1d81d0af7781f0e6e6981b79568f94beb07b5f739da9d3cde138899814d867",
+      "shield": {
+        "boss": true,
+        "board_vertices": 851,
+        "paint_surface": "Varangian shield paint | annulus"
+      }
+    },
+    "boss_center_mask_red": 0,
+    "frames": [
+      {
+        "slot": "body_swordsman-128",
+        "source_frame": 0.0,
+        "team_pixels": 926,
+        "beauty_sha256": "4dac6a2b33f8318a3698a575209685fa489684433b582718b32dd8bb7d0b17ba",
+        "mask_sha256": "012b5ccc8bf929ab8a2c21c8dd0c07f8c4b1cbb2e26e6608e1062be6e7a2ba36"
+      },
+      {
+        "slot": "body_swordsman-188",
+        "source_frame": 45.0,
+        "team_pixels": 1111,
+        "beauty_sha256": "457100b7383edec8b048398e1f32da156002c564226a4edb9c64207a164a6a6f",
+        "mask_sha256": "125ab2dacd0c1d6c1c2b7c0630ff692c357e0d22531ce64bf292df2735ec903e"
+      },
+      {
+        "slot": "body_swordsman-223",
+        "source_frame": 86.25,
+        "team_pixels": 1487,
+        "beauty_sha256": "102a9f689fc0a00cefb0b325572c497a0c6ea14b02f3e21ba9b179e3878e6009",
+        "mask_sha256": "d556c87291cdacfa21a38e6c33659922523c181a98189f75a02b1e97cac05934"
+      }
+    ],
+    "finished_manifest_sha256": "6a32b1dd2967f4ff2de094597c033eb1d1f400e5dd0bb486617f82507dfec2a3",
+    "render_guard_sha256": "efb48fcfc6b88527bce9207f5f45f31182b9c2148b52098d5cb104ccf59c9854",
+    "maximum_resident_bytes": 1094365184,
+    "shadow_only_team_pixels": 0,
+    "clipping": 0
+  },
+  "live": {
+    "written": false,
+    "launched": false,
+    "installer": "tools/abi/install_abi_migration.py",
+    "prior_installer_dry_run": "Exact eight DDS carrier targets passed before visual rejection.",
+    "prior_installer_dry_run_sha256": "58d93c1c13303ecc78208e116947347c70df16f2cb4bbc1cd0673a6569e8b03c",
+    "launcher_preflight": "G0 refused physical-memory admission: 4.95 GiB available, 8.50 GiB required.",
+    "launcher_preflight_sha256": "9a66609db55ac4b75a541829587aa2ded2852f11b164781188f2a4518f5f62c1"
+  }
 }
