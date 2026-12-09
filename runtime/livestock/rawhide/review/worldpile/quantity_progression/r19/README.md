@@ -1,6 +1,9 @@
 # Rawhide desert-sun tone trial, r19
 
-**Status: offline candidate awaiting author visual review.** The author
+**Status: provisionally accepted for the offline prototype.** On 2026-12-09,
+after seeing the r19 review, the author said, "that'll do for now." This is
+approval to carry this look into the next prototype step, not approval of
+in-game pixels or a completed import. The author
 accepted that r18's larger, centered, no-added-shadow layout is better, but
 found the hides bright and washed out. This r19 trial changes **only the
 color grade of the four hide sources** at 58 x 29 pixels. It darkens
@@ -30,5 +33,5 @@ The two disposable review images go under
 - `desert_sun_1_to_48.png`: six quantities beside unaltered native goods.
 - `tone_before_after.png`: r18/r19 at four and 48 hides.
 
-No game asset or runtime is changed. In-game import and author visual approval
-remain open.
+No game asset or runtime is changed. In-game import, native-scale comparison
+inside SHCDE and final author visual approval remain open.
