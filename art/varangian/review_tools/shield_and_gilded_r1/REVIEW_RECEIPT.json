@@ -1,0 +1,119 @@
+{
+  "recorded_utc": "2026-12-09T20:05:18.626493+00:00",
+  "author_review": "pending",
+  "requested": "Deeper shield red, additional designs, and a chance of Cataphract-style fire-gilded armor with silver trim.",
+  "texture": {
+    "patterns": {
+      "petals": {
+        "icon": "varangian_petals",
+        "source_sha256": "9aa098aff51dccc76860b830a676a47ada20d41ca4d9dc1058cec8ef8ff2565d",
+        "mask_sha256": "d1df6045baf923bab7524c54fb327ebc0c53be65a86a879c6c911d1ecf0639db"
+      },
+      "cross": {
+        "icon": "varangian_cross",
+        "source_sha256": "7032af504a4baa9e4352b4ed74064b19c42c06774415437dfcbb5f8405c1302a",
+        "mask_sha256": "9e74ef4b68d20e9e844fd3af37cda0bf3fcb0e9cf8194c0ea4264b686e46a00b"
+      },
+      "chi_rho": {
+        "icon": "chi_rho",
+        "source_sha256": "a0771d7a6c86662ad7be9fe2a015fa026781d7568b4d986fe103a8a983fd367a",
+        "mask_sha256": "4f505d7b5dd03cd7a43d5d0efd0476955fc8e729d1d7265b2b21fccc7da55a6b"
+      },
+      "four_discs": {
+        "icon": "four_discs_cross",
+        "source_sha256": "975b2580bddb44077a31b26426d360d61fc9445bffc1d42216d7f61405809136",
+        "mask_sha256": "166b4a1a37076364e8db0be4dc268b53425e52be5e2b066e4a407cd65c6ebc54"
+      }
+    },
+    "red_field_srgb": [
+      141,
+      27,
+      36
+    ],
+    "original_red_field_srgb": [
+      181.178955078125,
+      68.9761962890625,
+      86.83770751953125
+    ],
+    "wood_source_sha256": "5a2ae37940f10307263e808a49dcb559e298a1a286722967dea483322c5c5229"
+  },
+  "render": {
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\danish_melee_early_ragdoll_r4\\candidate.blend",
+    "source_sha256": "d61d2e929e2d3bb8c751b30acabd92ab6e2d05a6a4f1c97f951522b01f8f5ce9",
+    "files": {
+      "steel": "4f4ebe4b494ceeba6e4eb5f191cff03b7776cb90c0f7a4aed6230ad9c65b3df3",
+      "gilded": "a6cbc55e88726874b81c46768bcadc90d9926b17ffceff4a3a4bc2c85873f8f2",
+      "previous_red": "3b0e325f3a459d5d1a9521cdd2d48d8b0bbd67a579a815bb9c41cf8dec83e6d3",
+      "petals_red": "26122a3f76f8984e0a0c0922fcfd8b6be447d4dfe95299065c67828801b91e7f",
+      "petals_blue": "382b3784bdf4d97e8ada4d705749ed70685530358a24a4c5e9b0a3848ab11aa6",
+      "cross_red": "e10019c01fe5beee0707bbdba571bb2e844a22ba36583c6f0f741124518fea49",
+      "cross_blue": "31d97a16dbd1df76ef24a399cfc12a160509ee9a482f742af062218dc256cd3a",
+      "chi_rho_red": "036a1c3dfe21573b438ddc0f33cec9a0c3a1894b5a86acffb4a898f6ca2ed675",
+      "chi_rho_blue": "724d3476ea6633efd59ead90c8f25d723f63055f33fb7bd4ddc5ca0744c96328",
+      "four_discs_red": "d4d4c9f4895c13c0f3ff4170a3e9c275f620f3d255a770a5c3c41245ae57c1cd",
+      "four_discs_blue": "326438f4b708a7f577efb36ba5c7e254b53dae4524db5eb35fc949226bce603d"
+    },
+    "finish": [
+      {
+        "object": "Varangian_Armour_Torso",
+        "source_material": "varangian_armour_torso_gold_trim",
+        "role": "torso"
+      },
+      {
+        "object": "Varangian_Armour_BG",
+        "source_material": "varangian_armour_bg",
+        "role": "lamellar"
+      },
+      {
+        "object": "Varangian_Helmet_Steel",
+        "source_material": "varangian_helmet_steel",
+        "role": "helmet"
+      },
+      {
+        "object": "Varangian_Helmet_Gold",
+        "source_material": "varangian_helmet_gold_r2",
+        "role": "silver"
+      },
+      {
+        "object": "Chest clasp disk",
+        "source_material": "Antique bronze clasp",
+        "role": "silver"
+      },
+      {
+        "object": "Chest clasp boss",
+        "source_material": "Antique bronze clasp",
+        "role": "silver"
+      }
+    ],
+    "cataphract_recipe_sha256": "e5da8290bdae188a95cc56ab948af3c6d391f855ed9f864902115b691ffb2a17",
+    "status": "Appearance preview. Per-design atlases and runtime selection pending."
+  },
+  "media": {
+    "source_sha256": "d61d2e929e2d3bb8c751b30acabd92ab6e2d05a6a4f1c97f951522b01f8f5ce9",
+    "sheets": {
+      "shield_designs.jpg": "0763e6a48f1a707d4faac76e34106240d1db60ef714d5669a89f5abaf746c6ba",
+      "armor_finishes.jpg": "65300c43ba9e2776b9a395ec098548897008c15c8db4e5a5fdba4ecd6f76b1e9"
+    }
+  },
+  "visual": "Inspected all four red and blue shields with the old petal red, and both equipped armor finishes. Silver trim verified on the helmet face trim, clasp, belt plates and baldric fasteners.",
+  "limitations": "Static review. No native-size team mask atlas or in-game randomization verified.",
+  "failures": {
+    "failed_gold_trim_bleed\\armor_finishes.jpg": "dbf748049c119836fc1b4625d74ea0faa2b66e298b953007cb8b6a33f0ee0a45",
+    "failed_gold_trim_bleed\\media_receipt.json": "05902fbd62666e5024dcc99c5437aa5cd215eea7480723e9d46c22c32485fa33",
+    "failed_gold_trim_bleed\\render.log": "46a3bbdc8edd363cb1dd4d2227628a717373ca99dda600bdb6398fb4f95773cd",
+    "failed_gold_trim_bleed\\render.py": "db5b1548e5c0688c0f04466e2c6fd4fa2d7e34a79af8215d04e6c5ab8c9741aa",
+    "failed_gold_trim_bleed\\render_receipt.json": "cd4cddf855ecb9198120818cf1c3d1f4d46f96b374d48adfb84e69e89f6a070c",
+    "failed_gold_trim_bleed\\sheet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "failed_gold_trim_bleed\\shield_designs.jpg": "0763e6a48f1a707d4faac76e34106240d1db60ef714d5669a89f5abaf746c6ba",
+    "failed_material_inventory\\render.log": "164783911f18d9fb8027abb92531f3dc77a4446df4f2710bdd9c024877d2ffa2",
+    "failed_material_inventory\\render.py": "19f43696dc4e23c3b37c481963ac1e0c6e9cfec96c66f8e53ca9c1905645614a"
+  },
+  "scripts": {
+    "common.py": "c3ef6fa485ac31fdeee4d763d96aa8bb8610f3880e82ac33ae386e1a3032b5df",
+    "launch.py": "05654ca7af4074a2d1842259f2877e0dced4067861334d381aa3402faaa85511",
+    "README.md": "5bfe942392c05581fac089d8f6e719e0ffb1968ef7e403f35738c69a99dcdbbe",
+    "render.py": "82ca43272b426c1f1ac489457fa5ad4871f5cebef9914113fd3a92c2c8da3ccc",
+    "sheet.py": "ebdb474a2ff722d0aebf459fdf8b7df9ae6ea2e069aa4487c8048bb31c33fc1d",
+    "textures.py": "9ae742998be7b155ea068c888066a5fc92cad9dce650f3316fe9b88f8e8590ab"
+  }
+}
