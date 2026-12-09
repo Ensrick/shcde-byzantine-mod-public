@@ -75,8 +75,8 @@ namespace MamelukVoiceTest
                     if(probePlacing) probeCreated.Add(id);
                     if(failed || depth<=0 || placementThread!=Thread.CurrentThread.ManagedThreadId || (int)a.UnitType!=VoicePolicy.Carrier ||
                         GameNetworkAPI.IsMultiplayerGame() || !GameUnitManagerAPI.Instance.TryGetUnitById(id,out GameUnit* u) || u==null ||
-                        (int)u->r_UnitChimp!=VoicePolicy.Carrier || u->r_GlobalId==0 || (int)u->r_AliveState!=2 || !ids.Add(u->r_GlobalId)) return;
-                    Evidence("sight",$"key=Mameluk source=editor slot={id} global={u->r_GlobalId} carrier={(int)u->r_UnitChimp} owner={u->r_ControllableForPlayerId} hp={u->r_CurrentHealth} maxhp={u->r_MaxHealth} speed={u->r_CurrentSpeed} writes=saved_identity_only readback={ids.Has(u->r_GlobalId,(int)u->r_UnitChimp)} recruit_audio=false");
+                        !VoicePolicy.NewEditorIdentity(u->r_GlobalId,(int)u->r_UnitChimp,(int)u->r_AliveState) || !ids.Add(u->r_GlobalId)) return;
+                    Evidence("sight",$"key=Mameluk source=editor slot={id} global={u->r_GlobalId} carrier={(int)u->r_UnitChimp} owner={u->r_ControllableForPlayerId} alive={(int)u->r_AliveState} hp={u->r_CurrentHealth} maxhp={u->r_MaxHealth} speed={u->r_CurrentSpeed} writes=saved_identity_only readback={ids.Has(u->r_GlobalId,(int)u->r_UnitChimp)} recruit_audio=false");
                 }
             }));
             events.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(a=>

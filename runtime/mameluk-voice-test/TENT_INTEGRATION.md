@@ -8,6 +8,12 @@ but the session recorded zero Mameluk identities, custom routes, and native
 passthrough decisions. That build identifies units created with its own editor
 button. It has no way to identify a recruit from an ordinary tent. The log does
 not establish the outcome of a particular editor click or the user's audio mix.
+The preserved December 4 S1 rig log does reproduce an editor failure. Both
+placements created a unit, but the custom unit did not gain an exact identity.
+The new creation path tags units that are still initializing, as well as already
+live units, while the dialogue still requires a live local unit. S1 now allows
+native creation to settle. The old log lacks the create-state value, so this
+remains a candidate fix to verify on the rig.
 
 ## Candidate behavior
 
@@ -47,7 +53,7 @@ solid coats and the approved armour finishes. No bay coat is planned. The curren
 moving-bow export couples the gait to shot phase. It still needs independently
 routed gait and shooting layers from the R116 proof before gameplay promotion.
 
-The newer candidate compiles, and its 583 offline checks cover recording routes,
+The newer candidate compiles, and its 588 offline checks cover recording routes,
 save/load, appearance pools and frame direction. All 20 decoded recordings match
 the private masters. The installed XAML and Preview/SDK metadata contracts pass
 on the live and rig stacks. Candidate ABI checks passed on SE 2.14.6 and 2.15.2;

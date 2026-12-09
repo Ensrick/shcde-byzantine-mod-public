@@ -11,6 +11,8 @@ namespace MamelukVoiceTest
     internal sealed unsafe partial class Runtime
     {
         private bool probePlacing,probeDone;
+        private int probeCustom,probeStock;
+        private float probeSettleBy;
         private readonly List<int> probeCreated=new List<int>();
         // Inert in normal sessions. The maintained private-desktop runner owns this
         // exact-run token, disposable map, process/job and restoration transaction.
@@ -39,15 +41,22 @@ namespace MamelukVoiceTest
         private void Probe()
         {
             if(probeDone||!ProbeEnabled()||!Ready||!panel.Active||GameMap.instance==null||EditorDirector.instance==null)return;
-            probeDone=true;
             try
             {
                 lock(gate)
                 {
-                    int local=GamePlayerManagerAPI.Instance.GetLocalPlayerId();EditorDirector.instance.SetEditorPlayerID(local);
-                    int x=GameMap.instance.ScreenCentreTileX,y=GameMap.instance.ScreenCentreTileY;
-                    Check(x>0&&y>0,"disposable editor map center available");
-                    int custom=ProbePlace(true,x+18,y+16),stock=ProbePlace(false,x+20,y+16);
+                    if (probeCustom == 0)
+                    {
+                        int local=GamePlayerManagerAPI.Instance.GetLocalPlayerId();EditorDirector.instance.SetEditorPlayerID(local);
+                        int x=GameMap.instance.ScreenCentreTileX,y=GameMap.instance.ScreenCentreTileY;
+                        Check(x>0&&y>0,"disposable editor map center available");
+                        probeCustom=ProbePlace(true,x+18,y+16);
+                        probeStock=ProbePlace(false,x+20,y+16);
+                        probeSettleBy=Time.realtimeSinceStartup+4;
+                    }
+                    int custom=probeCustom,stock=probeStock;
+                    if (!IsSpeaker(custom) && Time.realtimeSinceStartup < probeSettleBy) return;
+                    probeDone=true;
                     Check(IsSpeaker(custom)&&!IsSpeaker(stock),"native exact identity isolated from ordinary Horse Archer");
                     object bridge=Activator.CreateInstance(bridgeType,BindingFlags.Instance|BindingFlags.NonPublic,null,new object[]{log},null);
                     Func<string,int,string> resolve=(file,id)=>(string)resolveMethod.Invoke(bridge,new object[]{file,VoicePolicy.Carrier,id});
@@ -84,7 +93,7 @@ namespace MamelukVoiceTest
                     log.LogInfo("[MMVOX_TEST] COMPLETE PASS native_units=2 native_slots=19 unity_clips=20 stock_voice_replacements=0 editor_recruit_barks=0 audible_playback=unverified batch_native_speech_detours=not_installed_by_owner");
                 }
             }
-            catch(Exception ex){log.LogError("[MMVOX_TEST] FAIL "+ex);}
+            catch(Exception ex){probeDone=true;log.LogError("[MMVOX_TEST] FAIL "+ex);}
         }
     }
 }

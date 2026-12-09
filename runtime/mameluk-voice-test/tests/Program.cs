@@ -17,6 +17,11 @@ foreach(string suffix in VoicePolicy.Suffixes)
     Check((VoicePolicy.Prefix+name).Length<=48);
 }
 foreach(string name in new[]{null,"","Ahorse_S7.wav","Ahorse_Recruit1.wav","Ahorse_S1.wav.extra","Archer_S1.wav"})Check(VoicePolicy.Map(name)==null);
+Check(VoicePolicy.NewEditorIdentity(42,74,1));
+Check(VoicePolicy.NewEditorIdentity(42,74,2));
+Check(!VoicePolicy.NewEditorIdentity(42,74,0) && !VoicePolicy.NewEditorIdentity(42,74,3));
+Check(!VoicePolicy.NewEditorIdentity(0,74,1) && !VoicePolicy.NewEditorIdentity(42,27,1));
+Check(!VoicePolicy.Speaker(false,true,42,74,1,1,1,false));
 for(int mask=0;mask<256;mask++)
 {
     Check(VoicePolicy.Speaker((mask&1)==0,(mask&2)!=0,(uint)((mask&4)!=0?42:0),(mask&8)!=0?74:27,(mask&16)!=0?2:0,(mask&32)!=0?1:2,1,(mask&64)==0)==((mask&127)==127));

@@ -20,6 +20,10 @@ namespace MamelukVoiceTest
         internal static bool Expected(string name) => name=="MamelukRider_Recruit1.wav" || Array.Exists(Suffixes,s=>name=="MamelukRider_"+s+".wav");
         internal static bool Speaker(bool multiplayer,bool tagged,uint global,int carrier,int alive,int owner,int local,bool killed) =>
             !multiplayer && tagged && global!=0 && carrier==Carrier && alive==2 && owner==local && !killed;
+        // A successful create may still be NeedsInit. Only subsequent live,
+        // controllable units can speak; the exact slot's global generation is saved at creation.
+        internal static bool NewEditorIdentity(uint global, int carrier, int alive) =>
+            global != 0 && carrier == Carrier && (alive == 1 || alive == 2);
         internal static bool Active(bool editor,bool hud,int mode,int sub,int screen) =>
             editor && hud && mode==1 && ((sub==26 && screen==16)||(sub==29 && screen==12)||(sub==51 && screen==20));
         internal static string Route(string existing, string native, int carrier, bool exact)
