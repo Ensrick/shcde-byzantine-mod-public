@@ -58,11 +58,18 @@ Evidence and limits: [resume review](../../cataphract-fast-export-20261102/resum
    Keep this explicit provider separate from native exporter authority; do not
    rewrite receipts or substitute a no-op source verifier. A future compositor
    invocation must pin this new provider in its separately reviewed source cohort.
-2. Complete the explicit phase1 comparison through the maintained C# compositor
-   with all 640 packet identities / 13,248 compositions and the existing strict
-   gates. No new rendering is implied by this preparation. A parser or packet
-   hash pass does not resolve CAT-EXPORT-QUALITY-01: depth-order differences
-   can still change final RGB/team masks.
+2. The retained phase1 comparison completed on 2026-12-09. The pinned C#
+   compositor checked 640 packet pairs and 13,248 compositions across all eight
+   facings. Final masks, alpha, shadows and bounds match exactly. RGB differs by
+   at most one byte. The strict raw TEAM gate still fails at two half-float
+   samples on black shields. A separate phase0 experiment identifies one stored
+   rider depth as the cause of all 24 final mask differences in facing 2. See
+   [the two-frame diagnosis](../../cataphract-fast-export-20261102/resume_20261208/PHASE1_COMPARISON_20261209.md).
+   The previous same-layout original/current control already reproduces the
+   differing depth word with both renderers. The next upstream verification
+   should collect pre-encoding TEAM and weight at the two frame 1 sites with
+   matched repeats after an exact staged resource review. Preserve the existing
+   quality gates.
 3. Before any native/render work, satisfy the current resource-hold release
    procedure and exact staged work envelope. Preserve failed evidence and use
    bounded owned processes. The 45-minute full-export target is still unproven.

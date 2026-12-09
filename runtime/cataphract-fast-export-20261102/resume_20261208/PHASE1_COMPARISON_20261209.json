@@ -1,0 +1,193 @@
+{
+  "schema": "cat-retained-phase1-comparison-summary/1",
+  "date": "2026-12-09",
+  "source": "0aaa3c79809691620e66051222485209a7d8d5d6",
+  "checkpointSha256": "e796658fee2b86c052b9bee1602ec1362ddab9ef766059e4f76b2660077591a3",
+  "phase": 1,
+  "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "metrics": {
+    "PacketPairs": 640,
+    "Compositions": 13248,
+    "ExactCompositions": 11706,
+    "RawTeamChanges": 2,
+    "CoveredDepthChanges": 7390,
+    "ColourChanges": 1620,
+    "MaskChanges": 0,
+    "ShadowChanges": 0,
+    "ColourAlphaChanges": 0,
+    "RawExtentChanges": 0,
+    "ExtentChanges": 0,
+    "RawAlphaChanges": 0,
+    "MaximumColourDifference": 1,
+    "MaximumMaskDifference": 0
+  },
+  "rawTeamSites": [
+    {
+      "face": 4,
+      "part": "shield_10_black",
+      "sourceXY": [
+        382,
+        321
+      ],
+      "finalXY": [
+        191,
+        160
+      ],
+      "originalWords": [
+        12149,
+        12149,
+        12149,
+        15360,
+        14271,
+        28572
+      ],
+      "retainedWords": [
+        12149,
+        12149,
+        12149,
+        15360,
+        14272,
+        28572
+      ],
+      "changedFields": [
+        "team"
+      ]
+    },
+    {
+      "face": 5,
+      "part": "shield_15_black",
+      "sourceXY": [
+        332,
+        316
+      ],
+      "finalXY": [
+        166,
+        158
+      ],
+      "originalWords": [
+        14217,
+        14217,
+        14217,
+        15360,
+        15095,
+        28730
+      ],
+      "retainedWords": [
+        14217,
+        14217,
+        14217,
+        15360,
+        15096,
+        28730
+      ],
+      "changedFields": [
+        "team"
+      ]
+    }
+  ],
+  "phase0ChangedPairwiseOrder": {
+    "core/horse": 0,
+    "core/shield": 3,
+    "horse/shield": 0
+  },
+  "phase1ChangedPairwiseOrder": {
+    "core/horse": 0,
+    "core/shield": 0,
+    "horse/shield": 0
+  },
+  "comparatorSha256": "6d64b96ecfd58b6e46ba0ecb18df580b78fa0f1a57a76d3048f403351949c562",
+  "comparatorGate": true,
+  "strictGatePassed": false,
+  "strictFailure": "Two nonzero raw TEAM half-word changes",
+  "sourceInputsUnaffected": true,
+  "holdSha256": "099d19840ebb5b6b6cd23980d218a231be1462db90b318dcc9773573b0b55381",
+  "holdActive": true,
+  "seconds": 54.0,
+  "peakJobCommitBytes": 306765824,
+  "jobClosed": true,
+  "rawEvidencePins": [
+    {
+      "file": "AUDIT.json",
+      "sha256": "2e0e800c12e9672a954923a52f5a6cc1d8f47b5e3740ee612ac18c0b9e1b4250",
+      "run": "cat-depth-order-diagnosis-20261209"
+    },
+    {
+      "file": "TEAM_SITES.json",
+      "sha256": "ea71e9b0d6d569c7382e4b63cdf02a6fdfa7d82977bddbde1ca19ed02a24d421",
+      "run": "cat-phase1-team-sites-20261209"
+    },
+    {
+      "file": "GROUP_0.json",
+      "sha256": "255535798f3fa9896ee9000049bc9b5c0a395342ba347e51bc9546e6e2b8debf",
+      "run": "cat-phase1-facing-run-20261209"
+    },
+    {
+      "file": "GROUP_1.json",
+      "sha256": "fade7c0a2d343d8c56c46fd7f7ba138d026bef02ecf87ea6eda62289a55cf332",
+      "run": "cat-phase1-facing-run-20261209"
+    },
+    {
+      "file": "RESULT.json",
+      "sha256": "fc90f1159fd1bfad65f35f08ecf75903f60c558c28cd906525672c73273562ef",
+      "run": "cat-phase1-facing-run-20261209"
+    },
+    {
+      "run": "cat-phase0-depth-control-result-20261209",
+      "file": "BASE.json",
+      "sha256": "8b6581bfedb55b3aa61c0922ce9a40b04dac75ad0ac163ff4895495953abe18e"
+    },
+    {
+      "run": "cat-phase0-depth-control-result-20261209",
+      "file": "ONE_DEPTH.json",
+      "sha256": "efbe0dd2ac85ec3a0a537a6a96601abf3312f3a599f9f691734129342ce9ac73"
+    },
+    {
+      "run": "cat-phase0-depth-control-result-20261209",
+      "file": "RESULT.json",
+      "sha256": "13fd5f80284b75486d067e8db03dbae416a7424dfe6922e0d8a90afe87115e1c"
+    }
+  ],
+  "rendererLaunched": false,
+  "fullVariantsInstalled": false,
+  "phase0OneWordCausalControl": {
+    "site": {
+      "phase": 0,
+      "face": 2,
+      "target": "core_scale_steel",
+      "xy": [
+        437,
+        316
+      ],
+      "oldDepthMm": 29105,
+      "newDepthMm": 29106,
+      "changedOnlyOneWord": true,
+      "diagnosticOnly": true
+    },
+    "compositionsPerArm": 1656,
+    "baselineRgbBytes": 80,
+    "controlRgbBytes": 8,
+    "baselineRgbMax": 16,
+    "controlRgbMax": 1,
+    "baselineMaskBytes": 24,
+    "controlMaskBytes": 0,
+    "baselineMaskMax": 62,
+    "controlMaskMax": 0,
+    "baselineRawTeamChanges": 0,
+    "controlRawTeamChanges": 0,
+    "baselineGate": false,
+    "controlGate": true,
+    "seconds": 15.14100000000326,
+    "peakJobCommitBytes": 103612416,
+    "jobClosed": true,
+    "promoted": false
+  }
+}
