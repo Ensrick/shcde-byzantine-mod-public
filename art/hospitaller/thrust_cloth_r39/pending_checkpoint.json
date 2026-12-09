@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-08",
+  "issue": "X-ORDERS-03",
+  "status": "PENDING fresh garment bake; memory preflight refused",
+  "source": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t\\inspection_precloth.blend",
+  "source_sha256": "8cdaa32ca45b73bde9d4396b5f4c804690b83897118c0c78cf6bdb504db3de54",
+  "authority": "art/hospitaller/deep_thrust_r35/author_verdict_20261016.json",
+  "inventory": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\hospitaller-thrust-cloth-r39\\source_inventory.json",
+    "sha256": "dcc9dabecb9ccc8d72fc63e8aeaf2b79ce15a70d7a41a361799ac3093da656e2"
+  },
+  "preflight": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\hospitaller-thrust-cloth-r39\\seed_preflight\\completed.json",
+    "sha256": "71c550befa495d146c6c6ef189cdaaf6caa74cf9ba6e694f8bf9e71478fc4661",
+    "record": {
+      "command": [],
+      "max_child_bytes": 6442450944,
+      "minimum_free_physical": 12884901888,
+      "minimum_free_commit": 17179869184,
+      "cpu_threads": 2,
+      "seconds_limit": 1200,
+      "initial_free_physical": 9907838976,
+      "initial_free_commit": 23854698496,
+      "required_launch_physical": 19327352832,
+      "required_launch_commit": 23622320128,
+      "child_launched": false,
+      "state": "BLOCKED",
+      "stop_reason": "Desktop memory reserve unavailable; no child launched"
+    }
+  },
+  "actual_checks": [
+    "Read-only Blender5.2 source inventory; no save/simulation",
+    "Four production reserve-predicate unit tests; no native/pressure proof"
+  ],
+  "candidate": null,
+  "new_media": [],
+  "cloth_bake_started": false,
+  "renderer_started": false,
+  "source_only_proposals": [
+    "seed.py pattern extraction; not executed because preflight refused",
+    "CPU launcher; memory predicate tested, successful full job not qualified"
+  ],
+  "protected": [
+    "R35 body/grip/gear/materials/native limits/source and prior approvals",
+    "No game/runtime/install/UI/Downloads changes"
+  ],
+  "unresolved": [
+    "Fresh garment pattern/attachment validation, native simulation and contact QA",
+    "Frozen sample readback, six-view ON/OFF rendering and author verdict",
+    "Inherited donor-foot precision, other fits, joins/full bank/export/game"
+  ],
+  "review_storage": "No new review directory/media created; render/storage Check not reached. No original assets removed."
+}
