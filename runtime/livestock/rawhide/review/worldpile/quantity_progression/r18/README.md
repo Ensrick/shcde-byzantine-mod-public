@@ -1,6 +1,9 @@
 # Rawhide Stockpile full-quarter, no-added-shadow trial, r18
 
-**Status: offline candidate awaiting author visual review.** The author
+**Status: superseded after author color feedback.** The author said this
+no-added-shadow layout is better, but its hides look too bright and washed
+out; they need contrast like stark desert sunlight. The color-only trial is
+in `../r19/`. The author
 found r17's stacked shadow unlike the native resources, and said the hides
 should use more of their stockpile quarters. This trial removes **all**
 synthetic shadow pixels. Every tile is composited only from its untouched

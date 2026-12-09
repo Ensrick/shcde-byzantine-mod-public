@@ -1,0 +1,76 @@
+{
+  "status": "offline r19 art candidate; author review pending",
+  "base_r18_source_sha256": "ea716d0a570b014c153c5a9e3945d26b62b93d55fcfff423ef9844b9b30af6f4",
+  "hide_source_sha256": {
+    "hide_a.png": "62dd625fd00b167ca09cc8c07bc523df0fc63ee653df0074e8f3b199352772aa",
+    "hide_b.png": "0dac8acb7950481c8eb011729c8c03c89c6c8cbd31f7e0c488a32e54dfb3260c",
+    "hide_c.png": "ea8547706af692f560477291a5e7481c1bf0a2ce27e089f45e0ff09a6f28fe08",
+    "hide_d.png": "52fbeb8497aad62e6d843ce50b67b43bffd2b8b80c95b5419f51ddb5a11343b9"
+  },
+  "native_floor_sha256": {
+    "back": "1d0314a08ebe5b1c7fafa8817f439cd07699a4b6cff98bfd5eee8f54fc926ed5",
+    "left": "29500e44d49ac7dfbb7c5eed58942573cf0de496cfde2f17b29e01a24aa66648",
+    "right": "99bbbac16c2c4bf9ee491a9ed6c03ad9fdfc5eafdaec37b04dacd2004ef5c033",
+    "front": "ff33acc6082526eab0f21bb7f7a05034924c051777fd02a9dda31fa2dc80847b"
+  },
+  "source_size_pixels": [
+    58,
+    29
+  ],
+  "maximum_visible_centroid_offset_pixels": 0.4932,
+  "checked_quantities": 48,
+  "checked_tile_composites": 192,
+  "synthetic_shadow_pixels": 0,
+  "grade_parameters": {
+    "pivot": 0.58,
+    "contrast": 1.24,
+    "exposure_shift": -0.055,
+    "sun_top_left": 1.06,
+    "sun_x_falloff": 0.06,
+    "sun_y_falloff": 0.1,
+    "chroma": 1.05
+  },
+  "visible_source_luminance": {
+    "hide_a.png": {
+      "r18": {
+        "mean_luma": 155.804,
+        "luma_std": 37.381
+      },
+      "r19": {
+        "mean_luma": 140.966,
+        "luma_std": 45.899
+      }
+    },
+    "hide_b.png": {
+      "r18": {
+        "mean_luma": 156.444,
+        "luma_std": 41.384
+      },
+      "r19": {
+        "mean_luma": 141.702,
+        "luma_std": 50.251
+      }
+    },
+    "hide_c.png": {
+      "r18": {
+        "mean_luma": 158.295,
+        "luma_std": 34.988
+      },
+      "r19": {
+        "mean_luma": 144.21,
+        "luma_std": 43.173
+      }
+    },
+    "hide_d.png": {
+      "r18": {
+        "mean_luma": 163.463,
+        "luma_std": 35.574
+      },
+      "r19": {
+        "mean_luma": 150.009,
+        "luma_std": 43.235
+      }
+    }
+  },
+  "game_integrated": false
+}
