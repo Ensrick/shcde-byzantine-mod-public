@@ -20,6 +20,7 @@ GIB = 2**30
 CAP = 4 * GIB
 PERMITTED_SECONDS = 180
 LIMIT_BYTES = 96 * 2**20
+LAYER_WORKER = HERE.parent/'r174/render_layer.py'
 
 
 def digest(path):
@@ -44,12 +45,13 @@ def child(work):
     if (ticket['work']!=str(work) or not all(digest(Path(name))==value for name,value in ticket['files'].items())):
         raise RuntimeError('Exact launch inputs changed')
     cpu = ticket['profile']=='cpu-id'
-    script = HERE/('cpu_id_probe.py' if cpu else 'render_pass_probe.py')
+    layer = ticket.get('layer')
+    script = LAYER_WORKER if layer else HERE/('cpu_id_probe.py' if cpu else 'render_pass_probe.py')
     if cpu:
         env['OMP_NUM_THREADS']='1'
     cmd = [str(BLENDER), '--background', '--factory-startup', '--disable-autoexec', '-t', '1' if cpu else '2',
            '--python-exit-code', '13', '--python', str(BOOT),
-           '--python', str(script), '--', str(work/'pixels')]
+           '--python', str(script), '--', str(work/'pixels'), *(layer or ())]
     with (work/'blender.log').open('xb') as stream:
         return subprocess.run(cmd, cwd=REPO, env=env, stdin=subprocess.DEVNULL, stdout=stream,
                               stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NO_WINDOW).returncode
@@ -94,7 +96,7 @@ def expected_job_images(images, active, worker_pid, python, blender, console):
             and children.count(blender) <= 1 and children.count(console) <= 2)
 
 
-def supervise(run, wait_seconds=0, cpu=False):
+def supervise(run, wait_seconds=0, cpu=False, layer=None):
     safe = load('br_owned_run_native', REPO/'runtime/cataphract-fast-export-20261102/owned_run_native.py')
     census = load('br_lord_host_census', REPO/'art/lord/varangian_base/remaining_actions_r39/greeting_cape_r43/preview_setup_20261208/envelope.py')
     native = safe.Native()
@@ -105,7 +107,10 @@ def supervise(run, wait_seconds=0, cpu=False):
     root.mkdir(exist_ok=True)
     work.mkdir()
     (work/'temp').mkdir()
-    result = dict(installed=False, admitted=False, profile='cpu-id' if cpu else 'optix-matched')
+    profile = 'optix-layer' if layer else 'cpu-id' if cpu else 'optix-matched'
+    result = dict(installed=False, admitted=False, profile=profile, layer=layer)
+    time_limit = 600 if layer else 90 if cpu else PERMITTED_SECONDS
+    output_limit = 256 * 2**20 if layer else LIMIT_BYTES
     lease = root/'probe.lock'
     job = worker = None
     # One CPU-only diagnostic core can coexist with current Blender work when
@@ -140,18 +145,29 @@ def supervise(run, wait_seconds=0, cpu=False):
     try:
         if not BLENDER.is_file():
             raise FileNotFoundError(BLENDER)
-        plan=json.loads((HERE.parent/'r165/plan.json').read_bytes())
-        selected=next(row for row in plan['actions'] if row['id']=='moving_aim_0')
-        files={str(REPO/path):value for path,value in plan['recipe_hashes'].items()}
+        plan_path = HERE.parent/('r166/plan.json' if layer else 'r165/plan.json')
+        plan=json.loads(plan_path.read_bytes())
+        if layer and layer[2] not in plan[{'coat':'coats','shield':'shields'}[layer[1]]]:
+            raise ValueError('Unknown approved appearance')
+        selected=next(row for row in plan['actions'] if row['id']==(layer[0] if layer else 'moving_aim_0'))
+        files={str(REPO/path):value for path,value in plan['recipe_hashes'].items()
+               if not layer or Path(path).suffix not in ('.blend', '.png') or Path(path).name.startswith('kenchoo_')}
+        if layer and layer[1]=='shield' and layer[2]!='chi_rho':
+            registry = json.loads((REPO/'art/sentinel/shield_patterns_r15/APPROVED_PATTERNS.json').read_bytes())
+            pattern = next(row for row in registry['patterns'] if row['key']==layer[2] and not row.get('excluded'))
+            files[str(REPO/'art/sentinel'/pattern['candidate'])] = pattern['candidate_sha256']
         files[str(REPO/selected['candidate'])]=selected['candidate_sha256']
-        for path in (BLENDER,Path(sys.executable).resolve(),HERE/'render_pass_probe.py',Path(__file__).resolve()):
+        local = [BLENDER,Path(sys.executable).resolve(),HERE/'render_pass_probe.py',Path(__file__).resolve(),plan_path]
+        if layer:
+            local.extend((LAYER_WORKER, HERE/'variant_pass_probe.py', HERE/'variant_materials.py'))
+        for path in local:
             files[str(path)]=digest(path)
         if cpu:
             files[str(HERE/'cpu_id_probe.py')]=digest(HERE/'cpu_id_probe.py')
         if not all(digest(Path(name))==value for name,value in files.items()):
             raise RuntimeError('Frozen render source or a loader helper differs from the approved recipe')
         with (work/'INPUTS.json').open('x',encoding='utf8') as stream:
-            json.dump(dict(work=str(work),files=files,profile=result['profile']),stream,indent=2)
+            json.dump(dict(work=str(work),files=files,profile=result['profile'],layer=layer),stream,indent=2)
         storage = REPO.parent/'.storage-maintenance/Invoke-AIStorageMaintenance.ps1'
         preflight = ['powershell.exe', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
                      '-File', str(storage), '-Mode', 'FreeSpace', '-ProtectPath', str(work), '-RequiredGiB', '1']
@@ -214,10 +230,10 @@ def supervise(run, wait_seconds=0, cpu=False):
             min_commit = min(min_commit, sample['systemAvailableCommit'])
             if not okay or len(others)>max_other_blender:
                 raise RuntimeError('Desktop reserve or exclusive-render admission lost')
-            if shutil.disk_usage(work).free < 100*GIB + LIMIT_BYTES:
+            if shutil.disk_usage(work).free < 100*GIB + output_limit:
                 raise RuntimeError('C: working reserve reached')
-            if (monotonic()-start >= (90 if cpu else PERMITTED_SECONDS) or
-                    sum(p.stat().st_size for p in work.rglob('*') if p.is_file()) > LIMIT_BYTES):
+            if (monotonic()-start >= time_limit or
+                    sum(p.stat().st_size for p in work.rglob('*') if p.is_file()) > output_limit):
                 raise RuntimeError('Diagnostic wall-time or output ceiling reached')
             sleep(.25)
         result.update(elapsed_seconds=monotonic()-start, worker_exit=worker.poll(),
@@ -255,6 +271,7 @@ def main():
     parser.add_argument('--run')
     parser.add_argument('--wait-seconds', type=int, default=0, choices=(0, 120, 300, 600))
     parser.add_argument('--cpu-id', action='store_true')
+    parser.add_argument('--layer', nargs=3, metavar=('ACTION','AXIS','APPEARANCE'))
     parser.add_argument('--child', type=Path)
     args = parser.parse_args()
     if args.child is not None:
@@ -271,7 +288,9 @@ def main():
         raise SystemExit(child(work))
     if not args.run or not args.run.isascii() or not args.run.replace('-', '').isalnum():
         parser.error('Use --run <fresh hyphenated diagnostic name>')
-    supervise(args.run, args.wait_seconds, args.cpu_id)
+    if args.layer and args.cpu_id:
+        parser.error('Choose CPU ID comparison or a complete OptiX layer')
+    supervise(args.run, args.wait_seconds, args.cpu_id, args.layer)
 
 
 if __name__ == '__main__':
