@@ -1,11 +1,17 @@
 """Exercise the actual normalized packer against the proposed scalar observer."""
+from contextlib import nullcontext
+import sys
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 from native_packet import encode
-from phase1_team_observer import PhaseOneTeamObserver
+from original_facing_group import OriginalFacingGroupPlanner
+from phase1_team_observer import PhaseOneTeamObserver, capture_one_film
+from render_catalog import SourceRenderCatalog
+from test_original_facing_group import frozen_packer
 
 
 class PhaseOneTeamObserverChecks(unittest.TestCase):
@@ -43,6 +49,77 @@ class PhaseOneTeamObserverChecks(unittest.TestCase):
         boxes[entry] = (0, 0, 1, 1)
         with self.assertRaisesRegex(ValueError, "outside"):
             PhaseOneTeamObserver(entry, plan, boxes, np, action="lance_walk", source_frame=1)
+
+    def test_only_the_target_original_film_reaches_renderer_and_packet_encoder(self):
+        for face, target, case_index, group in ((4, "shield_10_black", 41, 1), (5, "shield_15_black", 54, 2)):
+            with self.subTest(face=face):
+                self.check_original_film(face, target, case_index, group)
+
+    def check_original_film(self, face, target, case_index, group):
+        key = f"{target}__face_{face}"
+        _, fields, _, _ = self.fixtures()
+        x, y = (382, 321) if face == 4 else (332, 316)
+        cases = [f"case_{index}" for index in range(74)]
+        cases[case_index] = target
+        first = 14 if group == 1 else 44
+        staged = tuple(f"{case}__face_{face}" for case in cases[first:first + 30])
+        views = {f"{case}__face_{direction}": (case, direction)
+                 for case in cases for direction in range(8)}
+        boxes = dict.fromkeys(views, (200, 200, 8, 8))
+        boxes[key] = (x, y, 1, 1)
+        events = []
+        cap = SimpleNamespace(phase=1, full_source=True, plan_policy=OriginalFacingGroupPlanner,
+            max_contexts=30, max_pixels=2**21, entry_views=views, render_keys=cases,
+            s=SimpleNamespace(view_layers=[object()], cycles=SimpleNamespace(samples=64, seed=0,
+                use_animated_seed=False, use_adaptive_sampling=False, use_denoising=False)))
+        cap.render_catalog = SourceRenderCatalog(cap)
+        cap.restore_single = lambda: events.append("reset")
+        cap._boxes = lambda entries: boxes
+        cap._stage_pool = lambda entries: events.append(entries)
+        cap._set_pool_visibility = lambda: events.append("hide")
+        cap._field_layout = lambda: "layout"
+        cap.encode = lambda *args: encode(*args, original_facing_groups=True)
+
+        def render(plan, crop_boxes, arm, active, *, field_observer):
+            self.assertIs(crop_boxes, boxes)
+            self.assertEqual(arm, "pbr2x")
+            self.assertEqual(tuple(active), staged)
+            values = {}
+            _, px, py = plan.placements[case_index - first]
+            for name, scalar in vars(fields).items():
+                shape = (plan.height, plan.width) + scalar.shape[2:]
+                values[name] = np.zeros(shape, dtype=np.float32)
+                values[name][py, px] = scalar[0, 0]
+                values[name].flags.writeable = False
+            field_observer(SimpleNamespace(**values))
+            events.append("render")
+            record = dict(rgba=fields.rgba, depth=fields.aid / fields.weight,
+                          team=fields.team / fields.weight, origin=(x, y))
+            return dict.fromkeys(active, record), {"arm": arm}
+
+        cap._render_arm = render
+        modules = dict(bpy=SimpleNamespace(context=SimpleNamespace(temp_override=lambda **_: nullcontext())),
+            native_scale_probe=SimpleNamespace(PixelScale=lambda _: SimpleNamespace(set=events.append)),
+            original_depth14_control=SimpleNamespace(
+                _restore_current=lambda _, saved, *_args: events.append(("restore", saved))),
+            view_batch=SimpleNamespace(plan_batches=frozen_packer()))
+        with patch.dict(sys.modules, modules):
+            receipt, _packet = capture_one_film(cap, np, key, action="lance_walk",
+                                               before_sampling=lambda: events.append("admit"))
+            self.assertEqual(events, ["reset", 2, staged, "admit", "render", "hide", ("restore", "layout")])
+            events.clear()
+
+            def refuse():
+                raise RuntimeError("sampling deferred")
+
+            with self.assertRaisesRegex(RuntimeError, "sampling deferred"):
+                capture_one_film(cap, np, key, action="lance_walk", before_sampling=refuse)
+            self.assertEqual(events, ["reset", 2, staged, "hide", ("restore", "layout")])
+        self.assertEqual(receipt["sample"]["native_xy"], [x, y])
+        self.assertEqual(receipt["sample"]["stored_depth_mm"], 28572)
+        self.assertEqual(receipt["facing"], face)
+        self.assertEqual(receipt["group"], group)
+        self.assertFalse(receipt["bank_credit"])
 
 
 if __name__ == "__main__":

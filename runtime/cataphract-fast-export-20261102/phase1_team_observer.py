@@ -3,11 +3,14 @@ import math
 import struct
 
 from native_packet_read import decode
+from original_facing_group import OriginalFacingGroupPlanner
+from render_catalog import SourceRenderCatalog
 
 SITES = {
     "shield_10_black__face_4": (382, 321),
     "shield_15_black__face_5": (332, 316),
 }
+FILM_GROUPS = {"shield_10_black__face_4": 1, "shield_15_black__face_5": 2}
 
 
 def _bits(value):
@@ -83,3 +86,72 @@ class PhaseOneTeamObserver:
             alpha_bits=_bits(alpha), depth_aid_bits=_bits(aid), weight_bits=_bits(weight),
             raw_team_bits=_bits(raw_team), normalized_team_bits=_bits(normalized[0]),
             stored_alpha=stored_alpha, stored_team=stored_team, stored_depth_mm=stored_depth)
+
+
+def select_original_film(schedule, entry):
+    """Select the whole original film containing one diagnosed sample."""
+    if type(schedule) is not OriginalFacingGroupPlanner or entry not in SITES:
+        raise ValueError("Exact original layout and known TEAM site required")
+    matching = [film for film in schedule.films
+                if any(part == entry for part, _, _ in film.plan.placements)]
+    if len(matching) != 1:
+        raise ValueError("One unchanged original film containing the site required")
+    film = matching[0]
+    if (film.plan.width != 1536 or not 0 < film.plan.pixels <= 2**20
+            or len(film.cases) != 30 or film.facing != int(entry[-1])
+            or film.group != FILM_GROUPS[entry]):
+        raise ValueError("Diagnosed original 30-context film exceeds the one-film scope")
+    return film
+
+
+def capture_one_film(cap, np, entry, *, action, before_sampling):
+    """Observe one native film inside an already admitted, owned worker.
+
+    The caller owns the source, native device, renderer and output. This
+    returns a detached receipt and one target packet for comparison only.
+    """
+    if (action != "lance_walk" or type(cap.phase) is not int or cap.phase != 1
+            or cap.full_source is not True or cap.plan_policy is not OriginalFacingGroupPlanner
+            or type(cap.render_catalog) is not SourceRenderCatalog or not callable(before_sampling)
+            or entry not in SITES):
+        raise ValueError("Exact lance_walk frame 1 native original-layout role required")
+    cycles = cap.s.cycles
+    if (cycles.samples != 64 or cycles.seed != 0 or cycles.use_animated_seed
+            or cycles.use_adaptive_sampling or cycles.use_denoising):
+        raise ValueError("Original 64-sample seed-0 policy required")
+
+    import bpy
+    from native_scale_probe import PixelScale
+    from original_depth14_control import _restore_current
+    from view_batch import plan_batches
+
+    camera = PixelScale(cap)
+    saved = None
+    report = dict(cleanup_errors=[])
+    try:
+        cap.restore_single()
+        camera.set(2)
+        boxes = cap._boxes(tuple(cap.entry_views))
+        schedule = OriginalFacingGroupPlanner(cap.render_keys, cap.entry_views, boxes, plan_batches,
+            full_source=True, mode="pbr2x", max_contexts=cap.max_contexts, max_pixels=cap.max_pixels)
+        film = select_original_film(schedule, entry)
+        observer = PhaseOneTeamObserver(entry, film.plan, boxes, np, action=action, source_frame=cap.phase)
+        active = {part: index for index, (part, _, _) in enumerate(film.plan.placements)}
+        cap._stage_pool(tuple(active))
+        saved = cap._field_layout()
+        before_sampling()
+        with bpy.context.temp_override(scene=cap.s, view_layer=cap.s.view_layers[0]):
+            records, timing = cap._render_arm(film.plan, boxes, "pbr2x", active,
+                                             field_observer=observer.observe)
+        if records.keys() != active.keys():
+            raise ValueError("Original film did not return each staged context")
+        target = records[entry]
+        packet, _ = cap.encode(target["rgba"], target["depth"], target["team"], target["origin"])
+        return dict(sample=observer.finish(packet), facing=film.facing, group=film.group,
+                    width=film.plan.width, height=film.plan.height, timing=timing,
+                    quality_credit=False, bank_credit=False), packet
+    finally:
+        try:
+            cap._set_pool_visibility()
+        finally:
+            _restore_current(cap, saved, camera, report)
