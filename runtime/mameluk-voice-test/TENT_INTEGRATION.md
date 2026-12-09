@@ -25,8 +25,20 @@ The preserved December 4 S1 rig log does reproduce an editor failure. Both
 placements created a unit, but the custom unit did not gain an exact identity.
 The new creation path tags units that are still initializing, as well as already
 live units, while the dialogue still requires a live local unit. S1 now allows
-native creation to settle. The old log lacks the create-state value, so this
-remains a candidate fix to verify on the rig.
+native creation to settle. The old log lacks the create-state value.
+
+The isolated December 9 S1 run verified that correction in the committed
+0.2.0 diagnostic. It created two units through the actual editor placement
+handlers and settled one exact Mameluk identity. All 19 selection/order
+requests resolved to the actor's lines for that identity and to the stock
+route for an ordinary Horse Archer. Unity read all 20 clips with zero PCM
+error. The entire S1 run reported 107 passes, no failures and seven optional
+skips. It exited normally after 141 seconds and peaked at 10.39 GB committed
+and 4.75 GB game working set. The Script Extender recorded a handled startup
+null read again. The diagnostic and test harness were removed,
+and the rig's original DLL and metadata hashes were verified after rollback.
+Evidence is in `rig-voice-S1/run-20261209-143333` and `rig-voice-proof.json`
+under the same work directory. S1 disables sound and contains no paid hire.
 
 ## Candidate behavior
 
