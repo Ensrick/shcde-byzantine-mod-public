@@ -24,9 +24,9 @@ payload sizes used synthetic bytes. It produced identical digests while
 reducing that hashing and copying workload from 2.082 to 0.109 seconds.
 This measures the replay of packed byte reads and hashing. Native Blender
 verify time, resident memory and complete-bank throughput still need direct
-measurements. The final subset of 146 tests passed from the actual checkout.
-It includes the cold absolute worker import and the existing shader graph
-and film tests.
+measurements. All 156 focused tests passed from the actual checkout,
+including the cold absolute worker import, shader graph and film tests,
+and the native-log parser replay against its exact archived log.
 
 The [scoped review](OPTIMIZED_ACTOR_FILM_RENDER_REVIEW.json) approves one
 sealed phase 96 film after fresh resource checks. The [film comparison](../compare_actor_film.py)
