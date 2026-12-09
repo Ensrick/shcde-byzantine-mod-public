@@ -65,11 +65,13 @@ Evidence and limits: [resume review](../../cataphract-fast-export-20261102/resum
    samples on black shields. A separate phase0 experiment identifies one stored
    rider depth as the cause of all 24 final mask differences in facing 2. See
    [the two-frame diagnosis](../../cataphract-fast-export-20261102/resume_20261208/PHASE1_COMPARISON_20261209.md).
-   The previous same-layout original/current control already reproduces the
-   differing depth word with both renderers. The next upstream verification
-   should collect pre-encoding TEAM and weight at the two frame 1 sites with
-   matched repeats after an exact staged resource review. Preserve the existing
-   quality gates.
+   Reference-constrained field repair subsequently passed both saved frames,
+   all 16 facings, 1,280 packet pairs and 26,496 compositions under the
+   existing strict gates. The correction applies where the exact original
+   same-frame reference exists. It cannot fill missing frames. A tested
+   scalar observer is ready for integration into the bounded source replay
+   needed to measure pre-encoding TEAM and weight at both diagnosed sites.
+   See [repair evidence](../../cataphract-fast-export-20261102/resume_20261208/RETAINED_FIELD_REPAIR.md).
 3. Before any native/render work, satisfy the current resource-hold release
    procedure and exact staged work envelope. Preserve failed evidence and use
    bounded owned processes. The 45-minute full-export target is still unproven.
