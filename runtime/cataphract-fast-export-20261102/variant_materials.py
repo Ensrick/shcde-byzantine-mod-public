@@ -11,11 +11,11 @@ import math
 from pathlib import Path
 import subprocess
 import sys
-from frozen_packed_payload import packed_digest
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0,str(HERE))
+from frozen_packed_payload import packed_digest
 import native_node_groups as native
 AOVS = ("CAT_NATIVE_Z", "CAT_NATIVE_TEAM", "CAT_NATIVE_WEIGHT")
 ALLOWED = {"BSDF_PRINCIPLED", "TEX_IMAGE", "NORMAL_MAP", "BUMP", "RGB", "VALUE", "MIX_RGB",

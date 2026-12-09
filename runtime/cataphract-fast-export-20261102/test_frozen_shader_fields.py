@@ -298,7 +298,9 @@ class OriginalSourceControls(unittest.TestCase):
 
     def test_no_native_imports_copier_or_mutation_calls(self):
         tree = ast.parse(Path(subject.__file__).read_text())
-        self.assertEqual([a.name for n in tree.body if isinstance(n, ast.Import) for a in n.names], ["hashlib", "math"])
+        self.assertEqual([a.name for n in tree.body if isinstance(n, ast.Import) for a in n.names], ["math"])
+        self.assertEqual([(n.module, a.name) for n in tree.body if isinstance(n, ast.ImportFrom)
+                          for a in n.names], [("frozen_packed_payload", "packed_digest")])
         self.assertFalse(any(isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign))
             and any(isinstance(x, ast.Attribute) for x in (n.targets if isinstance(n, ast.Assign) else [n.target]))
             for n in ast.walk(tree)))
