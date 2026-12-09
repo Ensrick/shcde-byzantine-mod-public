@@ -2,9 +2,14 @@
 import argparse
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
+import zipfile
 
 from native_packet_read import decode
+
+FIELDS = {"rgba": 4, "aid": 1, "weight": 1, "team": 1}
+MAX_HDR_FILE_BYTES = 29 * 2**20
 
 
 def checked_packet(root, row):
@@ -29,12 +34,66 @@ def read_film(root):
     if (value["complete"] is not True or value["complete_bank"] is not False
             or value["phase"] != 96 or value["render_calls"] != 1 or value["expected_views"] != 11
             or not value["native_sampling"]["verified"] or value["errors"] or value["cleanup_errors"]
-            or value["input_files_before"] != value["input_files_after"]):
+            or value["input_files_before"] != value["input_files_after"]
+            or any(value[key]["complete"] is not True or value[key]["remaining_owned_ids"] != 0
+                   for key in ("pool_cleanup", "source_cleanup"))):
         raise ValueError("Complete and input-preserving 11-view actor film required")
     by_view = {(row["case"], row["face"]): row for row in value["packets"]}
     if len(value["packets"]) != 11 or len(by_view) != 11:
         raise ValueError("Film packet coverage differs")
     return value, by_view, sha256(report).hexdigest()
+
+
+def checked_hdr(root, report):
+    """Validate each stored NPY header before hashing its actual pixel bytes."""
+    from numpy.lib import format as npy
+
+    recorded = report["raw_hdr"]
+    width, height = (report["first_plan"][key] for key in ("width", "height"))
+    if (recorded["file"] != "FILM0_HDR.npz" or set(recorded["fields"]) != FIELDS.keys()
+            or recorded["top_down"] is not True or recorded["unquantized"] is not True
+            or type(width) is not int or type(height) is not int or not 0 < width * height <= 2**20
+            or width <= 0 or height <= 0):
+        raise ValueError("Unexpected native HDR film archive or dimensions")
+    file = root / recorded["file"]
+    result = {}
+    with file.open("rb") as stream:
+        file_bytes = os.fstat(stream.fileno()).st_size
+        if (not 0 < file_bytes <= MAX_HDR_FILE_BYTES or file_bytes != recorded["bytes"]
+                or sha256_file(stream) != recorded["sha256"]):
+            raise ValueError("HDR film archive identity changed")
+        with zipfile.ZipFile(stream) as archive:
+            members = archive.infolist()
+            if (len(members) != len(FIELDS) or {entry.filename for entry in members} !=
+                    {name + ".npy" for name in FIELDS}):
+                raise ValueError("HDR film archive must contain the four original fields")
+            for entry in members:
+                name = entry.filename[:-4]
+                channels = FIELDS[name]
+                rows = recorded["fields"][name]
+                shape = (height, width, channels) if channels > 1 else (height, width)
+                size = width * height * channels * 4
+                if (entry.compress_type != zipfile.ZIP_STORED or not size < entry.file_size <= size + 4096
+                        or rows["bytes"] != size or rows["shape"] != list(shape) or rows["dtype"] != "<f4"):
+                    raise ValueError("HDR field gets a different extent, shape or type")
+                with archive.open(entry) as field:
+                    version = npy.read_magic(field)
+                    if version != (1, 0):
+                        raise ValueError("The original stored NPY format is required")
+                    actual_shape, fortran, dtype = npy.read_array_header_1_0(field, max_header_size=4096)
+                    if actual_shape != shape or fortran or dtype.str != "<f4" or entry.file_size != field.tell() + size:
+                        raise ValueError("HDR field header differs from its declared raster")
+                    result[name] = sha256_file(field)
+                    if result[name] != rows["sha256"]:
+                        raise ValueError("Actual HDR field bytes differ from the worker receipt")
+    return result
+
+
+def sha256_file(stream):
+    digest = sha256()
+    for chunk in iter(lambda: stream.read(2**20), b""):
+        digest.update(chunk)
+    return digest.hexdigest()
 
 
 def compare_actor_film(baseline, candidate):
@@ -51,8 +110,8 @@ def compare_actor_film(baseline, candidate):
         left, right = checked_packet(baseline, old_packets[view]), checked_packet(candidate, new_packets[view])
         decoded.append(dict(case=view[0], facing=view[1], header_exact=left[0] == right[0],
                             fields_exact=left[1] == right[1]))
-    raw = {name: old["raw_hdr"]["fields"][name]["sha256"] == new["raw_hdr"]["fields"][name]["sha256"]
-           for name in ("rgba", "aid", "weight", "team")}
+    old_hdr, new_hdr = checked_hdr(baseline, old), checked_hdr(candidate, new)
+    raw = {name: old_hdr[name] == new_hdr[name] for name in FIELDS}
     return dict(baseline_sha256=old_sha, candidate_sha256=new_sha,
                 exact_packets=all(row["header_exact"] and row["fields_exact"] for row in decoded),
                 packets=decoded, raw_film_field_hashes_equal=raw,
