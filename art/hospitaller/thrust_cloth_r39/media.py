@@ -28,11 +28,12 @@ def main():
     assert digest(a.palette) == 'b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321'
     team = np.array(json.loads(a.palette.read_text())['colours'][1]['rgb'])
     views = report['views']
-    assert report['states'] == ['clothed', 'bare']
+    assert report['states'] in (['clothed'], ['clothed', 'bare'])
     states = ['clothed'] if a.clothed_only else report['states']
     frames = report['frames']
     assert frames[0] == 121 and frames[-1] == 193 and len(frames) >= 19
-    labels = {'game': 'Game', 'right': 'Side', 'rear': 'Rear'}
+    labels = {'game': 'Game', 'right': 'Side', 'rear': 'Rear', 'left': 'Left side',
+              'quarter': 'Left three-quarter'}
     assert views and len(set(views)) == len(views) and set(views) <= labels.keys()
     width, height = report['dimensions']
     panels = {}
@@ -71,7 +72,7 @@ def main():
                 page.paste(panel,(x+(panel_width-panel.width)//2,y+26))
                 angle = labels[view]
                 outfit = 'with cloth' if state=='clothed' else 'without cloth'
-                label = angle if a.clothed_only else f'{angle}: {outfit}'
+                label = angle if len(states) == 1 else f'{angle}: {outfit}'
                 draw.text((x+8,y+5),label,font=font,fill='#e9ebec')
         animation.append(page)
     palette = Image.new('RGB', (animation[0].width,animation[0].height*5))
