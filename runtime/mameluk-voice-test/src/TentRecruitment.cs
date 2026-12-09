@@ -71,7 +71,8 @@ namespace MamelukVoiceTest
         {
             var vm = EditorPanel.VM();
             return vm != null && !vm.IsMapEditorMode && Director.instance?.SimRunning == true &&
-                GameData.Instance?.lastGameState != null && !GameNetworkAPI.IsMultiplayerGame();
+                GameData.Instance?.lastGameState != null && GameData.Instance.app_sub_mode == 1 &&
+                !GameNetworkAPI.IsMultiplayerGame();
         }
 
         private bool IsArabianTent(int id)
