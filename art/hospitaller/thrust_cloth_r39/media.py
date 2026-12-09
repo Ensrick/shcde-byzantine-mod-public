@@ -14,6 +14,48 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def render_panel(folder, state, view, index, dimensions, team):
+    with Image.open(folder/f'neutral_{state}_{view}_{index:03d}.png') as source:
+        neutral = np.array(source.convert('RGBA'))
+    with Image.open(folder/f'mask_{state}_{view}_{index:03d}.png') as source:
+        mask = np.asarray(source.convert('RGBA'))
+    width, height = dimensions
+    assert neutral.shape == mask.shape == (height, width, 4)
+    assert np.array_equal(neutral[:, :, 3], mask[:, :, 3])
+    y, x = np.nonzero(neutral[:, :, 3])
+    assert len(x) > 1000 and min(x.min(), y.min(), width-1-x.max(), height-1-y.max()) > 2
+    box = (int(x.min()), int(y.min()), int(x.max())+1, int(y.max())+1)
+    amount = mask[:, :, :1]/255.
+    neutral[:, :, :3] = np.rint(neutral[:, :, :3]*(1.-amount+amount*team)).clip(0, 255).astype('uint8')
+    panel = Image.new('RGBA', dimensions, (*BG, 255))
+    panel.alpha_composite(Image.fromarray(neutral))
+    return panel.convert('RGB'), box
+
+
+def equipped_strip(folder, path, candidate_sha256, team, font):
+    report = json.loads((folder/'render.json').read_text())
+    assert report['candidate_sha256'] == candidate_sha256 and not report['live_physics']
+    assert report['views'] == ['quarter'] and report['states'] == ['clothed']
+    frames = report['frames']
+    assert len(frames) == 5 and frames[0] == 121 and frames[-1] == 193
+    dimensions = tuple(report['dimensions'])
+    panels, boxes = zip(*(render_panel(folder, 'clothed', 'quarter', i, dimensions, team)
+                          for i in range(len(frames))), strict=True)
+    box = (min(b[0] for b in boxes)-2, min(b[1] for b in boxes)-2,
+           max(b[2] for b in boxes)+2, max(b[3] for b in boxes)+2)
+    width, height = box[2]-box[0]+12, box[3]-box[1]+24
+    sheet = Image.new('RGB', (width*len(frames), height), BG)
+    draw = ImageDraw.Draw(sheet)
+    for i, (panel, phase) in enumerate(zip(panels, frames, strict=True)):
+        sheet.paste(panel.crop(box), (width*i+6, 22))
+        draw.text((width*i+6, 3), f'Frame {phase}', font=font, fill='#e9ebec')
+    sheet.save(path)
+    with Image.open(path) as check:
+        assert check.size == sheet.size
+        check.verify()
+    return dict(path=str(path), sha256=digest(path), frames=frames)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--render', type=Path, required=True)
@@ -22,6 +64,7 @@ def main():
     p.add_argument('--palette', type=Path, required=True)
     p.add_argument('--sheets', type=Path, required=True)
     p.add_argument('--clothed-only', action='store_true')
+    p.add_argument('--equipped', type=Path)
     a = p.parse_args()
     report = json.loads((a.render/'render.json').read_text())
     assert report['engine'] == 'CYCLES' and not report['live_physics']
@@ -42,20 +85,9 @@ def main():
         boxes = []
         for state in states:
             for index in range(len(frames)):
-                with Image.open(a.render/f'neutral_{state}_{view}_{index:03d}.png') as source:
-                    neutral = np.array(source.convert('RGBA'))
-                with Image.open(a.render/f'mask_{state}_{view}_{index:03d}.png') as source:
-                    mask = np.asarray(source.convert('RGBA'))
-                assert neutral.shape == mask.shape == (height, width, 4)
-                assert np.array_equal(neutral[:,:,3], mask[:,:,3])
-                y,x = np.nonzero(neutral[:,:,3])
-                assert len(x) > 1000 and min(x.min(),y.min(),width-1-x.max(),height-1-y.max())>2
-                boxes.append((int(x.min()),int(y.min()),int(x.max())+1,int(y.max())+1))
-                amount = mask[:,:,:1]/255.
-                neutral[:,:,:3] = np.rint(neutral[:,:,:3]*(1.-amount+amount*team)).clip(0,255).astype('uint8')
-                panel = Image.new('RGBA', (width,height), (*BG,255))
-                panel.alpha_composite(Image.fromarray(neutral))
-                panels[state,view,index] = panel.convert('RGB')
+                panels[state,view,index], box = render_panel(
+                    a.render, state, view, index, (width, height), team)
+                boxes.append(box)
         crops[view] = (min(b[0] for b in boxes)-2,min(b[1] for b in boxes)-2,
                        max(b[2] for b in boxes)+2,max(b[3] for b in boxes)+2)
     panel_width = max(box[2]-box[0] for box in crops.values())+18
@@ -111,11 +143,14 @@ def main():
         with Image.open(path) as check:
             check.verify()
         sheets[view] = dict(path=str(path),sha256=digest(path))
-    a.receipt.write_text(json.dumps(dict(candidate_sha256=report['candidate_sha256'],
+    evidence = dict(candidate_sha256=report['candidate_sha256'],
         gif=str(a.out), gif_sha256=digest(a.out), frames=frames, frame_durations_ms=durations,
         views=views, states=states, crops=crops, sheets=sheets,
-        native_team_palette_sha256=digest(a.palette)),
-        indent=2)+'\n',encoding='utf-8')
+        native_team_palette_sha256=digest(a.palette))
+    if a.equipped:
+        evidence['equipped'] = equipped_strip(a.equipped, a.out.with_name('thrust_equipped.png'),
+                                              report['candidate_sha256'], team, font)
+    a.receipt.write_text(json.dumps(evidence, indent=2)+'\n',encoding='utf-8')
     print('Verified comparison GIF', len(frames), a.out.stat().st_size)
 
 

@@ -85,3 +85,18 @@ tested half-frame poses. The 123 hard pins, UV and material, cape, and
 body/equipment motion are preserved. The first and final mantle samples match.
 Arm crossings outside the emblem, and mantle/cloth-layer self and overlap
 checks, remain open. The review hides the shield to expose the emblem.
+
+## R42 Left Bicep Clearance
+
+The emblem-only check missed the sleeve cutting through the surrounding
+mantle, including in the ready pose. The R42 check uses 389 actual weighted
+left shoulder, upper-arm and forearm triangles against the full mantle. It
+samples the reopened scene at 145 half-frame poses across the thrust.
+
+The selected fit lifts the affected mantle panel upward and outward in the
+moving torso frame. A more rearward trial left sleeve and shield crossings
+and formed larger folds. The selected fit clears the sampled sleeve, emblem
+and Heater1 board. It keeps the original UVs, hard pins, body and equipment
+motion, cape and matching ready endpoint shapes. The contact audit still
+reports mantle self-folds and inherited helmet and cape-layer intersections.
+See `bicep_checkpoint.json` for the candidate and render evidence.

@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-09",
+  "issue": "X-ORDERS-03",
+  "state": "Proposed for review",
+  "author_report": "the bicep is going through",
+  "scene": "_work/hospitaller-thrust-bicep-r42/a/inspection_frozen.blend",
+  "scene_sha256": "ec0d0043ebc0a67b88a388fa8fe13e59bf98df7db58cf98198321dc0470cda20",
+  "source_sha256": "928a96a54ec61da467ece4818477d12d9b326290a62755e8fcb7364b1c485384",
+  "sampled_half_frames": 145,
+  "clearance": {
+    "sleeve_faces": 389,
+    "affected_points": 156,
+    "direction": [
+      0.19,
+      0.43,
+      0.88
+    ],
+    "maximum_displacement": 0.486624151468277,
+    "baseline_peaks": {
+      "left_arm": 69,
+      "emblem_arm": 0,
+      "Helmet": 5,
+      "R9 board | templar_heater": 0,
+      "R39 | cloak": 111,
+      "self": 62
+    },
+    "candidate_peaks": {
+      "left_arm": 0,
+      "emblem_arm": 0,
+      "Helmet": 5,
+      "R9 board | templar_heater": 0,
+      "R39 | cloak": 111,
+      "self": 177
+    },
+    "baseline_totals": {
+      "left_arm": 8458,
+      "emblem_arm": 0,
+      "Helmet": 69,
+      "R9 board | templar_heater": 0,
+      "R39 | cloak": 10504,
+      "self": 4544
+    },
+    "candidate_totals": {
+      "left_arm": 0,
+      "emblem_arm": 0,
+      "Helmet": 69,
+      "R9 board | templar_heater": 0,
+      "R39 | cloak": 10504,
+      "self": 17833
+    }
+  },
+  "rejected_rearward_fit": {
+    "sleeve_faces": 389,
+    "affected_points": 156,
+    "direction": [
+      0.5,
+      0.7,
+      0.5
+    ],
+    "maximum_displacement": 0.7500000596046448,
+    "baseline_peaks": {
+      "left_arm": 69,
+      "emblem_arm": 0,
+      "Helmet": 5,
+      "R9 board | templar_heater": 0,
+      "R39 | cloak": 111,
+      "self": 62
+    },
+    "candidate_peaks": {
+      "left_arm": 54,
+      "emblem_arm": 23,
+      "Helmet": 5,
+      "R9 board | templar_heater": 16,
+      "R39 | cloak": 111,
+      "self": 438
+    },
+    "baseline_totals": {
+      "left_arm": 8458,
+      "emblem_arm": 0,
+      "Helmet": 69,
+      "R9 board | templar_heater": 0,
+      "R39 | cloak": 10504,
+      "self": 4544
+    },
+    "candidate_totals": {
+      "left_arm": 2896,
+      "emblem_arm": 982,
+      "Helmet": 69,
+      "R9 board | templar_heater": 96,
+      "R39 | cloak": 10713,
+      "self": 36051
+    }
+  },
+  "verify_report_sha256": "3b5b555f941820ad664cce03cb4d41db041c58b17a679a9a309062e433157be6",
+  "exact_body_equipment_cape_and_mantle_uv_readback": true,
+  "hard_pins": 123,
+  "matched_cloth_samples": true,
+  "media": {
+    "candidate_sha256": "ec0d0043ebc0a67b88a388fa8fe13e59bf98df7db58cf98198321dc0470cda20",
+    "gif": "C:\\CodexArtReviews\\hospitaller-thrust-bicep-r42\\thrust_bicep.gif",
+    "gif_sha256": "73ceeb74e56e3b5f286b70e8d3766e008a100e4c30765d8935a736a28bdf69ea",
+    "frames": [
+      121.0,
+      124.0,
+      127.0,
+      130.0,
+      133.0,
+      136.0,
+      139.0,
+      142.0,
+      145.0,
+      148.0,
+      151.0,
+      154.0,
+      157.0,
+      160.0,
+      163.0,
+      166.0,
+      169.0,
+      172.0,
+      175.0,
+      178.0,
+      181.0,
+      184.0,
+      187.0,
+      190.0,
+      193.0
+    ],
+    "frame_durations_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "views": [
+      "quarter"
+    ],
+    "states": [
+      "clothed"
+    ],
+    "crops": {
+      "quarter": [
+        73,
+        167,
+        325,
+        399
+      ]
+    },
+    "sheets": {
+      "quarter": {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-bicep-r42\\sheets\\quarter.png",
+        "sha256": "4429783316c4c5d83bda66f938d22e4114455045b1ea4f55e7fd6333ce08d59a"
+      }
+    },
+    "native_team_palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+    "equipped": {
+      "path": "C:\\CodexArtReviews\\hospitaller-thrust-bicep-r42\\thrust_equipped.png",
+      "sha256": "fcf5734fe87176d3110684352ebe9cf500ddd9a4d773351976d06ba3cd63a227",
+      "frames": [
+        121.0,
+        145.0,
+        157.0,
+        178.0,
+        193.0
+      ]
+    }
+  },
+  "shield_hidden_in_gif": true,
+  "shield_visible_in_equipped_strip": true,
+  "visual_review": "Inspected all 25 rendered phases and five equipped stills.",
+  "open": [
+    "Mantle self-fold contacts",
+    "Inherited helmet and cape-layer contacts",
+    "Author visual review",
+    "Other sword-and-shield actions",
+    "Game export and acceptance"
+  ]
+}
