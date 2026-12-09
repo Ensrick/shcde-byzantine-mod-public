@@ -207,7 +207,8 @@ on both stacks. The candidate ABI check passed against SE 2.15.2 with zero
 warnings. The earlier live log shows APIShared 0.73.4 supplying the voice
 dispatcher. The silence was observed with zero registered Mameluk identities,
 despite successful bank and bridge registration. A shared dependency upgrade
-alone does not fix that. Gameplay clicks, paid reservations, rendering and
+alone does not fix that. Paid reservation and voice routing passed separately
+on the isolated skirmish below. Interactive input, custom in-game sprites and
 audible speech remain to be verified.
 
 Earlier S1 attempts were refused for 9.38 and 8.47 GiB available RAM against
@@ -243,5 +244,15 @@ omit the sprite catalogue to test the purchase while the atlases export; it
 uses carrier graphics and has no combat override. Batch mode disables actual
 sound and may not report camera visibility. `check_log.py --paid-batch`
 verifies the shared reservation, decoded clip and paid unit voice route.
-Use the full graphics and paid log checks separately. The current candidate
-has not run this probe yet.
+Use the full graphics and paid log checks separately.
+
+The isolated test in `rig-paid-S5/run-20261209-152541` verified the real eight
+controls at 69-unit pitch, a 240-gold native reservation from owned tent 5/965,
+and settled recruit 1/981. The paid recruit decoded `MamelukRider_Recruit1.wav`
+and routed the native Ahorse selection request to `MamelukRider_S1.wav` for
+that same global ID. `check_log.py --paid-batch` passed. The enclosing stock
+stress run was incomplete because its unrelated mass-movement verdict was
+unmeasured. The game exited normally after 128 seconds, with 9.93 GB peak job
+commit and a 4.74 GB peak game working set. The four diagnostic files were
+rolled back, the original DLL and metadata hashes matched, and the rig again
+passed ABI with 35 assemblies and 34 existing warnings.
