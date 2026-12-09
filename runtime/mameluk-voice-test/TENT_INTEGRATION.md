@@ -133,10 +133,15 @@ helped seven facings and reduced agreement in the remaining one. A second
 diagnostic stabilizes the complete upper pose around the pelvis in 3D,
 including the bow, string, arrow, lance and sling. For the same phase pair it
 raised overlap to 82–96% with the source upper layer shifted by its anchor.
-The saddle join was excluded from that number. This result warrants testing
-the join and approved wrapped-lance fit across the gait and shot boundaries.
-The `--steady-seat-probe` switch is confined to single-pose comparison. Keep
-the exported banks as proof and defer expanding upper tracks until that check.
+The first comparison excluded the saddle join. A subsequent light-mesh test
+compared four shot phases across eight facings at the most pitched gallop
+sample. The translated upper over the shared lower had 95.42–99.77% waist
+silhouette overlap against a full render with a stabilized torso, versus
+87.03–98.24% against the original gallop pose. The in-memory stabilization
+keeps hold of the bow and changes the carried lance angle relative to the
+horse. Both controls and all 32 comparisons are in `steady_seat_pilot`.
+Standing shots have a constant pelvis transform in the source cache. The
+in-game riding split remains an approximation that needs a playback check.
 
 The lower packer now stamps each ordered integer shadow triangle only once.
 The eight test facings for one actual riding phase gave identical shadow pixels
