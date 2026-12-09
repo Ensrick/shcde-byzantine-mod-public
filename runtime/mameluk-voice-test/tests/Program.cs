@@ -56,6 +56,11 @@ for (int target = 0; target < 8; target++)
     Check(moving.Action == "lance_riding_" + expected + "_upper" && moving.Index(32) == 21 * 8 + horse);
     Check(stopped.LowerAction == "saber_standing_0_lower" && stopped.LowerPhase == 0);
     Check(moving.LowerAction == "lance_riding_0_lower" && moving.LowerPhase == 1);
+    int releaseImage = 273 + 21 * 8 + target;
+    Check(SpriteRoute.InReleaseSlot(945 + horse, releaseImage) && SpriteRoute.InReleaseSlot(273 + horse, releaseImage));
+    Check(!SpriteRoute.InReleaseSlot(1201 + horse, releaseImage) && !SpriteRoute.InReleaseSlot(273 + horse, releaseImage + 8));
+    var nocked = SpriteRoute.Resolve(273 + horse, releaseImage, true, false, true, releaseAge: 1);
+    Check(nocked.Index(32) == 20 * 8 + horse && nocked.LowerPhase == moving.LowerPhase);
     var continuing = SpriteRoute.Resolve(273 + 7 * 8 + horse, 273 + 21 * 8 + target, false, false, true);
     Check(continuing.Index(32) == moving.Index(32) && continuing.LowerPhase == 14);
     var releasing = SpriteRoute.Resolve(273 + 7 * 8 + horse, 273 + 22 * 8 + target, false, false, true);

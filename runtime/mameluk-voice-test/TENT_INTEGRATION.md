@@ -6,8 +6,14 @@ The author approved Script Extender 2.15.2 and APIShared 0.84.0 for this test.
 The coordinated live install completed at 2:03 PM Central with the required
 LandscapeAnimals 0.2.3.5 rebuild. Whole-install ABI checked 34 assemblies with
 zero errors and 34 existing warnings. Rollback details are in the local
-cohort receipt under the owned Mameluk core work directory. Steam was closed
-when inspected, so the actual updated live startup remains unverified.
+cohort receipt under the owned Mameluk core work directory. The installed
+stack passed G0 in `live-G0/run-20261209-142910`. The game reached the menu
+19.5 seconds after the harness armed, recorded 81 Unity updates and 60 later
+Present-hook callbacks, then exited normally after 51 seconds. Peak job commit
+was 8.47 GB and peak game working set was 4.05 GB. The Script Extender captured
+a handled null read during startup. The run continued to completion, restored
+all changed files and verified the hashes of 5,383 plugin and config files.
+The run used the older Mameluk plugin and had sound disabled.
 
 The captured play-session log identifies the installed DLL as `85858369…`. It
 loaded the 20-clip bank and bound the voice bridge. The editor button attached,
@@ -48,8 +54,9 @@ chestnut coat, with both saber and lance. It retains relaxed and attentive
 idle, walk and gallop, both melee sequences per weapon, both deaths, and
 eight relative bow directions for standing and riding. The normal game clock
 still requests every slot. The core atlas uses a reduced sample schedule with
-explicit held slots and both sides of the arrow release edge. The armour
-and horse finish matrix remains deferred.
+explicit held slots and both sides of the arrow release edge. The native
+release slot retains the nocked pose for its first two simulation ticks.
+The armour and horse finish matrix remains deferred.
 
 The light export makes copies of the helmet shell, wrap and shield mesh in
 memory, and reduces those three meshes from 536,042 to 96,486 triangles
@@ -174,7 +181,7 @@ same poses/masks, or batch the eight views with shared scene setup. Compare
 the full in-motion quality and resource use before changing the renderer.
 Keep the first playable build separate from the full optional palette matrix.
 
-The current candidate compiles. Its 908 offline checks cover recording routes,
+The current candidate compiles. Its 1,103 offline checks cover recording routes,
 save/load, appearance pools, all 64 bearing combinations for each shooting mode
 and independent progression of both clocks. All 20 decoded recordings match
 the private masters. The installed XAML and Preview/SDK metadata contracts pass

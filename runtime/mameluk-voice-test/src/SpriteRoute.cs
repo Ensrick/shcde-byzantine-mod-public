@@ -18,7 +18,7 @@ namespace MamelukVoiceTest
         }
 
         internal static Frame Resolve(int lowerImage, int upperImage, bool alternate, bool slow, bool lance,
-            bool attentive = false, int idlePhase = -1)
+            bool attentive = false, int idlePhase = -1, int releaseAge = 2)
         {
             int lower = lowerImage - 1, upper = upperImage - 1;
             if (lower < 0) return default;
@@ -35,7 +35,10 @@ namespace MamelukVoiceTest
                 bool riding = lower < 400;
                 string mode = weapon + (riding ? "riding_" : "standing_");
                 int gait = riding ? (lower - 272) / 8 * 2 + (alternate ? 1 : 0) : (lower - 944) / 8;
-                return new Frame(mode + aim + "_upper", (upper - 272) / 8, 32, facing, mode + "0_lower", gait);
+                int shot = (upper - 272) / 8;
+                // The first two ticks of the native release slot still have a nocked arrow.
+                if (shot == 21 && releaseAge < 2) shot = 20;
+                return new Frame(mode + aim + "_upper", shot, 32, facing, mode + "0_lower", gait);
             }
             if (lower >= 560 && lower < 752)
                 return new Frame(weapon + "death", (lower - 560) / 8, 24, facing);
@@ -46,5 +49,9 @@ namespace MamelukVoiceTest
                     idlePhase >= 0 ? idlePhase % 32 : (lower - 1200) / 8, 32, facing);
             return default;
         }
+
+        internal static bool InReleaseSlot(int lowerImage, int upperImage) =>
+            upperImage >= 441 && upperImage <= 448 && ((lowerImage >= 273 && lowerImage <= 400) ||
+                (lowerImage >= 945 && lowerImage <= 1200));
     }
 }

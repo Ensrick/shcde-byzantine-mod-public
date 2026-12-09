@@ -7,6 +7,8 @@
   poses, keeping the visible arrow release and grounded death endpoints.
 - Route the actor's recordings through the exact paid identity. Ordinary
   Horse Archer speech keeps its established route. Gameplay verification pending.
+- Keep the nocked arrow through the first two ticks of the native release slot
+  while the horse's gait advances on its own clock.
 
 ## 0.1.0.1 (2026-11-26)
 

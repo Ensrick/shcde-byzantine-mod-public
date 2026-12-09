@@ -20,8 +20,8 @@ namespace MamelukVoiceTest
             internal Color Colour, UpperColour;
             internal bool UpperWasVisible;
             internal uint Global;
-            internal bool Idle, Attentive;
-            internal int IdleStart, LastTick;
+            internal bool Idle, Attentive, Releasing;
+            internal int IdleStart, ReleaseStart, LastTick;
         }
 
         private readonly Identity identity;
@@ -109,11 +109,16 @@ namespace MamelukVoiceTest
                 if (idle && (!binding.Idle || binding.Attentive != selected || tick < binding.LastTick)) binding.IdleStart = tick;
                 binding.Idle = idle;
                 binding.Attentive = selected;
-                binding.LastTick = tick;
                 int idlePhase = idle ? Math.Max(0, tick - binding.IdleStart) % 144 * 32 / 144 : -1;
                 // Native non-shooting states may omit the upper layer entirely.
                 int nativeUpper = chimp.file2 == 194 ? chimp.image2 : 0;
-                var frame = SpriteRoute.Resolve(chimp.image1, nativeUpper, chimp.altFrame1Set, speed == 0, loadout.Lance, selected, idlePhase);
+                bool releasing = SpriteRoute.InReleaseSlot(chimp.image1, nativeUpper);
+                if (releasing && (!binding.Releasing || tick < binding.LastTick)) binding.ReleaseStart = tick;
+                binding.Releasing = releasing;
+                binding.LastTick = tick;
+                int releaseAge = releasing ? tick - binding.ReleaseStart : 2;
+                var frame = SpriteRoute.Resolve(chimp.image1, nativeUpper, chimp.altFrame1Set, speed == 0,
+                    loadout.Lance, selected, idlePhase, releaseAge);
                 if (frame.Action == null) { Restore(chimp); return; }
 
                 string action = armour + frame.Action;
