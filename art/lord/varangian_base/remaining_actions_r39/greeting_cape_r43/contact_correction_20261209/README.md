@@ -127,7 +127,18 @@ The [early native checkpoint](NARROW_TRIAL_CHECKPOINT_EVIDENCE.json)
 preserved both clasps exactly and moved the opening drape by a median
 15.49 mm instead of the earlier 54.54 mm. The first turn cleared the
 original helmet region in the reconstructed shell, but the hem folded onto
-itself. An independent saved-scene audit measures the complete greeting.
+itself. The independent [saved-scene audit](NARROW_TRIAL_AUDIT.json)
+verified all 433 authored frames and 865 integer/half-frame replay samples,
+with zero body crossings and 9,607 self crossings. The reference counts
+were 294 and 1,229. This candidate is rejected.
 The isolated 3 mm helmet-margin probe keeps the new face-normal response,
 all 39 bending weights and the original 2 mm self distance. It ends at
 native frame 300 with the measured checkpoint, without saving a scene.
+The [probe](MARGIN_PROBE_EVIDENCE.json) restored part of the first-turn
+drape and reduced reconstructed first-second self crossings from 510 to
+298, but reintroduced 24 helmet crossings. The native saved audit of the
+6 mm version measured 447 first-second self crossings. Neither margin gave clean cloth and
+helmet clearance. In the older R42 cape, the same actor and greeting
+passed the complete saved audit with zero crossings. Its raised shoulders
+remain unsuitable for the approved look. Local textile spacing near the
+compressed front folds is the next variable to test.

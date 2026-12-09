@@ -1,0 +1,30 @@
+{
+  "scope": "Ordinal 4 first-second native diagnostic. The helmet clone's outer margin changes from 6 mm to 3 mm relative to ordinal 3. All 34 collider selections, helmet face-normal response, 2 mm self distance, original initial shape and 39-vertex local bend field stay fixed.",
+  "receipts_sha256": {
+    "native_probe": "bfae51efe77ef1e0efb8cd9420fbdcd5f9490a9580786ac738aae015112ebdb5",
+    "checkpoint": "9cddbcac7c1c7513d3e82103e6603d16fd2949b1b03960f793568e42a58c1237",
+    "host": "215140990051792bb308f4f204831cc323cd74716d773fa3b46b4ab25317000f",
+    "guardian": "b006aadc5ae8bb443f1d3dc5e3297bcbcde68ec113ce2f0b8b51632cfa8843f3",
+    "envelope": "8742ecc7fef4c9835235e999ac7612af3366dbf9573df54c97f29e40839368af"
+  },
+  "native": {"frames_inclusive": [0, 300], "greeting_phases_inclusive": [0, 60], "saved_scenes": 0, "native_exit_code": 0, "job_disposed": true, "host_exit_proven": true},
+  "approved_body_sha256": "6d442b4e4a01992939c1c065efba8d5774eff2333c9b9bd7c1037b35a2f0b1bf",
+  "geometry_method": "Reconstructed the 2 mm physical shell using the archived exact Solidify face and rim ordering, with angle-weighted vertex normals. A saved Blender shell bounds spot-check error at 0.000064 mm. The same paired crossing predicate reproduces all 294 baseline helmet pair IDs in the reported range. Self tests exclude pairs sharing an original fabric vertex as in the saved audit. This covers the whole cape against one helmet collider and itself in 61 phases, before scene save. It cannot certify other colliders or the full greeting.",
+  "measurements": {
+    "columns": ["approved_reference", "ordinal_3", "ordinal_4"],
+    "helmet_pair_counts_in_phases_0_to_60": [294, 0, 24],
+    "nonadjacent_self_pair_counts_in_phases_0_to_60": [0, 510, 298],
+    "opening_self_pair_counts": [0, 0, 8],
+    "ordinal_4_helmet_pairs_by_phase": {"52": 8, "53": 10, "54": 6},
+    "ordinal_4_helmet_source_faces": [1437, 1438],
+    "ordinal_4_dominant_opening_self_source_sheet_to_rim_edge": [[1341, [189, 190]], [1343, [189, 190]], [2178, [187, 188]]],
+    "opening_max_single_frame_step_mm": [3.523, 1.272, 14.302],
+    "native_frame_1_max_vertex_delta_from_approved_mm": [0.0, 3.301, 1.56],
+    "opening_median_vertex_delta_from_approved_mm": [0.0, 15.493, 8.084],
+    "opening_front_median_vertex_delta_from_approved_mm": [0.0, 7.372, 22.174],
+    "phase_48_median_vertex_delta_from_approved_mm": [0.0, 85.153, 36.941],
+    "max_hinge_54_210_in_first_second_deg": [51.05, 178.84, 63.85],
+    "hard_pins_match": true
+  },
+  "disposition": "The margin-only probe trades improved first-turn drape and fewer self crossings for residual helmet crossings and new opening folds. Keep for diagnosis only. The fold shifts with the collision setting in this configuration. These data do not show whether a different margin or a collar topology or bending change will produce a clean full action."
+}
