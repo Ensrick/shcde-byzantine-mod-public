@@ -1,0 +1,13 @@
+{
+  "stage": "tiny-cpu-api",
+  "schema": "cat-tiny-cpu-independent-review/1",
+  "reviewer": "safety_review",
+  "approved": true,
+  "unresolved": "Hard controller/system failure can require interruption reconciliation using the restrictive HOLD copy. Actor rendering remains outside this review.",
+  "supervisorSha256": "445285a39d5d24a125eb75fdaa8408a220c7206ea059a770c697884a4b4ce713",
+  "launcherSha256": "819b101dfaf2092e4c1d94698b5f8466783c30aab04018f820f4e55d73dbecef",
+  "scope": "One asset-free 4x4 CPU application fixture after fresh full-census, no-conflict, reserve and source checks.",
+  "workerSha256": "01d63e8e8e15c0578b922fe4cf9c0f6ea0083084c7fcc40360d25878a17cc99d",
+  "holdSha256": "099d19840ebb5b6b6cd23980d218a231be1462db90b318dcc9773573b0b55381",
+  "ownership": "Exact supervisor process handle, inner Windows Job 512 MiB commit, 256 MiB admitted resident, one Blender thread and 30 second deadline. Outer process is watched, with no aggregate outer Job claim."
+}
