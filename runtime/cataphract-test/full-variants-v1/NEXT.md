@@ -48,11 +48,16 @@ Evidence and limits: [resume review](../../cataphract-fast-export-20261102/resum
 
 ## Next work, in order
 
-1. Qualify an explicit **read-only retained-artifact** consumer against the
-   captured source cohort. Bind its exact historical source and receipts;
-   preserve current launch/source guards. Do not rewrite the old worker SHA,
-   substitute a no-op source verifier, or pretend the checkpoint came from
-   today's exporter. Prefer consuming the verified saved bank to rebaking it.
+1. The explicit **read-only retained-artifact** consumer is now CPU-qualified:
+   `retained_phase1_checkpoint.RetainedPhaseOneCheckpoint` authenticates the
+   exact saved helper bytes from Git and reuses maintained full checkpoint
+   inspection. Eight actual-bank/refusal controls passed, including
+   `ActualPhaseOneCase.closed_inputs(..., api=RetainedPhaseOneCheckpoint)`
+   against the frozen reference. It returns QA data without `bank_proof`, mint
+   or START/resume capability. The ordinary live loader remains unchanged.
+   Keep this explicit provider separate from native exporter authority; do not
+   rewrite receipts or substitute a no-op source verifier. A future compositor
+   invocation must pin this new provider in its separately reviewed source cohort.
 2. Complete the explicit phase1 comparison through the maintained C# compositor
    with all 640 packet identities / 13,248 compositions and the existing strict
    gates. No new rendering is implied by this preparation. A parser or packet

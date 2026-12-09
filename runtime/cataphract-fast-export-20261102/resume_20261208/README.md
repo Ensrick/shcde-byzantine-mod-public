@@ -37,12 +37,44 @@ aggregate deadline and 4 GiB desktop RAM/commit floors. Input and PATH checks
 passed. Output was below 0.1 MiB per Job. These measurements are file/Git-only
 and cannot predict Blender memory use.
 
-## Next correction
+## Read-only consumer correction
 
-Use an explicitly versioned, read-only retained-source consumer for this bank,
-with all original packet/source/provenance checks. Do not relax the normal live
-exporter guard or relabel the old receipt as current. Then compare actual phase1
-through the maintained compositor under a separately qualified work envelope.
+[`retained_phase1_checkpoint.py`](../retained_phase1_checkpoint.py) adds an
+explicit consumer for this exact saved proof/source cohort. The ordinary live
+loader is unchanged. The reader authenticates every saved helper witness against
+its immutable Git blob (including exact checkout encoding), then reuses the
+maintained full checkpoint/source/provisional/stream/retirement checks. Historical
+Python is never executed. The maintained verifier bytes are themselves pinned.
+No receipt, bank packet, current source guard or resource hold is rewritten.
+
+Its returned data deliberately has no `bank_proof`, mint, START or resume
+capability. The provider is not automatically activated in the normal exporter
+or C# runner. Offline comparison preparation can explicitly use:
+
+```python
+from retained_phase1_checkpoint import RetainedPhaseOneCheckpoint
+latest, keys, reference = case.closed_inputs(
+    checkpoint, api=RetainedPhaseOneCheckpoint)
+```
+
+[`test_retained_phase1_checkpoint.py`](../test_retained_phase1_checkpoint.py)
+requires the actual saved bank and passive recipe listed above. **Eight controls
+passed**, including actual phase1 input setup against the original frozen
+reference, the unchanged ordinary-loader refusal, wrong proof/scope/boolean,
+changed saved helper hash, conflicting source witnesses and absence of runtime
+capabilities. This is a self-review using existing native-boundary metadata;
+it does not re-execute or independently recertify the old native process.
+
+Actual guarded integration evidence:
+`.local/autonomous-20261130/cpu-runs/cat-retained-phase1-reader-integration-20261208/`
+in the sibling framework repo. The Job closed in 27.109 seconds, peak Job commit
+44,904,448 bytes, all input/PATH checks unchanged. The earlier seven-control
+qualification is retained in `cat-retained-phase1-reader-20261208/`; these checks
+overlap and must not be added as independent coverage.
+
+Next, pin this provider in an explicitly reviewed compositor source cohort and
+compare actual phase1 under the maintained qualified work envelope. This setup
+pass grants no new compositor execution or render authority and no quality pass.
 The active resource hold and unresolved full-image quality issue remain in force.
 The canonical [continuation instructions](../../cataphract-test/full-variants-v1/NEXT.md)
 now supersede the October live-PID/restart plan.
