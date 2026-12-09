@@ -218,6 +218,11 @@ edges and UV inheritance. The candidate records Blender's actual revised
 2 mm entry surface before sampling the motion. A normal saved audit still
 has the original mesh-count contract. A successful refined probe needs
 a separately verified refined save and audit before visual review.
+The guarded refinement plan is frozen. Its first admission window
+expired without starting Blender. The fresh verified host snapshot
+showed 6.27 GiB of physical RAM available against the 8 GiB entry
+requirement, with one other Blender job present. The 4 GiB live floor
+and original scene authority remain in place.
 
 ## Why the Lord job takes longer
 
