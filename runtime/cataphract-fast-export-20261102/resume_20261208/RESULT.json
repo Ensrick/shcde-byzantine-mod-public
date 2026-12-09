@@ -1,0 +1,51 @@
+{
+  "schema": "cat-retained-resume-summary/1",
+  "date": "2026-12-08",
+  "auditType": "Self-audit; file/Git only",
+  "capturedSourceRef": "0aaa3c79809691620e66051222485209a7d8d5d6",
+  "checkpoint": "_work/cataphract-fast-export-20261102/ordinary_resident2_20261201_admission_retry_1/PARENT_CLOSED_WINDOW.json",
+  "checkpointSha256": "e796658fee2b86c052b9bee1602ec1362ddab9ef766059e4f76b2660077591a3",
+  "retainedStreams": 80,
+  "retainedPacketsHashed": 1280,
+  "retainedDataBytes": 58818871,
+  "productionPrefixBookends": true,
+  "passivePhase1Parser": true,
+  "currentConsumerAccepted": false,
+  "currentConsumerRefusal": "Parent closed FAST checkpoint identity differs",
+  "capturedWorkerSha256": "b05df2579f52262ca5b395c86136c3b27f53dead24a7f017729d5277aa99972b",
+  "currentWorkerSha256": "27b9ff698b0f87a71ec365c8293478b0856feacd2c27d19b03781b0b41cd9c16",
+  "historicalWorkerExactEncoding": "checkout_crlf",
+  "holdActive": true,
+  "holdSha256": "099d19840ebb5b6b6cd23980d218a231be1462db90b318dcc9773573b0b55381",
+  "cpuJobs": [
+    {
+      "inputsUnchanged": true,
+      "passed": true,
+      "peakJobCommitBytes": 32145408,
+      "pathUnchanged": true,
+      "ownedJobClosed": true,
+      "seconds": 2.75
+    },
+    {
+      "inputsUnchanged": true,
+      "passed": true,
+      "peakJobCommitBytes": 34312192,
+      "pathUnchanged": true,
+      "ownedJobClosed": true,
+      "seconds": 0.6400000001303852
+    }
+  ],
+  "installationReadback": {
+    "appearanceScope": "One approved appearance; both saved weapons",
+    "version": "0.1.1.12",
+    "nativeVerifiedByThisAudit": false,
+    "dllSha256": "3db60705f6b74104320b58e47ae18efa2c21141f15004557e503fcb653fc3d86"
+  },
+  "renderingQualityVerified": false,
+  "sourceReplayQualified": false,
+  "fullBankComplete": false,
+  "fullVariantsInstalled": false,
+  "gameWritten": false,
+  "rendererLaunched": false,
+  "heartbeatActivated": false
+}
