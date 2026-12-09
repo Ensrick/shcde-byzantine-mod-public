@@ -1,0 +1,195 @@
+{
+  "schema": "lord_r43_full_greeting_preview_setup/1",
+  "client_date_started": "2026-12-08",
+  "status": "FULL_NATIVE_SOLVE_SAVED; CONTACT_REJECTED; FULL_DIAGNOSTIC_PREVIEW_VERIFIED",
+  "scope": "Read-only complete greeting preview; no body/model changes, game launch, sprite export or installation.",
+  "protected_body_sha256": "6d442b4e4a01992939c1c065efba8d5774eff2333c9b9bd7c1037b35a2f0b1bf",
+  "approved_fit": "../approved_shoulder_fit/AUTHOR_APPROVAL.json",
+  "solve": {
+    "saved_candidate_sha256": "8e1960dc2c5a9082f4732444a6d16a108472dc0257c674a85c1a9fedc6381779",
+    "native_samples": 673,
+    "selected_native_window": [
+      240,
+      672
+    ],
+    "body_frames": 433,
+    "native_and_caller_exit_codes": [
+      0,
+      0
+    ],
+    "outer_host_and_guardian_exit_codes": [
+      0,
+      0
+    ],
+    "cleanup_errors": [],
+    "source_and_freeze_unchanged": true,
+    "minimum_physical_gib": 8.691,
+    "work_seconds": 563.375
+  },
+  "saved_audit": {
+    "status": "REJECT: actual measured contact(s); no promotion",
+    "sha256": "e7088b198af35579512ca2e07f1fbc29da578e2a7f55efef5aa8ecf2de8ec057",
+    "body_phases": 433,
+    "self_phases": 433,
+    "integer_and_linear_half_replay_samples": 865,
+    "body_crossing_pairs": 294,
+    "self_crossing_pairs": 1229,
+    "body_contact_frames": [
+      42,
+      57
+    ],
+    "body_contact_object": "Lord_Helmet_Cylinder.001",
+    "self_nonzero_phases": 241,
+    "failure_review": "CONTACT_FAILURE_20261208.md",
+    "quality_passed": false
+  },
+  "qualification": {
+    "tiny_natural": "ACTUAL PASS; limited to tiny lifecycle",
+    "tiny_cancel": "ACTUAL PASS; retained-handle owned cancellation only",
+    "tiny_stale": "ACTUAL PASS; retained-handle stale supervision only",
+    "native_job_commit_gib": 3,
+    "stable_admission_seconds": 60,
+    "admission_physical_gib": 9,
+    "admission_each_commit_gib": 16,
+    "runtime_physical_floor_gib": 4,
+    "runtime_commit_floor_gib": 6,
+    "threads": 2,
+    "other_blender_jobs_allowed": 0,
+    "foreign_processes_controlled": false,
+    "gpu_authorized": false,
+    "physical_usage_certificate_from_job_cap": false
+  },
+  "render_v1": {
+    "status": "OWNED_GUARDIAN_CANCELED_FOR_MEASURED_CADENCE",
+    "dimensions": [
+      480,
+      576
+    ],
+    "engine": "CPU Cycles",
+    "samples": 8,
+    "completed_pngs": 17,
+    "observed_steady_seconds_per_png_approx": 5.3,
+    "complete_movie": false,
+    "guardian_retained_host_exit_proven": true,
+    "host_and_guardian_exit_codes": [
+      124,
+      0
+    ],
+    "cleanup_errors": [],
+    "recorded_host_and_native_pids_absent_in_permitted_host_census": true
+  },
+  "diagnostic_v2": {
+    "worker_sha256": "add54f6b78229fcd995c901ec1b0552985c9caf73e8e3bb4ee65c1a263f47478",
+    "manifest_sha256": "d4cadfc1dd4427788a4423fe029c98bb9d12ca3be42158ef6a8ae024f89c6859",
+    "dimensions": [
+      320,
+      384
+    ],
+    "engine": "CPU Cycles",
+    "samples": 2,
+    "cpu_denoise": true,
+    "persistent_render_data": true,
+    "planned_actual_frame_bank": "217 times x3 original cameras, no skipped recovery",
+    "work_seconds_limit": 1200,
+    "native_wall_seconds_limit": 1500,
+    "render_allocation_cap_bytes": 805306368,
+    "state": "COMPLETE651_FRAME_BANK; ACTUAL_CLEAN_JOB_CLOSURE; QUALITY_STILL_REJECTED",
+    "body_camera_clock_preserved": true,
+    "presentation": "Visibly labelled WIP/contact audit failed; lower preview resolution/sampling is disclosed.",
+    "timings": "Private per-frame preparation/render/post measurements, maximum651 rows.",
+    "actual_pngs": 651,
+    "actual_render_seconds": 1104.71800000011,
+    "actual_media": {
+      "path": "C:\\CodexArtReviews\\lord-greeting-r43-20261208-diagnostic-v2\\media\\Lord_Greeting_WIP_Contact_Audit_Failed.mp4",
+      "sha256": "02ea4ea2f086184bbc77c4225311d6d60eef9e936965b9cdb71ad9298d714f6b",
+      "bytes": 575331,
+      "media_receipt": ".codex-tmp/lord-greeting-preview-20261208/DIAGNOSTIC_MEDIA_V2.json",
+      "source_dimensions": [
+        320,
+        384
+      ],
+      "video_dimensions": [
+        960,
+        424
+      ],
+      "fps": 30,
+      "duration_seconds": 7.233333333333333,
+      "disposable_24_hour_review": true
+    },
+    "media_receipt_sha256": "567be807d548a2c3276c8b8450bb672c092b414e02662f587300d4fc925ee186",
+    "render_receipt_sha256": "c875d5745844cd886e3fec4655d33b2852927319cf3f2f111177fc1ae2be4d7f",
+    "every_decoded_frame_checked": true,
+    "visual_review": {
+      "client_date": "2026-12-09",
+      "reviewer": "Sol /root self-review",
+      "reviewed_media_sha256": "02ea4ea2f086184bbc77c4225311d6d60eef9e936965b9cdb71ad9298d714f6b",
+      "method": "Inspected all11 decoded contact pages plus whole-action overview and two full-size phase210 renders; no GUI/live playback. Every217 decoded movie frame separately pixel/transport checked by packager.",
+      "images": [
+        {
+          "file": "decoded_00.jpg",
+          "sha256": "761c530d9d75e2d99dadb1f2216e4c51d6c082447be60dd3f5ed67a03098035a"
+        },
+        {
+          "file": "decoded_01.jpg",
+          "sha256": "8ebe01ecd2bf09fe530627e48e1ca70c50b3c2c769a891b2b067444b6e3eb4ec"
+        },
+        {
+          "file": "decoded_02.jpg",
+          "sha256": "6bd018784336589e269f8eb26686c49475713e0c0a0b5503d8d77156d2d04a39"
+        },
+        {
+          "file": "decoded_03.jpg",
+          "sha256": "54f3dbf326a81be83844412aa948b62772b693a3b90a97322326c162eed962c3"
+        },
+        {
+          "file": "decoded_04.jpg",
+          "sha256": "bfca49eda615524598eb34b55778432b32cb4ae2708c07a9ed790c33c8cbe277"
+        },
+        {
+          "file": "decoded_05.jpg",
+          "sha256": "211b5af554fe4278231e351c5e7149a1463605c005a2877736981377a3497d1b"
+        },
+        {
+          "file": "decoded_06.jpg",
+          "sha256": "0b24603ba7eb7d25e5f0d48dc2a3d524fcd266feb85651482e1d16d1c70f8f25"
+        },
+        {
+          "file": "decoded_07.jpg",
+          "sha256": "678d0d82c6e1b509e806056dd7e64bede8377a25c972d2264b9a9f2f195d3b9c"
+        },
+        {
+          "file": "decoded_08.jpg",
+          "sha256": "2f8033433e50fc6984a709f9acd81a67b7e495a6cf4450348b804fa559a245ee"
+        },
+        {
+          "file": "decoded_09.jpg",
+          "sha256": "12e9ac11850a4fd02e52b675911a2deda81b37b95874a8855cc581e73f48575f"
+        },
+        {
+          "file": "decoded_10.jpg",
+          "sha256": "ec79146a01bc05c3c8f7cf8911119da69a37829b302eb1bfa014eaedf1586d60"
+        },
+        {
+          "file": "whole_action_wip.jpg",
+          "sha256": "86f7ec694d6bc5f97812696dc50989f346ac6b94f63b5e8f54b6d6c8ff1b938e"
+        }
+      ],
+      "observations": [
+        "All three complete view timelines cover opening, right turn, open-palmed gestures and hands-on-hips recovery; no missing body part or obvious garment color switch in inspected stills.",
+        "Cape hangs behind the body in sampled views, but raised/angular shoulder-neckline folds remain visible.",
+        "Exact measured294 body/1229 self crossing pairs remain REJECTED. Low-resolution snapshots do not clear these contacts or certify motion feel."
+      ],
+      "limitations": "320px/two-sample CPU diagnostic; static temporal samples cannot replace continuous playback/author acceptance or establish collision freedom.",
+      "author_accepted": false,
+      "quality_passed": false,
+      "installed": false
+    },
+    "all_owned_jobs_closed": true
+  },
+  "private_evidence_root": ".codex-tmp/lord-greeting-preview-20261208",
+  "storage": "Required retention and Check passed for0.9GiB total new review peak;100GiB C reserve retained. Sources/scenes/receipts remain outside disposable media.",
+  "author_accepted": false,
+  "export_allowed": false,
+  "installed": false,
+  "client_date_completed": "2026-12-09"
+}

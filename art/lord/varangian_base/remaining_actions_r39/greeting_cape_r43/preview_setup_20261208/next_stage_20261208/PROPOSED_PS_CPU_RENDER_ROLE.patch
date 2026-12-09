@@ -1,0 +1,216 @@
+--- a/art/lord/varangian_base/remaining_actions_r39/greeting_cape_r43/preview_setup_20261208/run_host.ps1
++++ b/art/lord/varangian_base/remaining_actions_r39/greeting_cape_r43/preview_setup_20261208/run_host.ps1
+@@ -37,6 +37,8 @@
+ $startPublished = $false
+ $allowlistedStaleFixture = $false
+ $staleFixturePaused = $false
++$renderRole = $false
++$renderAuditVerified = $false
+ $admissionTicket = $null
+ $admissionGrant = $null
+ $hostProcess = $null
+@@ -88,27 +90,37 @@
+     Require ([IO.Path]::GetFileName($hostAbsolute) -ceq 'run_host.ps1') 'Exact host source filename required'
+     $audRole = -not $Request.fixture -and $Manifest.schema -is [string] -and
+         $Manifest.schema -ceq 'lord_r43_cpu_saved_audit_9gib_launch/1'
++    $renderRole = -not $Request.fixture -and $Manifest.schema -is [string] -and
++        $Manifest.schema -ceq 'lord_r43_cpu_cycles_render_9gib_launch/1'
+     $fields = @('schema', 'input_files', 'python_path', 'pwsh_path', 'output_root', 'scope_process_minimum')
+     if (-not $Request.fixture) { $fields += @('freeze_path', 'freeze_sha256') }
+     if ($audRole) {
+         $fields += @('solve_freeze_path', 'solve_freeze_sha256', 'candidate_path', 'candidate_sha256',
+             'audit_out', 'stage', 'rendering_authorized_by_this_packet')
+     }
++    if ($renderRole) {
++        $fields += @('blender_path', 'blender_sha256', 'plan_path', 'plan_sha256', 'scene_path', 'scene_sha256',
++            'render_grant', 'work_seconds', 'output_budget_bytes', 'audit_receipt_path', 'audit_receipt_sha256',
++            'stage', 'rendering_authorized_by_this_packet')
++    }
+     $allowed = $fields + @('scope_evidence', 'review_output', 'preserved_appearance', 'stage', 'rendering_authorized_by_this_packet')
+     foreach ($field in $fields) { Require ($Manifest.Contains($field)) ('Supporting manifest field missing: ' + $field) }
+     foreach ($key in $Manifest.Keys) { Require ($key -is [string] -and $key -cin $allowed) ('Unexpected supporting manifest field: ' + $key) }
+     $expectedSchema = if ($Request.fixture) { 'lord_r43_tiny_fixture_launch/1' }
+         elseif ($audRole) { 'lord_r43_cpu_saved_audit_9gib_launch/1' }
++        elseif ($renderRole) { 'lord_r43_cpu_cycles_render_9gib_launch/1' }
+         else { 'lord_r43_cpu_cloth_9gib_launch/1' }
+     Require ($Manifest.schema -is [string] -and $Manifest.schema -ceq $expectedSchema) 'Supporting manifest role differs'
+     Require (($Manifest.scope_process_minimum -is [long] -or $Manifest.scope_process_minimum -is [int]) -and
+         $Manifest.scope_process_minimum -ge 341) 'Supporting manifest requires the unchanged341-process visibility floor'
+     if ($Manifest.Contains('rendering_authorized_by_this_packet')) {
+-        Require ($Manifest.rendering_authorized_by_this_packet -is [bool] -and -not $Manifest.rendering_authorized_by_this_packet) 'This manifest cannot authorize rendering'
++        Require ($Manifest.rendering_authorized_by_this_packet -is [bool] -and
++            $Manifest.rendering_authorized_by_this_packet -eq $renderRole) 'Only the exact CPU-render role can authorize rendering'
+     }
+     if ($Manifest.Contains('stage')) {
+         $expectedStage = if ($Request.fixture) { 'tiny lifecycle fixture only' }
+             elseif ($audRole) { 'CPU saved audit only' }
++            elseif ($renderRole) { 'CPU Cycles render only' }
+             else { 'CPU cloth solve only' }
+         Require ($Manifest.stage -is [string] -and $Manifest.stage -ceq $expectedStage) 'Supporting manifest has no audit/render role'
+     }
+@@ -152,7 +164,16 @@
+         Require ($manifestInputs.ContainsKey([IO.Path]::Combine($own, $name))) ('Required owned source SHA pin missing: ' + $name)
+     }
+     Require ($Request.command -is [Collections.IDictionary] -and $Request.command.arguments -is [array]) 'Exact command object and argument array required'
+-    Require ([StringComparer]::OrdinalIgnoreCase.Equals((AbsolutePath $Request.command.exe 'Requested executable'), $python)) 'Requested executable differs from SHA-bound manifest Python'
++    if ($renderRole) {
++        $blender = AbsolutePath $Manifest.blender_path 'Manifest Blender'
++        Require ([IO.Path]::GetFileName($blender) -ieq 'blender.exe' -and
++            $Manifest.blender_sha256 -is [string] -and $Manifest.blender_sha256 -cmatch '\A[0-9a-f]{64}\z' -and
++            $manifestInputs.ContainsKey($blender) -and $manifestInputs[$blender] -ceq $Manifest.blender_sha256) 'Exact SHA-bound Blender input required'
++        Require ([StringComparer]::OrdinalIgnoreCase.Equals((AbsolutePath $Request.command.exe 'Requested executable'), $blender)) 'Requested executable differs from SHA-bound render Blender'
++    }
++    else {
++        Require ([StringComparer]::OrdinalIgnoreCase.Equals((AbsolutePath $Request.command.exe 'Requested executable'), $python)) 'Requested executable differs from SHA-bound manifest Python'
++    }
+     Require ([StringComparer]::OrdinalIgnoreCase.Equals((AbsolutePath $Request.command.cwd 'Requested working directory'), $repoAbsolute)) 'Requested working directory differs from the exact repository'
+     if ($Request.fixture) {
+         Require ($Request.fixture_case -is [string] -and $Request.fixture_case -cin @('natural', 'cancel', 'stale')) 'Only the three exact tiny lifecycle fixture cases are permitted'
+@@ -169,7 +190,42 @@
+         $adapter = [IO.Path]::Combine($own, 'cpu_cloth_dispatch.py')
+         Require ($manifestInputs.ContainsKey($freeze) -and $manifestInputs[$freeze] -ceq $Manifest.freeze_sha256) 'Tailored freeze input SHA pin differs'
+         Require ($manifestInputs.ContainsKey($adapter) -and $manifestInputs[$adapter] -ceq '768f71618552110d53e9562707c878d0dcdfd16405936b51ce86dbb85a8c9cf6') 'Separate CPU-cloth9GiB adapter SHA pin differs'
+-        if ($audRole) {
++        if ($renderRole) {
++            $privateRoot = [IO.Path]::Combine($repoAbsolute, '.codex-tmp', 'lord-greeting-preview-20261208')
++            $privatePrefix = $privateRoot.TrimEnd([char]92, [char]47) + [IO.Path]::DirectorySeparatorChar
++            Require ([IO.Path]::GetPathRoot($privateRoot) -ieq 'C:\') 'Private render plan root must be C:'
++            $plan = AbsolutePath $Manifest.plan_path 'Private CPU render plan'
++            $scene = AbsolutePath $Manifest.scene_path 'Exact solved render scene'
++            $exactScene = [IO.Path]::GetFullPath('D:/CodexArtBackups/lord-varangian/greeting_cape_r43/greeting_cape_r43_tailored2/Lord_R39_greeting_cape_r43_tailored2_Cape.blend')
++            Require ($plan.StartsWith($privatePrefix, [StringComparison]::OrdinalIgnoreCase)) 'CPU render PLAN must be a strict private C: child'
++            Require ($Manifest.plan_sha256 -is [string] -and $Manifest.plan_sha256 -cmatch '\A[0-9a-f]{64}\z' -and
++                $manifestInputs.ContainsKey($plan) -and $manifestInputs[$plan] -ceq $Manifest.plan_sha256) 'CPU render PLAN SHA pin differs'
++            Require ([StringComparer]::OrdinalIgnoreCase.Equals($scene, $exactScene) -and
++                $Manifest.scene_sha256 -is [string] -and $Manifest.scene_sha256 -ceq '8e1960dc2c5a9082f4732444a6d16a108472dc0257c674a85c1a9fedc6381779' -and
++                $manifestInputs.ContainsKey($scene) -and $manifestInputs[$scene] -ceq $Manifest.scene_sha256) 'Only the exact8e solved render scene is permitted'
++            Require ($Manifest.render_grant -is [string] -and $Manifest.render_grant -ceq 'R43_CPU_RENDER_20261208_1') 'Exact static CPU-render grant required'
++            Require (($Manifest.work_seconds -is [long] -or $Manifest.work_seconds -is [int]) -and $Manifest.work_seconds -eq 1200) 'Exact1200-second CPU render work bound required'
++            Require (($Manifest.output_budget_bytes -is [long] -or $Manifest.output_budget_bytes -is [int]) -and
++                $Manifest.output_budget_bytes -eq 805306368) 'Exact0.75GiB allocated render output cap required'
++            $auditReceipt = AbsolutePath $Manifest.audit_receipt_path 'Completed saved audit receipt'
++            $exactAuditReceipt = [IO.Path]::GetFullPath('D:/CodexArtWork/Lord_Greeting_Cape_R43/cloth_tailored_r2/saved_audit_20261208_1/RESULTS.json')
++            Require ($auditReceipt.StartsWith($privatePrefix, [StringComparison]::OrdinalIgnoreCase) -or
++                [StringComparer]::OrdinalIgnoreCase.Equals($auditReceipt, $exactAuditReceipt)) 'Audit receipt must be the exact original proof or a private C: copy'
++            Require ($Manifest.audit_receipt_sha256 -is [string] -and $Manifest.audit_receipt_sha256 -cmatch '\A[0-9a-f]{64}\z' -and
++                $manifestInputs.ContainsKey($auditReceipt) -and $manifestInputs[$auditReceipt] -ceq $Manifest.audit_receipt_sha256) 'Completed saved audit receipt SHA pin differs'
++            $renderer = [IO.Path]::Combine([IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName($own)), 'greeting_r42', 'render.py')
++            $prepare = [IO.Path]::Combine([IO.Path]::GetDirectoryName($renderer), 'prepare_render.py')
++            $renderWorker = [IO.Path]::Combine($own, 'next_stage_20261208', 'cpu_render_v2.py')
++            $renderParent = [IO.Path]::Combine($own, 'next_stage_20261208', 'cpu_render.py')
++            Require ($manifestInputs.ContainsKey($renderer) -and $manifestInputs[$renderer] -ceq 'c3ec381486e3e8cc4bab8ddee35da582d6ae72fd84bce7876016b8d7d8212cea') 'Original R42 renderer SHA pin differs'
++            Require ($manifestInputs.ContainsKey($prepare) -and $manifestInputs[$prepare] -ceq '773325b7f6a6fb43e1da0c7657c491ff25383e6228b0212da8370b6358ce79c7') 'Original R42 render preparer SHA pin differs'
++            Require ($manifestInputs.ContainsKey($renderParent) -and $manifestInputs[$renderParent] -ceq 'de46b06cc1f8cf3af84d9583024b07c1d9e537c2b0768238141443f1b581e74b') 'Original CPU-render parent SHA pin differs'
++            Require ($manifestInputs.ContainsKey($renderWorker) -and $manifestInputs[$renderWorker] -ceq '74b15e92d9d64f04100159b9f3dbd97334ac49805972151df6c42e627970a2b7') 'Exact V2 CPU-render worker SHA pin differs'
++            $expectedArgs = @('--factory-startup', '-b', $scene, '-t', '2', '--python-exit-code', '1',
++                '--python', $renderWorker, '--', '--plan', $plan, '--expected-plan-sha256', $Manifest.plan_sha256,
++                '--resource-grant', $Manifest.render_grant)
++        }
++        elseif ($audRole) {
+             $solveFreeze = AbsolutePath $Manifest.solve_freeze_path 'Completed solve freeze'
+             $exactSolveFreeze = [IO.Path]::GetFullPath('D:/CodexArtWork/Lord_Greeting_Cape_R43/cloth_tailored_r2/dispatch_solve/SOLVE_FREEZE.json')
+             Require ([StringComparer]::OrdinalIgnoreCase.Equals($solveFreeze, $exactSolveFreeze)) 'Only the exact completed solve freeze is permitted'
+@@ -203,6 +259,24 @@
+     for ($index = 0; $index -lt $expectedArgs.Count; $index++) {
+         Require ($Request.command.arguments[$index] -is [string] -and
+             [string]::Equals($Request.command.arguments[$index], $expectedArgs[$index], [StringComparison]::Ordinal)) 'Command arguments differ from the exact allowed role'
++    }
++    return $true
++}
++
++function ValidateRenderAuditReceipt([Collections.IDictionary]$Receipt) {
++    Require ($Receipt -is [Collections.IDictionary]) 'Completed saved audit receipt must be an object'
++    foreach ($field in @('status', 'candidate_sha256', 'actual_saved_integer_contact_frames', 'actual_self_frames',
++        'raw_replay_half_and_integer_samples', 'total_body_crossings', 'total_nonadjacent_self_crossings')) {
++        Require ($Receipt.Contains($field)) ('Completed audit field missing: ' + $field)
++    }
++    Require ($Receipt.status -is [string] -and $Receipt.status -ceq 'PASS: actual saved scoped geometry; pixels/author pending') 'Actual saved audit must pass before rendering'
++    Require ($Receipt.candidate_sha256 -is [string] -and
++        $Receipt.candidate_sha256 -ceq '8e1960dc2c5a9082f4732444a6d16a108472dc0257c674a85c1a9fedc6381779') 'Actual audited candidate differs from exact8e render scene'
++    $expected = [ordered]@{actual_saved_integer_contact_frames = 433; actual_self_frames = 433;
++        raw_replay_half_and_integer_samples = 865; total_body_crossings = 0; total_nonadjacent_self_crossings = 0}
++    foreach ($entry in $expected.GetEnumerator()) {
++        $value = $Receipt[$entry.Key]
++        Require (($value -is [long] -or $value -is [int]) -and $value -eq $entry.Value) ('Actual saved audit completion/contact predicate differs: ' + $entry.Key)
+     }
+     return $true
+ }
+@@ -432,7 +506,9 @@
+         Require ($jobBytes -eq 128MB -and $childWall -eq 12 -and $guardianWall -eq 15) 'Fixture caps differ from the finite non-admission fixture'
+     }
+     else {
+-        Require ($jobBytes -eq 3GB -and $childWall -eq 1600 -and $guardianWall -eq 1650) 'Real R43 resource caps differ'
++        # Exact verified role below binds1500 only to rendering and1600 to
++        # existing real roles, before compilation or native child creation.
++        Require ($jobBytes -eq 3GB -and $childWall -in @(1500, 1600) -and $guardianWall -eq 1650) 'Real R43 resource caps differ'
+     }
+     Require ($request.command -is [Collections.IDictionary]) 'Command must be an object'
+     $exePath = AbsolutePath $request.command.exe 'Command executable'
+@@ -483,6 +559,12 @@
+     $hostProcess = [Diagnostics.Process]::GetCurrentProcess()
+     $actualPwshPath = $hostProcess.MainModule.FileName
+     $null = ValidateAllowedRequest $request $supportingManifest $ownPath $repoPath $actualPwshPath
++    $renderRole = -not $request.fixture -and $supportingManifest.schema -is [string] -and
++        $supportingManifest.schema -ceq 'lord_r43_cpu_cycles_render_9gib_launch/1'
++    if (-not $request.fixture) {
++        $exactChildWall = if ($renderRole) { 1500 } else { 1600 }
++        Require ($childWall -eq $exactChildWall) 'Native wall differs from the verified exact role'
++    }
+     $allowlistedStaleFixture = $request.fixture -and $request.fixture_case -ceq 'stale'
+     foreach ($entry in $request.inputs.GetEnumerator()) {
+         $inputPath = AbsolutePath $entry.Key 'Pinned input'
+@@ -497,6 +579,20 @@
+     Require ($inputStreams.ContainsKey($ownPath) -and $inputStreams.ContainsKey($sourcePath)) 'Host and original helper must both be pinned inputs'
+     Require ((StreamSha $inputStreams[$sourcePath]) -ceq $helperSha) 'HiddenDesktopProcess differs from its reviewed immutable source'
+     $inputPinsComplete = $true
++    if ($renderRole) {
++        # Static proof is read from the SAME retained, already SHA-verified
++        # input stream. No dynamic-handshake retry applies to missing proof.
++        $auditPath = AbsolutePath $supportingManifest.audit_receipt_path 'Completed saved audit receipt'
++        Require ($inputStreams.ContainsKey($auditPath)) 'Completed audit proof was not retained as an exact input'
++        $auditStream = $inputStreams[$auditPath]
++        Require ($auditStream.Length -gt 0 -and $auditStream.Length -le 2MB) 'Completed audit proof must be nonempty and at most2MiB'
++        $auditStream.Position = 0
++        $auditReader = [IO.StreamReader]::new($auditStream, [Text.UTF8Encoding]::new($false, $true), $true, 4096, $true)
++        try { $auditRaw = $auditReader.ReadToEnd() } finally { $auditReader.Dispose() }
++        $auditProof = ConvertFrom-Json -InputObject $auditRaw -AsHashtable -Depth 16
++        $null = ValidateRenderAuditReceipt $auditProof
++        $renderAuditVerified = $true
++    }
+     Require ((StreamSha $packetStream) -ceq $packetSha) 'Immutable packet changed before compilation'
+     Require ((StreamSha $manifestStream) -ceq $manifestSha) 'Supporting manifest changed before compilation'
+     Add-Type -Path $sourcePath -ErrorAction Stop
+@@ -512,6 +608,15 @@
+     # merely deleting a key from this copy would silently inherit it again.
+     foreach ($name in @('BYZ_SELFTEST_GRAPHICS', 'BYZ_SELFTEST_RUN', 'BYZ_SELFTEST_DESKTOP', 'PYTHONPATH', 'PYTHONHOME')) {
+         $childEnvironment[$name] = $null
++    }
++    if ($renderRole) {
++        # Render-only copied child settings; no persistent environment change.
++        foreach ($name in @('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS')) {
++            $childEnvironment[$name] = '2'
++        }
++        foreach ($name in @('CUDA_VISIBLE_DEVICES', 'HIP_VISIBLE_DEVICES', 'ROCR_VISIBLE_DEVICES')) {
++            $childEnvironment[$name] = '-1'
++        }
+     }
+     MeasureWorkingSets $false
+     if (-not $request.fixture) {
+@@ -644,7 +749,8 @@
+ }
+ 
+ $passed = $null -eq $failure -and $cleanupFailures.Count -eq 0 -and $startPublished -and $exitProven -and
+-    $disposed -and $childExit -eq 0 -and [string]::IsNullOrEmpty($watchdogReason) -and $packetUnchanged -and $inputsUnchanged -and $manifestUnchanged
++    $disposed -and $childExit -eq 0 -and [string]::IsNullOrEmpty($watchdogReason) -and $packetUnchanged -and $inputsUnchanged -and $manifestUnchanged -and
++    (-not $renderRole -or $renderAuditVerified)
+ if ($null -ne $outPath -and $null -ne $nonce -and $null -ne $request -and [IO.Directory]::Exists($outPath)) {
+     Publish 'HOST_RESULT.json' ([ordered]@{schema = 'lord_r43_ps_host_result/1'; status = $(if ($passed) { 'PASS' } else { 'FAILED' });
+         child_pid = $childPid; job_bytes = $actualCap; actual_job_cap_bytes = $actualCap; job_cap_evidence = 'Configured helper property; no independent OS limit readback';
+@@ -656,6 +762,7 @@
+         job_working_set_last_sample_bytes_best_effort = $jobWorkingSet;
+         sampled_peak_job_working_set_bytes_best_effort = $sampledJobPeakWorkingSet; job_working_set_scope = $jobWorkingSetScope;
+         fresh_admission_ticket = $admissionTicket; fresh_admission_grant = $admissionGrant;
++        cpu_render_role = $renderRole; render_audit_receipt_verified = $renderAuditVerified;
+         host_seconds = $hostClock.Elapsed.TotalSeconds; failure = $failure; cleanup_failures = @($cleanupFailures);
+         real_mode = (-not $request.fixture); real_admission = ($passed -and -not $request.fixture);
+         scope = $(if ($request.fixture) { 'Finite fixture only; does not qualify real R43 work' } else { 'Owned R43 headless CPU child only; no art/visual acceptance' })}) $true

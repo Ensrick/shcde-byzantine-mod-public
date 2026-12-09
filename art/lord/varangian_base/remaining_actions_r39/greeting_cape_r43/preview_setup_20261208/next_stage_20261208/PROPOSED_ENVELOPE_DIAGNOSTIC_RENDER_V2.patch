@@ -1,0 +1,50 @@
+--- a/art/lord/varangian_base/remaining_actions_r39/greeting_cape_r43/preview_setup_20261208/envelope.py
++++ b/art/lord/varangian_base/remaining_actions_r39/greeting_cape_r43/preview_setup_20261208/envelope.py
+@@ -36,8 +36,8 @@
+ FREEZE_SHA = '355717075d1d51616560f67a4298c6b822838e0e68c052c8dc6fd906cb977372'
+ AUDIT_SCHEMA = 'lord_r43_cpu_saved_audit_9gib_launch/1'
+ DIAGNOSTIC_RENDER_SCHEMA = 'lord_r43_cpu_cycles_diagnostic_render_9gib_launch/1'
+-CPU_DIAGNOSTIC_RENDER = OWN/'next_stage_20261208/cpu_render_diagnostic_v1.py'
+-CPU_DIAGNOSTIC_RENDER_SHA = '8bf975903a0482c2778e826abf18c924eaf37207b6eb9cf91d31dcff4e9c6a11'
++CPU_DIAGNOSTIC_RENDER = OWN/'next_stage_20261208/cpu_render_diagnostic_v2.py'
++CPU_DIAGNOSTIC_RENDER_SHA = 'add54f6b78229fcd995c901ec1b0552985c9caf73e8e3bb4ee65c1a263f47478'
+ CPU_AUDIT = OWN/'next_stage_20261208/cpu_saved_audit.py'
+ CPU_AUDIT_SHA = '9efd180b03b6d963e7fe80dddc2cbd862f2da2226c0ab39e3491a92c6a9f251b'
+ PARENT_AUDIT = R43/'audit_exclusive.py'
+@@ -235,6 +235,7 @@
+                                   ('plan_path','plan_sha256'),('audit_receipt_path','audit_receipt_sha256')):
+             must[str(absolute(value[field]))] = value[hash_field]
+         must[str(CPU_DIAGNOSTIC_RENDER)] = CPU_DIAGNOSTIC_RENDER_SHA
++        must[str(OWN/'next_stage_20261208/cpu_render_diagnostic_v1.py')] = '8bf975903a0482c2778e826abf18c924eaf37207b6eb9cf91d31dcff4e9c6a11'
+         must[str(OWN/'next_stage_20261208/cpu_render_v2.py')] = '74b15e92d9d64f04100159b9f3dbd97334ac49805972151df6c42e627970a2b7'
+         must[str(OWN/'next_stage_20261208/cpu_render.py')] = 'de46b06cc1f8cf3af84d9583024b07c1d9e537c2b0768238141443f1b581e74b'
+         must[str(R43.parent/'greeting_r42/render.py')] = 'c3ec381486e3e8cc4bab8ddee35da582d6ae72fd84bce7876016b8d7d8212cea'
+@@ -253,7 +254,7 @@
+     private = (REPO/'.codex-tmp/lord-greeting-preview-20261208').resolve()
+     plan_path = absolute(value['plan_path'])
+     require(plan_path.is_relative_to(private) and plan_path != private, 'Private C render PLAN required')
+-    require(value['render_grant'] == 'R43_CPU_RENDER_DIAGNOSTIC_20261208_1'
++    require(value['render_grant'] == 'R43_CPU_RENDER_DIAGNOSTIC_V2_20261208_1'
+             and type(value['work_seconds']) is int and value['work_seconds'] == 1200
+             and type(value['output_budget_bytes']) is int and value['output_budget_bytes'] == 805306368,
+             'Only the fixed CPU1200s/0.75GiB render role is permitted')
+@@ -270,7 +271,7 @@
+             ('raw_replay_half_and_integer_samples',865),('total_body_crossings',294),('total_nonadjacent_self_crossings',1229)):
+         require(type(audit.get(key)) is int and audit[key] == expected, 'Saved audit render prerequisite differs:'+key)
+     plan = read(plan_path)
+-    require(plan.get('schema') == 'lord_r43_cpu_cycles_diagnostic_render_plan/1'
++    require(plan.get('schema') == 'lord_r43_cpu_cycles_diagnostic_render_plan/2'
+             and plan.get('status') == 'FROZEN_DIAGNOSTIC_CONTACT_REJECT'
+             and plan.get('role') == 'cpu_cycles_diagnostic_bank'
+             and plan.get('resource_grant') == value['render_grant']
+@@ -288,6 +289,10 @@
+             'Private C render receipt required')
+     require(output.parent == Path('C:/CodexArtReviews') and output.name.startswith('lord-greeting-'),
+             'Fresh direct C review frame bank required')
++    require(plan.get('dimensions') == [320,384], 'Exact fast diagnostic dimensions required')
++    progress = absolute(plan['progress'])
++    require(progress.is_relative_to(private) and progress not in (private,plan_path,receipt),
++            'Strict private diagnostic timing path required')
+     require(plan.get('frames') == list(range(0,433,2))
+             and plan.get('views') == {'front_quarter':[3,-4,.1],'rear_quarter':[-3,4,.1],'right_side':[-4,0,.1]},
+             'Original complete camera/frame plan required')

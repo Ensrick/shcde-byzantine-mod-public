@@ -1,7 +1,7 @@
 {
   "schema": "lord_greeting_proposed_current/1",
   "template": true,
-  "status": "R42_BODY_RETAINED; R43_SHOULDER_FIT_APPROVED; FULL_MOTION_OPEN",
+  "status": "R42_BODY_RETAINED; R43_COMPLETE_CONTACT_REJECTED_DIAGNOSTIC_AUTHOR_PENDING",
   "selection_enabled": false,
   "runtime_selection_enabled": false,
   "action_id": "greeting_r42",
@@ -98,5 +98,34 @@
     },
     "resource_policy": "No other Blender +16GiB sustained60s, freshcheck,1800s bounded prequeue; native/live bounds unchanged",
     "opening_pose_approval": "greeting_cape_r43/approved_shoulder_fit/AUTHOR_APPROVAL.json"
+  },
+  "diagnostic_r43": {
+    "candidate": {
+      "path": "D:\\CodexArtBackups\\lord-varangian\\greeting_cape_r43\\greeting_cape_r43_tailored2\\Lord_R39_greeting_cape_r43_tailored2_Cape.blend",
+      "sha256": "8e1960dc2c5a9082f4732444a6d16a108472dc0257c674a85c1a9fedc6381779",
+      "state": "CONTACT_REJECTED; DIAGNOSTIC_ONLY"
+    },
+    "preview": {
+      "path": "C:\\CodexArtReviews\\lord-greeting-r43-20261208-diagnostic-v2\\media\\Lord_Greeting_WIP_Contact_Audit_Failed.mp4",
+      "sha256": "02ea4ea2f086184bbc77c4225311d6d60eef9e936965b9cdb71ad9298d714f6b",
+      "bytes": 575331,
+      "media_receipt": ".codex-tmp/lord-greeting-preview-20261208/DIAGNOSTIC_MEDIA_V2.json",
+      "source_dimensions": [
+        320,
+        384
+      ],
+      "video_dimensions": [
+        960,
+        424
+      ],
+      "fps": 30,
+      "duration_seconds": 7.233333333333333,
+      "disposable_24_hour_review": true
+    },
+    "review": "greeting_cape_r43/REVIEW.json",
+    "quality_passed": false,
+    "author_accepted": false,
+    "export_allowed": false,
+    "installed": false
   }
 }

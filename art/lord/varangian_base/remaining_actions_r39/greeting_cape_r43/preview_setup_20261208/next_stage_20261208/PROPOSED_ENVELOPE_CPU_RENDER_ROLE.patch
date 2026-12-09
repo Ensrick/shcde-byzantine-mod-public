@@ -1,0 +1,159 @@
+--- a/art/lord/varangian_base/remaining_actions_r39/greeting_cape_r43/preview_setup_20261208/envelope.py
++++ b/art/lord/varangian_base/remaining_actions_r39/greeting_cape_r43/preview_setup_20261208/envelope.py
+@@ -35,6 +35,9 @@
+ CPU_DISPATCH_SHA = '768f71618552110d53e9562707c878d0dcdfd16405936b51ce86dbb85a8c9cf6'
+ FREEZE_SHA = '355717075d1d51616560f67a4298c6b822838e0e68c052c8dc6fd906cb977372'
+ AUDIT_SCHEMA = 'lord_r43_cpu_saved_audit_9gib_launch/1'
++RENDER_SCHEMA = 'lord_r43_cpu_cycles_render_9gib_launch/1'
++CPU_RENDER = OWN/'next_stage_20261208/cpu_render_v2.py'
++CPU_RENDER_SHA = '74b15e92d9d64f04100159b9f3dbd97334ac49805972151df6c42e627970a2b7'
+ CPU_AUDIT = OWN/'next_stage_20261208/cpu_saved_audit.py'
+ CPU_AUDIT_SHA = '9efd180b03b6d963e7fe80dddc2cbd862f2da2226c0ab39e3491a92c6a9f251b'
+ PARENT_AUDIT = R43/'audit_exclusive.py'
+@@ -167,23 +170,27 @@
+ 
+ def validate_manifest(value, fixture=False):
+     audit = not fixture and value.get('schema') == AUDIT_SCHEMA
++    render = not fixture and value.get('schema') == RENDER_SCHEMA
+     fields = {'schema', 'input_files', 'python_path', 'pwsh_path', 'output_root',
+               'scope_process_minimum'}
+     if not fixture:
+         fields |= {'freeze_path', 'freeze_sha256'}
+     if audit:
+         fields |= {'solve_freeze_path', 'solve_freeze_sha256', 'candidate_path', 'candidate_sha256', 'audit_out'}
++    if render:
++        fields |= {'blender_path','blender_sha256','scene_path','scene_sha256','plan_path','plan_sha256',
++                   'render_grant','work_seconds','output_budget_bytes','audit_receipt_path','audit_receipt_sha256'}
+     metadata = {'scope_evidence', 'review_output', 'preserved_appearance', 'stage',
+                 'rendering_authorized_by_this_packet'}
+     require(fields <= set(value) <= fields | metadata, 'Launch manifest fields differ')
+     if 'rendering_authorized_by_this_packet' in value:
+-        require(value['rendering_authorized_by_this_packet'] is False,
++        require(value['rendering_authorized_by_this_packet'] is render,
+                 'This envelope does not authorize rendering')
+     if 'stage' in value:
+-        require(value['stage'] == ('tiny lifecycle fixture only' if fixture else 'CPU saved audit only' if audit else 'CPU cloth solve only'),
++        require(value['stage'] == ('tiny lifecycle fixture only' if fixture else 'CPU saved audit only' if audit else 'CPU Cycles render only' if render else 'CPU cloth solve only'),
+                 'This envelope has no render/GPU role')
+     require(value['schema'] == ('lord_r43_tiny_fixture_launch/1' if fixture
+-                               else AUDIT_SCHEMA if audit else 'lord_r43_cpu_cloth_9gib_launch/1'), 'Launch schema differs')
++                               else AUDIT_SCHEMA if audit else RENDER_SCHEMA if render else 'lord_r43_cpu_cloth_9gib_launch/1'), 'Launch schema differs')
+     require(type(value['scope_process_minimum']) is int
+             and value['scope_process_minimum'] >= 341, 'Dated full-host process floor341 required')
+     mapping = value['input_files']
+@@ -219,11 +226,67 @@
+         must[str(CPU_AUDIT)] = CPU_AUDIT_SHA
+         must[str(PARENT_AUDIT)] = PARENT_AUDIT_SHA
+         must[str(R43.parent/'cloth_pipeline/saved_audit_v8/run_saved_audit_v8.py')] = 'c24c0b37380eb9330af551f4e922f8668bc3726c57b3b554d575938b3d4ccf74'
++    if render:
++        blender = absolute(value['blender_path'])
++        require(blender.name.casefold() == 'blender.exe', 'Pinned Blender executable required')
++        for key in ('blender_sha256','scene_sha256','plan_sha256','audit_receipt_sha256'):
++            require(isinstance(value[key],str) and re.fullmatch('[0-9a-f]{64}',value[key]), 'Render authority SHA required:'+key)
++        for field, hash_field in (('blender_path','blender_sha256'),('scene_path','scene_sha256'),
++                                  ('plan_path','plan_sha256'),('audit_receipt_path','audit_receipt_sha256')):
++            must[str(absolute(value[field]))] = value[hash_field]
++        must[str(CPU_RENDER)] = CPU_RENDER_SHA
++        must[str(R43.parent/'greeting_r42/render.py')] = 'c3ec381486e3e8cc4bab8ddee35da582d6ae72fd84bce7876016b8d7d8212cea'
++        must[str(R43.parent/'greeting_r42/prepare_render.py')] = '773325b7f6a6fb43e1da0c7657c491ff25383e6228b0212da8370b6358ce79c7'
+     for path, expected in must.items():
+         require(mapping.get(path) == expected, 'Required source/input pin missing: '+path)
+     absolute(value['output_root'])
+     verify_files(mapping)
++    if render:
++        validate_cpu_render_authority(value, mapping)
+     return value
++
++
++
++def validate_cpu_render_authority(value, mapping):
++    private = (REPO/'.codex-tmp/lord-greeting-preview-20261208').resolve()
++    plan_path = absolute(value['plan_path'])
++    require(plan_path.is_relative_to(private) and plan_path != private, 'Private C render PLAN required')
++    require(value['render_grant'] == 'R43_CPU_RENDER_20261208_1'
++            and type(value['work_seconds']) is int and value['work_seconds'] == 1200
++            and type(value['output_budget_bytes']) is int and value['output_budget_bytes'] == 805306368,
++            'Only the fixed CPU1200s/0.75GiB render role is permitted')
++    scene = absolute(value['scene_path'])
++    require(scene == Path('D:/CodexArtBackups/lord-varangian/greeting_cape_r43/greeting_cape_r43_tailored2/Lord_R39_greeting_cape_r43_tailored2_Cape.blend')
++            and value['scene_sha256'] == '8e1960dc2c5a9082f4732444a6d16a108472dc0257c674a85c1a9fedc6381779',
++            'Exact completed8e render scene required')
++    audit_path = absolute(value['audit_receipt_path'])
++    audit = read(audit_path)
++    require(audit.get('status') == 'PASS: actual saved scoped geometry; pixels/author pending'
++            and audit.get('candidate_sha256') == value['scene_sha256'], 'Actual completed saved audit PASS required')
++    for key, expected in (('actual_saved_integer_contact_frames',433),('actual_self_frames',433),
++            ('raw_replay_half_and_integer_samples',865),('total_body_crossings',0),('total_nonadjacent_self_crossings',0)):
++        require(type(audit.get(key)) is int and audit[key] == expected, 'Saved audit render prerequisite differs:'+key)
++    plan = read(plan_path)
++    require(plan.get('schema') == 'lord_r43_cpu_cycles_render_plan/2'
++            and plan.get('status') == 'FROZEN_FOR_FUTURE_ROOT_CPU_RENDER_ROLE'
++            and plan.get('role') == 'cpu_cycles_full_bank'
++            and plan.get('resource_grant') == value['render_grant']
++            and plan.get('max_work_seconds') == 1200 and plan.get('outer_wall_seconds') == 1500
++            and plan.get('output_budget_bytes') == 805306368,
++            'CPU render PLAN role/grant/deadline/budget differs')
++    require(absolute(plan['scene']) == scene and plan['scene_sha256'] == value['scene_sha256']
++            and absolute(plan['audit_receipt']) == audit_path, 'PLAN actual scene/audit binding differs')
++    receipt = absolute(plan['receipt']); output = absolute(plan['output'])
++    require(receipt.is_relative_to(private) and receipt != private and receipt != plan_path,
++            'Private C render receipt required')
++    require(output.parent == Path('C:/CodexArtReviews') and output.name.startswith('lord-greeting-'),
++            'Fresh direct C review frame bank required')
++    require(plan.get('frames') == list(range(0,433,2))
++            and plan.get('views') == {'front_quarter':[3,-4,.1],'rear_quarter':[-3,4,.1],'right_side':[-4,0,.1]},
++            'Original complete camera/frame plan required')
++    require(type(plan.get('dependencies')) is dict and bool(plan['dependencies']), 'Frozen render dependency closure required')
++    for path, digest_value in plan['dependencies'].items():
++        require(mapping.get(path) == digest_value, 'PLAN dependency omitted from launch closure:'+path)
+ 
+ 
+ def load_probe():
+@@ -381,6 +444,11 @@
+         require(fixture in ('natural', 'cancel', 'stale'), 'Exact tiny fixture case required')
+         command['arguments'] += [str(OWN/'tiny_fixture.py'), '--out', str(out/'fixture'),
+                                   '--nonce', nonce, '--case', fixture]
++    elif manifest['schema'] == RENDER_SCHEMA:
++        command = {'exe': manifest['blender_path'], 'cwd': str(REPO), 'arguments':
++            ['--factory-startup','-b',manifest['scene_path'],'-t','2','--python-exit-code','1',
++             '--python',str(CPU_RENDER),'--','--plan',manifest['plan_path'],
++             '--expected-plan-sha256',manifest['plan_sha256'],'--resource-grant',manifest['render_grant']]}
+     elif manifest['schema'] == AUDIT_SCHEMA:
+         command['arguments'] += [str(CPU_AUDIT), '--solve-freeze', manifest['solve_freeze_path'],
+                                   '--out', manifest['audit_out'], '--resource-grant', 'R43_AUDIT9_'+nonce]
+@@ -453,6 +521,7 @@
+     require(eligible(sample, census, fixture=bool(fixture)), 'Fresh admission refused')
+     out.mkdir(parents=True); nonce = uuid.uuid4().hex
+     command = build_command(manifest, out, nonce, fixture)
++    render = not fixture and manifest['schema'] == RENDER_SCHEMA
+     packet = {'schema': 'lord_r43_ps_host/1', 'nonce': nonce, 'out': str(out),
+               'guardian_ready': str(out/'GUARDIAN_READY.json'),
+               'controller_heartbeat': str(out/'CONTROLLER_HEARTBEAT.json'),
+@@ -462,7 +531,7 @@
+               'hidden_desktop_source': str(HIDDEN), 'pwsh_path': manifest['pwsh_path'],
+               'job_bytes': 128*1024**2 if fixture else 3*GIB,
+               'physical_floor_bytes': 4*GIB, 'commit_floor_bytes': 6*GIB,
+-              'child_wall_seconds': 12 if fixture else 1600,
++              'child_wall_seconds': 12 if fixture else 1500 if render else 1600,
+               'guardian_wall_seconds': 15 if fixture else 1650,
+               'fixture': bool(fixture), 'launch_monotonic': time.perf_counter()}
+     packet_path = out/'REQUEST.json'; write(packet_path, packet)
+@@ -477,6 +546,8 @@
+     for key in ('BYZ_SELFTEST_GRAPHICS', 'BYZ_SELFTEST_RUN', 'BYZ_SELFTEST_DESKTOP', 'PYTHONPATH', 'PYTHONHOME'):
+         env.pop(key, None)
+     env.update(OMP_NUM_THREADS='2', OPENBLAS_NUM_THREADS='2', MKL_NUM_THREADS='2')
++    if render:
++        env.update(NUMEXPR_NUM_THREADS='2', CUDA_VISIBLE_DEVICES='-1', HIP_VISIBLE_DEVICES='-1', ROCR_VISIBLE_DEVICES='-1')
+     flags = subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS
+     try:
+         with (out/'host.stdout.log').open('xb') as stdout, (out/'host.stderr.log').open('xb') as stderr:
+@@ -568,7 +639,8 @@
+                     and 0 < host_result['peak_job_commit_bytes'] <= packet['job_bytes'],
+                     'Actual Job peak/cap unknown')
+             result.update(status='QUALIFIED_TINY_NATURAL_EXIT_ONLY' if fixture
+-                          else ('SAVED_AUDIT_DISPATCH_COMPLETED; MEDIA_AUTHOR_PENDING' if manifest['schema'] == AUDIT_SCHEMA
++                          else ('CPU_RENDER_DISPATCH_COMPLETED; MEDIA_AUTHOR_PENDING' if render else
++                                'SAVED_AUDIT_DISPATCH_COMPLETED; MEDIA_AUTHOR_PENDING' if manifest['schema'] == AUDIT_SCHEMA
+                                 else 'LEGACY_DISPATCH_COMPLETED; SAVED_AUDIT_AND_MEDIA_PENDING'),
+                           real_job_admitted=not bool(fixture), host=host_result)
+         require(digest(packet_path) == result['request_sha256'], 'Request changed during execution')

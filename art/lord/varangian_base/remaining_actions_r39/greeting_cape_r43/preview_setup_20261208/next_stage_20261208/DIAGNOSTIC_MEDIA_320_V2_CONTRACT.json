@@ -1,0 +1,23 @@
+{
+  "status": "PROPOSED_UNAPPLIED; APPLY_ONLY_AFTER_ALL_RENDER_JOB_HANDLES_CLOSE",
+  "schema": "lord_r43_cpu_diagnostic_media_9gib_launch/1",
+  "stage": "CPU diagnostic media only",
+  "rendering_authorized_by_this_packet": false,
+  "base_fields": ["input_files", "python_path", "pwsh_path", "output_root", "scope_process_minimum", "freeze_path", "freeze_sha256"],
+  "media_fields": ["media_render_receipt_path", "media_render_receipt_sha256", "audit_receipt_path", "audit_receipt_sha256", "media_output", "media_receipt", "media_work_seconds"],
+  "media_render_receipt_path": "REPO/.codex-tmp/lord-greeting-preview-20261208/DIAGNOSTIC_RENDER_V2.json",
+  "media_render_receipt_sha256": "ACTUAL_COMPLETE_RENDER_RECEIPT_HASH_REQUIRED_AFTER_CLOSURE",
+  "audit_receipt_path": "Actual original D RESULTS.json or unchanged private copy, pinned to the exact hash",
+  "audit_receipt_sha256": "e7088b198af35579512ca2e07f1fbc29da578e2a7f55efef5aa8ecf2de8ec057",
+  "media_output": "C:/CodexArtReviews/lord-greeting-r43-20261208-diagnostic-v2/media",
+  "media_receipt": "REPO/.codex-tmp/lord-greeting-preview-20261208/DIAGNOSTIC_MEDIA_V2.json",
+  "media_work_seconds": 180,
+  "command": "PINNED_PYTHON -I -B next_stage_20261208/package_diagnostic_320_v2.py --render EXACT_PRIVATE_RENDER_V2 --audit EXACT_REJECT_RECEIPT --out EXACT_CURRENT_REVIEW_MEDIA --receipt EXACT_PRIVATE_MEDIA_V2",
+  "worker_sha256": "7a81fbb97568998ab0da44366bcf6b548944b41a02ffb36850c99d689d596050",
+  "required_input_closure": "Actual current envelope, host, tiny fixture, Python and PowerShell executables, original helper and system probe, original tailored freeze, original retry1798 and CPU guard768f, exact packager7a81, original package_v2bb0134, media common3c8d and pixel_guardbae4, actual FFmpeg2ce7 and FFprobeae5d, actual complete render receipt and actual e708 rejected audit. PNGs are individually SHA-checked inside the worker against the pinned actual render receipt; do not exceed the existing256 input-map cap by putting651 PNGs into that map.",
+  "resource_scope": "Unchanged real9GiB physical and16GiB bothcommit, stable60s, zero otherBlender, fresh postcompile/hash admission,3GiB kill-on-closeJob, runtime4GiB/6GiB,2CPU/noGPU copied child env. Child wall300s, guardian1650s. Worker180s boundary/final acceptance checks do not interrupt blocking pipe calls; host300s is the hard stuck-worker bound.",
+  "storage": "Fresh Retention+Check on actual enclosing review before media job; retain100GiB C plus conservative new peak. Existing render frames already count toward1GiB reviewcap. New media estimated25MiB; use a conservative guard allowance. After verifying retained MP4 and sheets, clean only reproducible owned frame files and run post-review Retention. PLAN/receipts/recipes remain outside reviews.",
+  "output": {"source_dimensions": [320,384], "video_dimensions": [960,424], "frames": 217, "fps": 30, "duration_seconds": 7.233333333333333, "views": 3, "persistent_WIP_label": true, "detailed_decoded_sheets": 11, "whole_action_sheet": true},
+  "promotion": {"diagnostic_only": true, "author_approved": false, "author_accepted": false, "export_allowed": false, "install_allowed": false, "installed": false},
+  "source_checks_only": "Python15 existing+20 media controlled checks; PS35 baseline+16 media controlled checks. Actual encode/Job/guardian/media pixels remain root execution and author review; not established by this contract."
+}

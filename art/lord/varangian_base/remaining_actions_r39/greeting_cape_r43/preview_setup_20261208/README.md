@@ -103,3 +103,44 @@ actual coverage and any unexecuted cases must remain explicit in SETUP.json.
 
 No sprites, game launch, installation or complete-action acceptance are part
 of this setup. All desktop/UI automation remains prohibited.
+
+## December full solve and diagnostic preview
+
+The fresh 673-sample solve completed and saved scene `8e1960dc…`, with the
+original body and frozen inputs unchanged. The reopened audit measured all
+433 integer body/self phases and 865 replay samples, then **rejected** 294 body
+and 1,229 self crossing pairs. See [the contact incident](CONTACT_FAILURE_20261208.md).
+The opening-pose approval does not clear those contacts.
+
+The separately named diagnostic role exists to inspect that exact failure.
+It requires the actual rejected audit bytes, the exact saved scene and explicit
+no-approval/no-export/no-install flags. Production PASS-only sources remain
+separate. Never replace the audit verdict or pass a diagnostic movie to export.
+
+`prepare_diagnostic.py --revision 2`, with the V2 contract, worker and permitted
+host census arguments, freezes the actual complete camera/time bank. It writes
+only a fresh private PLAN and launch packet. `envelope.py --check` is a snapshot
+check; `--run` still requires sustained admission and a fresh post-compile/hash
+check. Do not infer admission from an earlier snapshot.
+
+The first CPU preview was deliberately stopped by its retained-handle guardian:
+480×576 at eight samples took about 5.3 seconds per image and could not finish
+651 images inside the existing work deadline. Its partial frames are not a
+completed review. V2 uses 320×384, two CPU samples, CPU denoising and persistent
+render data. Camera, framing, body, materials and the complete 217 times per
+view remain unchanged. This changes preview quality, not production sprite art.
+Private JSONL rows separate actual preparation/render/post time for each frame;
+they permit a measured cadence decision instead of another blind long wait.
+
+Do not change any pinned source while its Job is running. Only after natural
+render/guardian closure may the reviewed media-role patches be applied.
+`prepare_media.py` verifies that actual closure, the complete render receipt,
+all unchanged historical inputs and the two exact launcher role rebindings.
+The resulting media packet runs the pinned 320-pixel packager under the same
+finite Job/guardian supervision. The packager checks all 217 decoded frames,
+duration, color transport and the three views, and burns a persistent WIP label
+into the clip and sheets. Private receipts stay outside the review directory.
+
+After actual pixel review, keep the compact clip/sheets, clean only reproducible
+owned PNG frames, and run retention again. `SETUP.json` records actual execution
+and author-review scope; raw private logs retain historical failures separately.

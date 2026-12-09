@@ -32,7 +32,10 @@ def main():
     parser.add_argument('--host-census', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--fixture', action='store_true')
+    parser.add_argument('--audit', action='store_true')
     args = parser.parse_args()
+    if args.fixture and args.audit:
+        raise ValueError('Fixture and saved-audit roles are separate')
     out = args.out.resolve()
     if not out.is_relative_to(PRIVATE.resolve()):
         raise ValueError('Packet must stay in the exact owned private work area')
@@ -102,6 +105,37 @@ def main():
         add(OWN.parent / 'approved_shoulder_fit/approved_opening_pose.jpg',
             'adf2f3022ec1732c31ae2c5e5735b33eef7302f57621684bc9e20aa65076d0d7')
         packet.update(freeze_path=str(freeze_path.resolve()), freeze_sha256=FREEZE_SHA)
+        if args.audit:
+            solve_freeze = CASE / 'dispatch_solve/SOLVE_FREEZE.json'
+            completion_path = CASE / 'dispatch_solve/COMPLETED.json'
+            completed = read(completion_path)
+            if not (completed['status'] == 'COMPLETED'
+                    and completed['exit_code'] == completed['caller_exit_code'] == 0
+                    and completed['source_hash_unchanged']
+                    and completed['freeze_snapshot_unchanged']):
+                raise ValueError('Actual unchanged complete solve required before saved audit')
+            result_path = Path(freeze['native_out']) / 'RESULTS.json'
+            result = read(result_path)
+            candidate = Path(result['candidate'])
+            add(solve_freeze, completed['freeze_sha256'])
+            add(completion_path)
+            add(result_path)
+            add(candidate, result['candidate_sha256'])
+            add(OWN / 'next_stage_20261208/cpu_saved_audit.py')
+            add(OWN.parent / 'audit_exclusive.py')
+            add(OWN.parent.parent / 'cloth_pipeline/saved_audit_v8/run_saved_audit_v8.py',
+                'c24c0b37380eb9330af551f4e922f8668bc3726c57b3b554d575938b3d4ccf74')
+            audit_out = CASE / 'saved_audit_20261208_1'
+            if audit_out.exists():
+                raise ValueError('Preserve existing saved audit; choose a fresh reviewed output')
+            packet.update(schema='lord_r43_cpu_saved_audit_9gib_launch/1',
+                          stage='CPU saved audit only',
+                          output_root=str(PRIVATE / 'audit_runs'),
+                          solve_freeze_path=str(solve_freeze.resolve()),
+                          solve_freeze_sha256=sha(solve_freeze),
+                          candidate_path=str(candidate.resolve()),
+                          candidate_sha256=result['candidate_sha256'],
+                          audit_out=str(audit_out.resolve()))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(packet, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(dict(packet=str(out), sha256=sha(out), input_files=len(files),

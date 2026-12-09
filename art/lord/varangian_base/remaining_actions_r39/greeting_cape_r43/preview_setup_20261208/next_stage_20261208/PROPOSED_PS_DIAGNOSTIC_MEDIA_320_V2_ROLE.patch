@@ -1,0 +1,201 @@
+--- a/art/lord/varangian_base/remaining_actions_r39/greeting_cape_r43/preview_setup_20261208/run_host.ps1
++++ b/art/lord/varangian_base/remaining_actions_r39/greeting_cape_r43/preview_setup_20261208/run_host.ps1
+@@ -38,6 +38,9 @@
+ $allowlistedStaleFixture = $false
+ $staleFixturePaused = $false
+ $renderRole = $false
++$mediaRole = $false
++$mediaAuditVerified = $false
++$mediaRenderVerified = $false
+ $renderAuditVerified = $false
+ $admissionTicket = $null
+ $admissionGrant = $null
+@@ -92,6 +95,8 @@
+         $Manifest.schema -ceq 'lord_r43_cpu_saved_audit_9gib_launch/1'
+     $renderRole = -not $Request.fixture -and $Manifest.schema -is [string] -and
+         $Manifest.schema -ceq 'lord_r43_cpu_cycles_diagnostic_render_9gib_launch/1'
++    $mediaRole = -not $Request.fixture -and $Manifest.schema -is [string] -and
++        $Manifest.schema -ceq 'lord_r43_cpu_diagnostic_media_9gib_launch/1'
+     $fields = @('schema', 'input_files', 'python_path', 'pwsh_path', 'output_root', 'scope_process_minimum')
+     if (-not $Request.fixture) { $fields += @('freeze_path', 'freeze_sha256') }
+     if ($audRole) {
+@@ -102,6 +107,10 @@
+         $fields += @('blender_path', 'blender_sha256', 'plan_path', 'plan_sha256', 'scene_path', 'scene_sha256',
+             'render_grant', 'work_seconds', 'output_budget_bytes', 'audit_receipt_path', 'audit_receipt_sha256',
+             'stage', 'rendering_authorized_by_this_packet')
++    }
++    if ($mediaRole) {
++        $fields += @('media_render_receipt_path','media_render_receipt_sha256','audit_receipt_path',
++            'audit_receipt_sha256','media_output','media_receipt','media_work_seconds','stage','rendering_authorized_by_this_packet')
+     }
+     $allowed = $fields + @('scope_evidence', 'review_output', 'preserved_appearance', 'stage', 'rendering_authorized_by_this_packet')
+     foreach ($field in $fields) { Require ($Manifest.Contains($field)) ('Supporting manifest field missing: ' + $field) }
+@@ -109,6 +118,7 @@
+     $expectedSchema = if ($Request.fixture) { 'lord_r43_tiny_fixture_launch/1' }
+         elseif ($audRole) { 'lord_r43_cpu_saved_audit_9gib_launch/1' }
+         elseif ($renderRole) { 'lord_r43_cpu_cycles_diagnostic_render_9gib_launch/1' }
++        elseif ($mediaRole) { 'lord_r43_cpu_diagnostic_media_9gib_launch/1' }
+         else { 'lord_r43_cpu_cloth_9gib_launch/1' }
+     Require ($Manifest.schema -is [string] -and $Manifest.schema -ceq $expectedSchema) 'Supporting manifest role differs'
+     Require (($Manifest.scope_process_minimum -is [long] -or $Manifest.scope_process_minimum -is [int]) -and
+@@ -121,6 +131,7 @@
+         $expectedStage = if ($Request.fixture) { 'tiny lifecycle fixture only' }
+             elseif ($audRole) { 'CPU saved audit only' }
+             elseif ($renderRole) { 'CPU Cycles diagnostic render only' }
++            elseif ($mediaRole) { 'CPU diagnostic media only' }
+             else { 'CPU cloth solve only' }
+         Require ($Manifest.stage -is [string] -and $Manifest.stage -ceq $expectedStage) 'Supporting manifest has no audit/render role'
+     }
+@@ -230,6 +241,39 @@
+                 '--python', $renderWorker, '--', '--plan', $plan, '--expected-plan-sha256', $Manifest.plan_sha256,
+                 '--resource-grant', $Manifest.render_grant)
+         }
++        elseif ($mediaRole) {
++            $privateRoot = [IO.Path]::Combine($repoAbsolute, '.codex-tmp', 'lord-greeting-preview-20261208')
++            $renderReceipt = AbsolutePath $Manifest.media_render_receipt_path 'Actual diagnostic render receipt'
++            $mediaReceipt = AbsolutePath $Manifest.media_receipt 'Private diagnostic media receipt'
++            Require ([StringComparer]::OrdinalIgnoreCase.Equals($renderReceipt,[IO.Path]::Combine($privateRoot,'DIAGNOSTIC_RENDER_V2.json')) -and
++                [StringComparer]::OrdinalIgnoreCase.Equals($mediaReceipt,[IO.Path]::Combine($privateRoot,'DIAGNOSTIC_MEDIA_V2.json'))) 'Only exact private diagnostic media receipts permitted'
++            Require ($Manifest.media_render_receipt_sha256 -is [string] -and $Manifest.media_render_receipt_sha256 -cmatch '\A[0-9a-f]{64}\z' -and
++                $manifestInputs.ContainsKey($renderReceipt) -and $manifestInputs[$renderReceipt] -ceq $Manifest.media_render_receipt_sha256) 'Actual diagnostic render receipt SHA pin differs'
++            $auditReceipt = AbsolutePath $Manifest.audit_receipt_path 'Exact rejected saved audit receipt'
++            Require ($Manifest.audit_receipt_sha256 -is [string] -and
++                $Manifest.audit_receipt_sha256 -ceq 'e7088b198af35579512ca2e07f1fbc29da578e2a7f55efef5aa8ecf2de8ec057' -and
++                $manifestInputs.ContainsKey($auditReceipt) -and $manifestInputs[$auditReceipt] -ceq $Manifest.audit_receipt_sha256) 'Exact rejected audit SHA pin differs'
++            $mediaOutput = AbsolutePath $Manifest.media_output 'Diagnostic media output'
++            $reviewRoot = [IO.Path]::GetDirectoryName($mediaOutput)
++            Require ([IO.Path]::GetFileName($mediaOutput) -ceq 'media' -and [IO.Path]::GetFileName($reviewRoot).StartsWith('lord-greeting-',[StringComparison]::Ordinal) -and
++                [StringComparer]::OrdinalIgnoreCase.Equals([IO.Path]::GetDirectoryName($reviewRoot),[IO.Path]::GetFullPath('C:/CodexArtReviews'))) 'Exact current C review media leaf required'
++            Require (($Manifest.media_work_seconds -is [long] -or $Manifest.media_work_seconds -is [int]) -and $Manifest.media_work_seconds -eq 180) 'Exact180s diagnostic media bound required'
++            $mediaWorker = [IO.Path]::Combine($own,'next_stage_20261208','package_diagnostic_320_v2.py')
++            $remaining = [IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName($own))
++            $mediaPins = @{
++                $mediaWorker = '7a81fbb97568998ab0da44366bcf6b548944b41a02ffb36850c99d689d596050'
++                ([IO.Path]::Combine($remaining,'greeting_r42','package_v2.py')) = 'bb0134c170a5ade5fa98d41b09f18ec3782d4cc8928d49d3a355ce1669c30c20'
++                ([IO.Path]::Combine($remaining,'media','common.py')) = '3c8d39bd978a9afe1b086f3cfd60127ce90f3f1cca81a48091615afc64a9f908'
++                ([IO.Path]::Combine($remaining,'media','pixel_guard.py')) = 'bae47456d070bc0e9dda9096696fe2f44ccaa84217f9c6a90b7713972349fede'
++                ([IO.Path]::Combine($env:LOCALAPPDATA,'Programs','Python','Python313','Lib','site-packages','imageio_ffmpeg','binaries','ffmpeg-win-x86_64-v7.1.exe')) = '2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3'
++                ([IO.Path]::Combine($env:LOCALAPPDATA,'Programs','youtube-dl-gui','resources','app.asar.unpacked','binaries','ffprobe.exe')) = 'ae5db42a4b7d7fa719a325082e447adb5df674a69935117eb9dff2292a1f23ec'
++            }
++            foreach ($entry in $mediaPins.GetEnumerator()) {
++                Require ($manifestInputs.ContainsKey($entry.Key) -and $manifestInputs[$entry.Key] -ceq $entry.Value) 'Exact diagnostic media source/binary SHA pin differs'
++            }
++            $expectedArgs = @('-I','-B',$mediaWorker,'--render',$renderReceipt,'--audit',$auditReceipt,
++                '--out',$mediaOutput,'--receipt',$mediaReceipt)
++        }
+         elseif ($audRole) {
+             $solveFreeze = AbsolutePath $Manifest.solve_freeze_path 'Completed solve freeze'
+             $exactSolveFreeze = [IO.Path]::GetFullPath('D:/CodexArtWork/Lord_Greeting_Cape_R43/cloth_tailored_r2/dispatch_solve/SOLVE_FREEZE.json')
+@@ -283,6 +327,30 @@
+         $value = $Receipt[$entry.Key]
+         Require (($value -is [long] -or $value -is [int]) -and $value -eq $entry.Value) ('Actual saved audit completion/contact predicate differs: ' + $entry.Key)
+     }
++    return $true
++}
++
++
++function ValidateDiagnosticMediaRenderReceipt([Collections.IDictionary]$Receipt) {
++    Require ($Receipt -is [Collections.IDictionary]) 'Diagnostic render receipt must be an object'
++    foreach ($field in @('status','diagnostic_only','author_approved','export_allowed','install_allowed','scene_sha256',
++        'audit_status','audit_receipt_sha256','total_body_crossings','total_nonadjacent_self_crossings','records','dimensions')) {
++        Require ($Receipt.Contains($field)) ('Diagnostic render receipt missing: '+$field)
++    }
++    Require ($Receipt.status -is [string] -and $Receipt.status -ceq 'COMPLETE_WIP_CONTACT_AUDIT_FAILED_CPU_RENDER_BANK' -and
++        $Receipt.diagnostic_only -is [bool] -and $Receipt.diagnostic_only) 'Explicit WIP diagnostic render required'
++    foreach ($field in @('author_approved','export_allowed','install_allowed')) {
++        Require ($Receipt[$field] -is [bool] -and -not $Receipt[$field]) ('Diagnostic render cannot claim '+$field)
++    }
++    Require ($Receipt.scene_sha256 -is [string] -and $Receipt.scene_sha256 -ceq '8e1960dc2c5a9082f4732444a6d16a108472dc0257c674a85c1a9fedc6381779' -and
++        $Receipt.audit_status -is [string] -and $Receipt.audit_status -ceq 'REJECT: actual measured contact(s); no promotion' -and
++        $Receipt.audit_receipt_sha256 -is [string] -and $Receipt.audit_receipt_sha256 -ceq 'e7088b198af35579512ca2e07f1fbc29da578e2a7f55efef5aa8ecf2de8ec057') 'Actual diagnostic scene/audit identity differs'
++    foreach ($entry in (@{key='total_body_crossings';expected=294},@{key='total_nonadjacent_self_crossings';expected=1229})) {
++        $value = $Receipt[$entry.key]
++        Require (($value -is [long] -or $value -is [int]) -and $value -eq $entry.expected) 'Exact diagnostic contact counts required'
++    }
++    Require ($Receipt.records -is [array] -and $Receipt.records.Count -eq 651 -and $Receipt.dimensions -is [array] -and
++        $Receipt.dimensions.Count -eq 2 -and $Receipt.dimensions[0] -eq 320 -and $Receipt.dimensions[1] -eq 384) 'Full original diagnostic frame bank required'
+     return $true
+ }
+ 
+@@ -513,7 +581,7 @@
+     else {
+         # Exact verified role below binds1500 only to rendering and1600 to
+         # existing real roles, before compilation or native child creation.
+-        Require ($jobBytes -eq 3GB -and $childWall -in @(1500, 1600) -and $guardianWall -eq 1650) 'Real R43 resource caps differ'
++        Require ($jobBytes -eq 3GB -and $childWall -in @(300, 1500, 1600) -and $guardianWall -eq 1650) 'Real R43 resource caps differ'
+     }
+     Require ($request.command -is [Collections.IDictionary]) 'Command must be an object'
+     $exePath = AbsolutePath $request.command.exe 'Command executable'
+@@ -566,8 +634,10 @@
+     $null = ValidateAllowedRequest $request $supportingManifest $ownPath $repoPath $actualPwshPath
+     $renderRole = -not $request.fixture -and $supportingManifest.schema -is [string] -and
+         $supportingManifest.schema -ceq 'lord_r43_cpu_cycles_diagnostic_render_9gib_launch/1'
++    $mediaRole = -not $request.fixture -and $supportingManifest.schema -is [string] -and
++        $supportingManifest.schema -ceq 'lord_r43_cpu_diagnostic_media_9gib_launch/1'
+     if (-not $request.fixture) {
+-        $exactChildWall = if ($renderRole) { 1500 } else { 1600 }
++        $exactChildWall = if ($mediaRole) { 300 } elseif ($renderRole) { 1500 } else { 1600 }
+         Require ($childWall -eq $exactChildWall) 'Native wall differs from the verified exact role'
+     }
+     $allowlistedStaleFixture = $request.fixture -and $request.fixture_case -ceq 'stale'
+@@ -584,7 +654,7 @@
+     Require ($inputStreams.ContainsKey($ownPath) -and $inputStreams.ContainsKey($sourcePath)) 'Host and original helper must both be pinned inputs'
+     Require ((StreamSha $inputStreams[$sourcePath]) -ceq $helperSha) 'HiddenDesktopProcess differs from its reviewed immutable source'
+     $inputPinsComplete = $true
+-    if ($renderRole) {
++    if ($renderRole -or $mediaRole) {
+         # Static proof is read from the SAME retained, already SHA-verified
+         # input stream. No dynamic-handshake retry applies to missing proof.
+         $auditPath = AbsolutePath $supportingManifest.audit_receipt_path 'Completed saved audit receipt'
+@@ -596,7 +666,19 @@
+         try { $auditRaw = $auditReader.ReadToEnd() } finally { $auditReader.Dispose() }
+         $auditProof = ConvertFrom-Json -InputObject $auditRaw -AsHashtable -Depth 16
+         $null = ValidateDiagnosticRenderAuditReceipt $auditProof
+-        $renderAuditVerified = $true
++        if ($mediaRole) { $mediaAuditVerified = $true } else { $renderAuditVerified = $true }
++    }
++    if ($mediaRole) {
++        $renderPath = AbsolutePath $supportingManifest.media_render_receipt_path 'Actual diagnostic render receipt'
++        Require ($inputStreams.ContainsKey($renderPath)) 'Actual diagnostic render proof must be retained'
++        $renderStream = $inputStreams[$renderPath]
++        Require ($renderStream.Length -gt 0 -and $renderStream.Length -le 2MB) 'Actual diagnostic render proof must be nonempty and at most2MiB'
++        $renderStream.Position = 0
++        $renderReader = [IO.StreamReader]::new($renderStream,[Text.UTF8Encoding]::new($false,$true),$true,4096,$true)
++        try { $renderRaw = $renderReader.ReadToEnd() } finally { $renderReader.Dispose() }
++        $renderProof = ConvertFrom-Json -InputObject $renderRaw -AsHashtable -Depth 16
++        $null = ValidateDiagnosticMediaRenderReceipt $renderProof
++        $mediaRenderVerified = $true
+     }
+     Require ((StreamSha $packetStream) -ceq $packetSha) 'Immutable packet changed before compilation'
+     Require ((StreamSha $manifestStream) -ceq $manifestSha) 'Supporting manifest changed before compilation'
+@@ -614,8 +696,8 @@
+     foreach ($name in @('BYZ_SELFTEST_GRAPHICS', 'BYZ_SELFTEST_RUN', 'BYZ_SELFTEST_DESKTOP', 'PYTHONPATH', 'PYTHONHOME')) {
+         $childEnvironment[$name] = $null
+     }
+-    if ($renderRole) {
+-        # Render-only copied child settings; no persistent environment change.
++    if ($renderRole -or $mediaRole) {
++        # Render/media-only copied child settings; no persistent environment change.
+         foreach ($name in @('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS')) {
+             $childEnvironment[$name] = '2'
+         }
+@@ -755,7 +837,8 @@
+ 
+ $passed = $null -eq $failure -and $cleanupFailures.Count -eq 0 -and $startPublished -and $exitProven -and
+     $disposed -and $childExit -eq 0 -and [string]::IsNullOrEmpty($watchdogReason) -and $packetUnchanged -and $inputsUnchanged -and $manifestUnchanged -and
+-    (-not $renderRole -or $renderAuditVerified)
++    (-not $renderRole -or $renderAuditVerified) -and
++    (-not $mediaRole -or ($mediaAuditVerified -and $mediaRenderVerified))
+ if ($null -ne $outPath -and $null -ne $nonce -and $null -ne $request -and [IO.Directory]::Exists($outPath)) {
+     Publish 'HOST_RESULT.json' ([ordered]@{schema = 'lord_r43_ps_host_result/1'; status = $(if ($passed) { 'PASS' } else { 'FAILED' });
+         child_pid = $childPid; job_bytes = $actualCap; actual_job_cap_bytes = $actualCap; job_cap_evidence = 'Configured helper property; no independent OS limit readback';
+@@ -768,7 +851,8 @@
+         sampled_peak_job_working_set_bytes_best_effort = $sampledJobPeakWorkingSet; job_working_set_scope = $jobWorkingSetScope;
+         fresh_admission_ticket = $admissionTicket; fresh_admission_grant = $admissionGrant;
+         cpu_render_role = $renderRole; render_audit_receipt_verified = $renderAuditVerified;
+-        diagnostic_only = $renderRole; diagnostic_contact_audit_status = $(if ($renderRole) { 'REJECT: actual measured contact(s); no promotion' } else { $null });
++        cpu_diagnostic_media_role = $mediaRole; media_audit_verified = $mediaAuditVerified; media_render_verified = $mediaRenderVerified;
++        diagnostic_only = ($renderRole -or $mediaRole); diagnostic_contact_audit_status = $(if ($renderRole -or $mediaRole) { 'REJECT: actual measured contact(s); no promotion' } else { $null });
+         host_seconds = $hostClock.Elapsed.TotalSeconds; failure = $failure; cleanup_failures = @($cleanupFailures);
+         real_mode = (-not $request.fixture); real_admission = ($passed -and -not $request.fixture);
+         scope = $(if ($request.fixture) { 'Finite fixture only; does not qualify real R43 work' } else { 'Owned R43 headless CPU child only; no art/visual acceptance' })}) $true

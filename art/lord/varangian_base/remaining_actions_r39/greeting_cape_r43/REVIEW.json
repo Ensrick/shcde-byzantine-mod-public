@@ -1,6 +1,6 @@
 {
   "schema": "lord_r43_cape_shoulder_review/1",
-  "status": "STILL_FIT_AUTHOR_APPROVED; FULL_MOTION_OPEN_WAITING_FOR_MEMORY",
+  "status": "FULL_SOLVE_SAVED; CONTACT_AUDIT_REJECTED; COMPLETE_WIP_PREVIEW_AUTHOR_PENDING",
   "date": "2026-10-15",
   "request": "Natural shoulder drape with the exact R42 body animation; complete three-angle preview.",
   "protected_body": {
@@ -107,21 +107,40 @@
     "Long floating front triangle is gone in the opening-pose snapshot; mantle rests much closer to shoulder/chest armor.",
     "Small turned collar edges and broad lower cape remain for full-motion review."
   ],
-  "candidate": null,
-  "complete_motion_media": null,
+  "candidate": {
+    "path": "D:\\CodexArtBackups\\lord-varangian\\greeting_cape_r43\\greeting_cape_r43_tailored2\\Lord_R39_greeting_cape_r43_tailored2_Cape.blend",
+    "sha256": "8e1960dc2c5a9082f4732444a6d16a108472dc0257c674a85c1a9fedc6381779",
+    "state": "CONTACT_REJECTED; DIAGNOSTIC_ONLY"
+  },
+  "complete_motion_media": {
+    "path": "C:\\CodexArtReviews\\lord-greeting-r43-20261208-diagnostic-v2\\media\\Lord_Greeting_WIP_Contact_Audit_Failed.mp4",
+    "sha256": "02ea4ea2f086184bbc77c4225311d6d60eef9e936965b9cdb71ad9298d714f6b",
+    "bytes": 575331,
+    "media_receipt": ".codex-tmp/lord-greeting-preview-20261208/DIAGNOSTIC_MEDIA_V2.json",
+    "source_dimensions": [
+      320,
+      384
+    ],
+    "video_dimensions": [
+      960,
+      424
+    ],
+    "fps": 30,
+    "duration_seconds": 7.233333333333333,
+    "disposable_24_hour_review": true
+  },
   "author_accepted": false,
   "export_ready": false,
   "installed": false,
   "next": [
-    "Preserve the author-approved opening-pose shoulder fit, fitted input and exact R42 body. Approval does not cover complete motion.",
-    "Wait for zero other Blender and16GiB sustained60s; all other work remains untouched.",
-    "Before a future fresh run, inventory and archive the no-native dispatch_solve directory and QUIET_CAPACITY_SOLVE_LAUNCH.json within their owned roots. Preserve both prior failed solve archives. The same wrapper may then queue a fresh solve; never resume raw positions as cloth state.",
-    "Verify source, frozen and prepared bytes, then finish the complete native action, saved audit and three-angle movie. Author review remains open."
+    "Review the full WIP front/rear/side greeting; approved opening fit and exact R42 body remain protected.",
+    "Correct cape/helmet contact during body42..57 and nonadjacent self contacts in a separate cape-only candidate; do not exempt or relabel this rejected audit.",
+    "Rerun unchanged preservation/contact/replay checks and complete visual review before export or installation."
   ],
-  "next_capacity_condition": "No other Blender processes and at least16GiB available RAM sustained60s; fresh pre-Popen recheck. Wait only, never control another job. Same native solve from original fitted initial state; no body/physics/work-limit changes.",
+  "next_capacity_condition": "No root native worker or queued waiter remains. Any future cape correction needs its own fresh bounded stage-specific admission.",
   "quiet_capacity_attempt": {
     "policy": {
-      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\cloth_tailored_r2\\QUIET_CAPACITY_SOLVE_LAUNCH.json",
+      "path": "D:/CodexArtWork/Lord_Greeting_Cape_R43/cloth_tailored_r2/QUIET_CAPACITY_SOLVE_LAUNCH_no_native_queue_expired_20261016.json",
       "sha256": "907ea45051fedf94fec75a25c34634dc64285d7c6a460af5b7744fe60d55fcf2"
     },
     "peer": {
@@ -134,10 +153,22 @@
     "pre_native_wait_seconds": 1800,
     "state": "Bounded1800s queue expired without any native launch. No root job remains running.",
     "completion": {
-      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\cloth_tailored_r2\\dispatch_solve\\COMPLETED.json",
+      "path": "D:/CodexArtWork/Lord_Greeting_Cape_R43/cloth_tailored_r2/dispatch_solve_no_native_queue_expired_20261016/COMPLETED.json",
       "sha256": "00c88cae25005b7325c869f94cadd172a8eeafe936870f7533d31ee3500f88fb"
     },
-    "native_launches": 0
+    "native_launches": 0,
+    "historical_supersession": "Preserved zero-launch historical queue; separate CPU9 full solve now completed. Historical16GiB policy is unchanged."
   },
-  "shoulder_fit_author_approved": true
+  "shoulder_fit_author_approved": true,
+  "last_updated_client_date": "2026-12-09",
+  "actual_saved_audit": {
+    "status": "REJECT: actual measured contact(s); no promotion",
+    "sha256": "e7088b198af35579512ca2e07f1fbc29da578e2a7f55efef5aa8ecf2de8ec057",
+    "body_crossing_pairs": 294,
+    "self_crossing_pairs": 1229,
+    "body_phases": 433,
+    "self_phases": 433,
+    "replay_samples": 865
+  },
+  "preview_setup": "preview_setup_20261208/SETUP.json"
 }

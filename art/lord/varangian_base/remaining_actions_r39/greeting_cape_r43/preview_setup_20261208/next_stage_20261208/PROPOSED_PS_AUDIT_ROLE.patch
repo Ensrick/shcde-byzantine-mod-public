@@ -1,0 +1,75 @@
+--- a/art/lord/varangian_base/remaining_actions_r39/greeting_cape_r43/preview_setup_20261208/run_host.ps1
++++ b/art/lord/varangian_base/remaining_actions_r39/greeting_cape_r43/preview_setup_20261208/run_host.ps1
+@@ -86,12 +86,20 @@
+     $actualPwsh = AbsolutePath $PwshPath 'Actual PowerShell executable'
+     $own = [IO.Path]::GetDirectoryName($hostAbsolute)
+     Require ([IO.Path]::GetFileName($hostAbsolute) -ceq 'run_host.ps1') 'Exact host source filename required'
++    $audRole = -not $Request.fixture -and $Manifest.schema -is [string] -and
++        $Manifest.schema -ceq 'lord_r43_cpu_saved_audit_9gib_launch/1'
+     $fields = @('schema', 'input_files', 'python_path', 'pwsh_path', 'output_root', 'scope_process_minimum')
+     if (-not $Request.fixture) { $fields += @('freeze_path', 'freeze_sha256') }
++    if ($audRole) {
++        $fields += @('solve_freeze_path', 'solve_freeze_sha256', 'candidate_path', 'candidate_sha256',
++            'audit_out', 'stage', 'rendering_authorized_by_this_packet')
++    }
+     $allowed = $fields + @('scope_evidence', 'review_output', 'preserved_appearance', 'stage', 'rendering_authorized_by_this_packet')
+     foreach ($field in $fields) { Require ($Manifest.Contains($field)) ('Supporting manifest field missing: ' + $field) }
+     foreach ($key in $Manifest.Keys) { Require ($key -is [string] -and $key -cin $allowed) ('Unexpected supporting manifest field: ' + $key) }
+-    $expectedSchema = if ($Request.fixture) { 'lord_r43_tiny_fixture_launch/1' } else { 'lord_r43_cpu_cloth_9gib_launch/1' }
++    $expectedSchema = if ($Request.fixture) { 'lord_r43_tiny_fixture_launch/1' }
++        elseif ($audRole) { 'lord_r43_cpu_saved_audit_9gib_launch/1' }
++        else { 'lord_r43_cpu_cloth_9gib_launch/1' }
+     Require ($Manifest.schema -is [string] -and $Manifest.schema -ceq $expectedSchema) 'Supporting manifest role differs'
+     Require (($Manifest.scope_process_minimum -is [long] -or $Manifest.scope_process_minimum -is [int]) -and
+         $Manifest.scope_process_minimum -ge 341) 'Supporting manifest requires the unchanged341-process visibility floor'
+@@ -99,7 +107,9 @@
+         Require ($Manifest.rendering_authorized_by_this_packet -is [bool] -and -not $Manifest.rendering_authorized_by_this_packet) 'This manifest cannot authorize rendering'
+     }
+     if ($Manifest.Contains('stage')) {
+-        $expectedStage = if ($Request.fixture) { 'tiny lifecycle fixture only' } else { 'CPU cloth solve only' }
++        $expectedStage = if ($Request.fixture) { 'tiny lifecycle fixture only' }
++            elseif ($audRole) { 'CPU saved audit only' }
++            else { 'CPU cloth solve only' }
+         Require ($Manifest.stage -is [string] -and $Manifest.stage -ceq $expectedStage) 'Supporting manifest has no audit/render role'
+     }
+     $root = AbsolutePath $Manifest.output_root 'Manifest output root'
+@@ -158,10 +168,36 @@
+         $legacy = [IO.Path]::Combine([IO.Path]::GetDirectoryName($own), 'retry_quiet_capacity.py')
+         $adapter = [IO.Path]::Combine($own, 'cpu_cloth_dispatch.py')
+         Require ($manifestInputs.ContainsKey($freeze) -and $manifestInputs[$freeze] -ceq $Manifest.freeze_sha256) 'Tailored freeze input SHA pin differs'
+-        Require ($manifestInputs.ContainsKey($legacy) -and $manifestInputs[$legacy] -ceq '1798fec6de14c89cdb1057d5c39a45048c97f3c1aac0cbebe7cac8f887c6cd30') 'Unchanged quiet-capacity source SHA pin differs'
+         Require ($manifestInputs.ContainsKey($adapter) -and $manifestInputs[$adapter] -ceq '768f71618552110d53e9562707c878d0dcdfd16405936b51ce86dbb85a8c9cf6') 'Separate CPU-cloth9GiB adapter SHA pin differs'
+-        $expectedArgs = @('-I', '-B', $adapter, '--freeze', $freeze, '--stage', 'solve',
+-            '--resource-grant', ('R43_ENVELOPE_' + $Request.nonce))
++        if ($audRole) {
++            $solveFreeze = AbsolutePath $Manifest.solve_freeze_path 'Completed solve freeze'
++            $exactSolveFreeze = [IO.Path]::GetFullPath('D:/CodexArtWork/Lord_Greeting_Cape_R43/cloth_tailored_r2/dispatch_solve/SOLVE_FREEZE.json')
++            Require ([StringComparer]::OrdinalIgnoreCase.Equals($solveFreeze, $exactSolveFreeze)) 'Only the exact completed solve freeze is permitted'
++            Require ($Manifest.solve_freeze_sha256 -is [string] -and $Manifest.solve_freeze_sha256 -cmatch '\A[0-9a-f]{64}\z' -and
++                $manifestInputs.ContainsKey($solveFreeze) -and $manifestInputs[$solveFreeze] -ceq $Manifest.solve_freeze_sha256) 'Completed solve freeze SHA pin differs'
++            $candidate = AbsolutePath $Manifest.candidate_path 'Actual solved candidate'
++            Require ($Manifest.candidate_sha256 -is [string] -and $Manifest.candidate_sha256 -cmatch '\A[0-9a-f]{64}\z' -and
++                $manifestInputs.ContainsKey($candidate) -and $manifestInputs[$candidate] -ceq $Manifest.candidate_sha256) 'Actual solved candidate SHA pin differs'
++            $caseRoot = [IO.Path]::GetDirectoryName($exactFreeze)
++            $auditOut = AbsolutePath $Manifest.audit_out 'Saved audit output'
++            $casePrefix = $caseRoot.TrimEnd([char]92, [char]47) + [IO.Path]::DirectorySeparatorChar
++            Require ($auditOut.StartsWith($casePrefix, [StringComparison]::OrdinalIgnoreCase) -and
++                -not [StringComparer]::OrdinalIgnoreCase.Equals($auditOut, $caseRoot)) 'Saved audit output must be a strict child of the exact case'
++            $parentAudit = [IO.Path]::Combine([IO.Path]::GetDirectoryName($own), 'audit_exclusive.py')
++            $v8Audit = [IO.Path]::Combine($repoAbsolute, 'art', 'lord', 'varangian_base', 'remaining_actions_r39',
++                'cloth_pipeline', 'saved_audit_v8', 'run_saved_audit_v8.py')
++            $cpuAudit = [IO.Path]::Combine($own, 'next_stage_20261208', 'cpu_saved_audit.py')
++            Require ($manifestInputs.ContainsKey($parentAudit) -and $manifestInputs[$parentAudit] -ceq '338ae949795355506aaca54d7bf63f1c8ca97af4c81d5162cba4adf1a6e82ef7') 'Original saved-audit parent SHA pin differs'
++            Require ($manifestInputs.ContainsKey($v8Audit) -and $manifestInputs[$v8Audit] -ceq 'c24c0b37380eb9330af551f4e922f8668bc3726c57b3b554d575938b3d4ccf74') 'Original V8 saved-audit SHA pin differs'
++            Require ($manifestInputs.ContainsKey($cpuAudit) -and $manifestInputs[$cpuAudit] -ceq '9efd180b03b6d963e7fe80dddc2cbd862f2da2226c0ab39e3491a92c6a9f251b') 'Separate CPU saved-audit adapter SHA pin differs'
++            $expectedArgs = @('-I', '-B', $cpuAudit, '--solve-freeze', $solveFreeze, '--out', $auditOut,
++                '--resource-grant', ('R43_AUDIT9_' + $Request.nonce))
++        }
++        else {
++            Require ($manifestInputs.ContainsKey($legacy) -and $manifestInputs[$legacy] -ceq '1798fec6de14c89cdb1057d5c39a45048c97f3c1aac0cbebe7cac8f887c6cd30') 'Unchanged quiet-capacity source SHA pin differs'
++            $expectedArgs = @('-I', '-B', $adapter, '--freeze', $freeze, '--stage', 'solve',
++                '--resource-grant', ('R43_ENVELOPE_' + $Request.nonce))
++        }
+     }
+     Require ($Request.command.arguments.Count -eq $expectedArgs.Count) 'Command argument count differs from the exact allowed role'
+     for ($index = 0; $index -lt $expectedArgs.Count; $index++) {

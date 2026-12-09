@@ -97,7 +97,8 @@ class PolicyTests(unittest.TestCase):
             e.validate_sample(good_sample(), {'count': 455, 'blenders': []}, 340, 100.1)
 
     def test_only_exact_command_roles_are_constructed(self):
-        manifest = {'python_path': 'C:/bound/python.exe', 'freeze_path': 'D:/bound/FREEZE.json'}
+        manifest = {'schema': 'lord_r43_cpu_cloth_9gib_launch/1',
+                    'python_path': 'C:/bound/python.exe', 'freeze_path': 'D:/bound/FREEZE.json'}
         nonce = 'a'*32
         out = Path('C:/owned/run')
         normal = e.build_command(manifest, out, nonce, 'natural')
@@ -112,6 +113,50 @@ class PolicyTests(unittest.TestCase):
             e.build_command(manifest, out, nonce, 'blender')
         with self.assertRaises(ValueError):
             e.build_command(manifest, out, 'forged nonce', 'natural')
+
+    def test_exact_saved_audit_command_is_separate_from_solve(self):
+        manifest = {'schema': e.AUDIT_SCHEMA, 'python_path': 'C:/bound/python.exe',
+                    'solve_freeze_path': 'D:/bound/dispatch_solve/SOLVE_FREEZE.json',
+                    'audit_out': 'D:/bound/saved_audit_cpu9'}
+        command = e.build_command(manifest, Path('C:/owned/run'), 'a'*32)
+        self.assertEqual(command['arguments'], ['-I', '-B', str(e.CPU_AUDIT), '--solve-freeze',
+            manifest['solve_freeze_path'], '--out', manifest['audit_out'], '--resource-grant', 'R43_AUDIT9_'+'a'*32])
+        self.assertNotIn('--stage', command['arguments'])
+
+    def test_audit_manifest_binds_candidate_freeze_and_owned_output(self):
+        case = Path('D:/CodexArtWork/Lord_Greeting_Cape_R43/cloth_tailored_r2')
+        value = {'schema': e.AUDIT_SCHEMA, 'python_path': 'C:/bound/python.exe',
+                 'pwsh_path': 'C:/bound/pwsh.exe', 'output_root': 'C:/owned',
+                 'scope_process_minimum': 341, 'freeze_path': str(case/'FREEZE.json'),
+                 'freeze_sha256': e.FREEZE_SHA, 'solve_freeze_path': str(case/'dispatch_solve/SOLVE_FREEZE.json'),
+                 'solve_freeze_sha256': 'b'*64, 'candidate_path': 'D:/bound/candidate.blend',
+                 'candidate_sha256': 'c'*64, 'audit_out': str(case/'saved_audit_cpu9'),
+                 'stage': 'CPU saved audit only', 'rendering_authorized_by_this_packet': False}
+        files = {str(p): h for p, h in [(e.HIDDEN,e.HIDDEN_SHA),(e.PROBE,e.PROBE_SHA),
+            (e.LEGACY,e.LEGACY_SHA),(e.CPU_DISPATCH,e.CPU_DISPATCH_SHA),(e.CPU_AUDIT,e.CPU_AUDIT_SHA),
+            (e.PARENT_AUDIT,e.PARENT_AUDIT_SHA),(case/'FREEZE.json',e.FREEZE_SHA),
+            (e.R43.parent/'cloth_pipeline/saved_audit_v8/run_saved_audit_v8.py','c24c0b37380eb9330af551f4e922f8668bc3726c57b3b554d575938b3d4ccf74'),
+            (case/'dispatch_solve/SOLVE_FREEZE.json','b'*64),(Path(value['candidate_path']),'c'*64)]}
+        files.update({str(e.OWN/n): 'a'*64 for n in e.OWN_CODE})
+        files.update({str(Path(value['python_path'])):'d'*64,str(Path(value['pwsh_path'])):'e'*64})
+        value['input_files'] = files
+        # Filesystem bytes are separately enforced in production. These cases
+        # isolate the actual manifest's role/path/membership receiver only.
+        with (mock.patch.object(e,'absolute',side_effect=lambda x: Path(x)),
+              mock.patch.object(e,'digest',return_value='a'*64),
+              mock.patch.object(e,'verify_files'), mock.patch.object(e.os.path,'samefile',return_value=True)):
+            e.validate_manifest(value)
+            for key, changed in [('solve_freeze_path',str(case/'wrong.json')),
+                                 ('audit_out','D:/outside_case'),('candidate_sha256','not-a-sha'),
+                                 ('stage','CPU render'),('rendering_authorized_by_this_packet',True)]:
+                bad = dict(value); bad[key] = changed
+                with self.subTest(key=key), self.assertRaises(ValueError): e.validate_manifest(bad)
+            bad = copy.deepcopy(value); del bad['input_files'][str(Path(value['candidate_path']))]
+            with self.assertRaises(ValueError): e.validate_manifest(bad)
+            bad = copy.deepcopy(value)
+            del bad['input_files'][str(e.R43.parent/'cloth_pipeline/saved_audit_v8/run_saved_audit_v8.py')]
+            with self.assertRaisesRegex(ValueError, 'Required source/input pin missing'):
+                e.validate_manifest(bad)
 
     def test_fixture_floor_does_not_pass_real_admission(self):
         sample = good_sample()

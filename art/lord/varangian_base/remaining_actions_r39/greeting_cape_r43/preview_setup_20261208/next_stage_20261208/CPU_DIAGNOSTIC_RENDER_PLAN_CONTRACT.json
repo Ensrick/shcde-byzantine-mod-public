@@ -1,0 +1,159 @@
+{
+  "schema": "lord_r43_cpu_diagnostic_render_plan_builder_contract/1",
+  "status": "PROPOSED_UNAPPLIED; EXACT_CONTACT_REJECT_DIAGNOSTIC_ONLY",
+  "role_manifest": {
+    "schema": "lord_r43_cpu_cycles_diagnostic_render_9gib_launch/1",
+    "required_base_fields": [
+      "input_files",
+      "python_path",
+      "pwsh_path",
+      "output_root",
+      "scope_process_minimum",
+      "freeze_path",
+      "freeze_sha256"
+    ],
+    "required_render_fields": [
+      "blender_path",
+      "blender_sha256",
+      "scene_path",
+      "scene_sha256",
+      "plan_path",
+      "plan_sha256",
+      "render_grant",
+      "work_seconds",
+      "output_budget_bytes",
+      "audit_receipt_path",
+      "audit_receipt_sha256"
+    ],
+    "stage": "CPU Cycles diagnostic render only",
+    "rendering_authorized_by_this_packet": true,
+    "scope_process_minimum": 341,
+    "scene_sha256": "8e1960dc2c5a9082f4732444a6d16a108472dc0257c674a85c1a9fedc6381779",
+    "render_grant": "R43_CPU_RENDER_DIAGNOSTIC_20261208_1",
+    "work_seconds": 1200,
+    "output_budget_bytes": 805306368,
+    "input_closure": "Union of actual PLAN dependencies, PLAN itself, actual Blender/Python/pwsh executables, worker, old renderer/preparer, guard/probe/host/envelope sources, actual scene/build/audit and all source textures/appearance/hand/pixel guards. Pin actual bytes after audit closes.",
+    "audit_receipt_sha256": "e7088b198af35579512ca2e07f1fbc29da578e2a7f55efef5aa8ecf2de8ec057"
+  },
+  "private_plan": {
+    "schema": "lord_r43_cpu_cycles_diagnostic_render_plan/1",
+    "status": "FROZEN_DIAGNOSTIC_CONTACT_REJECT",
+    "role": "cpu_cycles_diagnostic_bank",
+    "resource_grant": "R43_CPU_RENDER_DIAGNOSTIC_20261208_1",
+    "max_work_seconds": 1200,
+    "outer_wall_seconds": 1500,
+    "output_budget_bytes": 805306368,
+    "scene_sha256": "8e1960dc2c5a9082f4732444a6d16a108472dc0257c674a85c1a9fedc6381779",
+    "source_body_sha256": "6d442b4e4a01992939c1c065efba8d5774eff2333c9b9bd7c1037b35a2f0b1bf",
+    "frame_range": [
+      0,
+      432,
+      2
+    ],
+    "frame_count": 217,
+    "views": {
+      "front_quarter": [
+        3,
+        -4,
+        0.1
+      ],
+      "rear_quarter": [
+        -3,
+        4,
+        0.1
+      ],
+      "right_side": [
+        -4,
+        0,
+        0.1
+      ]
+    },
+    "total_pngs": 651,
+    "dimensions": [
+      480,
+      576
+    ],
+    "private_plan_and_render_receipt_root": "REPO/.codex-tmp/lord-greeting-preview-20261208",
+    "output": "Fresh direct C:/CodexArtReviews child with lord-greeting- prefix",
+    "other_required_fields": [
+      "scene",
+      "hand_profile",
+      "hand_profile_sha256",
+      "receipt",
+      "frames",
+      "cape_object",
+      "scope",
+      "dependencies",
+      "build_receipt",
+      "audit_receipt",
+      "audit_receipt_sha256",
+      "diagnostic_only",
+      "author_approved",
+      "export_allowed",
+      "install_allowed"
+    ],
+    "existing_audit_receipt_input": "May stay at the existing immutable D case RESULTS.json; no new D plan or render-receipt writes.",
+    "audit_receipt_sha256": "e7088b198af35579512ca2e07f1fbc29da578e2a7f55efef5aa8ecf2de8ec057",
+    "diagnostic_only": true,
+    "author_approved": false,
+    "export_allowed": false,
+    "install_allowed": false
+  },
+  "envelope": {
+    "fresh_physical_gib": 9,
+    "fresh_process_and_system_commit_gib": 16,
+    "stability_seconds": 60,
+    "queue_seconds": 90,
+    "zero_other_blender_required": true,
+    "job_commit_cap_gib": 3,
+    "runtime_physical_floor_gib": 4,
+    "runtime_commit_floor_gib": 6,
+    "native_child_wall_seconds": 1500,
+    "guardian_wall_seconds": 1650,
+    "fresh_after_compile_and_all_hashes": true
+  },
+  "render_settings": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 8,
+    "use_denoising": true,
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_use_gpu": false,
+    "threads": 2
+  },
+  "copied_child_environment": {
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "HIP_VISIBLE_DEVICES": "-1",
+    "ROCR_VISIBLE_DEVICES": "-1"
+  },
+  "storage": "Root runs Retention, then Check on the actual C review output with conservative0.75GiB new peak (or larger total peak if encoding concurrently), preserving100GiB C reserve. Do not render if it fails. Keep PLAN/frozen recipes/receipts outside disposable review. Remove full frames after retained verified video; Retention after review.",
+  "limits": "Strict exact-REJECT diagnostic only. Existing production PASS worker and gates remain unchanged. No promotion, export, installation or author acceptance. Cameras/material setup/body/clock preserved; engine changes to CPU Cycles8. Source-only preparation is not actual rendering.",
+  "actual_reject_precondition": {
+    "status": "REJECT: actual measured contact(s); no promotion",
+    "candidate_sha256": "8e1960dc2c5a9082f4732444a6d16a108472dc0257c674a85c1a9fedc6381779",
+    "actual_saved_integer_contact_frames": 433,
+    "actual_self_frames": 433,
+    "raw_replay_half_and_integer_samples": 865,
+    "total_body_crossings": 294,
+    "total_nonadjacent_self_crossings": 1229,
+    "actual_result_not_available_during_preparation": false,
+    "audit_receipt_sha256": "e7088b198af35579512ca2e07f1fbc29da578e2a7f55efef5aa8ecf2de8ec057"
+  },
+  "diagnostic_receipt": {
+    "status": "COMPLETE_WIP_CONTACT_AUDIT_FAILED_CPU_RENDER_BANK",
+    "diagnostic_only": true,
+    "author_approved": false,
+    "export_allowed": false,
+    "install_allowed": false,
+    "audit_status": "REJECT: actual measured contact(s); no promotion",
+    "audit_receipt_sha256": "e7088b198af35579512ca2e07f1fbc29da578e2a7f55efef5aa8ecf2de8ec057",
+    "total_body_crossings": 294,
+    "total_nonadjacent_self_crossings": 1229,
+    "records": 651,
+    "visible_WIP_caption": "Packager overlays WIP/contact audit failed; source scene appearance is unchanged"
+  }
+}
