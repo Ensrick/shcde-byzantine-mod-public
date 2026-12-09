@@ -11,17 +11,17 @@ column meanings: [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md). Verdicts and 
 | 3 | Melee 1, overhead chop | B3 Danish chop | Overhead R9 (eb8ed8de) | 3D-APPROVED: "That should work"; author 2026-10-05: the two swings are enough | Render and install (R9's 4.21 mm recovery grip error and haft/armour contacts noted, not blocking) | [ ] |
 | 4 | Melee 2 | B3 Danish cut | Horizontal chop R21 (9186157b) | 3D-APPROVED: "Good! Next" | Render and install | [ ] |
 | 5 | Celebrate | B3 cheer | Victory cheer R1 (0f5d2d9f) | 3D-APPROVED: "Ok, good! next!" | Garment fit, then render | [ ] |
-| 6 | Death A (disease) | B3 backward fall | Melee death R4 (fd93c652) without the blood splatter | Decided by the author 2026-10-06 | Render from R4 without blood | [ ] |
-| 7 | Death C (melee) | B3 forward fall | [Early ragdoll R4](review_tools/danish_melee_early_ragdoll_r4/README.md) with the blood effect adapted to the new landing | Whole-body stiffness reported on R3 on 2026-12-09. R4 proposed for 3D review. | Review the ragdoll transition, fall and blood effects. | [ ] |
+| 6 | Death A (disease) | B3 backward fall | Use the approved early ragdoll R4 melee motion with the blood hidden. The October forward fall (fd93c652) remains a historical approval. | Same motion as melee without blood, per the October 6 author decision. | Prepare the blood-free variant for production. | [ ] |
+| 7 | Death C (melee) | B3 forward fall | [Early ragdoll R4](review_tools/danish_melee_early_ragdoll_r4/README.md) with blood | 3D-APPROVED 2026-12-09: "Good, next?" [Exact verdict](review_tools/danish_melee_early_ragdoll_r4/AUTHOR_APPROVAL_2026-12-09.json). Axe-to-armor contact during settling remains documented. | Freeze the approved scene for production sprite review. | [ ] |
 | 8 | Death B (arrow) | B3 arrow death | Arrow death R2 (65680f6e): limp the instant the arrow hits, axe falls from his hands, back onto the shield | 3D-APPROVED 2026-10-06: "Excellent." | Render and install | [ ] |
 | 9 | Ladder climb | none | [Full R3 climb with tucked axe](review_tools/danish_held_climb_r3/README.md). Right hand grips below the head. Left hand and both feet climb two rungs. | 3D-APPROVED 2026-12-09. [Exact verdict](review_tools/danish_held_climb_r3/AUTHOR_APPROVAL_2026-12-09.json). The retained cloth and arm armor have some overlap. | Use the approved R3 climb. Final fitting and native ladder routing remain open. | [ ] |
 
 Native coverage in game: 8 of 8 blocks (placeholder art), 0 of 1 ladder block. Current-model
-motion decisions: R3 climb is approved. The melee arm correction and blood effect await review.
+motion decisions: the displayed greataxe motions are approved. The disease slot reuses the approved melee fall without blood.
 
 ## What is left (2026-10-05)
 
-2. Melee death: review the early ragdoll R4 and the blood effect on the new landing.
+2. Disease death: prepare the approved early ragdoll fall with blood hidden.
 3. Ladder climb R3 was approved on 2026-12-09.
    Final sleeve and cloak fitting and native ladder routing remain open.
    Stance R3 feet were accepted on 2026-10-07 ("The feet appear fixed!").
