@@ -1,0 +1,38 @@
+{
+  "schema": "lord_r43_greeting_preview_author_approval/1",
+  "client_date": "2026-12-09",
+  "author_quote": "That's good",
+  "state": "AUTHOR_APPROVED_SHOWN_FULL_MOTION_PREVIEW",
+  "reviewed": {
+    "file": "Lord_Greeting_WIP_Contact_Audit_Failed.mp4",
+    "sha256": "02ea4ea2f086184bbc77c4225311d6d60eef9e936965b9cdb71ad9298d714f6b",
+    "bytes": 575331,
+    "views": [
+      "front_quarter",
+      "rear_quarter",
+      "right_side"
+    ],
+    "video_dimensions": [
+      960,
+      424
+    ],
+    "frames": 217,
+    "fps": 30,
+    "duration_seconds": 7.233333333333333
+  },
+  "candidate_sha256": "8e1960dc2c5a9082f4732444a6d16a108472dc0257c674a85c1a9fedc6381779",
+  "protected_body_sha256": "6d442b4e4a01992939c1c065efba8d5774eff2333c9b9bd7c1037b35a2f0b1bf",
+  "retained_contact_audit": {
+    "status": "REJECT: actual measured contact(s); no promotion",
+    "sha256": "e7088b198af35579512ca2e07f1fbc29da578e2a7f55efef5aa8ecf2de8ec057",
+    "body_crossing_pairs": 294,
+    "self_crossing_pairs": 1229,
+    "body_phases": 433,
+    "self_phases": 433,
+    "replay_samples": 865
+  },
+  "scope": "Visual approval of the exact shown greeting motion and appearance. The cape contact correction remains open.",
+  "production_action_accepted": false,
+  "export_ready": false,
+  "installed": false
+}

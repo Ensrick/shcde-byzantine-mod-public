@@ -1,6 +1,6 @@
 {
   "schema": "lord_r43_cape_shoulder_review/1",
-  "status": "FULL_SOLVE_SAVED; CONTACT_AUDIT_REJECTED; COMPLETE_WIP_PREVIEW_AUTHOR_PENDING",
+  "status": "FULL_SOLVE_SAVED; CONTACT_AUDIT_REJECTED; FULL_MOTION_PREVIEW_AUTHOR_APPROVED",
   "date": "2026-10-15",
   "request": "Natural shoulder drape with the exact R42 body animation; complete three-angle preview.",
   "protected_body": {
@@ -133,7 +133,7 @@
   "export_ready": false,
   "installed": false,
   "next": [
-    "Review the full WIP front/rear/side greeting; approved opening fit and exact R42 body remain protected.",
+    "Preserve the accepted three-angle greeting as the visual reference, including the opening fit and body motion.",
     "Correct cape/helmet contact during body42..57 and nonadjacent self contacts in a separate cape-only candidate; do not exempt or relabel this rejected audit.",
     "Rerun unchanged preservation/contact/replay checks and complete visual review before export or installation."
   ],
@@ -170,5 +170,7 @@
     "self_phases": 433,
     "replay_samples": 865
   },
-  "preview_setup": "preview_setup_20261208/SETUP.json"
+  "preview_setup": "preview_setup_20261208/SETUP.json",
+  "author_preview_approved": true,
+  "motion_preview_approval": "approved_motion_preview/AUTHOR_APPROVAL.json"
 }

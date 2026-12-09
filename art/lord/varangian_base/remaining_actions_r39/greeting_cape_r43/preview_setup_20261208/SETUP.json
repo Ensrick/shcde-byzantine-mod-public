@@ -1,7 +1,7 @@
 {
   "schema": "lord_r43_full_greeting_preview_setup/1",
   "client_date_started": "2026-12-08",
-  "status": "FULL_NATIVE_SOLVE_SAVED; CONTACT_REJECTED; FULL_DIAGNOSTIC_PREVIEW_VERIFIED",
+  "status": "FULL_NATIVE_SOLVE_SAVED; CONTACT_REJECTED; DIAGNOSTIC_PREVIEW_AUTHOR_APPROVED",
   "scope": "Read-only complete greeting preview; no body/model changes, game launch, sprite export or installation.",
   "protected_body_sha256": "6d442b4e4a01992939c1c065efba8d5774eff2333c9b9bd7c1037b35a2f0b1bf",
   "approved_fit": "../approved_shoulder_fit/AUTHOR_APPROVAL.json",
@@ -191,5 +191,7 @@
   "author_accepted": false,
   "export_allowed": false,
   "installed": false,
-  "client_date_completed": "2026-12-09"
+  "client_date_completed": "2026-12-09",
+  "author_preview_approved": true,
+  "motion_preview_approval": "../approved_motion_preview/AUTHOR_APPROVAL.json"
 }

@@ -1,7 +1,7 @@
 {
   "schema": "lord_greeting_proposed_current/1",
   "template": true,
-  "status": "R42_BODY_RETAINED; R43_COMPLETE_CONTACT_REJECTED_DIAGNOSTIC_AUTHOR_PENDING",
+  "status": "R42_BODY_RETAINED; R43_PREVIEW_AUTHOR_APPROVED; CAPE_CONTACT_REJECTED",
   "selection_enabled": false,
   "runtime_selection_enabled": false,
   "action_id": "greeting_r42",
@@ -126,6 +126,8 @@
     "quality_passed": false,
     "author_accepted": false,
     "export_allowed": false,
-    "installed": false
+    "installed": false,
+    "author_preview_approved": true,
+    "motion_preview_approval": "greeting_cape_r43/approved_motion_preview/AUTHOR_APPROVAL.json"
   }
 }
