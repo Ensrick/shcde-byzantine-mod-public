@@ -1,6 +1,6 @@
 # Danish greataxe ladder climb R3
 
-Full 3D preview for author review. The author requested that the greataxe stay
+3D-approved on 2026-12-09. [Exact author verdict](AUTHOR_APPROVAL_2026-12-09.json). The author requested that the greataxe stay
 tucked close during the full climb. The right hand grips just below the head,
 and the left hand and both feet climb the existing 30-degree ladder.
 

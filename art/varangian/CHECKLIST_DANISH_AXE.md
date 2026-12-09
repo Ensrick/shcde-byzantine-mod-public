@@ -14,17 +14,17 @@ column meanings: [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md). Verdicts and 
 | 6 | Death A (disease) | B3 backward fall | Melee death R4 (fd93c652) without the blood splatter | Decided by the author 2026-10-06 | Render from R4 without blood | [ ] |
 | 7 | Death C (melee) | B3 forward fall | Forward melee death R4 (fd93c652): eased chest-blow recoil, hang, slump, ragdoll fall; axe knocked loose | 3D-APPROVED 2026-10-06: "Excellent!" | Blood version R1 (96f7030a) awaiting verdict; phase mapping, render and install | [ ] |
 | 8 | Death B (arrow) | B3 arrow death | Arrow death R2 (65680f6e): limp the instant the arrow hits, axe falls from his hands, back onto the shield | 3D-APPROVED 2026-10-06: "Excellent." | Render and install | [ ] |
-| 9 | Ladder climb | none | [Full R3 climb with tucked axe](review_tools/danish_held_climb_r3/README.md). Right hand grips just below the head, 14 cm closer to the body than the prior wide trial. Left hand and both feet climb the two rungs. | PROPOSED 2026-12-08, author review pending. 289 sampled axe surface checks clear. The retained cloth and arm armor have some overlap. | Review the full ascent and carry. Final fitting and runtime ladder routing remain open. | [ ] |
+| 9 | Ladder climb | none | [Full R3 climb with tucked axe](review_tools/danish_held_climb_r3/README.md). Right hand grips below the head. Left hand and both feet climb two rungs. | 3D-APPROVED 2026-12-09. [Exact verdict](review_tools/danish_held_climb_r3/AUTHOR_APPROVAL_2026-12-09.json). The retained cloth and arm armor have some overlap. | Use the approved R3 climb. Final fitting and native ladder routing remain open. | [ ] |
 
 Native coverage in game: 8 of 8 blocks (placeholder art), 0 of 1 ladder block. Current-model
-approvals: 8 of 9 (walk, idle, both swings, celebrate, melee death, disease death = melee without blood).
+motion decisions: all 9 required motions are approved or selected, including the R3 climb. The blood effect on the approved melee fall still awaits a verdict.
 
 ## What is left (2026-10-05)
 
 2. Melee death: blood version R1 for your verdict (the disease death is R4 without it).
-3. Ladder climb: axe in the right hand just under its head, climbing with the left hand and both feet;
-   bring the axe in close to the body (author 2026-10-07), then build the full climb.
-   Stance R3 feet accepted 2026-10-07 ("The feet appear fixed!"); redo movements on it as directed.
+3. Ladder climb R3 was approved on 2026-12-09.
+   Final sleeve and cloak fitting and native ladder routing remain open.
+   Stance R3 feet were accepted on 2026-10-07 ("The feet appear fixed!").
 4. Production, after the animations: choose which approved idle fills the native idle block,
    render the atlas from the approved scenes, install, then verify in game. Ladder climbing also
    needs its runtime route.
