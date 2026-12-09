@@ -1,0 +1,68 @@
+# Arabian tent candidate, December 8, 2026
+
+**In development. The live game still has the 0.1.0.1 editor voice test.**
+
+The captured play-session log identifies the installed DLL as `85858369…`. It
+loaded the 20-clip bank and bound the voice bridge. The editor button attached,
+but the session recorded zero Mameluk identities, custom routes, and native
+passthrough decisions. That build identifies units created with its own editor
+button. It has no way to identify a recruit from an ordinary tent. The log does
+not establish the outcome of a particular editor click or the user's audio mix.
+
+## Candidate behavior
+
+- Copies the Bedouin row's 69-unit horizontal pitch. The Arabian tent's seven
+  portraits, purchase targets and rally controls move together. The eighth slot
+  is a Mameluk with a mounted portrait from the source art. Only the local
+  player's Arabian tent changes.
+- Uses a provisional 240-gold price. The SDK checks gold and peasant availability
+  and reports the exact paid reservation. Only its global unit ID is added to the
+  Mameluk save data. The regular Horse Archer and Border Rider keep their routes.
+- Adds the VA recruitment line after payment. The 19 selection/order lines use
+  the existing Preview voice bridge through APIShared. The actor's 20 recorded
+  clips are unchanged. Playback is still unverified in a real game.
+- The two armour and two weapon choices use separate no-repeat pools. A reload
+  preserves loadouts and both pools. The previous identity payload is readable;
+  the old plugin cannot read newly saved loadouts, so preserve older saves for
+  any rollback. The mounted melee-priority controller can read the exact unit.
+  Health, attack and defensive balance are still at the carrier's values.
+
+## Export and verification
+
+`export_bank.py` replays the hash-pinned private scenes and accepts `--only`
+for bounded actions. Run it with the repository, private design checkout,
+preserved art, Blender executable and an owned `_work` directory. It exports one
+track at a time, writes checksums for completed frames and packs eight directions
+into palette-mask and colour atlases. Interrupted runs resume only from matching
+source, recipe and frame checksums. Raw files are removed after atlas readback.
+
+One complete 32-phase scale/saber idle packed into five colour/mask pairs with
+256 exact frame readbacks, working team coverage and a geometric ground shadow.
+The source-only riding bow and lamellar lance melee pilots ran successfully. The
+next full render stopped at the 5 GiB available RAM floor. The first complete
+export took about 15 minutes with one Blender thread, peaking at about 2.6 GiB.
+Solid chestnut pilots passed with both armour types, and the lamellar pilot
+resumed all eight frames from matching checkpoints in six seconds. Final banks need the five
+solid coats and the approved armour finishes. No bay coat is planned. The current
+moving-bow export couples the gait to shot phase. It still needs independently
+routed gait and shooting layers from the R116 proof before gameplay promotion.
+
+The newer candidate compiles, and its 583 offline checks cover recording routes,
+save/load, appearance pools and frame direction. All 20 decoded recordings match
+the private masters. The installed XAML and Preview/SDK metadata contracts pass
+on the live and rig stacks. Candidate ABI checks passed on SE 2.14.6 and 2.15.2;
+these checks do not exercise the live click, native reservation, renderer or audio.
+
+## Release gates
+
+The release script refuses incomplete atlases before producing an installable
+bundle. Finish the sprite export, move the mounted bow to independent clocks,
+review the in-game balance, and resolve the downloaded helmet wrap's missing
+licence evidence before a distributable build. The original wrap and costume
+remain in the private source scenes. No files have been written to either game
+installation for this candidate. Promotion to the live install also needs the
+author's named approval for the staged Script Extender 2.15.2 / APIShared 0.84.0
+cohort. Build from a commit, use the scoped install transaction, then verify
+G0 startup and the actual recruitment path. `check_log.py --paid` requires the
+eight controls, exact paid ID, actual clip readback, custom sprite assignment and
+a routed line. Silent checks cannot establish what the user hears in play.

@@ -1,5 +1,8 @@
 # Mameluk dialogue: isolated editor voice test
 
+The instructions below describe installed version 0.1.0.1. For the playable
+Arabian tent candidate and work remaining, see [Tent integration](TENT_INTEGRATION.md).
+
 This adds **Place Mameluk (voice test)** below the existing developer buttons on
 the editor's troop pages. The unit temporarily uses **Horse Archer art and native
 stats**. It is not the completed Mameluk gameplay unit or a paid recruitment path.

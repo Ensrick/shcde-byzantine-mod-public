@@ -22,7 +22,7 @@ namespace MamelukVoiceTest
             if(instance==null || instance.FieldType!=typeof(MainViewModel))
                 throw new MissingFieldException("MainViewModel.instance contract differs");
         }
-        private static MainViewModel VM() => instance?.GetValue(null) as MainViewModel;
+        internal static MainViewModel VM() => instance?.GetValue(null) as MainViewModel;
         internal void Update()
         {
             if(failed) return;
@@ -35,6 +35,11 @@ namespace MamelukVoiceTest
                 panel.Visibility=Active ? Visibility.Visible : Visibility.Hidden;
                 panel.IsHitTestVisible=Active;
                 spawn.IsEnabled=runtime.Ready && Active && !SHCDESE.API.GameNetworkAPI.IsMultiplayerGame();
+                if (runtime.ArtAvailable && (string)spawn.Content != "Place Mameluk")
+                {
+                    spawn.Content = "Place Mameluk";
+                    spawn.ToolTip = "Place the custom Mameluk. Select him and issue orders to hear the Arabic dialogue.";
+                }
             }
             catch(Exception ex)
             {

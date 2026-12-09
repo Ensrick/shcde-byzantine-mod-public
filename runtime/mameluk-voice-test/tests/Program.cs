@@ -4,6 +4,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text.Json;
 
+if (args.Length != 1) throw new ArgumentException("Pass the MamelukRiderVoices.dat bank to test.");
 int checks=0;
 void Check(bool ok){if(!ok)throw new Exception("Check "+checks+" failed");checks++;}
 foreach(string suffix in VoicePolicy.Suffixes)
@@ -24,7 +25,39 @@ var ids=new Identities();Check(!ids.Add(0));Check(ids.Add(42));Check(!ids.Add(42
 byte[] saved=ids.Save();ids.Clear();Check(ids.Count==0);ids.Load(saved);Check(ids.Has(42,74));ids.Remove(42);Check(!ids.Has(42,74));
 foreach(byte[] bad in new[]{new byte[1],new byte[8],new byte[]{49,76,77,77,1,0,0,0,0,0,0,0},new byte[]{49,76,77,77,2,0,0,0,42,0,0,0,42,0,0,0}})
 {ids.Add(42);try{ids.Load(bad);throw new Exception("Accepted invalid identity");}catch(InvalidDataException){checks++;}Check(ids.Count==0);}
+ids.Load(new byte[]{49,76,77,77,1,0,0,0,42,0,0,0});
+Check(ids.Has(42,74) && ids.Get(42,74,out _));
+int[] rolls = {1,0,0,0};
+int nextRoll = 0;
+var shuffled = new Identities(() => rolls[nextRoll++]);
+Check(shuffled.Add(1) && shuffled.Get(1,74,out var first) && first.Lance && !first.Lamellar);
+Check(!shuffled.Add(1) && nextRoll == 2);
+shuffled.Load(shuffled.Save());
+Check(shuffled.Get(1,74,out var same) && same.Lance && !same.Lamellar);
+Check(shuffled.Add(2) && shuffled.Get(2,74,out var second) && !second.Lance && second.Lamellar && nextRoll == 2);
+Check(shuffled.Add(3) && shuffled.Get(3,74,out var third) && !third.Lance && !third.Lamellar);
+Check(shuffled.Add(4) && shuffled.Get(4,74,out var fourth) && fourth.Lance && fourth.Lamellar && nextRoll == 4);
+byte[] corruptLoadout = shuffled.Save(); corruptLoadout[^1] = 7;
+try { shuffled.Load(corruptLoadout); throw new Exception("Accepted invalid loadout."); }
+catch (InvalidDataException) { Check(shuffled.Count == 0); }
 Check(VoicePolicy.Active(true,true,1,51,20));Check(!VoicePolicy.Active(false,true,1,51,20));Check(!VoicePolicy.Active(true,true,1,1,1));
+for (int horse = 0; horse < 8; horse++)
+for (int target = 0; target < 8; target++)
+{
+    int expected = (horse - target + 8) % 8;
+    var stopped = SpriteRoute.Resolve(945 + horse, 273 + 21 * 8 + target, false, true, false);
+    var moving = SpriteRoute.Resolve(273 + horse, 273 + 21 * 8 + target, true, false, true);
+    Check(stopped.Action == "saber_standing_" + expected && stopped.Index(32) == 21 * 8 + horse);
+    Check(moving.Action == "lance_riding_" + expected && moving.Index(32) == 21 * 8 + horse);
+}
+Check(SpriteRoute.Resolve(128, 128, true, true, false).Index(32) == 255);
+Check(SpriteRoute.Resolve(128, 128, false, false, true).Action == "lance_gallop");
+Check(SpriteRoute.Resolve(272, 272, false, false, true).Index(18) == 143);
+Check(SpriteRoute.Resolve(752, 752, false, false, false).Index(24) == 191);
+Check(SpriteRoute.Resolve(753, 753, false, false, false).Action == "saber_arrow_death");
+Check(SpriteRoute.Resolve(1201, 1201, false, false, false).Action == "saber_idle");
+Check(SpriteRoute.Resolve(1201, 1201, false, false, true, true, 63).Index(32) == 248);
+Check(SpriteRoute.Resolve(529, 529, false, false, false).Action == null);
 byte[] bank=File.ReadAllBytes(args[0]);var pack=VoicePack.Parse(bank);Check(pack.Count==20);
 foreach(byte[] bad in new[]{bank[..^1],new byte[10],new byte[bank.Length+1]})
 {try{VoicePack.Parse(bad);throw new Exception("Accepted invalid bank");}catch(InvalidDataException){checks++;}}

@@ -9,8 +9,12 @@ using UnityEngine;
 
 namespace MamelukVoiceTest
 {
-    [BepInPlugin("MamelukVoiceTest","Mameluk voice test","0.1.0.1")]
+    [BepInPlugin("MamelukVoiceTest","Mameluk cavalry","0.2.0")]
     [BepInDependency("000shcdese","2.14.3")]
+    [BepInDependency("byzantine.sdk")]
+    [BepInDependency("APIShared_Serp","0.73.4")]
+    [BepInDependency("ByzantineMountedHybrid")]
+    [BepInDependency("ByzantinePreview")]
     public sealed class Plugin:BaseUnityPlugin
     {
         internal static Runtime Current;
@@ -20,7 +24,8 @@ namespace MamelukVoiceTest
         private void Awake()
         {
             log=Logger; directory=Path.GetDirectoryName(Info.Location);
-            if(!Config.Bind("General","Enabled",true,"Editor-only exact Mameluk voice identity, Horse Archer placeholder art/stats.").Value) return;
+            if(!Config.Bind("General","Enabled",true,"Enable Mameluk recruitment, appearance and dialogue in singleplayer.").Value) return;
+            Runtime.Price = Config.Bind("Recruitment", "Gold", 240, "Provisional Mameluk gold price at the Arabian mercenary tent.").Value;
             CrusaderLibrary.Instance.LibraryLoaded+=_=>Start();
         }
         private static void Start()
@@ -39,5 +44,9 @@ namespace MamelukVoiceTest
         internal static string Hash(byte[] raw)
         { using(var sha=SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(raw)).Replace("-","").ToLowerInvariant(); }
     }
-    public sealed class Driver:MonoBehaviour { private void Update()=>Plugin.Current?.Update(); }
+    public sealed class Driver:MonoBehaviour
+    {
+        private void Update() => Plugin.Current?.Update();
+        private void LateUpdate() => Plugin.Current?.PaintUnits();
+    }
 }

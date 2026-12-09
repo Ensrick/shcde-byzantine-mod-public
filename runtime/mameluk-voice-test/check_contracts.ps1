@@ -13,6 +13,9 @@ try {
     $enum=$se.MainModule.GetType($field.FieldType.FullName)
     $value=$enum.Fields | Where-Object Name -eq 'CHIMP_TYPE_ARAB_HORSEMAN'
     Require ($enum.IsEnum -and $value.Constant -eq 74) 'actual GameUnit carrier enum Horse Archer=74'
+    $structures=$se.MainModule.GetType('SHCDESE.Interop.eStructs')
+    $tent=$structures.Fields | Where-Object Name -eq 'STRUCT_CAMPGROUND'
+    Require ($structures.IsEnum -and $tent.Constant -eq 55) 'actual Arabian mercenary tent building enum=55'
     $game=Read-Assembly 'Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll'
     $engine=$game.MainModule.GetType('EngineInterface')
     $lock=$engine.Fields | Where-Object Name -eq 'threadLock'
@@ -29,6 +32,26 @@ try {
     $owner=$preview.MainModule.GetType('ByzantinePreview.HopliteAudioRuntime')
     $queue=$owner.Methods | Where-Object Name -eq 'QueueSpeech'
     Require (($queue.Body.Instructions | Where-Object {$_.Operand -and $_.Operand.ToString().Contains('ByzantineVoiceBridge::Resolve')}).Count -eq 1) 'actual native speech owner queues through same managed bridge'
+    $sharedQueue=$owner.Methods | Where-Object Name -eq 'RouteApiShared'
+    Require (($sharedQueue.Body.Instructions | Where-Object {$_.Operand -and $_.Operand.ToString().Contains('ByzantineVoiceBridge::Resolve')}).Count -eq 1) 'actual APIShared speech owner queues through same managed bridge'
     $loader=$owner.Methods | Where-Object Name -eq 'LoadClip'
     Require (($loader.Body.Instructions | Where-Object {$_.Operand -and $_.Operand.ToString().Contains('ByzantineVoiceBridge::LoadClip')}).Count -eq 1) 'actual asynchronous clip owner loads through same managed bridge'
+    $sdk=Read-Assembly 'BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll'
+    $recruit=$sdk.MainModule.GetType('ByzantineSdk.GameRecruitmentAPI')
+    $create=$recruit.Methods | Where-Object Name -eq 'CreateSession'
+    Require ($create.Count -eq 1 -and $create.IsPublic -and $create.Parameters.Count -eq 4 -and $create.ReturnType.Name -eq 'RecruitmentSession') 'actual SDK verified recruitment session factory'
+    $reserve=$sdk.MainModule.GetType('ByzantineSdk.RecruitmentReservation')
+    foreach($property in @('UnitId','UnitGlobalId','BuildingId','BuildingGlobalId','GoldPaid')) {
+        Require (($reserve.Properties | Where-Object Name -eq $property).Count -eq 1) "actual SDK paid reservation identity includes $property"
+    }
+    $xamlPath=Join-Path $GamePath 'BepInEx/plugins/000shcdese/Override/Assets/GUI/XAMLResources/HUD_Buildings.xaml'
+    if (Test-Path -LiteralPath $xamlPath) {
+        [xml]$xaml=Get-Content -LiteralPath $xamlPath -Raw
+        $arabian=$xaml.SelectNodes('//*[local-name()="Grid" and @Name="MercPostPanel"]/*[local-name()="Button" and starts-with(@CommandParameter,"CHIMP_TYPE_ARAB_")]')
+        $bedouin=$xaml.SelectNodes('//*[local-name()="Grid" and @Name="BedouinStockadePanel"]/*[local-name()="Button" and starts-with(@CommandParameter,"CHIMP_TYPE_BEDOUIN_")]')
+        $expected=@('CHIMP_TYPE_ARAB_BOW','CHIMP_TYPE_ARAB_SLAVE','CHIMP_TYPE_ARAB_SLINGER','CHIMP_TYPE_ARAB_ASSASIN','CHIMP_TYPE_ARAB_HORSEMAN','CHIMP_TYPE_ARAB_SWORDSMAN','CHIMP_TYPE_ARAB_GRENADIER')
+        Require ($arabian.Count -eq 7 -and (($arabian.CommandParameter -join ',') -eq ($expected -join ','))) 'installed Arabian tent has seven original purchase controls in order'
+        $starts=@($bedouin | ForEach-Object { [int](($_.Margin -split ',')[0]) } | Sort-Object)
+        Require ($bedouin.Count -eq 8 -and ($starts -join ',') -eq '5,74,143,212,281,350,419,488') 'installed Bedouin template has eight 69-unit slots'
+    } else { Write-Output 'UNOBSERVED installed XAML override absent; require gameplay tent layout readback' }
 } finally {foreach($a in $assemblies){$a.Dispose()}}

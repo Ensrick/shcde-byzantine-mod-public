@@ -22,6 +22,7 @@ namespace MamelukVoiceTest
         private delegate int StartMapper(int item);
         private delegate void PlaceMapper(int item,int x,int y,int size,int player,bool inGame,bool construction,int mouse);
         private readonly ManualLogSource log;
+        private readonly string directory;
         private readonly VoicePack pack;
         private readonly Identities ids=new Identities();
         private readonly object gate=typeof(EngineInterface).GetField("threadLock",BindingFlags.Static|BindingFlags.NonPublic)?.GetValue(null)
@@ -36,6 +37,7 @@ namespace MamelukVoiceTest
         private StartMapper startOriginal;
         private PlaceMapper placeOriginal;
         private bool arming,armed,registered,failed;
+        private bool cleanedUp;
         private int depth,placementThread,routes,defaults;
         private float nextCounter,bindDeadline;
         private Type bridgeType;
@@ -43,7 +45,7 @@ namespace MamelukVoiceTest
         internal bool Ready {get;private set;}
         internal Runtime(ManualLogSource log,string directory)
         {
-            this.log=log; panel=new EditorPanel(this,log);
+            this.log=log; this.directory=directory; panel=new EditorPanel(this,log);
             byte[] raw=File.ReadAllBytes(Path.Combine(directory,"MamelukRiderVoices.dat"));
             if(Plugin.Hash(raw)!=BankHash) throw new InvalidDataException("Mameluk voice bank hash differs");
             pack=VoicePack.Parse(raw);
@@ -59,9 +61,9 @@ namespace MamelukVoiceTest
                 throw new InvalidOperationException("Horse Archer enum contract differs");
             if(!ModSaveDataAPI.Instance.RegisterModDataHandler(SaveKey,
                 c=>{lock(gate) return ids.Save();},
-                (bytes,c)=>{lock(gate){armed=false;try{ids.Load(bytes);Evidence("profile","key=Mameluk source=save identities="+ids.Count+" stats=native");}
+                (bytes,c)=>{lock(gate){armed=false;paidSpeech.Clear();try{ids.Load(bytes);Evidence("profile","key=Mameluk source=save identities="+ids.Count+" stats=native");}
                     catch(Exception ex){ids.Clear();Fail(ex);}}},
-                ()=>{lock(gate){ids.Clear();deleting.Clear();armed=false;Evidence("profile","key=Mameluk source=clear identities=0 stats=native");}}))
+                ()=>{lock(gate){ids.Clear();deleting.Clear();paidSpeech.Clear();armed=false;Evidence("profile","key=Mameluk source=clear identities=0 stats=native");}}))
                 throw new InvalidOperationException("Duplicate Mameluk save owner");
             registered=true;
             events.Add(UnitR3EventHooks.OnUnitCreate.Observable.Subscribe(a=>
@@ -93,7 +95,7 @@ namespace MamelukVoiceTest
             placeOriginal=placeHook.GenerateTrampoline<PlaceMapper>();
             bindDeadline=Time.realtimeSinceStartup+45;
             Evidence("registry","key=Mameluk fields=saved_identity_only hook=OnUnitCreate.Post;ManagedVoiceBridge composition=after_existing_voice_owner stats_written=none art_written=none");
-            Evidence("profile","key=Mameluk carrier=74 art=HorseArcher_placeholder stats=native recruitment=editor_only");
+            Evidence("profile","key=Mameluk carrier=74 art=awaiting_bank_check stats=native recruitment=awaiting_bank_check");
         }
         private int StartDetour(int item)
         { armed=false; int result=startOriginal(item); if(arming&&item==Mapper&&result>=0) armed=true; return result; }
@@ -111,10 +113,20 @@ namespace MamelukVoiceTest
         }
         internal void Update()
         {
-            if(failed)return;
+            if (failed)
+            {
+                if (!cleanedUp)
+                {
+                    cleanedUp = true;
+                    DisposeRecruitment();
+                    panel.Detach();
+                }
+                return;
+            }
             try
             {
                 if(!Ready) Bind();
+                if (Ready) UpdateRecruitment();
                 panel.Update();
                 if(!panel.Active||MainControls.instance==null||MainControls.instance.CurrentAction!=7||MainControls.instance.CurrentSubAction!=Mapper) armed=false;
                 Probe();
@@ -187,8 +199,15 @@ namespace MamelukVoiceTest
             clips[name]=clip;log.LogInfo("[MMVOX] clip=decoded name="+name+" frames="+entry.Samples+" pcm_sha256="+Plugin.Hash(pcm));return clip;
         }
         private void Fail(Exception ex)
-        {if(failed)return;failed=true;Ready=false;armed=false;log.LogError("[MMVOX] state=faulted "+ex);try{panel.Detach();}catch(Exception cleanup){log.LogWarning(cleanup.Message);}}
+        {
+            if (failed) return;
+            failed = true;
+            Ready = false;
+            armed = false;
+            log.LogError("[MMVOX] state=faulted " + ex);
+            // Detach Unity controls on the next driver frame, even when speech routing failed on a worker.
+        }
         public void Dispose()
-        {failed=true;Ready=false;armed=false;panel.Detach();harmony.UnpatchSelf();placeHook?.Dispose();startHook?.Dispose();foreach(var e in events)e.Dispose();if(registered)ModSaveDataAPI.Instance.UnregisterModDataHandler(SaveKey);foreach(var c in clips.Values)if(c!=null)UnityEngine.Object.Destroy(c);clips.Clear();}
+        {failed=true;Ready=false;armed=false;DisposeRecruitment();panel.Detach();harmony.UnpatchSelf();placeHook?.Dispose();startHook?.Dispose();foreach(var e in events)e.Dispose();if(registered)ModSaveDataAPI.Instance.UnregisterModDataHandler(SaveKey);foreach(var c in clips.Values)if(c!=null)UnityEngine.Object.Destroy(c);clips.Clear();}
     }
 }
