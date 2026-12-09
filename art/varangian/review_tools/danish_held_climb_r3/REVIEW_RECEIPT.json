@@ -1,0 +1,182 @@
+{
+  "state": "PROPOSED_AUTHOR_REVIEW_PENDING",
+  "recorded_utc": "2026-12-09T03:57:51.903431+00:00",
+  "manifest": {
+    "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\varangian\\danish_held_climb_r3\\candidate.blend",
+    "candidate_sha256": "23865448a6b510a3b41a5520ec1e478363e8a44bb7cad081867bb970cb9e612e",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\review\\danish_ladder_climb_r2\\Varangian_Danish_Ladder_Climb_R2.blend",
+    "source_sha256": "39b8a70c059a34de50b67a096527c17ea95d651fa0e519d64ebbc9447a572c80",
+    "grip_reference_sha256": "f4a0a2b789a52bb5a3f0d81d1bd846fe3d15f26f39cb0b4e0a7b9a597b337631",
+    "calibration_sha256": "9709b57fc47014f1647d82439b17797af8fa3a337413052b99642eacbc4f687e",
+    "solver_sha256": "ad88846ed9ec710461a0b3dcc053d9fccf73ef42a7d7aaa9afcb4b6514a091ce",
+    "controls_sha256": "c4ff235043570e31791d78464f875bd1677efe8b96a560e821ba090b67209157",
+    "offsets": [
+      0.14,
+      0.0,
+      0.09,
+      0
+    ],
+    "controls": {
+      "proximal": [
+        -35.63420907337187,
+        20.73456455090864,
+        -15.585348052230156
+      ],
+      "flex": 103.85665692650542,
+      "twist": 18.73945345265519,
+      "end": [
+        -26.499615164436552,
+        0.0,
+        -14.999994270422047
+      ]
+    },
+    "protected_action": "Varangian_Danish_Ladder_Climb_R2",
+    "replaced_channels": [
+      "VG_ANAT_ARM_R_End",
+      "VG_ANAT_ARM_R_Hinge",
+      "VG_ANAT_ARM_R_Proximal",
+      "VG_ANAT_ARM_R_Twist"
+    ],
+    "original_right_arm": [
+      "hand_r",
+      "lowerarm_r",
+      "upperarm_r"
+    ],
+    "palm_local": [
+      [
+        -0.9714235067367554,
+        0.2312791347503662,
+        -0.053349871188402176,
+        -0.03145443648099899
+      ],
+      [
+        -0.2361665964126587,
+        -0.9193950295448303,
+        0.31454411149024963,
+        0.09138881415128708
+      ],
+      [
+        0.023697884753346443,
+        0.3181550204753876,
+        0.9477424621582031,
+        -0.0016392050310969353
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "palm_to_axe": [
+      [
+        -0.9431872963905334,
+        -0.33226293325424194,
+        2.8683066943813174e-07,
+        -4.6258392671916226e-07
+      ],
+      [
+        0.33226293325424194,
+        -0.943187415599823,
+        8.132404616389977e-08,
+        1.1963143720095104e-07
+      ],
+      [
+        2.32831922630794e-07,
+        1.9910979176529509e-07,
+        0.9999998807907104,
+        -1.1800026893615723
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "prior_still_palm_x": -0.5588217377662659,
+    "ladder": "R2 ladder preview (Vanguard R93 guide)",
+    "full_contact_samples": 289
+  },
+  "delivery": {
+    "candidate_sha256": "23865448a6b510a3b41a5520ec1e478363e8a44bb7cad081867bb970cb9e612e",
+    "videos": {
+      "game": {
+        "path": "C:\\CodexArtReviews\\byzantine-varangian-danish-held-climb-r3\\axe_climb_game.mp4",
+        "sha256": "69546f622d474294981d74ee9b0ff60d589736424521fa20f14d5c0210d56592",
+        "candidate_sha256": "23865448a6b510a3b41a5520ec1e478363e8a44bb7cad081867bb970cb9e612e",
+        "frames": 145,
+        "fps": 30,
+        "seconds": 4.833333333333333,
+        "resolution": [
+          320,
+          320
+        ]
+      },
+      "side": {
+        "path": "C:\\CodexArtReviews\\byzantine-varangian-danish-held-climb-r3\\axe_climb_side.mp4",
+        "sha256": "247b4d7702916f533c5004bc2b9d86296f0fbc65bc4d5b11269a69786e1b0680",
+        "candidate_sha256": "23865448a6b510a3b41a5520ec1e478363e8a44bb7cad081867bb970cb9e612e",
+        "frames": 145,
+        "fps": 30,
+        "seconds": 4.833333333333333,
+        "resolution": [
+          320,
+          320
+        ]
+      }
+    },
+    "side_strip": {
+      "path": "C:\\CodexArtReviews\\byzantine-varangian-danish-held-climb-r3\\side_contact_strip.jpg",
+      "sha256": "89f0af2a6c549fbb1266b6220ec0760f155dc88ceaec9087c5d958755bb75202"
+    },
+    "removed_intermediates": 590,
+    "author_review": "pending"
+  },
+  "visual": {
+    "candidate_sha256": "23865448a6b510a3b41a5520ec1e478363e8a44bb7cad081867bb970cb9e612e",
+    "visually_inspected_frames": 290,
+    "views": [
+      "game",
+      "side"
+    ],
+    "banks": {
+      "banks\\game\\000-029.jpg": "9f2c144b6f8630be7da4a79afc6aead642bb2462fed05057a151e3bc885d16c2",
+      "banks\\game\\030-059.jpg": "1cdaebba9cf4d15b387e336ba1b3af0ccf35cb6d91fa73e59083504afa81fed6",
+      "banks\\game\\060-089.jpg": "403f89b7084b24de7d0b35f5829f2b87abec5ce01f43eef61f2d6d88bdf6b53c",
+      "banks\\game\\090-119.jpg": "5682b7a074d22950acea3c98813220f302e7084af4e74ca397c8b5102312e1a8",
+      "banks\\game\\120-144.jpg": "412d7fd45bef47b0bed29745eb46cc48a9805675cffb232184ba46cd09485b7e",
+      "banks\\side\\000-029.jpg": "c9fd0db0f9ad79451d82ea14a9d8c790f399379a0de0d1f860d816d57d91dd4b",
+      "banks\\side\\030-059.jpg": "e9c2f798ea78852392c9ec0849f0f52baf8407aa99e1f986b2ba64ba74ebf2cf",
+      "banks\\side\\060-089.jpg": "8ccbc18ed5010bafa44ad18cbe1bc307b76ca29a1d8183c036667e9fc4f3d962",
+      "banks\\side\\090-119.jpg": "ad4a7d4240a2ba8b8cbd294f3734a5a4bdee1275a88b5326211e7f6fe3b8ff08",
+      "banks\\side\\120-144.jpg": "60942687ed69f51ae323f8f2a72969da042f5816508c3ce7f59dff3f34bc14c4"
+    },
+    "method": "Same-agent chronological contact-sheet inspection, all frames at 192x192, with selected native 320x320 game and right-side frames.",
+    "observed": "Two continuous rung advances in fixed cameras. The elbow rests against the side silhouette and the head remains near the right hand. The haft moves with the torso and the left arm reaches independently.",
+    "limits": "No real-time playback or independent review. Sleeve and inherited cloak intersections are measured in checks.json and final fitting remains open.",
+    "author_review": "pending"
+  },
+  "checks_sha256": "6e9cd8887c7b52eddd43b93558fb8350c89b74fa1cf78ebe4d29db9512691e62",
+  "fit_trials_sha256": "2267e0faa8f05c146d445e0dcdcc50c838ebb8cd4cf00af8e9c36ca2777cf2cf",
+  "failure_evidence": {
+    "_work\\varangian\\danish_held_climb_r3\\failed_report\\common.py": "2c7840f9d11167f478a247187691674ae5a58501a981e981e6754a3d0fbda9a2",
+    "_work\\varangian\\danish_held_climb_r3\\failed_report\\fit.log": "98e65581e25288f3f44e2162446d7985dc7cdcb967d0fd8199b65cf86f0538f9",
+    "_work\\varangian\\danish_held_climb_r3\\failed_report\\fit.py": "6f92a8b5ca1b6227beeaf2f7b04f26292ca1885cab87a0baacaaa670cf39800e",
+    "_work\\varangian\\danish_held_climb_r3\\failed_report\\fit_trials.json": "f3426db4bd5d25413a778806ecf879e00bdf6162ce8af005276838ddb428cdd6",
+    "_work\\varangian\\danish_held_climb_r3\\failed_skin_selection\\verify.log": "f940ee22cda9f4db2a889f6adbb0ac39dda25fa1cf39c1425f6f5f78dcd0bcb3",
+    "_work\\varangian\\danish_held_climb_r3\\failed_skin_selection\\verify.py": "51bbd6dcb9502cfe4fc04e943ad66b076fffd4c45c3c5d82b72695991a94ac33"
+  },
+  "helpers": {
+    "art\\varangian\\review_tools\\danish_held_climb_r3\\common.py": "2c7840f9d11167f478a247187691674ae5a58501a981e981e6754a3d0fbda9a2",
+    "art\\varangian\\review_tools\\danish_held_climb_r3\\encode.py": "c06bd699faed46aad5d250baf39bd942dede046c7d20e0b19d9a34085b2db920",
+    "art\\varangian\\review_tools\\danish_held_climb_r3\\fit.py": "5682a996e824f43a3ec8b607d28c70e36ce79c28b2526f1a87f3aaff9e2d81b3",
+    "art\\varangian\\review_tools\\danish_held_climb_r3\\launch.py": "d2a4e7784316d2978c11195f59482eaf92bd9a655302c87c98237fe69e6bab7a",
+    "art\\varangian\\review_tools\\danish_held_climb_r3\\package.py": "bc5a627cbc65a824cfe2cb67db7eb8bb4541d64b0f20f09c800aff2c76033905",
+    "art\\varangian\\review_tools\\danish_held_climb_r3\\prepare.py": "16186fec86fcd41816c32394ec5c1b714ff46f51e353280805fa215263389fb5",
+    "art\\varangian\\review_tools\\danish_held_climb_r3\\README.md": "51d12e5b8056c1b84c1f12c3b106a2d3bfbeb4685ff358cc1d3846eeafe53059",
+    "art\\varangian\\review_tools\\danish_held_climb_r3\\record_review.py": "d1a99abff6afd009013803d8bcac7df6904e9a34c757f0fc63b6428fe0bd7346",
+    "art\\varangian\\review_tools\\danish_held_climb_r3\\render.py": "70426681137ea77796ef20f88d4ffd4903c63d25603387beaa3887f5cda143e8",
+    "art\\varangian\\review_tools\\danish_held_climb_r3\\verify.py": "0b583c7217e8745538265741a14eb861d85b541fd03b871b3ed42bbae3c31e9d"
+  }
+}
