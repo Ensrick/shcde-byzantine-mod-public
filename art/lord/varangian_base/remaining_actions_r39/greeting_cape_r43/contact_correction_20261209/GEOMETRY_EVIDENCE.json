@@ -1,0 +1,32 @@
+{
+  "scope": "Offline localization of archived R43 native cape and physical shell failures. No new solve, render or correction result.",
+  "audit_sha256": "e7088b198af35579512ca2e07f1fbc29da578e2a7f55efef5aa8ecf2de8ec057",
+  "native_samples_sha256": "7696bf079b04c5115164b973d0cd5da66116c982ea9ee200183db4c7aafac04e",
+  "prepared_input_sha256": "e8ba785633e513449012307441a7f992af3d26f3c1d804db0ac592a8c5a30b53",
+  "opening_pose": "All 1413 phase-zero world points match the October approved native snapshot exactly.",
+  "helmet": {
+    "collider": "Lord_Helmet_Cylinder.001",
+    "frames_inclusive": [42, 57],
+    "body_pairs": 294,
+    "shell_to_source": {"sheet_face_1437": 80, "sheet_face_1438": 147, "rim_edge_42_43": 67},
+    "source_faces": [[260, 42, 43], [44, 260, 43]],
+    "phase_48_raw_midsurface_hit_ids": [[100, 741], [100, 101, 740, 741, 1352, 1353]],
+    "rigid_reconstruction": "Frame-zero helmet world mesh transformed by exact archival world spine_03 matrices and saved neck/head rotations with original rest links. Cross-checked against independent saved world meshes: maximum vertex discrepancy 0.000033 mm at phase 150 and 0.000046 mm at 240. Surface was watertight after 1-micron positional welding.",
+    "pin_43_nearest_clearance_mm": 12.059,
+    "free_vertex_min_clearance_mm": {"42": 7.02, "44": 10.84, "260": 12.98},
+    "interpretation": "All four incident vertices were outside. The interiors of the two fabric triangles span the thin helmet lip. Six ray directions agreed on outside status. Keep the clasp fixed. Additional clearance or collider-normal response is an untested native intervention."
+  },
+  "shell_self": {
+    "pairs": 1229,
+    "sheet_rim": 1202,
+    "sheet_sheet": 24,
+    "rim_rim": 3,
+    "distinct_phase_sheet_face_rim_edge_links_skipped_by_native_face_adjacency": 455,
+    "dominant_rim_49_50_to_faces_131_325": 633,
+    "dominant_vertex_spacing_original_and_tailored_mm": [22.71, 3.48],
+    "observation": "The dominant opposing fabric face and rim-owner face share one vertex outside the rim edge. The native midsurface solver excludes this face pair. The render shell's actual sheet and rim do not share a source vertex and intersect at folded hinges. Uncompressed lateral edge folds also occur.",
+    "hinges_columns": ["endpoints", "opening_deg", "median_contact_deg", "max_contact_deg"],
+    "hinges": [[[49,197],43.79,129.75,177.76], [[52,208],49.01,172.25,179.83], [[65,310],6.70,154.34,179.86], [[54,210],21.53,167.08,179.91], [[170,423],121.04,144.78,179.99]],
+    "hypothesis": "If a larger collision margin leaves the same local folds, native localized bending resistance might help. Check the already folded left edge and approved opening visually. Keep the full physical-shell audit."
+  }
+}
