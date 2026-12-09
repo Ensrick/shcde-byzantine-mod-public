@@ -183,6 +183,18 @@ drape as a structural comparison, and keep the R43 fit as the appearance
 reference. Any revised mesh needs an actual 2 mm entry check, short
 native probe, and full saved audit before the three-angle review.
 
+The [five-vertex mesh probe](HEM_MESH_PROBE_EVIDENCE.json) shifts interior
+samples by up to 3.25 mm while retaining the entire 195-vertex boundary
+and all attachment points. Its fitted entry shell passed all 34 actual
+colliders. It reduced first-second cape self crossings to 85, down from
+510 with the same reconstructed-shell method. It also reopened 254 helmet
+crossings, all on the same two cloth faces and their rims as the original
+problem. All four of those faces' original vertices were outside the
+helmet, so the triangle interiors are where they span the curved rim.
+The five-vertex variant remains a diagnostic. A localized clearance
+change needs to address the intervening surface and retain the two exact
+clasp points.
+
 ## Why the Lord job takes longer
 
 The concurrent bake used two CPU threads and a 3 GiB owned Job. Admission
@@ -201,3 +213,12 @@ signature collection separately on the exact greeting scene. Blender can
 read keyframe coordinates and handles in bulk. Compare all five signature
 categories, all 194 action digests, and intentional changes to keys and
 handles before adopting a faster collector.
+
+The [native benchmark](SIGNATURE_BENCHMARK.json) now establishes parity on
+the exact greeting scene. Both collectors matched the archived results
+in all five categories, including 194 actions with 70,322 curves and
+5,127,854 keys. The bulk collector took 42.33 seconds against 53.94
+seconds for the original, a 21.5% reduction in this run. JSON encoding and
+hashing still consumed 31.97 seconds. It was a single original-then-bulk
+run alongside another Blender instance. The production path still uses
+the original collector pending broader verification.

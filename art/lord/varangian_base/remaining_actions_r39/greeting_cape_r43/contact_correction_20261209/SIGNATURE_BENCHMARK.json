@@ -1,0 +1,21 @@
+{
+  "status": "PASSED_EXACT_GREETING_SIGNATURE_PARITY",
+  "blender": "4.4.0",
+  "actor_sha256": "6d442b4e4a01992939c1c065efba8d5774eff2333c9b9bd7c1037b35a2f0b1bf",
+  "original_signature_archive_sha256": "d32d77df15008cb46afd0c308aa3007e5028eb0c0ff692a778366f9e8efbbb02",
+  "native_report_sha256": "fd619cd8d2c33198c3945999b503e63068ec8916c822657a09a0e3f699b8db04",
+  "host_receipt_sha256": "b2262340e205244ac4543845d9992f56b23166225f2458bf78af0f4a28a81748",
+  "guardian_receipt_sha256": "feaee331541b3c1ab61bb79df56a83ef22bca1c805cc4e60a5ea4bec14c35a29",
+  "categories_checked": {"meshes": 103, "bindings": 107, "armatures": 4, "actions": 194, "materials": 72},
+  "action_curves": 70322,
+  "action_keys": 5127854,
+  "full_collector_seconds": {"original": 53.938359, "bulk": 42.325346},
+  "bulk_action_substage_seconds": {"vector_reads": 0.946425, "packing": 5.625070, "json_and_hash": 31.966277},
+  "reduction_percent": 21.5,
+  "original_and_bulk_both_match_archive": true,
+  "owned_child_seconds": 105.9094923,
+  "other_blender_processes_at_final_grant": 1,
+  "owned_child_exit_proven_and_disposed": true,
+  "native_save_count": 0,
+  "limits": "One original-then-bulk run on the exact protected greeting scene, frame 0, shared host. Timings apply to the static collector only. This does not adopt a new production collector or qualify other scenes."
+}

@@ -1,0 +1,117 @@
+{
+  "status": "BOUNDED_NATIVE_MESH_RESAMPLING_CONTACTS_REMAIN",
+  "design": {
+    "source_vertex_ids": [
+      201,
+      210,
+      213,
+      214,
+      223
+    ],
+    "maximum_native_start_displacement_mm": 3.25252,
+    "affected_source_faces": 24,
+    "unchanged_boundary_vertices": 195,
+    "unchanged_attachment_vertex_ids": [
+      5,
+      6,
+      23,
+      24,
+      25,
+      26,
+      42,
+      43
+    ],
+    "initial_face_area_ratio": [
+      0.802806,
+      1.319911
+    ],
+    "helmet_outer_margin_mm": 6,
+    "helmet_face_normal": true,
+    "self_distance_mm": 2
+  },
+  "entry": {
+    "actual_equipped_targets": 34,
+    "actual_2mm_shell_crossing_pairs": 0,
+    "scope": "Initial integer prewarmup surface only."
+  },
+  "offline": {
+    "actor_phases": [
+      0,
+      60
+    ],
+    "reconstructed_physical_shell_mm": 2,
+    "counts_are": "Integer sampled triangle pairs, accumulated across actor phases. Saved R43 helmet pair IDs reproduced exactly.",
+    "trial_helmet_intersections": 254,
+    "trial_self_intersections": 85,
+    "r43_helmet_intersections": 294,
+    "r43_self_intersections": 0,
+    "trial3_helmet_intersections": 0,
+    "trial3_self_intersections": 510,
+    "opening_helmet_self": [
+      0,
+      0
+    ],
+    "opening_drape_against_r43_median_p95_max_mm": [
+      18.07,
+      28.79,
+      67.55
+    ],
+    "phase60_drape_against_r43_median_p95_max_mm": [
+      17.21,
+      27.03,
+      80.49
+    ],
+    "helmet_contact_actor_phases": [
+      45,
+      56
+    ],
+    "helmet_source_faces": [
+      1437,
+      1438
+    ],
+    "helmet_source_rim_edges": [
+      [
+        42,
+        43
+      ],
+      [
+        43,
+        44
+      ]
+    ],
+    "exact_r43_helmet_pair_phase_repeats": 137,
+    "helmet_vertex_clearance_mm": {
+      "42": 10.663,
+      "43": 12.059,
+      "44": 1.434,
+      "260": 15.133
+    },
+    "helmet_vertices_inside_by_six_ray_parity": 0,
+    "leading_self_contact_source_sheet_faces": [
+      866,
+      2305,
+      787
+    ],
+    "leading_self_contact_pairs": 58
+  },
+  "native": {
+    "final_native_frame": 300,
+    "native_samples": 301,
+    "native_save_count": 0,
+    "owned_child_seconds": 297.136944,
+    "exit_proven": true,
+    "exit_code": 0,
+    "disposed": true,
+    "watchdog_reason": null
+  },
+  "evidence_sha256": {
+    "freeze": "8ad3957d4aa63d87db229758039f934e88d742fe06dfd1c6f6cae4ec3fda2569",
+    "native_entry": "77c478992240f766061f88b388984b26bdcc97f83b7eca0c5d99f83a5d544fc9",
+    "resampled_entry": "664eadc863c60df5bad797203207f8b377617f7d4d3f61c70cba0df030b84b6c",
+    "checkpoint": "047eac48afc483bb9892e6fc5ba5a610899a282fdb9a4b938687748cd92ac396",
+    "probe_result": "352a4585631addc089240d5132a36a7b18394a6e03a4929bc13d49f9ab932ecc",
+    "host_result": "1d35e7ddaa5effc1d7073548f71081dab8013430ca8f9d39d13d1108044c4064",
+    "guardian_result": "28604d029b72e255cbf93a0f63f8aa1d859e500caad6fe35876f4dd19a092b53"
+  },
+  "interpretation": "The native edit reduced early self crossings relative to trial 3 while reopening the original helmet footprint. The helmet crosses the interior of the thin garment triangles even when the midsurface vertices are outside. A local collision envelope or physical mesh refinement in that span remains an untested hypothesis and needs fresh contact and motion proof. A full-action saved audit and animation approval were outside this probe."
+}
