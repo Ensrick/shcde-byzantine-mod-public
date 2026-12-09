@@ -10,11 +10,11 @@ internal static class LifecycleChecks{
   Directory.CreateDirectory(folder);string assets=Path.Combine(folder,"art");Directory.CreateDirectory(assets);int count=0;
   void Yes(bool pass,string note){if(!pass)throw new Exception("FAIL "+note);count++;}
   var names=new List<(string,int,double)>{("spear_relaxed",64,32.0/3),("spear_attentive",64,32.0/3),("spear_lift",77,76.0/30),("riding",32,.8),("bow_riding",32,4),("medium",40,1),("high",40,1),("low",40,1),("relaxed",64,32.0/3),("selected",64,4),("cheer",48,4),("death",64,145.0/30),("arrow_death",64,145.0/30)};
-  for(int i=0;i<8;i++){names.Add(("standing_aim_"+i,32,4));names.Add(("moving_aim_"+i,32,4));}
+  for(int i=0;i<8;i++){names.Add(("standing_aim_"+i,64,4));names.Add(("moving_aim_"+i,64,4));}
   byte[] png=Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==");
   File.WriteAllText(Path.Combine(assets,"catalog.tsv"),string.Join("\n",names.Select(n=>$"{n.Item1}\t{n.Item2}\t{n.Item3.ToString(System.Globalization.CultureInfo.InvariantCulture)}"))+"\n");
   var anchors=new System.Text.StringBuilder();
-  foreach(var n in names){foreach(string layer in new[]{"lower","upper"}){string dir=Path.Combine(assets,n.Item1,layer);Directory.CreateDirectory(dir);File.WriteAllBytes(Path.Combine(dir,"page0.png"),png);File.WriteAllBytes(Path.Combine(dir,"page0_m.png"),png);File.WriteAllText(Path.Combine(dir,"frames.tsv"),"slot\talt\tpage\tx\ty\tw\th\tpivot_x\tpivot_y\tppu\n"+string.Join("\n",Enumerable.Range(0,n.Item2*8).Select(slot=>$"{slot}\t0\t0\t0\t0\t1\t1\t0.5\t0.5\t64"))+"\n");}if(n.Item1.StartsWith("moving_aim_")||n.Item1.StartsWith("standing_aim_"))for(int phase=0;phase<32;phase++)for(int f=0;f<8;f++)anchors.AppendLine($"{n.Item1}\t{phase}\t{f}\t{phase}\t{phase}");}
+  foreach(var n in names){foreach(string layer in new[]{"lower","upper"}){string dir=Path.Combine(assets,n.Item1,layer);Directory.CreateDirectory(dir);File.WriteAllBytes(Path.Combine(dir,"page0.png"),png);File.WriteAllBytes(Path.Combine(dir,"page0_m.png"),png);File.WriteAllText(Path.Combine(dir,"frames.tsv"),"slot\talt\tpage\tx\ty\tw\th\tpivot_x\tpivot_y\tppu\n"+string.Join("\n",Enumerable.Range(0,n.Item2*8).Select(slot=>$"{slot}\t0\t0\t0\t0\t1\t1\t0.5\t0.5\t64"))+"\n");}if(n.Item1.StartsWith("moving_aim_")||n.Item1.StartsWith("standing_aim_"))for(int phase=0;phase<n.Item2;phase++)for(int f=0;f<8;f++)anchors.AppendLine($"{n.Item1}\t{phase}\t{f}\t{phase}\t{phase}");}
   File.WriteAllText(Path.Combine(assets,"anchors.tsv"),anchors.ToString());
   // Explicitly synthetic art proof boundary, not a claim about these one-pixel
   // test textures. Actual layer content is verified by the native pixel suite.
@@ -56,6 +56,10 @@ internal static class LifecycleChecks{
   int OutputPhase(SpriteRenderer renderer){var map=(System.Collections.IDictionary)typeof(Runtime).GetField("bound",BindingFlags.Static|BindingFlags.NonPublic).GetValue(null);object b=map[renderer];return (int)b.GetType().GetField("Phase",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(b);}
   int ticks=100;GameTimeManagerAPI.Ticks=()=>ticks;c.image1=948;c.image2=292;PaintBoth();int h0=OutputPhase(c.sprRenderer),r0=OutputPhase(c.sprRenderer2);
   ticks++;Step();Yes(OutputPhase(c.sprRenderer)==h0&&OutputPhase(c.sprRenderer2)>r0,"native rider half-key progresses while independent standing horse phase stays fixed");
+  byte[] archive=ModSaveDataAPI.Instance.Capture(VariantRuntime.SaveKey);
+  ModSaveDataAPI.Instance.Unload();ModSaveDataAPI.Instance.Restore(VariantRuntime.SaveKey,archive);
+  ticks=6000;PaintBoth();
+  Yes(OutputPhase(c.sprRenderer)==h0&&OutputPhase(c.sprRenderer2)==r0,"synchronous reload with reused identity, unchanged native shot key and higher map tick resets both presentation clocks before painting");
   int hp=OutputPhase(c.sprRenderer),rp=OutputPhase(c.sprRenderer2);Time.realtimeSinceStartup+=100;Step();Yes(OutputPhase(c.sprRenderer)==hp&&OutputPhase(c.sprRenderer2)==rp,"paused simulation holds both shooting layers despite a long wall-clock delay");
   c.image1=276;c.image2=436;PaintBoth();rp=OutputPhase(c.sprRenderer2);c.image1+=8;ticks++;PaintBoth();Yes(OutputPhase(c.sprRenderer2)==rp,"horse gait changes never reset or advance a held aiming rider");
   SpriteMapping.Stock(c.sprRenderer2,194,c.image2,1,false,0,0);Camera.Cull();Camera.Rendered();
@@ -87,7 +91,23 @@ internal static class LifecycleChecks{
   for(int coat=0;coat<6;coat++)for(int shield=0;shield<7;shield++)
   {var appearance=new Appearance(coat,shield);var lower=bank.Get("riding",0,appearance);var upper=bank.Get("riding",1,appearance);lowers.Add(lower);uppers.Add(upper);Yes(lower.Sprites[1]==null&&upper.Sprites[0]==null,"each appearance cache loads its requested layer only");}
   Yes(lowers.Count==6&&uppers.Count==7,"all42 combinations reuse exactly13 independent layer banks, not42 full duplicated banks");
+  var aimed=bank.Get("standing_aim_7",1,new Appearance(5,6));
+  var keep=bank.Sprite(aimed,1,511,63);var live=new HashSet<Sprite>{keep};
+  var keys=new HashSet<string>(uppers.Concat(lowers).Select(l=>l.Key)){aimed.Key};
+  // Exercise the full 64 upper phases x8 facings x64 lower phases. Trim
+  // at the same per-update boundary as Runtime; keep one live seat correction.
+  for(int slot=0;slot<512;slot++)
+  {
+   for(int lower=0;lower<64;lower++)bank.Sprite(aimed,1,slot,lower);
+   bank.Trim(keys,live);
+   if(bank.CorrectionCount>ArtBank.WarmCorrectionLimit+live.Count)throw new Exception("Unbounded corrected sprite cache");
+  }
+  Yes(!keep.Destroyed&&ReferenceEquals(bank.Sprite(aimed,1,511,63),keep),"full64-phase cross-product preserves a currently rendered correction");
+  Yes(bank.CorrectionCount<=ArtBank.WarmCorrectionLimit+1,"32,768 aiming combinations retain only live sprites plus1024 global warm corrections");
+  var far=bank.Sprite(aimed,1,511,0);Yes(far.pivot.x==63.5f&&far.pivot.y==63.5f,"standing aim7 handles phase63 tophase0 seat delta");
+  Yes(!aimed.Objects.Contains(far)&&aimed.Corrected.Values.Any(c=>ReferenceEquals(c.Sprite,far)),"evictable corrections are not retained again in the fixed object list");
   bank.Dispose();
+  Yes(keep.Destroyed&&far.Destroyed,"owner disposal releases retained live and warm corrections");
   Console.WriteLine($"PASS {count} production initialization/bridge/output/lifecycle checks. Boundaries: fake Unity/MonoMod dispatch/native unit store; actual production source unchanged. Real game activation/appearance pending author.");
  }
 }

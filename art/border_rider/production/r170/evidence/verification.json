@@ -1,0 +1,123 @@
+{
+  "schema": "border-rider-r170-source-verification/1",
+  "assertions": 26106,
+  "suites": [
+    {
+      "name": "epoch_save",
+      "assertions": 22,
+      "result": "PASS 22 production early-load/graphics-fault/owner-teardown checks; fake native, Unity and archive callback boundaries; no game acceptance.",
+      "log_sha256": "8e2b87df0899b6eddd9931af079a9206e709f2bb42fa2a9ecf45a73aab6eb335"
+    },
+    {
+      "name": "bad_bridge_save",
+      "assertions": 5,
+      "result": "PASS 5 production incompatible-bridge archive-preservation checks; shim boundaries; no game acceptance.",
+      "log_sha256": "4e5125d1c85ae30e05812542b9c4922ecb06f115e78d38d762e20c6057bd85ec"
+    },
+    {
+      "name": "variant_pools",
+      "assertions": 104,
+      "result": "PASS 104 production VariantRuntime/PreviewBridge save and discovery checks. Boundaries: fake native unit store, real named callback entry via shim API, no game/Unity rendering or actual archive backend claimed.",
+      "log_sha256": "ef235b75ac315183e6693012b8d657bf60a7a68e4d04e74a361403867850289d"
+    },
+    {
+      "name": "current_metadata_routes",
+      "assertions": 25882,
+      "result": "PASS 25882 routing/contract/asset assertions; simulated native slots, actual installed metadata. No game launch or live acceptance.",
+      "log_sha256": "77292ea6bc43bc4d96da6abfeb441d7ba7cadc079ae6b7c48db650f5ff45471d"
+    },
+    {
+      "name": "lifecycle64_epoch",
+      "assertions": 93,
+      "result": "PASS 93 production initialization/bridge/output/lifecycle checks. Boundaries: fake Unity/MonoMod dispatch/native unit store; actual production source unchanged. Real game activation/appearance pending author.",
+      "log_sha256": "4763f29a0c77a09f9af06bce31dfbf6890e74293cc3bd0057af37690a78c7d28"
+    }
+  ],
+  "build": {
+    "result": "PASS warnings-as-errors diagnostic net9 fixture build; not a promoted net481 game build",
+    "sha256": "800f03374a4d460a77340cefc60e4b4d21ee8fa3d124f1a4c61812eb996eac8c"
+  },
+  "original_behavioral_red": {
+    "reason": "appearance handler absent before graphics ready",
+    "log_sha256": "1b1f95f781017075f8c357bfd4bc9ebc3ed6fe933c960d1e2e5308e94b0b0661"
+  },
+  "environment": {
+    "before": {
+      "user": {
+        "sha256": "6e165a239988061c5da79474c7228d2adf8bb2a7c5981e2bd4374d3384033a56",
+        "values": 8
+      },
+      "machine": {
+        "sha256": "84ad857a703e81df94d2f515f9213b83cc7e4157d11d791c050d5cc18f1aae45",
+        "values": 28
+      }
+    },
+    "after": {
+      "user": {
+        "sha256": "6e165a239988061c5da79474c7228d2adf8bb2a7c5981e2bd4374d3384033a56",
+        "values": 8
+      },
+      "machine": {
+        "sha256": "84ad857a703e81df94d2f515f9213b83cc7e4157d11d791c050d5cc18f1aae45",
+        "values": 28
+      }
+    },
+    "unchanged": true
+  },
+  "dependency_currency": {
+    "schema": 1,
+    "checkedAtUtc": "2026-12-09T03:55:30.4986075+00:00",
+    "policy": "exact latest official published stable assembly version; fail closed when unknown",
+    "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+    "latestTag": "v2.15.2",
+    "latestVersion": "2.15.2.0",
+    "latestReleasedAtUtc": "2026-12-04T17:00:32.3310000+00:00",
+    "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.15.2",
+    "officialCommit": "3c1455ecbdc97dabe75bfc05e1d0ddbe1bfa07ff",
+    "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+    "installedVersion": "2.14.6.0",
+    "installedSha256": "904F735ABAE1843D2FAA2C0229F060C129F0C4C455DB0EB5E9503019DAA3F61D",
+    "state": "OUTDATED",
+    "passed": false,
+    "current": false,
+    "reason": "Installed Script Extender 2.14.6.0 is older than v2.15.2. Update the complete official package while the game is closed, then rebuild and revalidate affected mods.",
+    "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+  },
+  "production_and_test_sources": [
+    {
+      "path": "runtime/border-rider-actions/src/Plugin.cs",
+      "sha256": "8579a3f4605f79efdac972a311eb31a804d80e101dace40c4b66520aeffe70e8"
+    },
+    {
+      "path": "runtime/border-rider-actions/src/VariantRuntime.cs",
+      "sha256": "47b2e6ede01e78d38e239f6e5efdc517d20f1c684ff2dd8a37e96343c71fac60"
+    },
+    {
+      "path": "runtime/border-rider-actions/src/ArtBank.cs",
+      "sha256": "f3433a3358a1d2ff6dca341b34bb60161cc30c78e8b892cca06d17e674d4e186"
+    },
+    {
+      "path": "runtime/border-rider-actions/checks/EarlyAppearanceChecks.cs",
+      "sha256": "b7371340c946ebcb169e1ec405a141847553d6f9b8dea6709e347834ff5a25e3"
+    },
+    {
+      "path": "runtime/border-rider-actions/checks/LifecycleChecks.cs",
+      "sha256": "8a16c17de5c0ae75662db161855f2227ba3f3229cbaf6301f13fdd5486dce234"
+    },
+    {
+      "path": "runtime/border-rider-actions/checks/Program.cs",
+      "sha256": "63c5e73d996b48b30de5139af463d48cb1f555a742e3875d0b3ba8af4473aa22"
+    },
+    {
+      "path": "runtime/border-rider-actions/checks/Shim/Boundary.cs",
+      "sha256": "559c004c14ef8ed29c113c394154aebd4a92ed89a5ae96685e77864aed66e0dd"
+    }
+  ],
+  "independent_review": "User-authorized mounted_native_review: no remaining must-fix source regression after reload epoch correction; no workload launched.",
+  "rendered": false,
+  "game_writes": false,
+  "dependencies_changed": false,
+  "actual_game_launch": false,
+  "complete_variants": false,
+  "ready_for_author_game_test": false
+}

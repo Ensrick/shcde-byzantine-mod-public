@@ -1,4 +1,6 @@
 # Border Rider R138 in-game art route
+**Current delivery audit (2026-12-08):** [R170](../../art/border_rider/production/r170/README.md). The old addon is retired; new save/lifecycle/cache corrections are source-verified only. All29 approved sources survive unchanged, but full29-action/6-coat/7-shield assets and current DDS integration are not complete. No installed candidate or new game-test request.
+
 
 **Current source: R164 / 0.1.2 candidate, not installed.** Independent playback,
 seat-pivot and layer-isolation corrections are documented in

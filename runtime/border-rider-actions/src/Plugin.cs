@@ -23,6 +23,7 @@ namespace ByzantineBorderRiderActions
  {
   internal static void Run(){var host=new GameObject("BorderRiderActions.Driver"){hideFlags=HideFlags.HideAndDontSave};DontDestroyOnLoad(host);host.AddComponent<Driver>();}
   private void LateUpdate()=>Runtime.Tick();
+  private void OnDestroy()=>Runtime.Shutdown();
  }
  internal static class Runtime
  {
@@ -34,6 +35,7 @@ namespace ByzantineBorderRiderActions
   private static readonly HashSet<int> seenUnits=new HashSet<int>();
   private static readonly HashSet<string> cameraSamples=new HashSet<string>();
   private static long cameraPasses,cameraMatches,cameraLost;
+  private static int appearanceEpoch=-1;
   private const double LiftSeconds=76.0/30;
   private sealed class Clock{internal int Kind=-1,NativePhase=-1,ShotPhase=-1,LastTick=-1;internal double Idle,Changed,ShotChanged;internal bool Lift,SelectionSeen,Selected;}
   private sealed class Bound{internal int Id,Global,File,Image,Colour,Chop,Transparency,Phase,Facing,SeatPhase,Coat,Shield;internal bool Alternate,Ghost;internal Chimp Chimp;internal string Action,CacheKey;internal Sprite Sprite;}
@@ -42,9 +44,14 @@ namespace ByzantineBorderRiderActions
   internal static void Begin(ManualLogSource logger,string directory)
   {
    log=logger;root=Path.Combine(directory,"art");
-   try{bridge=new PreviewBridge(File.ReadAllText(Path.Combine(root,"preview.sha256")).Trim());
-    engineLock=typeof(EngineInterface).GetField("threadLock",BindingFlags.NonPublic|BindingFlags.Static)?.GetValue(null)??throw new MissingFieldException("EngineInterface.threadLock");Driver.Run();}
-   catch(Exception e){failed=true;log.LogError("[BR_R138] startup refused; existing Border Rider kept: "+e);}
+   bool ownsDriver=false;
+   try{
+    engineLock=typeof(EngineInterface).GetField("threadLock",BindingFlags.NonPublic|BindingFlags.Static)?.GetValue(null)??throw new MissingFieldException("EngineInterface.threadLock");
+    // Archive callbacks must exist before a map can load, independently of
+    // shader/texture readiness. SE does not replay loads on late registration.
+    variants=new VariantRuntime(null,engineLock,log);Driver.Run();ownsDriver=true;
+    bridge=new PreviewBridge(File.ReadAllText(Path.Combine(root,"preview.sha256")).Trim());variants.BindBridge(bridge);}
+   catch(Exception e){failed=true;if(!ownsDriver)try{variants?.Dispose();variants=null;}catch(Exception cleanup){log.LogError("[BR_R138] startup appearance cleanup refused: "+cleanup.Message);}log.LogError("[BR_R138] startup refused; existing Border Rider kept; appearance-save-owner="+(ownsDriver?"retained":"unavailable")+": "+e);}
   }
   internal static void Tick()
   {
@@ -55,7 +62,6 @@ namespace ByzantineBorderRiderActions
     {
      if(spriteLoader.instance==null || !spriteLoader.instance.spritesLoaded || Shader.Find("Unlit/TeamColour")==null){if(messages.Add("waiting"))log.LogInfo("[BR_R138] driver alive; waiting for native sprites/shader");return;}
      AssetContract.VerifyLayerContract(root);bank=new ArtBank(root);
-     variants=new VariantRuntime(bridge,engineLock,log);
      MethodInfo method=typeof(SpriteMapping).GetMethod("SetBodySprite",BindingFlags.Public|BindingFlags.Static,null,new[]{typeof(SpriteRenderer),typeof(int),typeof(int),typeof(int),typeof(bool),typeof(int),typeof(int)},null);
      hook=new Hook(method,(Paint)AfterPaint);original=hook.GenerateTrampoline<Paint>();ready=true;
      Camera.onPreCull+=BeforeCamera;Camera.onPostRender+=AfterCamera;
@@ -63,7 +69,7 @@ namespace ByzantineBorderRiderActions
      log.LogInfo("[BZSTAT] profile writer=BorderRiderActions clock=public-map-ticks/40 shot-gait=independent layers=paired owner=actual-player");
      log.LogInfo("[BR_R138] art-route-ready version=0.1.3 actions=29 horse-aim=64 standing+moving exact saved identity; coats=6 shields=7 saved=choices+independent-pools; no native writes; complete current assets and author QA are separate gates");
     }
-    variants.Sync();
+    SyncWorldEpoch();variants.Sync();
     if(Time.realtimeSinceStartup-scanned>=1 || scanned<0)
     {
      scanned=Time.realtimeSinceStartup;
@@ -91,12 +97,20 @@ namespace ByzantineBorderRiderActions
     }
     var alive=new HashSet<int>(bound.Values.Select(b=>b.Global));
     foreach(int global in clocks.Keys.Where(g=>!alive.Contains(g)).ToArray())clocks.Remove(global);
-    bank.Trim(new HashSet<string>(bound.Values.Select(b=>b.CacheKey)));
+    bank.Trim(new HashSet<string>(bound.Values.Select(b=>b.CacheKey)),new HashSet<Sprite>(bound.Values.Select(b=>b.Sprite)));
     pairDirty=false;
    }
    catch(Exception e){Fail(e);}
   }
   private static bool IsPreviewFrame(Sprite sprite)=>sprite!=null&&sprite.name.StartsWith("ByzantinePreview_body_horse_archer",StringComparison.Ordinal);
+  private static void SyncWorldEpoch()
+  {
+   int epoch=variants.Epoch;if(epoch==appearanceEpoch)return;
+   // Save callbacks publish only a scalar epoch. Presentation state changes on
+   // Unity's paint/update path, including synchronous reloads with reused IDs
+   // and equal/higher ticks where a missing-bindings observation never occurs.
+   clocks.Clear();appearanceEpoch=epoch;
+  }
   private static void BeforeCamera(Camera camera)
   {
    // Only repair paints that arrived after LateUpdate (or bypassed our hook).
@@ -126,6 +140,7 @@ namespace ByzantineBorderRiderActions
    if(file!=199 && file!=194){bound.Remove(renderer);return;}
    try
    {
+    SyncWorldEpoch();
     bool ghost=bridge.Ghost(renderer);
     if(!ghost && !bridge.Bound(renderer,out _,out _,out _)){bound.Remove(renderer);return;}
     // The existing Preview owns the prerequisite identity/ghost result. Do not
@@ -206,10 +221,16 @@ namespace ByzantineBorderRiderActions
    foreach(var pair in bound.ToArray())if(pair.Key!=null && ReferenceEquals(pair.Key.sprite,pair.Value.Sprite))
    {try{Restore(pair.Key,pair.Value);}catch(Exception restore){restored=false;log.LogError("[BR_R138] restoration refused: "+restore.Message);}}
    bound.Clear();clocks.Clear();
-   try{variants?.Dispose();variants=null;}catch(Exception saveCleanup){log.LogError("[BR_R138] appearance save cleanup refused: "+saveCleanup.Message);}
+   // A graphics fault must not remove already loaded appearance archive data.
+   // The persistent owner's teardown, not texture readiness, owns registration.
    // Retain delegates/assets if unhooking fails, so no renderer references freed textures.
    Camera.onPreCull-=BeforeCamera;Camera.onPostRender-=AfterCamera;
    try{hook?.Dispose();hook=null;original=null;if(restored){bank?.Dispose();bank=null;}}catch(Exception dispose){log.LogError("[BR_R138] cleanup retained assets: "+dispose.Message);}
+  }
+  internal static void Shutdown()
+  {
+   if(!failed)Fail(new OperationCanceledException("Persistent Border Rider art owner destroyed."));
+   try{variants?.Dispose();variants=null;}catch(Exception error){log?.LogError("[BR_R138] appearance owner teardown refused: "+error.Message);}
   }
   private static void Restore(SpriteRenderer renderer,Bound b)
   {

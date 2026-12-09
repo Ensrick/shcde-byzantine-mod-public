@@ -20,9 +20,16 @@ namespace ByzantineBorderRiderActions
    internal readonly List<UnityEngine.Object> Objects=new List<UnityEngine.Object>();
    internal readonly Sprite[][] Sprites={null,null};
    internal readonly Material[][][] Materials={null,null};
-   internal readonly Dictionary<int,Sprite> Corrected=new Dictionary<int,Sprite>();
-   internal void Destroy(){foreach(var o in Objects)if(o!=null)UnityEngine.Object.Destroy(o);Objects.Clear();}
+   internal readonly Dictionary<int,Correction> Corrected=new Dictionary<int,Correction>();
+   internal void Destroy(){foreach(var c in Corrected.Values)if(c.Sprite!=null)UnityEngine.Object.Destroy(c.Sprite);Corrected.Clear();foreach(var o in Objects)if(o!=null)UnityEngine.Object.Destroy(o);Objects.Clear();}
   }
+  internal sealed class Correction{internal Sprite Sprite;internal long Used;}
+  // Seat corrections combine independent 64-phase horse and rider clocks.
+  // Keep current renderer references plus a global bounded warm set, rather
+  // than all 32,768 phase pairs for every action and shield appearance.
+  internal const int WarmCorrectionLimit=1024;
+  private long correctionClock;
+  internal int CorrectionCount=>cache.Values.Sum(l=>l.Corrected.Count);
   private readonly string root;
   private readonly Dictionary<string,Track> tracks=new Dictionary<string,Track>();
   private readonly Dictionary<string,Loaded> cache=new Dictionary<string,Loaded>();
@@ -97,17 +104,29 @@ namespace ByzantineBorderRiderActions
   {
    Sprite ordinary=l.Sprites[layer][slot];if(layer==0 || !(l.Track.Name.StartsWith("moving_aim_")||l.Track.Name.StartsWith("standing_aim_")))return ordinary;
    if(lowerPhase<0||lowerPhase>=l.Track.Phases)throw new ArgumentOutOfRangeException(nameof(lowerPhase));
-   int key=slot*l.Track.Phases+lowerPhase;if(l.Corrected.TryGetValue(key,out Sprite s))return s;
+   int key=slot*l.Track.Phases+lowerPhase;
+   if(l.Corrected.TryGetValue(key,out Correction existing)){existing.Used=++correctionClock;return existing.Sprite;}
    int upperPhase=slot/8,facing=slot&7;
    Vector2 delta=l.Track.Anchors[facing][lowerPhase]-l.Track.Anchors[facing][upperPhase];
-   Row row=l.Track.Rows[layer].First(r=>r.Slot==slot);s=Make(ordinary.texture,row,delta);l.Objects.Add(s);l.Corrected.Add(key,s);return s;
+   Row row=l.Track.Rows[layer].First(r=>r.Slot==slot);Sprite s=Make(ordinary.texture,row,delta);
+   l.Corrected.Add(key,new Correction{Sprite=s,Used=++correctionClock});return s;
   }
   private static Sprite Make(Texture2D texture,Row r,Vector2 offset)
   {var s=UnityEngine.Sprite.Create(texture,new Rect(r.X,r.Y,r.W,r.H),new Vector2(r.PX-offset.x/r.W,r.PY-offset.y/r.H),r.PPU,0,SpriteMeshType.FullRect);s.name="BR_R138_"+r.Slot;s.hideFlags=HideFlags.HideAndDontSave;return s;}
   private static Texture2D Texture(string path)
   {var t=new Texture2D(2,2,TextureFormat.RGBA32,false){filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.HideAndDontSave};if(!t.LoadImage(File.ReadAllBytes(path),true)){UnityEngine.Object.Destroy(t);throw new InvalidDataException(path);}return t;}
-  internal void Trim(HashSet<string> inUse)
+  internal void Trim(HashSet<string> inUse,HashSet<Sprite> live=null)
   {
+   int count=CorrectionCount;
+   if(count>WarmCorrectionLimit)
+   {
+    var unused=cache.Values.SelectMany(l=>l.Corrected.Select(p=>new{Bank=l,Key=p.Key,Value=p.Value}))
+     .Where(p=>live==null||!live.Contains(p.Value.Sprite)).OrderBy(p=>p.Value.Used).ToArray();
+    // Active corrections may exceed the warm limit; never destroy a sprite
+    // still assigned to a renderer just to satisfy the cache target.
+    foreach(var p in unused.Take(Math.Max(0,unused.Length-WarmCorrectionLimit)))
+    {UnityEngine.Object.Destroy(p.Value.Sprite);p.Bank.Corrected.Remove(p.Key);}
+   }
    long bytes=cache.Values.Sum(x=>x.Bytes);
    foreach(var pair in cache.OrderBy(p=>p.Value.Used).ToArray())
    {if(bytes<=768L*1024*1024)break;if(inUse.Contains(pair.Key))continue;pair.Value.Destroy();bytes-=pair.Value.Bytes;cache.Remove(pair.Key);}

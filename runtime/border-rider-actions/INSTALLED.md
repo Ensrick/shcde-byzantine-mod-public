@@ -1,4 +1,6 @@
 # Border Rider R138 installed test version
+**2026-12-08 readback:** addon remains absent. [R170](../../art/border_rider/production/r170/README.md) records source-only save/cache/reload corrections and remaining export/dependency/DDS gates. No new installation or game launch.
+
 
 **RETIRED 2026-11-26 (Claude): no longer installed.** The last installed build, 0.1.4 from Sol's
 DDS loader work (journal 2026-10-21 16:26), still pinned Preview `3655b786` and refused at every

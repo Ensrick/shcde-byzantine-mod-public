@@ -1,5 +1,7 @@
 using Mono.Cecil;
 var game = args[0];
+if(game=="r170-early-save"){EarlyAppearanceChecks.Run(args[1]);return;}
+if(game=="r170-bad-bridge-save"){EarlyAppearanceChecks.Run(args[1],true);return;}
 if(game=="r166-variants"){R166VariantChecks.Run();return;}
 if(game=="r164"){R164Checks.Run(args[1]);return;}
 if(game=="r164-playback"){R164Playback.Write(args[1]);return;}
