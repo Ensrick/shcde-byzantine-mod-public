@@ -115,3 +115,20 @@ mantle self-intersections and sword-arm crossings in both layers. Residual
 sword-arm, helmet, cloth-layer, and self-intersections are recorded for
 review. See `snag_checkpoint.json` for the two-angle preview and the fit
 measurements.
+
+## R44 Cape Drape
+
+The R44 audit uses all eighteen equipped surfaces, including the body,
+scabbard, sword parts, shield fittings and mantle. A straight aft offset
+introduced scabbard crossings. Blending only the upper cape toward the ready
+drape left the lower hems brushing the body on recovery. The selected fit
+curves the free panels around the body, dampens the shoulder lift and keeps
+some of the original movement at the hem. The mantle, 41 sewn cape points,
+body and equipment motion, UVs and matching end poses are retained.
+
+The reopened scene matched the 145-pose audit. Free cape/body pairs fell
+from 1,069 to 125, with zero cape intersections against the sword,
+scabbard or shield hardware in the sampled poses. Some contact remains at
+the sewn overlap, through the mantle and along the free edge. Cape
+self-intersections increased from 88 to 97. The rear three-quarter and
+sword-side review is linked in `cape_checkpoint.json`.

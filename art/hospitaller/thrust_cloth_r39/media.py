@@ -77,7 +77,7 @@ def main():
     frames = report['frames']
     assert frames[0] == 121 and frames[-1] == 193 and len(frames) >= 19
     labels = {'game': 'Game', 'right': 'Side', 'rear': 'Rear', 'left': 'Left side',
-              'quarter': 'Left three-quarter'}
+              'quarter': 'Left three-quarter', 'rear_quarter': 'Rear three-quarter'}
     if a.arm_review:
         assert views == ['quarter', 'right'] and states == ['clothed']
         labels.update(quarter='Left shoulder · shield hidden', right='Sword arm · shield equipped')

@@ -58,6 +58,9 @@ if '--expose-left-quarter' in sys.argv:
                     )):
                         obj.hide_render = view == 'quarter'
 """
+if '--cape-views' in sys.argv:
+    sys.argv.remove('--cape-views')
+    edits["rear=(180,.15),left=(90,.15)"] = "rear=(180,.15),rear_quarter=(221,.15),left=(90,.15)"
 for old, new in edits.items():
     assert code.count(old) == 1
     code = code.replace(old, new)
