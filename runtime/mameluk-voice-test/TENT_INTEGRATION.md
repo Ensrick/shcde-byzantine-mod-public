@@ -58,6 +58,9 @@ save/load, appearance pools and frame direction. All 20 decoded recordings match
 the private masters. The installed XAML and Preview/SDK metadata contracts pass
 on the live and rig stacks. Candidate ABI checks passed on SE 2.14.6 and 2.15.2;
 these checks do not exercise the live click, native reservation, renderer or audio.
+The rig's S1 dry runs refused to launch. The most recent measured 8.25 GiB free
+RAM versus the 9.50 GiB requirement and an 11.7 GiB available job cap versus the
+required 12 GiB. No rig file was installed and no game process launched.
 
 ## Release gates
 
