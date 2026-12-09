@@ -231,3 +231,14 @@ Build from a commit, use the scoped install transaction, then verify
 G0 startup and the actual recruitment path. `check_log.py --paid` requires the
 eight controls, exact paid ID, actual clip readback, custom sprite assignment and
 a routed line. Silent checks cannot establish what the user hears in play.
+
+The batch paid-hire probe activates only in the maintained S5 skirmish and
+only if `mameluk-paid-probe.txt` in that run's evidence directory contains its
+exact `BYZ_SELFTEST_RUN` token before the plugin starts. It requests at most
+one native Arabian tent when the test map has none, sets the test map's
+managed selection and calls the native panel setup. It then calls the same
+submission method as the eighth button. The SDK's paid reservation, carrier
+conversion and shipped voice lookup are exercised. Batch mode disables actual
+sound and may not report camera visibility, so use the probe result alongside
+the full graphics and paid log checks. The current candidate has not run this
+probe yet.

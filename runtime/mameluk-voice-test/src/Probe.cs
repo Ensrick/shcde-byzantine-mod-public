@@ -16,13 +16,15 @@ namespace MamelukVoiceTest
         private readonly List<int> probeCreated=new List<int>();
         // Inert in normal sessions. The maintained private-desktop runner owns this
         // exact-run token, disposable map, process/job and restoration transaction.
-        private static bool ProbeEnabled()
+        private static string ProbeFolder(string scenario)
         {
-            if(!Application.isBatchMode)return false;
+            if(!Application.isBatchMode)return null;
             string run=Environment.GetEnvironmentVariable("BYZ_SELFTEST_RUN");
             string[] args=Environment.GetCommandLineArgs();
             int i=Array.IndexOf(args,"-byz-run"),s=Array.IndexOf(args,"-byz-scenario");
-            return !string.IsNullOrWhiteSpace(run)&&i>=0&&i+1<args.Length&&args[i+1]==run&&s>=0&&s+1<args.Length&&args[s+1]=="S1"&&Array.IndexOf(args,"-byz-selftest")>=0;
+            int folder=Array.IndexOf(args,"-byz-selftest");
+            return !string.IsNullOrWhiteSpace(run)&&i>=0&&i+1<args.Length&&args[i+1]==run&&s>=0&&s+1<args.Length&&args[s+1]==scenario&&
+                folder>=0&&folder+1<args.Length&&System.IO.Path.IsPathRooted(args[folder+1])?args[folder+1]:null;
         }
         private void Check(bool ok,string text)
         {if(!ok)throw new InvalidOperationException("[MMVOX_TEST] FAIL "+text);log.LogInfo("[MMVOX_TEST] PASS "+text);}
@@ -40,7 +42,7 @@ namespace MamelukVoiceTest
         }
         private void Probe()
         {
-            if(probeDone||!ProbeEnabled()||!Ready||!panel.Active||GameMap.instance==null||EditorDirector.instance==null)return;
+            if(probeDone||!Ready||!panel.Active||GameMap.instance==null||EditorDirector.instance==null||ProbeFolder("S1")==null)return;
             try
             {
                 lock(gate)

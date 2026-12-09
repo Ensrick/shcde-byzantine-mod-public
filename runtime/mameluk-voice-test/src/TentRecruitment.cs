@@ -65,6 +65,7 @@ namespace MamelukVoiceTest
                 tentTile.RefreshAffordability(buildingId, () => hiring.CanRecruit(buildingId, offer));
             }
             PlayPaidSpeech();
+            ProbeTent(vm);
         }
 
         private bool CanPlay()
@@ -93,13 +94,14 @@ namespace MamelukVoiceTest
                     building->r_PlayerIdOwner == GamePlayerManagerAPI.Instance.GetLocalPlayerId();
         }
 
-        private void SubmitCurrentTent(MainViewModel vm)
+        private bool SubmitCurrentTent(MainViewModel vm)
         {
-            if (!ReferenceEquals(vm, EditorPanel.VM()) || hiring == null || !Ready || !sprites.Available) return;
+            if (!ReferenceEquals(vm, EditorPanel.VM()) || hiring == null || !Ready || !sprites.Available) return false;
             int id = SelectedTent(vm);
-            if (id <= 0) return;
+            if (id <= 0) return false;
             bool accepted = IsArabianTent(id) && hiring.RequestRecruitment(id, offer);
             Evidence("counter", $"key=Mameluk tent={id} queued={accepted} gold={Price}");
+            return accepted;
         }
 
         private void OnPaid(RecruitmentReservation reservation)
@@ -109,6 +111,11 @@ namespace MamelukVoiceTest
                 if (!Ready || failed || !ReferenceEquals(reservation.Offer, offer) || reservation.GoldPaid != Price ||
                     !ids.Add(reservation.UnitGlobalId)) return;
                 if (paidSpeech.Count < 8) paidSpeech.Enqueue(Tuple.Create(reservation.UnitId, reservation.UnitGlobalId));
+                if (tentProbeEnabled == true && tentProbeStage == TentProbeStage.Settle && reservation.BuildingId == tentProbeBuilding)
+                {
+                    tentProbeUnit = reservation.UnitId;
+                    tentProbeGlobal = reservation.UnitGlobalId;
+                }
                 Evidence("sight", $"key=Mameluk source=paid_tent slot={reservation.UnitId} global={reservation.UnitGlobalId} " +
                     $"building={reservation.BuildingId}/{reservation.BuildingGlobalId} gold_paid={reservation.GoldPaid} " +
                     $"readback={ids.Has(reservation.UnitGlobalId, VoicePolicy.Carrier)}");
@@ -131,6 +138,7 @@ namespace MamelukVoiceTest
             const string name = "MamelukRider_Recruit1.wav";
             if (Clip(name) == null) throw new InvalidOperationException("Mameluk recruitment clip was unavailable.");
             Evidence("counter", $"key=Mameluk speech=paid_recruit global={bark.Item2} batch={Application.isBatchMode}");
+            if (tentProbeEnabled == true && bark.Item2 == tentProbeGlobal) tentProbeBark = true;
             if (!Application.isBatchMode)
                 MyAudioManager.Instance.PlaySpeech(2, "*", "byzantinevoice://" + VoicePolicy.Prefix + name, true, true, false, false);
         }
@@ -185,6 +193,7 @@ namespace MamelukVoiceTest
             new Dictionary<FrameworkElement, Tuple<Transform, Transform, Thickness, Thickness>>();
         private int lastBuildingId;
         private float refreshAt;
+        internal bool IsAttached => button != null && parent?.Children.Contains(button) == true;
 
         internal void Update(MainViewModel vm, byte[] portrait, byte[] panelArt, int gold, Action buy, BepInEx.Logging.ManualLogSource log)
         {
