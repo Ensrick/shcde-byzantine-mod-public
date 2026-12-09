@@ -1,0 +1,205 @@
+{
+  "schema": "border-rider-r172-checkpoint/1",
+  "date": "2026-12-09",
+  "render_admissions": [
+    {
+      "name": "matched-optix-01",
+      "admitted": false,
+      "reason": "RuntimeError: Stable admission interval incomplete",
+      "available_physical_bytes": 9205768192,
+      "other_blender_processes": 1
+    },
+    {
+      "name": "matched-optix-02",
+      "admitted": false,
+      "reason": "Cancelled own capacity wait before worker creation. Read-only process lookup confirmed the waiter exited."
+    },
+    {
+      "name": "matched-cpu-id-01",
+      "admitted": false,
+      "reason": "RuntimeError: Stable admission interval incomplete",
+      "available_physical_bytes": 11725385728,
+      "other_blender_processes": 2
+    },
+    {
+      "name": "matched-cpu-id-02",
+      "admitted": false,
+      "reason": "RuntimeError: Stable admission interval incomplete",
+      "available_physical_bytes": 9763233792,
+      "other_blender_processes": 3
+    }
+  ],
+  "owned_job_fixture": {
+    "natural": {
+      "exit": 0,
+      "membership_closed": true,
+      "caps": {
+        "flags": 9008,
+        "processCapBytes": 134217728,
+        "capBytes": 134217728,
+        "affinity": 1,
+        "priority": 16384,
+        "peakProcessCommit": 6008832,
+        "peakJobCommit": 7340032
+      },
+      "process_handle_closed": true,
+      "job_handle_closed": true
+    },
+    "cancel": {
+      "exit": 123,
+      "membership_closed": true,
+      "caps": {
+        "flags": 9008,
+        "processCapBytes": 134217728,
+        "capBytes": 134217728,
+        "affinity": 1,
+        "priority": 16384,
+        "peakProcessCommit": 385024,
+        "peakJobCommit": 385024
+      },
+      "process_handle_closed": true,
+      "job_handle_closed": true
+    },
+    "blender_started": false
+  },
+  "lower_aim_pixel_comparisons": {
+    "scope": "lower layer, same phase and facing versus aim zero within standing or moving",
+    "phase_indices": [
+      0,
+      8,
+      24,
+      35,
+      52,
+      63
+    ],
+    "comparisons": [
+      {
+        "family": "moving",
+        "aim": 1,
+        "pairs": 48,
+        "rgba_exact": 0,
+        "alpha_exact": 33,
+        "id_red_exact": 32,
+        "seat_exact": 32,
+        "maximum_rgb_delta": 146,
+        "maximum_alpha_delta": 147
+      },
+      {
+        "family": "moving",
+        "aim": 2,
+        "pairs": 48,
+        "rgba_exact": 0,
+        "alpha_exact": 32,
+        "id_red_exact": 32,
+        "seat_exact": 32,
+        "maximum_rgb_delta": 146,
+        "maximum_alpha_delta": 219
+      },
+      {
+        "family": "moving",
+        "aim": 3,
+        "pairs": 48,
+        "rgba_exact": 0,
+        "alpha_exact": 33,
+        "id_red_exact": 32,
+        "seat_exact": 32,
+        "maximum_rgb_delta": 149,
+        "maximum_alpha_delta": 235
+      },
+      {
+        "family": "moving",
+        "aim": 4,
+        "pairs": 48,
+        "rgba_exact": 0,
+        "alpha_exact": 33,
+        "id_red_exact": 32,
+        "seat_exact": 32,
+        "maximum_rgb_delta": 150,
+        "maximum_alpha_delta": 255
+      },
+      {
+        "family": "moving",
+        "aim": 5,
+        "pairs": 48,
+        "rgba_exact": 0,
+        "alpha_exact": 33,
+        "id_red_exact": 32,
+        "seat_exact": 32,
+        "maximum_rgb_delta": 150,
+        "maximum_alpha_delta": 255
+      },
+      {
+        "family": "moving",
+        "aim": 6,
+        "pairs": 48,
+        "rgba_exact": 0,
+        "alpha_exact": 32,
+        "id_red_exact": 32,
+        "seat_exact": 32,
+        "maximum_rgb_delta": 150,
+        "maximum_alpha_delta": 239
+      },
+      {
+        "family": "moving",
+        "aim": 7,
+        "pairs": 48,
+        "rgba_exact": 0,
+        "alpha_exact": 33,
+        "id_red_exact": 32,
+        "seat_exact": 32,
+        "maximum_rgb_delta": 150,
+        "maximum_alpha_delta": 187
+      },
+      {
+        "family": "standing",
+        "aim": 1,
+        "pairs": 48,
+        "rgba_exact": 0,
+        "alpha_exact": 32,
+        "id_red_exact": 32,
+        "seat_exact": 32,
+        "maximum_rgb_delta": 151,
+        "maximum_alpha_delta": 187
+      },
+      {
+        "family": "standing",
+        "aim": 2,
+        "pairs": 48,
+        "rgba_exact": 0,
+        "alpha_exact": 32,
+        "id_red_exact": 32,
+        "seat_exact": 32,
+        "maximum_rgb_delta": 151,
+        "maximum_alpha_delta": 215
+      },
+      {
+        "family": "standing",
+        "aim": 3,
+        "pairs": 48,
+        "rgba_exact": 0,
+        "alpha_exact": 32,
+        "id_red_exact": 32,
+        "seat_exact": 32,
+        "maximum_rgb_delta": 151,
+        "maximum_alpha_delta": 239
+      }
+    ]
+  },
+  "board_lookup": {
+    "frozen_receipts": 12,
+    "actual_render": false
+  },
+  "projected_render_calls": {
+    "legacy_render_calls": 302192,
+    "proposed_render_calls": 178568
+  },
+  "current_metadata": {
+    "se": "2.15.2.0",
+    "se_sha256": "56c2c172284dc8401298cb4bee81cb7969c6970183cbb0d751b9ca5749bab5b6",
+    "assertions": 25882,
+    "log_sha256": "77292ea6bc43bc4d96da6abfeb441d7ba7cadc079ae6b7c48db650f5ff45471d"
+  },
+  "new_native_renders": 0,
+  "game_installs": 0,
+  "full_bank_complete": false
+}
