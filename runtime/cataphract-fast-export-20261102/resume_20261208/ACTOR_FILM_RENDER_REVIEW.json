@@ -1,0 +1,15 @@
+{
+  "stageHelperSha256": "819b101dfaf2092e4c1d94698b5f8466783c30aab04018f820f4e55d73dbecef",
+  "approved": true,
+  "scope": "Exactly one sealed phase 96 source film with 11 views and unchanged approved sampling. No phase 1 correction, whole-action, bank or install credit.",
+  "workerSha256": "3649fbbf0a0031df10f5b5eaf9f770fc200d6219bb32df776c64ef2d6f309266",
+  "gpuQuerySha256": "6731036358575f3df7f74381e4e9acd35a4845025b241031fb4c5bbdc42e2488",
+  "schema": "cat-actor-film-independent-review/1",
+  "resource": "11.5 GiB minimum physical with 3 GiB measured renderer estimate, controller allowance and margin above 8 GiB. Current host commit reserve plus 5.5 GiB before launch, 5.25 GiB independent hard renderer Job, supervised process allowance rather than aggregate kernel cap. Live host reserves, bounded watchdog and no other Blender/game processes.",
+  "holdSha256": "099d19840ebb5b6b6cd23980d218a231be1462db90b318dcc9773573b0b55381",
+  "stage": "actor-single-film",
+  "reviewer": "safety_review",
+  "launcherSha256": "153e689d7992ac7ee172c5d5ca265062d2111fe422d90d37be499651a9ff1d40",
+  "gpu": "One bounded root entry query and one worker entry refresh for the exact RTX 3080 Ti. Both require 8192 MiB free and no more than 15 percent utilization. No continuous GPU monitoring.",
+  "supervisorSha256": "445285a39d5d24a125eb75fdaa8408a220c7206ea059a770c697884a4b4ce713"
+}

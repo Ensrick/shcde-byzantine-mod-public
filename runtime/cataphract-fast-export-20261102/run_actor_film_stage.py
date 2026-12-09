@@ -22,6 +22,7 @@ HISTORICAL_FILM = WORK / "actor_slice_20261105T032401Z/numeric/CATALOGUE_SLICE.j
 HISTORICAL_FILM_SHA = "245f843a1087f209faafaff4c80b7cd94f9dd0f89d1ce295a9c4f95224454188"
 TINY_RESULT = HERE / "resume_20261208/TINY_CPU_RENDER_RESULT.json"
 TINY_SHA = "966e39dcfe08033d5f185bb874293af05851e7b1dabf248e40eb7a3276552d3e"
+STAGE_HELPER_SHA = "819b101dfaf2092e4c1d94698b5f8466783c30aab04018f820f4e55d73dbecef"
 GPU_QUERY = Path("C:/Windows/System32/nvidia-smi.exe")
 GPU_QUERY_SHA = "6731036358575f3df7f74381e4e9acd35a4845025b241031fb4c5bbdc42e2488"
 PYTHON_SHA = "3c48fbdcc2ed5c55290e39bef50bd6b1da76f43f3069a4a2624d0b8876a605f5"
@@ -53,6 +54,7 @@ def qualified_inputs(source):
         "supervise.py")] + [stage.supervise.SPEED / "profile_run.py", TINY_RESULT]
     pins = {}
     for path, expected in ((WORKER, WORKER_SHA), (TINY_RESULT, TINY_SHA),
+                           (HERE / "run_tiny_render_stage.py", STAGE_HELPER_SHA),
                            (HISTORICAL, HISTORICAL_SHA), (HISTORICAL_FILM, HISTORICAL_FILM_SHA),
                            (GPU_QUERY, GPU_QUERY_SHA), (Path(sys.executable), PYTHON_SHA),
                            (Path(stage.supervise.support.BLENDER), stage.BLENDER_SHA)):
@@ -216,6 +218,7 @@ def main():
     review = json.loads(review_bytes)
     need(review.get("approved") is True and review.get("stage") == "actor-single-film"
          and review.get("launcherSha256") == stage.file_sha(Path(__file__))
+         and review.get("stageHelperSha256") == STAGE_HELPER_SHA
          and review.get("workerSha256") == WORKER_SHA
          and review.get("supervisorSha256") == stage.file_sha(HERE / "supervise.py")
          and review.get("holdSha256") == stage.HOLD_SHA
