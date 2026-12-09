@@ -1,0 +1,89 @@
+{
+  "results": {
+    "danish_axe_deathA": {
+      "manifest_sha256": "28c9c7a8b1b4ab24b9e801d30ade373aa14b8fe8d5764aa2f34fc5f5c831f0b4",
+      "frames": 3,
+      "pattern": "petals",
+      "finish": "gilded",
+      "team_pixels": [
+        901,
+        801,
+        805
+      ],
+      "shadow_alpha": [
+        149,
+        149,
+        149
+      ],
+      "source_frames": [
+        0.0,
+        42.85714285714286,
+        162.0
+      ]
+    },
+    "danish_axe_deathC": {
+      "manifest_sha256": "149be6b14f03f8caaab27c5670674b0e5f22332a3d603ce693832e476427141e",
+      "frames": 3,
+      "pattern": "petals",
+      "finish": "gilded",
+      "team_pixels": [
+        901,
+        800,
+        804
+      ],
+      "shadow_alpha": [
+        149,
+        149,
+        149
+      ],
+      "source_frames": [
+        0.0,
+        42.85714285714286,
+        162.0
+      ]
+    },
+    "sword_shield_idle": {
+      "manifest_sha256": "4fc3193e121a1bc076f05f533555227de67e9bb4dd94f5e3f4caa63b19f6947b",
+      "frames": 3,
+      "pattern": "chi_rho",
+      "finish": "steel",
+      "team_pixels": [
+        926,
+        1141,
+        1491
+      ],
+      "shadow_alpha": [
+        149,
+        149,
+        149
+      ],
+      "source_frames": [
+        0.0,
+        45.0,
+        86.25
+      ]
+    },
+    "one_hand_axe_climb": {
+      "manifest_sha256": "55d5b2efc39190dacb9539273f29f74d18bf39279d170d1ec1977317f2c6179b",
+      "frames": 3,
+      "pattern": "four_discs",
+      "finish": "gilded",
+      "team_pixels": [
+        642,
+        449,
+        770
+      ],
+      "shadow_alpha": [
+        0,
+        0,
+        0
+      ],
+      "source_frames": [
+        0.0,
+        72.0,
+        132.0
+      ]
+    }
+  },
+  "limits": "Twelve render/finish samples with color and mask alpha checks. Full action, variant routes and live art are separate."
+}

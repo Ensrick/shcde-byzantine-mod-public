@@ -39,6 +39,7 @@ namespace ByzantineUnits
         private static VariantArt[] cataphractCoats;
         private static VariantArt[] cataphractGoldCoats;
         private static VariantArt[] vanguardShields;
+        private static IReadOnlyDictionary<int, VariantArt[]> varangianAppearances;
         // PERF-02 (0.1.77.1): page numbers each variant draws first once armed or placed, read and verified in the
         // background ahead of that first draw (first-use pages in S1 run-20261127-130606). A page not listed is still
         // realized on first use exactly as before; listing one only moves its read and SHA-256 earlier and off this thread.
@@ -153,6 +154,7 @@ namespace ByzantineUnits
                     : new CataphractAppearance(HorseCoat.Bay, CataphractWeapon.Native, CataphractLamellar.Steel);
                 VariantArt bank = ArtFor(variant, appearance);
                 if (variant.Key == "byzantine:vanguard") bank = VanguardArt(bank, global);
+                if (variant.Key == "byzantine:varangian") bank = VarangianArt(bank, variant, global);
                 Prefetch(bank);
                 if (variant.Key == "byzantine:vanguard" && vanguardShields != null &&
                     nextVanguardBank >= 0 && nextVanguardBank < vanguardShields.Length)
@@ -162,6 +164,10 @@ namespace ByzantineUnits
         }
 
         private static VariantArt VanguardArt(VariantArt fallback, int global) => vanguardShields == null || global <= 0 ? fallback : vanguardShields[placement.VanguardShieldFor(global)];
+
+        private static VariantArt VarangianArt(VariantArt fallback, UnitVariant variant, int global) =>
+            global > 0 && varangianAppearances != null && varangianAppearances.TryGetValue(variant.Index, out VariantArt[] banks)
+                ? banks[VarangianAppearance.BankFor(global)] : fallback;
         private static readonly bool[] coveredFile = new bool[1024];
         private static readonly SpriteLogState spriteLogs =
             new SpriteLogState(UnitCatalog.Variants.Length, coveredFile.Length);
@@ -239,7 +245,8 @@ namespace ByzantineUnits
                 ? cataphractCoats[(int)appearance.Coat] : artByVariant[variant.Index];
 
         internal static void Install(ManualLogSource logSource, IEnumerable<VariantArt> art, UnitPlacement route,
-            VariantArt[] horseCoats = null, VariantArt[] goldCoats = null, VariantArt[] shieldPatterns = null)
+            VariantArt[] horseCoats = null, VariantArt[] goldCoats = null, VariantArt[] shieldPatterns = null,
+            IReadOnlyDictionary<int, VariantArt[]> varangianBanks = null)
         {
             if (hook != null) throw new InvalidOperationException("The sprite hook is already installed.");
             log = logSource;
@@ -255,6 +262,7 @@ namespace ByzantineUnits
             if (shieldPatterns != null && (shieldPatterns.Length != 18 || Array.Exists(shieldPatterns, a => a == null || a.Variant.Key != "byzantine:vanguard")))
                 throw new ArgumentException("Vanguard requires nine exact paints on both approved shield shapes.", nameof(shieldPatterns));
             vanguardShields = shieldPatterns;
+            varangianAppearances = varangianBanks;
             try
             {
                 foreach (VariantArt entry in art)
@@ -277,6 +285,8 @@ namespace ByzantineUnits
                 IndexContexts(cataphractCoats);
                 IndexContexts(cataphractGoldCoats);
                 IndexContexts(vanguardShields);
+                if (varangianAppearances != null)
+                    foreach (VariantArt[] banks in varangianAppearances.Values) IndexContexts(banks);
                 MethodInfo method = typeof(SpriteMapping).GetMethod(nameof(SpriteMapping.SetBodySprite),
                     BindingFlags.Public | BindingFlags.Static, null,
                     new[] { typeof(SpriteRenderer), typeof(int), typeof(int), typeof(int), typeof(bool), typeof(int), typeof(int) }, null)
@@ -360,6 +370,7 @@ namespace ByzantineUnits
                 cataphractCoats = null;
                 cataphractGoldCoats = null;
                 vanguardShields = null;
+                varangianAppearances = null;
                 Array.Clear(coveredFile, 0, coveredFile.Length);
                 bindings.Clear();
                 placement = null;
@@ -400,7 +411,7 @@ namespace ByzantineUnits
                     Binding binding = pair.Value;
                     if (renderer == null) { staleBindings.Add(renderer); continue; }
                     if (!binding.HasFrame || (uint)binding.File >= (uint)coveredFile.Length || !coveredFile[binding.File]) continue;
-                    route.TryReadTagTimed(binding.UnitId, out _, out UnitVariant variant, out _, out _);
+                    route.TryReadTagTimed(binding.UnitId, out int global, out UnitVariant variant, out _, out _);
                     bool shouldDraw = variant != null && variant.File.Gm == binding.File && artByVariant[variant.Index] != null;
                     CataphractAppearance appearance = new CataphractAppearance(
                         HorseCoat.Bay, CataphractWeapon.Native, CataphractLamellar.Steel);
@@ -408,6 +419,7 @@ namespace ByzantineUnits
                         route.TryReadTagTimed(binding.UnitId, out int coatGlobal, out _, out _, out _))
                         appearance = route.CataphractAppearanceFor(coatGlobal);
                     if (binding.Drawn == shouldDraw && ReferenceEquals(binding.DrawnVariant, shouldDraw ? variant : null) &&
+                        (!shouldDraw || variant.Key != "byzantine:varangian" || binding.DrawnGlobal == global) &&
                         (!shouldDraw || variant.Key != "byzantine:cataphract" ||
                          (binding.DrawnCoat == appearance.Coat && binding.DrawnWeapon == appearance.Weapon &&
                           binding.DrawnLamellar == appearance.Lamellar))) continue;
@@ -612,6 +624,7 @@ namespace ByzantineUnits
                 binding.DrawnCoat, binding.DrawnWeapon, binding.DrawnLamellar);
             VariantArt art = drawn == null ? null : ArtFor(drawn, drawnAppearance);
             if (drawn?.Key == "byzantine:vanguard") art = VanguardArt(art, binding.DrawnGlobal);
+            if (drawn?.Key == "byzantine:varangian") art = VarangianArt(art, drawn, binding.DrawnGlobal);
             if (route == null || art == null) return false;
             CataphractAppearance liveAppearance;
             if (!route.TryReadTagTimed(binding.UnitId, out int global, out UnitVariant live, out int aiState, out int facing) ||
@@ -623,6 +636,7 @@ namespace ByzantineUnits
                 if (liveAppearance.Coat != drawnAppearance.Coat || liveAppearance.Weapon != drawnAppearance.Weapon ||
                     liveAppearance.Lamellar != drawnAppearance.Lamellar) return true;
             }
+            if (live.Key == "byzantine:varangian" && binding.DrawnGlobal != global) return true;
             int owner = SlotRemap.EffectiveState(aiState, binding.LastState);
             if (aiState > 0) binding.LastState = aiState;
             int artSlot = SlotRemap.ArtSlot(binding.File, binding.Image - 1, owner, facing, art.HasFrameAt);
@@ -727,6 +741,7 @@ namespace ByzantineUnits
                     : new CataphractAppearance(HorseCoat.Bay, CataphractWeapon.Native, CataphractLamellar.Steel);
                 VariantArt art = ArtFor(variant, appearance);
                 if (variant.Key == "byzantine:vanguard") art = VanguardArt(art, ghost ? 0 : global);
+                if (variant.Key == "byzantine:varangian") art = VarangianArt(art, variant, ghost ? 0 : global);
                 if (art == null) return;
                 // All six carrier files map image to slot image - 1 (SpriteMapping.getBodyImage).
                 int nativeState = aiState;

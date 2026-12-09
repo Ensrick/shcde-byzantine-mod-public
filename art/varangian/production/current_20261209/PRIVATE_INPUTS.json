@@ -1,0 +1,29 @@
+{
+  "actions": [
+    {
+      "loadout": "danish_axe",
+      "state": "sprint",
+      "scene": "art/varangian/review/danish_sprint_carry_r8/Varangian_Danish_Sprint_R8.blend",
+      "scene_sha256": "37bfc92bec8c44857e7be260f67d171c77f5f88eadf0aa9b5da704802c2e2ff2",
+      "evidence": "art/varangian/review/danish_sprint_carry_r8/build_checks.json",
+      "evidence_sha256": "ceb045309fadb76304b266fd4df187cd3b5482a4eb4b9bda2d42d529646865f4"
+    },
+    {
+      "loadout": "sword_shield",
+      "state": "shield_adjust",
+      "scene": "art/varangian/review/sword_weighted_shield_idle_r4/candidate_b.blend",
+      "scene_sha256": "898ee5e0cb012e09a4390edf2e43084e814a7ee7ef760e6eb5b80c7713fa36e4",
+      "evidence": "art/varangian/review_tools/sword_weighted_sword_idle_r5/AUTHOR_SHIELD_APPROVAL_2026-10-10.json",
+      "evidence_sha256": "b6830f9a2e6c4429a85b306a10ae26cd4765cca8573ac7eb61ff411811e3eb71"
+    },
+    {
+      "loadout": "sword_shield",
+      "state": "sword_adjust",
+      "scene": "art/varangian/review/sword_weighted_sword_idle_r5/candidate_a.blend",
+      "scene_sha256": "cae204f5a054849e3a41199abc44ff76da3459f52079ab39ea03311af89adf9f",
+      "evidence": "art/varangian/review_tools/sword_rear_cloak_review_r1/AUTHOR_SWORD_APPROVAL_2026-10-11.json",
+      "evidence_sha256": "30fd0ab3d50eb10456c78653dc0e542e1637e2ba1c34a84d7a04d1a17073a2d6"
+    }
+  ],
+  "native_route": "pending"
+}

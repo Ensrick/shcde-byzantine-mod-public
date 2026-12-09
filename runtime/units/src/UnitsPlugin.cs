@@ -262,7 +262,9 @@ namespace ByzantineUnits
                     catch (Exception ex) { logSource.LogError("Vanguard shield bank rejected; base art retained. " + ex.Message); }
                 }
                 ByzantineStartupArt.DeferredArt.FirstUseEnabled = firstUseArtBudget; // PERF-02b
-                UnitSprites.Install(logSource, loaded, placement, cataphractCoats, cataphractGoldCoats, vanguardPatterns);
+                var varangianBanks = VarangianAppearanceArt.Load(unitsDirectory, loaded, shader, logSource);
+                UnitSprites.Install(logSource, loaded, placement, cataphractCoats, cataphractGoldCoats,
+                    vanguardPatterns, varangianBanks);
                 bool sentinelLoaded = false;
                 foreach (VariantArt art in loaded) if (art.Variant.Key == "byzantine:sentinel") sentinelLoaded = true;
                 if (sentinelLoaded)

@@ -1,0 +1,233 @@
+{
+  "actions": [
+    {
+      "loadout": "danish_axe",
+      "state": "walk",
+      "scene": "art/varangian/review/danish_walk_upright_r3/Varangian_Danish_Walk_R3.blend",
+      "scene_sha256": "3aa4a532c33e545d29f2a270376134f43c55c6f900e6cffffbc4d8e393f54549",
+      "evidence": "art/varangian/review/danish_walk_upright_r3/manifest.json",
+      "evidence_sha256": "4512867a977e1a7016f797dd1c2f967d24b52773c181706bc0d31422e41b7dd5"
+    },
+    {
+      "loadout": "danish_axe",
+      "state": "idle",
+      "scene": "art/varangian/review/danish_alert_idle_r1/Varangian_Danish_Alert_Idle_R1.blend",
+      "scene_sha256": "d804d1a9579cde6a42916ee0527393394555a2113c1d4fd0fa44ff09c63234a2",
+      "evidence": "art/varangian/review/danish_alert_idle_r1/manifest.json",
+      "evidence_sha256": "286d17eb2d4058c2709e4a177ef50bcab16e56d1c1869e80a523a19144c3f144"
+    },
+    {
+      "loadout": "danish_axe",
+      "state": "melee0",
+      "scene": "art/varangian/review/danish_overhead_extension_r9/Varangian_Overhead_R9.blend",
+      "scene_sha256": "eb8ed8def181690ecf03dbcdade2f3e6eb0e2891fbcfa94f0b0c24cbd8bcf662",
+      "evidence": "art/varangian/review/danish_overhead_extension_r9/manifest.json",
+      "evidence_sha256": "0bd42777cc166eafa0c207f864089ca42b01d4cf0bc95a21f167924b859d1c59"
+    },
+    {
+      "loadout": "danish_axe",
+      "state": "melee1",
+      "scene": "art/varangian/review/danish_horizontal_arm_drive_r21/Varangian_Horizontal_R21.blend",
+      "scene_sha256": "9186157b510c3a9674898415ba4758bb8c2ceca6270800d49deaaeeecfb98922",
+      "evidence": "art/varangian/review/danish_horizontal_arm_drive_r21/manifest.json",
+      "evidence_sha256": "b625f47257265f6be29bc7b37fc87d5caff8506d786975d3129a162009a20bfa"
+    },
+    {
+      "loadout": "danish_axe",
+      "state": "celebrate",
+      "scene": "art/varangian/review/danish_cheer_r1/Varangian_Danish_Victory_Cheer_R1.blend",
+      "scene_sha256": "0f5d2d9fe48591f126ad5e5647d0980b87fd8839b2c80b5e197ef07dd2bdf80e",
+      "evidence": "art/varangian/review/danish_cheer_r1/manifest.json",
+      "evidence_sha256": "c08c894d2eadd405b58ff900c128771824d8b38dfc2e665091675bb70b514ef3"
+    },
+    {
+      "loadout": "danish_axe",
+      "state": "deathA",
+      "scene": "_work/varangian/danish_melee_early_ragdoll_r4/candidate.blend",
+      "scene_sha256": "d61d2e929e2d3bb8c751b30acabd92ab6e2d05a6a4f1c97f951522b01f8f5ce9",
+      "evidence": "art/varangian/review_tools/danish_melee_early_ragdoll_r4/AUTHOR_APPROVAL_2026-12-09.json",
+      "evidence_sha256": "d2377796c1652e9b56580ce1427bfce28eb0067284257a29a48afca9989284f1"
+    },
+    {
+      "loadout": "danish_axe",
+      "state": "deathC",
+      "scene": "_work/varangian/danish_melee_early_ragdoll_r4/candidate.blend",
+      "scene_sha256": "d61d2e929e2d3bb8c751b30acabd92ab6e2d05a6a4f1c97f951522b01f8f5ce9",
+      "evidence": "art/varangian/review_tools/danish_melee_early_ragdoll_r4/AUTHOR_APPROVAL_2026-12-09.json",
+      "evidence_sha256": "d2377796c1652e9b56580ce1427bfce28eb0067284257a29a48afca9989284f1"
+    },
+    {
+      "loadout": "danish_axe",
+      "state": "deathB",
+      "scene": "art/varangian/review/danish_arrow_death_r2/Varangian_Danish_Arrow_Death_R2.blend",
+      "scene_sha256": "65680f6e00a54e23f073a40f01619f177d3d5716285ec9912a578c2fe2acb7d5",
+      "evidence": "art/varangian/review/danish_arrow_death_r2/build_checks.json",
+      "evidence_sha256": "140d6827422caa87fb01871df1c08ab7b1619166b77b28e57ca2163e0699a31b"
+    },
+    {
+      "loadout": "danish_axe",
+      "state": "climb",
+      "scene": "_work/varangian/danish_held_climb_r3/candidate.blend",
+      "scene_sha256": "23865448a6b510a3b41a5520ec1e478363e8a44bb7cad081867bb970cb9e612e",
+      "evidence": "art/varangian/review_tools/danish_held_climb_r3/AUTHOR_APPROVAL_2026-12-09.json",
+      "evidence_sha256": "b76b8b0d376d73c04322bfa078cf22425db7cd89eb764d07e5d92e41e31cd20d"
+    },
+    {
+      "loadout": "sword_shield",
+      "state": "walk",
+      "scene": "art/varangian/review/sword_walk_carry_loop_r1/candidate.blend",
+      "scene_sha256": "ab8377bc804c546ccedb4e750d7d2c6e73fa13355fcfb091bfe862cf56a9e4b0",
+      "evidence": "art/varangian/review_tools/sword_walk_carry_loop_r1/AUTHOR_APPROVAL_2026-10-10.json",
+      "evidence_sha256": "c4f236f6d1ca20aeba435b3c5d49826a13ddc8e3f334ca4fae3352f686583d0a"
+    },
+    {
+      "loadout": "sword_shield",
+      "state": "idle",
+      "scene": "art/varangian/review/sword_combat_stagger_r6/candidate_a.blend",
+      "scene_sha256": "245dfe360d6cf296c8e720e7783e3de6d173385e78a419adbe69ae821329ecf4",
+      "evidence": "art/varangian/review_tools/sword_combat_stagger_r6/AUTHOR_APPROVAL_2026-10-13.json",
+      "evidence_sha256": "fccfc0b22e776f7f598f7b67157dc038492874a19d32424390b272b654f2a16f"
+    },
+    {
+      "loadout": "sword_shield",
+      "state": "melee0",
+      "scene": "art/varangian/review/sword_backswing_r4/Varangian_Sword_Backswing_R4.blend",
+      "scene_sha256": "707b84f5308e1f185429ed7f2dfbbb414fd630c16aba7a010019fb3c0739a045",
+      "evidence": "art/varangian/review/sword_backswing_r4/manifest.json",
+      "evidence_sha256": "353e94b2b2acb25d26d08635dccc62089f1cf86846d0e4bf01a8afac1799702e"
+    },
+    {
+      "loadout": "sword_shield",
+      "state": "melee1",
+      "scene": "art/varangian/review/sword_body_drive_r7/Varangian_Sword_Horizontal_Drive_R7.blend",
+      "scene_sha256": "f51f0acc1f0d2056d8bbe8658f958769a835fdfb226f5dd95a3a177d50ed1520",
+      "evidence": "art/varangian/review/sword_body_drive_r7/manifest.json",
+      "evidence_sha256": "a5b8a63cd3703b35477b76022bffbe71e528d6070134ce6a2326d55ab15bef43"
+    },
+    {
+      "loadout": "sword_shield",
+      "state": "celebrate",
+      "scene": "art/varangian/review/sword_celebrate_r2/Varangian_Sword_Celebration_R2.blend",
+      "scene_sha256": "b6607a30f6e1029298858e12600e955cef676a7bf02cf83ff34796471479f29d",
+      "evidence": "art/varangian/review/sword_celebrate_r2/manifest.json",
+      "evidence_sha256": "997a53f1dd23f9f9318e7a204e4f6252bc8ed92fa24f77dc922cd00079bbbcfb"
+    },
+    {
+      "loadout": "sword_shield",
+      "state": "deathA",
+      "scene": "art/varangian/review/sword_disease_r5/Varangian_Sword_Disease_R5.blend",
+      "scene_sha256": "611922f1e821886692a96fcc20a4dc283f08288e875ea06d8ea19331eebaf69a",
+      "evidence": "art/varangian/review/sword_disease_r5/manifest.json",
+      "evidence_sha256": "6480f17b122a29650e232bc2cac3c5ddfe358c0ffed5bfdccf654158bedf2e8b"
+    },
+    {
+      "loadout": "sword_shield",
+      "state": "deathC",
+      "scene": "art/varangian/review/sword_melee_cloak_join_r1/r10/Varangian_Sword_Melee_Joined_Cloak_R10.blend",
+      "scene_sha256": "517d7a0a1127a5db04db771abfc81ca6f3cf723bfcb20980278b858ad9cb464b",
+      "evidence": "art/varangian/review_tools/sword_melee_cloak_join_r1/AUTHOR_APPROVAL_2026-10-09.json",
+      "evidence_sha256": "ee5689c29e1f9e4e5fa03de5881e43982ca10cdbc8f3e42e7be09515776cf473"
+    },
+    {
+      "loadout": "sword_shield",
+      "state": "deathB",
+      "scene": "art/varangian/review/sword_arrow_clearance_r3/r5/Varangian_Sword_Arrow_Clearance_R5.blend",
+      "scene_sha256": "0126201cedc9506353eaa854a0b7f9de8e114b8b85f06a871cfcbe418cf70091",
+      "evidence": "art/varangian/review_tools/sword_arrow_clearance_r3/AUTHOR_APPROVAL_2026-10-09.json",
+      "evidence_sha256": "f4f33ea3ff2d1cacbb920fb275b6d9a1383bafa22fb993628d8de270f39670a4"
+    },
+    {
+      "loadout": "sword_shield",
+      "state": "climb",
+      "scene": "art/varangian/review/sword_climb_cloak_fit_r1/r25/Varangian_Sword_Climb_Fitted_Cloak_R25.blend",
+      "scene_sha256": "8052b68d13b91d7fc0a7ea13d27dfcc733c557531d4cbf01d036d8f6681ca8a8",
+      "evidence": "art/varangian/review_tools/sword_climb_cloak_fit_r1/AUTHOR_APPROVAL_2026-10-09.json",
+      "evidence_sha256": "9272d236142051fe62e9c41540f42e54353b69e790158229054a51af94cb845f"
+    },
+    {
+      "loadout": "one_hand_axe",
+      "state": "walk",
+      "scene": "_work/varangian/axe_walk_roll_reverse_r3/candidate_b.blend",
+      "scene_sha256": "3fbaab93d59c2c9b4fdf986e5aeab321d0dd15dfb7ba4b50c3f949bc18741d89",
+      "evidence": "art/varangian/review_tools/axe_walk_roll_reverse_r3/AUTHOR_APPROVAL_2026-12-08.json",
+      "evidence_sha256": "742ba805d0513b168d76e7e6a7895c2ee85d4b1b5501713ce96f93e7d287bff4"
+    },
+    {
+      "loadout": "one_hand_axe",
+      "state": "idle",
+      "scene": "art/varangian/review/axe_combat_idle_r1/candidate_a.blend",
+      "scene_sha256": "b7d380a4275afd75774680b5fb13d91f7fc15994d4822b608dfabea80006bed8",
+      "evidence": "art/varangian/review_tools/axe_combat_idle_r1/AUTHOR_APPROVAL_2026-10-13.json",
+      "evidence_sha256": "c2da29956800aae77309863d872ec1d3c82c1eb21fed57096ec09ae753d88478"
+    },
+    {
+      "loadout": "one_hand_axe",
+      "state": "melee0",
+      "scene": "art/varangian/review/axe_sword_overhead_r2/candidate.blend",
+      "scene_sha256": "0988b67dfe06195b24a033d2002db2cfc23d3289bccf49743b30ecf443362ab5",
+      "evidence": "art/varangian/review_tools/axe_sword_overhead_r2/AUTHOR_APPROVAL_2026-10-14.json",
+      "evidence_sha256": "47457a8f7419f1157756e0b9cb99a6c6afbeee0dc5c5990e7bb7b1242429f277"
+    },
+    {
+      "loadout": "one_hand_axe",
+      "state": "melee1",
+      "scene": "art/varangian/review/axe_sword_horizontal_r1/candidate.blend",
+      "scene_sha256": "40e91fd0c2dee1292962b582008fefededd679770013f55f63d451e48514cfca",
+      "evidence": "art/varangian/review_tools/axe_sword_horizontal_r1/AUTHOR_APPROVAL_2026-10-14.json",
+      "evidence_sha256": "0500ab53ddc8988e0be37a1273500a52a05ae52748ef6b1cef3e09cb80a9d26f"
+    },
+    {
+      "loadout": "one_hand_axe",
+      "state": "celebrate",
+      "scene": "art/varangian/review/axe_sword_celebrate_r1/candidate.blend",
+      "scene_sha256": "88119a6b2dc6dc8c912660cab50d0704444c0577009d8df27c1882833493b9c7",
+      "evidence": "art/varangian/review_tools/axe_sword_celebrate_r1/AUTHOR_APPROVAL_2026-10-14.json",
+      "evidence_sha256": "58138bdec6fcdc6ad79b47037475f306889d92005b17485b01b834dde1697ef3"
+    },
+    {
+      "loadout": "one_hand_axe",
+      "state": "deathA",
+      "scene": "art/varangian/review/axe_weighted_death_r1/fitted_final_candidate.blend",
+      "scene_sha256": "2836938b4f026f05fffea343aa2a1a9fd280f1e11716a6ee72abb375f1824720",
+      "evidence": "art/varangian/review_tools/axe_weighted_death_r1/AUTHOR_APPROVAL_2026-10-14.json",
+      "evidence_sha256": "bede411104ddd6804997266eb907aa8b1e29537395e3d77173a53ad6a5753d84"
+    },
+    {
+      "loadout": "one_hand_axe",
+      "state": "deathC",
+      "scene": "art/varangian/review/axe_weighted_death_r1/fitted_final_candidate.blend",
+      "scene_sha256": "2836938b4f026f05fffea343aa2a1a9fd280f1e11716a6ee72abb375f1824720",
+      "evidence": "art/varangian/review_tools/axe_weighted_death_r1/AUTHOR_APPROVAL_2026-10-14.json",
+      "evidence_sha256": "bede411104ddd6804997266eb907aa8b1e29537395e3d77173a53ad6a5753d84"
+    },
+    {
+      "loadout": "one_hand_axe",
+      "state": "deathB",
+      "scene": "art/varangian/review/axe_arrow_death_r1/candidate_r2.blend",
+      "scene_sha256": "53a33cf26c9c7fada7dc301ade134ca7259fe76f6ca9e72ef6f6bc21f93bc27b",
+      "evidence": "art/varangian/review_tools/axe_arrow_death_r1/AUTHOR_APPROVAL_2026-10-15.json",
+      "evidence_sha256": "b20ea72bb0ee757fd570fe1b6a61c310115991980e1c3fb8bd6a5391eeb7733c"
+    },
+    {
+      "loadout": "one_hand_axe",
+      "state": "climb",
+      "scene": "_work/varangian/axe_ladder_climb_r2/candidate.blend",
+      "scene_sha256": "483eb7a8f4e3034db9e5160a9aa0e9ac7d6cc5e772b19612e685bfc488c64671",
+      "evidence": "art/varangian/review_tools/axe_ladder_climb_r2_refresh_20261025/AUTHOR_APPROVAL_2026-10-25.json",
+      "evidence_sha256": "31c159646b65219688468d7da9c977963302c0f785a1a19373036e053ef61fed"
+    }
+  ],
+  "appearance": {
+    "library": "_work/varangian/round_shield_helmet_r2/review_materials.blend",
+    "library_sha256": "7c1d81d0af7781f0e6e6981b79568f94beb07b5f739da9d3cde138899814d867",
+    "displayed_receipt": "art/varangian/review_tools/round_shield_helmet_r2/REVIEW_RECEIPT.json",
+    "displayed_receipt_sha256": "693d0e76ec87e54a0d16c5f6faecfbc0471440dec7681589ad2239b31a82dec1",
+    "patterns": [
+      "petals",
+      "chi_rho",
+      "crescent",
+      "four_discs",
+      "diamond"
+    ]
+  }
+}
