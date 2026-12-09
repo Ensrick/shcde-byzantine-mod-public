@@ -35,8 +35,11 @@ existing audit scope, rather than a continuous collision certificate.
 trial. The previous launcher and receipts stay immutable. Each stage uses a
 frozen scene and plan, the existing whole-host admission and runtime reserve,
 two CPU threads, and a 1,500-second native wall cap. Other sessions' Blender
-processes are left to finish before admission. The initial queue expired while
-other Blender jobs were active. No correction process began on that attempt.
+processes are left to finish before admission. Two 90-second admission windows
+and a seven-minute checked queue closed without starting Blender for this trial.
+At the final sample two unrelated Blender jobs were running and 8.73 GiB RAM
+was available, below the 9 GiB entry requirement. The trial plan and 156 verified
+launch input hashes are frozen for reuse. No trial solve, audit, or render ran.
 
 `preview.py` uses the original three cameras from the approved movie. The
 proposed review samples the complete action at 15 fps, including the final
