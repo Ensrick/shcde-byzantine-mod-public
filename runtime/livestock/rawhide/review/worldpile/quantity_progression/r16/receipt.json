@@ -1,0 +1,48 @@
+{
+  "source_sha256": {
+    "hide_a.png": "62dd625fd00b167ca09cc8c07bc523df0fc63ee653df0074e8f3b199352772aa",
+    "hide_b.png": "0dac8acb7950481c8eb011729c8c03c89c6c8cbd31f7e0c488a32e54dfb3260c",
+    "hide_c.png": "ea8547706af692f560477291a5e7481c1bf0a2ce27e089f45e0ff09a6f28fe08",
+    "hide_d.png": "52fbeb8497aad62e6d843ce50b67b43bffd2b8b80c95b5419f51ddb5a11343b9"
+  },
+  "native_floor_sha256": {
+    "back": "1d0314a08ebe5b1c7fafa8817f439cd07699a4b6cff98bfd5eee8f54fc926ed5",
+    "left": "29500e44d49ac7dfbb7c5eed58942573cf0de496cfde2f17b29e01a24aa66648",
+    "right": "99bbbac16c2c4bf9ee491a9ed6c03ad9fdfc5eafdaec37b04dacd2004ef5c033",
+    "front": "ff33acc6082526eab0f21bb7f7a05034924c051777fd02a9dda31fa2dc80847b"
+  },
+  "checked_quantities": 48,
+  "tile_width": 64,
+  "r15_bottom_clearance_pixels": {
+    "back": 8,
+    "left": 10,
+    "right": 10,
+    "front": 13
+  },
+  "r16_bottom_clearance_pixels": {
+    "back": 5,
+    "left": 5,
+    "right": 5,
+    "front": 6
+  },
+  "contact_positions": {
+    "back": [
+      64,
+      145
+    ],
+    "left": [
+      41,
+      161
+    ],
+    "right": [
+      87,
+      161
+    ],
+    "front": [
+      64,
+      176
+    ]
+  },
+  "native_floor_files_modified": false,
+  "game_integrated": false
+}

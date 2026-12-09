@@ -1,7 +1,9 @@
 # Rawhide Stockpile quartet, r15
 
-**Status: offline visual candidate for author review.** Nothing here is
-installed in SHCDE. This revises the rejected r14 quantity preview, which was
+**Status: rejected offline visual candidate.** The author found the hides
+looked as though they floated above the Stockpile. The r16 contact trial
+addresses the vertical placement and shadow. Nothing here was installed in
+SHCDE. This revises the rejected r14 quantity preview, which was
 too dark, repeated one hide, lacked visible ground contact, and left the four
 stacks too far apart.
 
