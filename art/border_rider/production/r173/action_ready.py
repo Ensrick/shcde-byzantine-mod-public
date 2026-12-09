@@ -15,6 +15,9 @@ from run_bank import ex, semantic_receipt, sha
 
 
 def verify(action):
+    source = BASE.parents[3] / action['candidate']
+    if sha(source) != action['candidate_sha256']:
+        raise ValueError(f"Approved action scene changed: {action['id']}")
     work = BASE / '_work'
     raw_folder = work / 'raw' / action['id']
     finished_folder = work / 'finished' / action['id']

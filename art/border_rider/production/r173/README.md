@@ -38,7 +38,10 @@ console hosts. The two-process limit cancelled the renderer before it wrote
 a frame. The probe now checks exact owned process images and permits those
 two console helpers. It still rejects unknown executables, more than one
 Blender worker, and loss of the host safety reserves. Seven membership
-fixtures and both retained-handle closure checks passed.
+fixtures and both retained-handle closure checks passed. Three retries of the
+corrected launcher then reached their finite memory admission deadline.
+The final one had 9.16 GiB available against a 10.5 GiB requirement, and no
+Blender process was started by that retry. Native render timings remain open.
 
 For production qualification, finish one already-audited action through the
 six-coat and seven-shield variant pack with per-stage elapsed times. Check

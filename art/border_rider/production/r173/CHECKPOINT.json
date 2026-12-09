@@ -386,5 +386,28 @@
     "new_pixels_written": false
   },
   "complete_candidate": false,
-  "installed": false
+  "installed": false,
+  "corrected_launcher_admission": [
+    {
+      "receipt_sha256": "7e1749ed30e57e52b8fab44583ccbc84bc8805df9092d4012a34420931a50a0f",
+      "available_physical_bytes": 8995946496,
+      "required_physical_bytes": 11274289152,
+      "foreign_blenders": 2,
+      "admitted": false
+    },
+    {
+      "receipt_sha256": "4d91dfb2b893186ec796012f7eb385c277daf1a9d1ff838d3e3ba572ae2fb971",
+      "available_physical_bytes": 10967060480,
+      "required_physical_bytes": 11274289152,
+      "foreign_blenders": 1,
+      "admitted": false
+    },
+    {
+      "receipt_sha256": "a76ef100e5fef95a9960bbf42205e1c3e2ab8214f4ff156ebcdb45885b60dab5",
+      "available_physical_bytes": 9834917888,
+      "required_physical_bytes": 11274289152,
+      "foreign_blenders": 2,
+      "admitted": false
+    }
+  ]
 }
