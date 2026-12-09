@@ -1,5 +1,7 @@
 using Mono.Cecil;
 var game = args[0];
+if(game=="export-demand"){ExportDemand.Write(args[1]);return;}
+if(game=="export-alias-table"){ExportDemand.VerifyAtlas(args[1],args[2]);return;}
 if(game=="r170-early-save"){EarlyAppearanceChecks.Run(args[1]);return;}
 if(game=="r170-bad-bridge-save"){EarlyAppearanceChecks.Run(args[1],true);return;}
 if(game=="r166-variants"){R166VariantChecks.Run();return;}

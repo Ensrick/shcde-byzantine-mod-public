@@ -1,5 +1,6 @@
 """Run the finite Border Rider comparison in one hidden, capped Windows Job."""
 import argparse
+import ctypes as c
 import importlib.util
 import json
 import os
@@ -63,6 +64,34 @@ def check_memory(sample, admission, cpu=False):
         commit += budget
     return (sample['availablePhysical'] >= physical and
             min(sample['systemAvailableCommit'], sample['processAvailableCommit']) >= commit)
+
+
+def job_images(native, job, active, close_handle):
+    images = []
+    for pid in active:
+        handle = native.api.OpenProcess(0x1000, False, pid)
+        if not handle:
+            images.append(dict(pid=pid, open_error=c.get_last_error()))
+            continue
+        try:
+            if native.member(handle, job.handle):
+                images.append(native.process_image(handle))
+        except RuntimeError as error:
+            images.append(dict(pid=pid, identity_error=str(error)))
+        finally:
+            close_handle(native.api.CloseHandle(handle), 'Close owned member image-query handle')
+    return images
+
+
+def expected_job_images(images, active, worker_pid, python, blender, console):
+    """Windows can put a console host beside each actual worker in the Job."""
+    rows = {entry['identity']['pid']: os.path.normcase(entry['path']) for entry in images if 'identity' in entry}
+    python, blender, console = map(os.path.normcase, (str(python), str(blender), str(console)))
+    if set(rows) != set(active) or rows.get(worker_pid) != python:
+        return False
+    children = [image for pid, image in rows.items() if pid != worker_pid]
+    return (all(image in (blender, console) for image in children)
+            and children.count(blender) <= 1 and children.count(console) <= 2)
 
 
 def supervise(run, wait_seconds=0, cpu=False):
@@ -163,12 +192,23 @@ def supervise(run, wait_seconds=0, cpu=False):
         start = monotonic()
         min_ram = sample['availablePhysical']
         min_commit = sample['systemAvailableCommit']
+        console = Path(os.environ['SystemRoot'])/'System32/conhost.exe'
+        python = Path(sys.executable).resolve()
+        previous_members = None
         while worker.poll() is None:
-            active = job.members()
+            snapshot = job.members_snapshot()
+            active = job.members_from_snapshot(snapshot)
             if worker.poll() is not None:
                 break
-            if not 1 <= len(active) <= 2 or worker.identity['pid'] not in active:
-                raise RuntimeError('Unexpected owned renderer process tree')
+            if active != previous_members:
+                images = job_images(native, job, active, safe.require)
+                if worker.poll() is not None:
+                    break
+                if not expected_job_images(images, active, worker.identity['pid'], python, BLENDER, console):
+                    result.update(rejected_membership=snapshot, rejected_member_images=images)
+                    raise RuntimeError('Unexpected owned renderer process tree')
+                result.setdefault('validated_member_transitions', []).append(images)
+                previous_members = active
             sample, others, okay = observe(False, active)
             min_ram = min(min_ram, sample['availablePhysical'])
             min_commit = min(min_commit, sample['systemAvailableCommit'])

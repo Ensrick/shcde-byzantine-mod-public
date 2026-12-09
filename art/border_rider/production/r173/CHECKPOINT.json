@@ -1,0 +1,390 @@
+{
+  "schema": "border-rider-r173-proof/1",
+  "workload": {
+    "schema": "border-rider-r173-workload/1",
+    "source_catalog_sha256": "fefbe33e4448665bd1b66343611bc7d790b46b68ce736038262c22cb56402478",
+    "actions": 29,
+    "original_frames": 13736,
+    "coats": [
+      "Bay",
+      "Black",
+      "IronGrey",
+      "Chestnut",
+      "Palomino",
+      "White"
+    ],
+    "shields": [
+      "chi_rho",
+      "flower_border",
+      "crescent_star",
+      "tetragrammatic_cross",
+      "four_discs_cross",
+      "scalloped_star",
+      "diamond_ring"
+    ],
+    "native_counts": {
+      "original": 302192,
+      "by_verified_lower_clock": 285808,
+      "if_same_render_fields_also_qualify": 166280
+    },
+    "no_current_literal_route": [
+      "bow_riding",
+      "relaxed",
+      "selected"
+    ],
+    "existing_base_raw_receipts": 12,
+    "moving_lower_consumed_phases": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      46,
+      48,
+      50,
+      52,
+      54,
+      56,
+      58,
+      60,
+      62
+    ],
+    "upper_simulated_phase_count": 52,
+    "policy": "Keep all action sources and upper images. Planner only. Original release path and renderer do not yet consume slot aliases."
+  },
+  "one_action": {
+    "schema": "border-rider-independent-action-input/1",
+    "action": "moving_aim_0",
+    "source_sha256": "b0853ad07b2a965382c274e7eb1415a39886ef8d5172eb90f91505df08150789",
+    "checked_semantic_frames": 512,
+    "upper_pixels_in_lower": 0,
+    "inputs": {
+      "_work/raw/moving_aim_0": "6664bdc3b5a2e7c91c5ba4c2102fda62430105a628f4e45626c805a0803bd311",
+      "_work/finished/moving_aim_0": "a26d9028b18329bafedf85d75d67e2ac187d033202fb95555ae1252d2800b100",
+      "_work/semantic/moving_aim_0": "696b1dc4ca4ece07b10f96764f56eaee2a710802d0e02f1cdfb7ac60133b002c"
+    },
+    "atlas_manifests": {
+      "lower": "86bd59f21f8154768abeba8d83b77b9eefd2d5e5cbf99e9cd29ff2d160035174",
+      "upper": "fba68ff3c9ea9e55e3e8fcd0a78eb2edf6b2e7de97bec0a47c4fa8ffa962d25b"
+    },
+    "appearances": {
+      "coats": [
+        "Bay",
+        "Black",
+        "IronGrey",
+        "Chestnut",
+        "Palomino",
+        "White"
+      ],
+      "shields": [
+        "chi_rho",
+        "flower_border",
+        "crescent_star",
+        "tetragrammatic_cross",
+        "four_discs_cross",
+        "scalloped_star",
+        "diamond_ring"
+      ]
+    },
+    "release_qualified": false
+  },
+  "all_eight_compact_atlases": [
+    {
+      "schema": "border-rider-moving-lower-atlas-proof/1",
+      "action": "moving_aim_0",
+      "original_pages": [
+        [
+          4096,
+          2304
+        ]
+      ],
+      "compact_page": [
+        4096,
+        1216
+      ],
+      "original_pixel_area": 9437184,
+      "compact_pixel_area": 4980736,
+      "reachable_frames_verified": 256,
+      "dense_rows": 512,
+      "elapsed_seconds": {
+        "file": 0.6660537000061595,
+        "mask": 0.4976523000004818
+      },
+      "reachable_beauty_and_mask_exact": true,
+      "source_manifest_sha256": "86bd59f21f8154768abeba8d83b77b9eefd2d5e5cbf99e9cd29ff2d160035174",
+      "frame_table_sha256": "c05f0fac1c43017e91ff75bc0c39996df33ae5aacc80cdc35585b35df80925d3",
+      "beauty_sha256": "97318020241ec4fe1acd8b8b3251c3971d719339b8442fa584053465e3dc4a2e",
+      "mask_sha256": "c8be4d565c1ef1a48fe9f0a6a97fd830c7f1dc09fb06e5b4e8ce34c32d9b27f6",
+      "upper_and_anchor_changes": 0,
+      "installed": false
+    },
+    {
+      "schema": "border-rider-moving-lower-atlas-proof/1",
+      "action": "moving_aim_1",
+      "original_pages": [
+        [
+          4096,
+          2368
+        ]
+      ],
+      "compact_page": [
+        4096,
+        1280
+      ],
+      "original_pixel_area": 9699328,
+      "compact_pixel_area": 5242880,
+      "reachable_frames_verified": 256,
+      "dense_rows": 512,
+      "elapsed_seconds": {
+        "file": 0.6102256000012858,
+        "mask": 0.42596499999490334
+      },
+      "reachable_beauty_and_mask_exact": true,
+      "source_manifest_sha256": "cbada523c3aae77bf2103d582e7b09cb0b858bcc0b9f6e6a8731a96c4440054a",
+      "frame_table_sha256": "90f9b0a144a7370bdbf9972ae82db1f0f90a57aa07f1d5d01f82519f0f3adce0",
+      "beauty_sha256": "875ca9ce5936758e233317cc2529bd1cd80a9d22fd23b3c4bf4b1d6e6662433a",
+      "mask_sha256": "a5187d4d125689792c2c41ed2d28a5ca5ce90f387e2a46a949c8c37459f262c0",
+      "upper_and_anchor_changes": 0,
+      "installed": false
+    },
+    {
+      "schema": "border-rider-moving-lower-atlas-proof/1",
+      "action": "moving_aim_2",
+      "original_pages": [
+        [
+          4096,
+          2368
+        ]
+      ],
+      "compact_page": [
+        4096,
+        1280
+      ],
+      "original_pixel_area": 9699328,
+      "compact_pixel_area": 5242880,
+      "reachable_frames_verified": 256,
+      "dense_rows": 512,
+      "elapsed_seconds": {
+        "file": 0.6391431000010925,
+        "mask": 0.4375912000032258
+      },
+      "reachable_beauty_and_mask_exact": true,
+      "source_manifest_sha256": "e171dd716b5819f8d2900c9b555258e8f13faa40a917754fcd2eed75f1a135e8",
+      "frame_table_sha256": "6373237b24cbd0180dc214d14fb6d39802f6d2ceebb850122713213c30406e41",
+      "beauty_sha256": "cdf09484df7e2d2edf3986680b74432429ad56acce22020b0f7931953503104a",
+      "mask_sha256": "1f334fd67b3312fff93ca4cff033f0e2ced196907c6f7ad52d7bd16066afee74",
+      "upper_and_anchor_changes": 0,
+      "installed": false
+    },
+    {
+      "schema": "border-rider-moving-lower-atlas-proof/1",
+      "action": "moving_aim_3",
+      "original_pages": [
+        [
+          4096,
+          2304
+        ]
+      ],
+      "compact_page": [
+        4096,
+        1280
+      ],
+      "original_pixel_area": 9437184,
+      "compact_pixel_area": 5242880,
+      "reachable_frames_verified": 256,
+      "dense_rows": 512,
+      "elapsed_seconds": {
+        "file": 0.6517077000025893,
+        "mask": 0.44593719999829773
+      },
+      "reachable_beauty_and_mask_exact": true,
+      "source_manifest_sha256": "5735dc258697d0d276ee82b15b58c5fc60f2434a275e27d60cba3da3e0419f70",
+      "frame_table_sha256": "751fec6f30e083aebe776827f14562907346059d3262941ac4fc96aa47d92737",
+      "beauty_sha256": "bdfb0aa3118345f3b885bba0ce8ec29ce3966e6e96b672cf4ac4919c51af07cd",
+      "mask_sha256": "e78239d9c2d46aa807b4f31b717c00eb6a993aef4450d63458c102d203cd7c10",
+      "upper_and_anchor_changes": 0,
+      "installed": false
+    },
+    {
+      "schema": "border-rider-moving-lower-atlas-proof/1",
+      "action": "moving_aim_4",
+      "original_pages": [
+        [
+          4096,
+          2176
+        ]
+      ],
+      "compact_page": [
+        4096,
+        1088
+      ],
+      "original_pixel_area": 8912896,
+      "compact_pixel_area": 4456448,
+      "reachable_frames_verified": 256,
+      "dense_rows": 512,
+      "elapsed_seconds": {
+        "file": 0.5515841000014916,
+        "mask": 0.36140159999922616
+      },
+      "reachable_beauty_and_mask_exact": true,
+      "source_manifest_sha256": "e83cde123d7ecee8d5e739380f8733348897d94b4c2380cb77ff601adbfd531e",
+      "frame_table_sha256": "925c91b6d2fa608457b1eefd85ff826cf31433da52c56d7fbc505e18246dc0f8",
+      "beauty_sha256": "bdf8f57c26adaf8fadbc67b8f25d306b79da1b71cdd10020bd73273487f21dfd",
+      "mask_sha256": "38c56b5933377ab3a2aba9758b63f800296866af21335cc9cae3282ee4a1e7a5",
+      "upper_and_anchor_changes": 0,
+      "installed": false
+    },
+    {
+      "schema": "border-rider-moving-lower-atlas-proof/1",
+      "action": "moving_aim_5",
+      "original_pages": [
+        [
+          4096,
+          2176
+        ]
+      ],
+      "compact_page": [
+        4096,
+        1216
+      ],
+      "original_pixel_area": 8912896,
+      "compact_pixel_area": 4980736,
+      "reachable_frames_verified": 256,
+      "dense_rows": 512,
+      "elapsed_seconds": {
+        "file": 0.536252500001865,
+        "mask": 0.3812024999933783
+      },
+      "reachable_beauty_and_mask_exact": true,
+      "source_manifest_sha256": "ad978b088739206d9499e2f3273ad3ed64ce377a10bff4af36fcafeaba337e14",
+      "frame_table_sha256": "7c844a99560515c445305aef481ee44670914c2f80559af6a4d77560bb44c135",
+      "beauty_sha256": "47083d90968d446305af41fdbc3967c14e09436cdbb5e7246fd0ecb97f18b8ea",
+      "mask_sha256": "0cee890b0c9a09951fe8415059cc51a94e06d42f390e68d61c71c9b9aad40e9c",
+      "upper_and_anchor_changes": 0,
+      "installed": false
+    },
+    {
+      "schema": "border-rider-moving-lower-atlas-proof/1",
+      "action": "moving_aim_6",
+      "original_pages": [
+        [
+          4096,
+          2176
+        ]
+      ],
+      "compact_page": [
+        4096,
+        1216
+      ],
+      "original_pixel_area": 8912896,
+      "compact_pixel_area": 4980736,
+      "reachable_frames_verified": 256,
+      "dense_rows": 512,
+      "elapsed_seconds": {
+        "file": 0.5439842000050703,
+        "mask": 0.40431070000340696
+      },
+      "reachable_beauty_and_mask_exact": true,
+      "source_manifest_sha256": "73b5fe30ec4aafb516e68e75ecae41d737da7847ba2d8243b8b5d27b1a518ef8",
+      "frame_table_sha256": "50632f0f747e296d08a3169562cd4dd57b8e51fdac3d7ecfce15fc59ca871ce7",
+      "beauty_sha256": "886e70897b4d6c6103dbe4b4e93d887ca8f4f5b6cc2b7652f7c3927476c10fb3",
+      "mask_sha256": "885b9c4dd563d933f50d5bc01dc56266016360bfacfb5685d2326aeaec120062",
+      "upper_and_anchor_changes": 0,
+      "installed": false
+    },
+    {
+      "schema": "border-rider-moving-lower-atlas-proof/1",
+      "action": "moving_aim_7",
+      "original_pages": [
+        [
+          4096,
+          2176
+        ]
+      ],
+      "compact_page": [
+        4096,
+        1088
+      ],
+      "original_pixel_area": 8912896,
+      "compact_pixel_area": 4456448,
+      "reachable_frames_verified": 256,
+      "dense_rows": 512,
+      "elapsed_seconds": {
+        "file": 0.5684274000013829,
+        "mask": 0.3651231999974698
+      },
+      "reachable_beauty_and_mask_exact": true,
+      "source_manifest_sha256": "024e5383e4ea0327489efc56434b6bdd5a2bbb45877423cf227a9ce398a9e413",
+      "frame_table_sha256": "1f8e7eff7621306030282cafc8991143833d3ceb0288efd62af06ae15c2133cb",
+      "beauty_sha256": "7e422667cac361c20f25e5d75120dbf652eb99510b0986ef9df2e96c9c5457a1",
+      "mask_sha256": "23f95036b339a9fdedd464f3aedf37b7bbe0e17cdcb92ed890386ff307067ad9",
+      "upper_and_anchor_changes": 0,
+      "installed": false
+    }
+  ],
+  "retained_job_fixture": {
+    "natural": {
+      "exit": 0,
+      "membership_closed": true,
+      "caps": {
+        "flags": 9008,
+        "processCapBytes": 134217728,
+        "capBytes": 134217728,
+        "affinity": 1,
+        "priority": 16384,
+        "peakProcessCommit": 6074368,
+        "peakJobCommit": 7499776
+      },
+      "process_handle_closed": true,
+      "job_handle_closed": true
+    },
+    "cancel": {
+      "exit": 123,
+      "membership_closed": true,
+      "caps": {
+        "flags": 9008,
+        "processCapBytes": 134217728,
+        "capBytes": 134217728,
+        "affinity": 1,
+        "priority": 16384,
+        "peakProcessCommit": 393216,
+        "peakJobCommit": 393216
+      },
+      "process_handle_closed": true,
+      "job_handle_closed": true
+    },
+    "image_cases": 7,
+    "blender_started": false
+  },
+  "launcher_incident": {
+    "launcher_run_sha256": "45530b786821de16fee05f013948d1baeb186dcead6307a09c40a8e70add13d9",
+    "executable_names": [
+      "blender.exe",
+      "conhost.exe",
+      "conhost.exe",
+      "python.exe"
+    ],
+    "job_cancelled_only_owned_processes": true,
+    "new_pixels_written": false
+  },
+  "complete_candidate": false,
+  "installed": false
+}

@@ -5,7 +5,7 @@ import sys
 from tempfile import TemporaryDirectory
 from time import monotonic, sleep
 
-from run_probe import HERE, REPO, load
+from run_probe import BLENDER, HERE, REPO, expected_job_images, load
 
 
 def attempt(kill):
@@ -41,5 +41,30 @@ def attempt(kill):
         return result
 
 
+def check_images():
+    import os
+
+    python = Path(sys.executable).resolve()
+    console = Path(os.environ['SystemRoot'])/'System32/conhost.exe'
+
+    def entry(pid, image):
+        return dict(identity=dict(pid=pid), path=str(image))
+
+    worker = entry(1, python)
+    windows_family = [worker, entry(2, console), entry(3, BLENDER), entry(4, console)]
+    tests = [
+        ([worker], [1], True),
+        (windows_family, [1, 2, 3, 4], True),
+        ([worker, entry(2, console.with_name('cmd.exe'))], [1, 2], False),
+        ([worker, entry(2, console.parent.parent/'conhost.exe')], [1, 2], False),
+        ([worker, entry(2, BLENDER), entry(3, BLENDER)], [1, 2, 3], False),
+        (windows_family, [1, 2, 3, 4, 5], False),
+        ([entry(2, BLENDER)], [2], False),
+    ]
+    for observed, active, expected in tests:
+        assert expected_job_images(observed, active, 1, python, BLENDER, console) is expected
+    return len(tests)
+
+
 if __name__=='__main__':
-    print(json.dumps(dict(natural=attempt(False),cancel=attempt(True),blender_started=False),indent=2))
+    print(json.dumps(dict(natural=attempt(False),cancel=attempt(True),image_cases=check_images(),blender_started=False),indent=2))
