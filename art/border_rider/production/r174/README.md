@@ -30,3 +30,11 @@ packer verified 256 exact horse crops in 4.04 seconds and 512 exact rider crops
 in 9.15 seconds, including the matching team masks and ground shadow. These
 figures measure packing existing pixels. The actual benchmark requires a
 separate run with Blender output and its owned-process closure receipt.
+
+The December 9 live attempt and its longer retry passed storage preflight.
+They reached the memory admission deadline before Blender started. The final
+samples were 6.68 GiB and 7.28 GiB free physical memory, with a separate
+Blender process active on each sample. The OptiX worker requires 12 GiB
+available for 30 seconds and exclusive Blender access. The action report has
+0 of 13 native layers complete, so native renderer timing, pass selection,
+full export, installation and silent game verification remain pending.

@@ -1,0 +1,36 @@
+{
+  "schema": "border-rider-r174-checkpoint/1",
+  "action": "moving_aim_1",
+  "offline_pack_seconds": {
+    "horse": 4.04,
+    "rider": 9.15
+  },
+  "offline_exact_crops": {
+    "horse": 256,
+    "rider": 512
+  },
+  "approved_phase_schedule_native_render_calls": 8960,
+  "native_layers": 0,
+  "planned_layers": 13,
+  "native_attempts": [
+    {
+      "run": "timed-moving-aim-1-coat-bay",
+      "receipt_sha256": "0c44384376023771cbf5937d7d69bbad1729c6ff6d219ec40ea28aa567600c9f",
+      "available_physical_bytes": 7176548352,
+      "foreign_blender_count": 1,
+      "reason": "RuntimeError: Stable admission interval incomplete"
+    },
+    {
+      "run": "timed-moving-aim-1-coat-bay-retry1",
+      "receipt_sha256": "d299d7ae45617aab97b4ffbfcc70ce72bc5f4c7dfa521ae6582ec580dc678533",
+      "available_physical_bytes": 7820816384,
+      "foreign_blender_count": 1,
+      "reason": "RuntimeError: Stable admission interval incomplete"
+    }
+  ],
+  "stable_admission_seconds": 30,
+  "required_physical_bytes": 12884901888,
+  "export_complete": false,
+  "installed": false,
+  "silent_launch_verified": false
+}
