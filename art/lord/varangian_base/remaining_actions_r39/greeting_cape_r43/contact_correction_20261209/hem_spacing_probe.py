@@ -57,7 +57,7 @@ def transform(source):
     payload = adapt(source, MODE)
     payload = trial.replace_once(payload, "        rest_key = cape.shape_key_add(name='Exact accepted planar textile rest');",
         "        from hem_spacing_probe import spaced_rest\n"
-        "        rest, rest_spacing = spaced_rest(rest, data['placement'], triangles, pins)\n"
+        "        rest, rest_spacing = spaced_rest(rest, data['placement'], data['triangles'], pins)\n"
         "        rest_key = cape.shape_key_add(name='Exact accepted planar textile rest');")
     payload = trial.replace_once(payload, "                setup = c.read(out / 'SETUP.json')",
         "                result['rest_spacing'] = rest_spacing\n"
@@ -71,9 +71,9 @@ def wrapper():
     trial.require(hashlib.sha256(raw).hexdigest() == PROBE_SOURCE_SHA, 'Frozen diagnostic driver changed')
     source = raw.decode('utf-8').replace('\r\n', '\n')
     replacements = (
-        ("'margin3-probe-retry'", "'hem-spacing6-probe'"),
-        ("'cloth_contact4_margin3_retry_20261209'", "'cloth_contact5_hem_spacing6_20261209'"),
-        ("'greeting_cape_r43_contact4_margin3_retry'", "'greeting_cape_r43_contact5_hem_spacing6'"),
+        ("'margin3-probe-retry'", "'hem-spacing6-probe-retry'"),
+        ("'cloth_contact4_margin3_retry_20261209'", "'cloth_contact5_hem_spacing6_retry_20261209'"),
+        ("'greeting_cape_r43_contact4_margin3_retry'", "'greeting_cape_r43_contact5_hem_spacing6_retry'"),
         ('trial.HELMET_MARGIN = .003', 'trial.HELMET_MARGIN = .006'),
         ("adapt(full_source(source), 'margin3_normal')", 'transform(full_source(source))'),
         ("probe_result['mode'] == 'margin3_normal'", f"probe_result['mode'] == '{MODE}'"),
