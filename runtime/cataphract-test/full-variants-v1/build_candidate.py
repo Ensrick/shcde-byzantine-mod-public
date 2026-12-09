@@ -1,6 +1,7 @@
 """Committed-source candidate checks; safe child settings, no installation."""
 from pathlib import Path
 import argparse,hashlib,json,os,subprocess,sys,time,winreg
+from xml.etree import ElementTree
 H=Path(__file__).resolve().parent;R=H.parents[2];GAME=Path('C:/Program Files (x86)/Steam/steamapps/common/Stronghold Crusader Definitive Edition')
 p=argparse.ArgumentParser();p.add_argument('--attempt',type=int,required=True);p.add_argument('--ref',required=True);a=p.parse_args()
 W=R/'_work/cataphract-full-variants-20261028'/f'runtime_checks_{a.attempt}';W.mkdir(exist_ok=False)
@@ -17,16 +18,35 @@ def persistent():
 def pins():return {p.relative_to(GAME).as_posix():sha(p) for parent in ['BepInEx/core','BepInEx/plugins','BepInEx/patchers','Stronghold Crusader Definitive Edition_Data/Managed'] for p in sorted((GAME/parent).rglob('*.dll'))}
 ref=subprocess.check_output(['git','-C',str(R),'rev-parse',a.ref+'^{commit}']).decode().strip()
 export=W/'source';export.mkdir();exported={}
-for prefix in ['runtime/cataphract-test/full-variants-v1','runtime/cataphract-test/src/ActionClock.cs','runtime/cataphract-test/src/ArtBank.cs','runtime/cataphract-test/src/CatDdsBank.cs','runtime/cataphract-test/checks/Program.cs',
-               'runtime/troop-dds-20261012/loader/DdsHeader.cs','runtime/troop-dds-20261012/loader/DdsTexture.cs','runtime/troop-dds-20261012/loader/ArtEvidence.cs','runtime/troop-dds-20261012/loader/ArtTimeCapability.cs','runtime/startup-hash-20261012/FastHash.cs']:
-    for name in subprocess.check_output(['git','-C',str(R),'ls-tree','-r','--name-only',ref,'--',prefix]).decode().splitlines():
-        frozen=subprocess.check_output(['git','-C',str(R),'show',ref+':'+name])
-        assert (R/name).read_bytes().replace(b'\r\n',b'\n')==frozen,('Uncommitted input',name)
-        destination=export/name;destination.parent.mkdir(parents=True,exist_ok=True);destination.write_bytes(frozen);exported[name]=sha(destination)
+
+def committed_blob(name):
+    frozen=subprocess.check_output(['git','-C',str(R),'show',ref+':'+name])
+    assert (R/name).read_bytes().replace(b'\r\n',b'\n')==frozen,('Uncommitted input',name)
+    return frozen
+
+projects = ('Variants', 'Checks', 'VariantContract')
+local_names = subprocess.check_output(['git','-C',str(R),'ls-tree','-r','--name-only',ref,
+    '--',H.relative_to(R).as_posix()]).decode().splitlines()
+inputs = set(local_names)
+for project in projects:
+    path = H / (project + '.csproj')
+    tree = ElementTree.fromstring(committed_blob(path.relative_to(R).as_posix()))
+    for compile_item in tree.iter('Compile'):
+        include = compile_item.attrib['Include'].replace('\\', '/')
+        relative = (H / include).resolve().relative_to(R)
+        if relative.suffix != '.cs' or any(token in include for token in ('$', '*', '?', ';', '%')):
+            raise ValueError('Expected a single explicit repository C# source: ' + include)
+        inputs.add(relative.as_posix())
+for name in sorted(inputs):
+    frozen = committed_blob(name)
+    destination = export / name
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(frozen)
+    exported[name] = sha(destination)
 binary_home=export/H.relative_to(R)
 before=persistent();dependencies=pins();steps=[]
 commands=[['pwsh','-NoProfile','-NonInteractive','-File',str(R/'tools/dependencies/check_script_extender.ps1'),'-GamePath',str(GAME),'-OutputPath',str(W/'currency.json')]]
-for project in ['Variants','Checks','VariantContract']:
+for project in projects:
     commands.append(['dotnet','build',str(binary_home/(project+'.csproj')),'-c','Release','--nologo','/m:1','/nodeReuse:false','-p:UseSharedCompilation=false','-p:ContinuousIntegrationBuild=true','-p:SourceRevisionId='+ref])
     if project!='Variants':
         command=['dotnet',str(binary_home/'bin/Release/net9.0'/(project+'.dll'))]
