@@ -3,6 +3,8 @@
  <ItemGroup>
   <Compile Include="VariantContract.cs"/>
   <Compile Include="../checks/Program.cs"/>
+  <Compile Include="../checks/DiagnosticHistoryChecks.cs"/>
+  <Compile Include="../src/DiagnosticHistory.cs"/>
   <Compile Include="../src/ActionClock.cs"/>
   <Compile Include="../src/ClockRetention.cs"/>
   <Reference Include="Mono.Cecil"><HintPath>$(GameDir)/BepInEx/core/Mono.Cecil.dll</HintPath></Reference>
