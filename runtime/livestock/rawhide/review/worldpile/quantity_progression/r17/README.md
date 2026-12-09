@@ -1,6 +1,9 @@
 # Rawhide Stockpile quarter-centering trial, r17
 
-**Status: offline candidate awaiting author visual review.** The author
+**Status: superseded after author feedback.** The author found that the added
+shadow beneath stacked hides did not match the native goods, and that the
+individual hides left too much of each Stockpile quarter uncovered. The
+no-extra-shadow, larger-hide trial is in `../r18/`. The author
 rejected r16's appearance, then specifically noted that some hides were not
 centered on their Stockpile quarters and asked for a correction. r17 preserves
 the r15 hide sources and r16 native floor/contact height. It centers the
