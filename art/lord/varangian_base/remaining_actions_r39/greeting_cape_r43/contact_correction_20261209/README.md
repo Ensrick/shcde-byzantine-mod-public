@@ -34,15 +34,82 @@ existing audit scope, rather than a continuous collision certificate.
 `transport.py` adapts the maintained finite CPU Job launcher for this exact
 trial. The previous launcher and receipts stay immutable. Each stage uses a
 frozen scene and plan, the existing whole-host admission and runtime reserve,
-two CPU threads, and a 1,500-second native wall cap. Other sessions' Blender
-processes are left to finish before admission. Two 90-second admission windows
-and a seven-minute checked queue closed without starting Blender for this trial.
+two CPU threads, and a 1,500-second native wall cap. That first transport waited
+for other Blender processes. Its first two 90-second admission windows and
+seven-minute checked queue closed before Blender started.
 At the final sample two unrelated Blender jobs were running and 8.73 GiB RAM
 was available, below the 9 GiB entry requirement. The trial plan and 156 verified
-launch input hashes are frozen for reuse. No trial solve, audit, or render ran.
+launch input hashes were frozen for reuse.
 
 `preview.py` uses the original three cameras from the approved movie. The
 proposed review samples the complete action at 15 fps, including the final
 pose. Any fully measured rejected result shown for diagnosis remains visibly
 labelled. Perform the required retention and storage checks before review,
 then inspect the movie and remove its reproducible PNG intermediates.
+
+## Shared capacity and faster iterations
+
+The first native attempt completed entry preparation in 139.968 seconds.
+Its four prepared data files match the older measured entry byte for byte.
+The outer controller stopped on a 250 ms JSON I/O timeout, with 11.95 GiB
+RAM and 36.36 GiB of system commit available. Its original Guardian verified
+that the owned host exited. No simulation save came from that attempt.
+
+The separate fast trial reuses those measured inputs. `REUSE.json` identifies
+the archived source and the new parent freeze. The original native receipt
+keeps its original provenance. The faster trial preserves full source body
+proof and the same saved audit. The temporary binding clock keeps the same
+piecewise-linear values with 1,298 keys instead of 291,409. The native cloth
+trial also adds bending resistance on 59 vertices around the measured folding
+hinges. The lower drape and clasp attachments keep their original settings.
+
+`fast_transport.py` pins the fast trial and uses measured host capacity instead
+of treating another Blender process as an automatic stop. It allows up to two
+existing Blender processes. The exercised retry profile uses 8 GiB of startup
+RAM for a 3 GiB Job cap, a 4 GiB live RAM floor and 1 GiB of extra allowance.
+It retains 16 GiB of entry commit headroom in both counters. The final grant
+is checked again immediately before launch. The existing runtime reserves and
+independent watchdog remain active. One other Blender process was present at
+the actual fast solve launch. The host only controls its own Job.
+
+The new controller checks the immutable admission request once and writes
+rolling heartbeats every 500 ms. A transient read or sharing timeout can retry
+while the last verified same-run heartbeat is fresh. Persistent or unknown
+failures remain fatal. Final stage receipts remain durable and exact.
+
+The fast solve ran alongside another Blender instance and reached native
+frame 300, or greeting phase 60. Its Job peaked at 1.52 GiB of committed
+memory. A different workload grew during the solve, and the whole-host
+watchdog stopped the owned Job after available physical RAM fell below
+4 GiB. The controller and guardian receipts show clean closure. There was
+no saved candidate.
+
+The [checkpoint analysis](FAST_TRIAL_EVIDENCE.json) reconstructed the original
+2 mm display shell and reproduced all 294 helmet crossing pairs across
+phases 0–60. The new checkpoint removed those pairs but introduced 682
+cape self-crossing pairs in the same interval. It also changed the opening
+drape substantially. That first combined change is rejected.
+
+## Narrow trial
+
+The third trial restores the original 2 mm cloth self-distance. The hidden
+helmet collider keeps its 6 mm margin and face-normal response. The
+[bending map](HEM_BENDING_NARROW_PROPOSAL.json) limits the local increase to
+39 vertices around four measured rim hinges, with a maximum of 0.024.
+The left opening fold and both clasp attachments stay outside the adjustment.
+
+The expensive baseline is several separate jobs. It logged 267 seconds for
+preparation, 563 seconds in the native solve script, 415 seconds for the
+saved audit and 1,105 seconds for 651 review frames. The Lord rig contains
+40 visible meshes, four armatures and 194 actions, with 34 simulation
+colliders. The original solve also repeated the full actor traversal before
+retiming, inside the temporary clock, during simulation, and after reopening.
+The SHC2 Ranger reused a much smaller source scene with authored donor
+motion. Those workflows have different costs.
+
+The narrow solve preserves both exact static checks and all 673 per-step
+actor and spine checks. Three redundant passes now probe the opening,
+helmet-contact window, midpoint and ending. That removes 1,287 repeated
+actor traversals. The separate saved audit still covers all 433 authored
+phases and all 865 integer and half-frame replays. The solve records measured
+timings by phase so subsequent optimization can target the actual cost.

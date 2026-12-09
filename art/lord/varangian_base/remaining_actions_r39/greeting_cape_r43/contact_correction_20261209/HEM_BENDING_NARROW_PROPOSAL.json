@@ -1,0 +1,410 @@
+{
+  "status": "PROPOSED_ONLY_NATIVE_TRIAL_REQUIRED",
+  "input_sha256": {
+    "prepared": "e8ba785633e513449012307441a7f992af3d26f3c1d804db0ac592a8c5a30b53",
+    "shell_topology_witness": "6747afb1d87cf520b5e494e4abe4745a99e51ed0820f2457d18f4f05961b1641",
+    "native": "7696bf079b04c5115164b973d0cd5da66116c982ea9ee200183db4c7aafac04e",
+    "audit": "e7088b198af35579512ca2e07f1fbc29da578e2a7f55efef5aa8ecf2de8ec057"
+  },
+  "source": "Actual physical shell sheet/rim pairs and native source fabric measurements; select dominant proven rim fold fans.",
+  "method": "Four rim-adjacent hinge endpoints each seed 0.95 plus a 38 mm cubic taper along textile edge distances. The already pronounced left opening fold and all pin vertices are excluded.",
+  "controls": {
+    "bending_stiffness": 0.012,
+    "bending_stiffness_max": 0.024,
+    "vertex_group_bending": "R43 local fold-resistance at measured hem hinges"
+  },
+  "prescription": "Apply the JSON vertex weights exclusively to the temporary solver garment in a fresh native run. Opening appearance and full raw 2mm-shell audit remain required. No geometry, pins, UV, material, renderer, source-body, or audit logic changes.",
+  "weighted_vertices": 39,
+  "vertices": [
+    [
+      45,
+      0.294
+    ],
+    [
+      46,
+      0.541863
+    ],
+    [
+      47,
+      0.744645
+    ],
+    [
+      48,
+      0.892631
+    ],
+    [
+      49,
+      0.95
+    ],
+    [
+      50,
+      0.927504
+    ],
+    [
+      51,
+      0.108521
+    ],
+    [
+      52,
+      0.95
+    ],
+    [
+      53,
+      0.744166
+    ],
+    [
+      54,
+      0.95
+    ],
+    [
+      55,
+      0.860996
+    ],
+    [
+      64,
+      0.352258
+    ],
+    [
+      65,
+      0.95
+    ],
+    [
+      66,
+      0.104193
+    ],
+    [
+      197,
+      0.95
+    ],
+    [
+      198,
+      0.159944
+    ],
+    [
+      205,
+      0.565801
+    ],
+    [
+      206,
+      0.565801
+    ],
+    [
+      207,
+      0.673688
+    ],
+    [
+      208,
+      0.95
+    ],
+    [
+      209,
+      0.80729
+    ],
+    [
+      210,
+      0.95
+    ],
+    [
+      218,
+      0.042447
+    ],
+    [
+      219,
+      0.105149
+    ],
+    [
+      220,
+      0.565023
+    ],
+    [
+      221,
+      0.565023
+    ],
+    [
+      222,
+      0.565023
+    ],
+    [
+      223,
+      0.565023
+    ],
+    [
+      233,
+      0.041271
+    ],
+    [
+      234,
+      0.041271
+    ],
+    [
+      235,
+      0.041271
+    ],
+    [
+      236,
+      0.041271
+    ],
+    [
+      237,
+      0.041271
+    ],
+    [
+      245,
+      0.018314
+    ],
+    [
+      300,
+      0.063573
+    ],
+    [
+      309,
+      0.063573
+    ],
+    [
+      310,
+      0.95
+    ],
+    [
+      320,
+      0.063573
+    ],
+    [
+      321,
+      0.546617
+    ]
+  ],
+  "source_fan_measurements": [
+    {
+      "sheet": 131,
+      "rim": [
+        49,
+        50
+      ],
+      "hits": 318,
+      "contact_phases": 137,
+      "face_fan": [
+        2068,
+        1892,
+        325,
+        131
+      ],
+      "hinges": [
+        [
+          49,
+          197
+        ],
+        [
+          48,
+          197
+        ],
+        [
+          197,
+          205
+        ]
+      ],
+      "opening_angle_deg": [
+        43.789,
+        0.292,
+        91.016
+      ],
+      "median_contact_deg": [
+        129.745,
+        77.427,
+        71.343
+      ],
+      "max_contact_deg": [
+        177.764,
+        100.879,
+        86.662
+      ]
+    },
+    {
+      "sheet": 325,
+      "rim": [
+        49,
+        50
+      ],
+      "hits": 315,
+      "contact_phases": 136,
+      "face_fan": [
+        2068,
+        1892,
+        325
+      ],
+      "hinges": [
+        [
+          49,
+          197
+        ],
+        [
+          48,
+          197
+        ]
+      ],
+      "opening_angle_deg": [
+        43.789,
+        0.292
+      ],
+      "median_contact_deg": [
+        130.044,
+        77.524
+      ],
+      "max_contact_deg": [
+        177.764,
+        100.879
+      ]
+    },
+    {
+      "sheet": 1306,
+      "rim": [
+        52,
+        53
+      ],
+      "hits": 148,
+      "contact_phases": 37,
+      "face_fan": [
+        1303,
+        1304,
+        1306
+      ],
+      "hinges": [
+        [
+          52,
+          208
+        ],
+        [
+          207,
+          208
+        ]
+      ],
+      "opening_angle_deg": [
+        49.014,
+        53.797
+      ],
+      "median_contact_deg": [
+        172.249,
+        115.165
+      ],
+      "max_contact_deg": [
+        179.833,
+        117.063
+      ]
+    },
+    {
+      "sheet": 1502,
+      "rim": [
+        64,
+        65
+      ],
+      "hits": 126,
+      "contact_phases": 35,
+      "face_fan": [
+        2287,
+        2289,
+        1502
+      ],
+      "hinges": [
+        [
+          65,
+          310
+        ],
+        [
+          310,
+          321
+        ]
+      ],
+      "opening_angle_deg": [
+        6.695,
+        14.04
+      ],
+      "median_contact_deg": [
+        154.341,
+        150.324
+      ],
+      "max_contact_deg": [
+        179.857,
+        160.495
+      ]
+    },
+    {
+      "sheet": 1242,
+      "rim": [
+        54,
+        55
+      ],
+      "hits": 48,
+      "contact_phases": 14,
+      "face_fan": [
+        1238,
+        1239,
+        1242
+      ],
+      "hinges": [
+        [
+          54,
+          210
+        ],
+        [
+          209,
+          210
+        ]
+      ],
+      "opening_angle_deg": [
+        21.526,
+        117.132
+      ],
+      "median_contact_deg": [
+        167.081,
+        44.613
+      ],
+      "max_contact_deg": [
+        179.914,
+        161.541
+      ]
+    },
+    {
+      "sheet": 1809,
+      "rim": [
+        54,
+        55
+      ],
+      "hits": 40,
+      "contact_phases": 12,
+      "face_fan": [
+        1238,
+        1239,
+        1242,
+        1809
+      ],
+      "hinges": [
+        [
+          54,
+          210
+        ],
+        [
+          209,
+          210
+        ],
+        [
+          210,
+          222
+        ]
+      ],
+      "opening_angle_deg": [
+        21.526,
+        117.132,
+        11.487
+      ],
+      "median_contact_deg": [
+        136.225,
+        50.117,
+        49.695
+      ],
+      "max_contact_deg": [
+        173.231,
+        64.929,
+        70.485
+      ]
+    }
+  ]
+}

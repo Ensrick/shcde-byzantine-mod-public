@@ -1,0 +1,31 @@
+{
+  "scope": "Ordinal 2 diagnostic of the retained native checkpoint through greeting phase 60. The memory guard stopped the incomplete run. No candidate scene was saved.",
+  "checkpoint_sha256": "1ef77b86d4294f32bb9fcda318146fca0a91f769ff86ca0a98771caf6efb457a",
+  "host_receipt_sha256": "8975a50d4ee1343c0bd2c0d9bf2aee86b119baa043b704541a745304296d952d",
+  "guardian_receipt_sha256": "5fcfa145fbc9f7acf3f62460ae32bb35c329d310c8cd87ad224fe2d9fd8472a2",
+  "completed_native_frame": 300,
+  "startup_end_native_frame": 240,
+  "child_wall_seconds": 378.39,
+  "native_simulation_seconds_at_checkpoint": 138.406,
+  "native_exit_code": 123,
+  "resource_stop": "Available physical RAM crossed below the 4 GiB floor. The owned Job terminated and disposed, with exit proven and guardian exit zero.",
+  "observed_settings": {"self_distance_mm": 3, "helmet_outer_margin_mm": 6, "helmet_use_face_normal": true, "bending_stiffness": 0.012},
+  "drape_comparison": {
+    "reference": "Approved full preview raw simulation. Its opening world positions exactly match the independent approved October opening snapshot.",
+    "opening_delta_mm_median_p95_max": [54.536, 78.898, 139.712],
+    "opening_extent_delta_mm_xyz": [-28.538, 70.569, 8.414],
+    "phase_48_delta_mm_median_p95_max": [141.235, 194.371, 235.169],
+    "opening_hinge_54_210_degrees_reference_and_trial": [21.526, 158.13],
+    "pins_5_and_43_match": true
+  },
+  "contact_comparison": {
+    "phases_inclusive": [0, 60],
+    "method": "Raw sample midsurface and reconstructed 2 mm Solidify using the archived shell's exact face/rim ordering and angle-weighted vertex normals. Saved shell vertex spot check differs at most 0.000064 mm. The same triangle-crossing predicate gives exact pair-ID parity against all original helmet audit observations in these 61 phases.",
+    "helmet_shell_pairs_reference_and_trial": [294, 0],
+    "helmet_midsurface_pairs_reference_and_trial": [115, 0],
+    "nonadjacent_shell_self_pairs_reference_and_trial": [0, 682],
+    "trial_self_failure_phase_range": [1, 60],
+    "limitations": "Offline reconstructed shell and single helmet target. Full saved native audit coverage is absent. More than one physics setting changed, so the result does not isolate the cause of the helmet improvement or opening changes."
+  },
+  "disposition": "Keep the approved drape reference. Ordinal 2 is unsuitable because folding appeared throughout the first second. A narrower trial can retain the helmet response settings and original 2 mm self distance, then add local bend resistance at the four measured hem hinges."
+}
