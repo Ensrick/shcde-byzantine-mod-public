@@ -1,0 +1,23 @@
+{
+  "status": "NO_MEASURED_CHANGE_TO_NATIVE_MOTION",
+  "reference": "Narrow 6 mm bake. Compare its first 301 native samples, including the full 240-frame settle.",
+  "run_source_sha256": "6d442b4e4a01992939c1c065efba8d5774eff2333c9b9bd7c1037b35a2f0b1bf",
+  "native_probe_receipt_sha256": "c38e4c0dc4f3b78ad5ec6bb4f15aeaec8ff5f3757e096644e21ff4d245c0a2d6",
+  "host_receipt_sha256": "ed47f42daceffe009b55569efc6ffda0764e8a39d65b7c1ec13781631ed76ea4",
+  "guardian_receipt_sha256": "28ad4aa95225db02a6c4f159eda48636172f951cff3216e3ca436e6a05728933",
+  "checkpoint_sha256": "f9ea7629092c74e85b53029212457708cbffb534a623a9121426ee71b43d2a64",
+  "computed_local_planar_deltas_mm": {"210": [3.25, 0.45], "223": [0.65, 0.45]},
+  "affected_rest_triangles": 11,
+  "min_and_max_signed_area_ratio": [0.9012434950185261, 1.1255005055604212],
+  "modified_initial_world_points": 0,
+  "recorded_pose_shape": [301, 1413, 3],
+  "all_pose_coordinates_exactly_equal": true,
+  "maximum_pose_delta_m": 0.0,
+  "final_authored_phase": 60,
+  "exit_code": 0,
+  "closed_and_disposed": true,
+  "owned_child_seconds": 298.1670618,
+  "native_script_seconds": 234.67199999999866,
+  "native_save_count": 0,
+  "scope": "The fitted rest coordinates were computed during native setup. The output is bit-identical across the complete probe, so this run does not establish any solver response to a change in rest shape or any improvement in fabric contacts."
+}

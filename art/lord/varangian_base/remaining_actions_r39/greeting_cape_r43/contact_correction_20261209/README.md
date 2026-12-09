@@ -142,3 +142,43 @@ helmet clearance. In the older R42 cape, the same actor and greeting
 passed the complete saved audit with zero crossings. Its raised shoulders
 remain unsuitable for the approved look. Local textile spacing near the
 compressed front folds is the next variable to test.
+
+The [two-point spacing experiment](HEM_SPACING_PROBE_EVIDENCE.json)
+changed the temporary rest-key coordinates of vertices 210 and 223.
+All 11 affected rest triangles kept their orientation. Nevertheless,
+all 301 simulated poses matched the previous 6 mm trial exactly. This
+shows the current recipe did not transmit the intended change into
+the observed cloth motion. The probe closed cleanly without a scene save.
+The subsequent [Blender 4.4 witness](REST_KEY_WITNESS.json) also measured
+exactly zero effect from a 60% longer rest key on a simple pinned cloth.
+The cloth moved in every case. Tests with and without a leading Triangulate
+modifier both produced the same poses. Blender's documentation describes
+a rest-key override. The installed build did not exhibit that behavior in
+these tests. [Blender 4.4 Cloth Shape documentation](https://docs.blender.org/manual/en/4.4/physics/cloth/settings/shape.html)
+
+The [spring-length witness](SPRING_LENGTH_WITNESS.json) started from the
+same exact mesh and changed its later motion by up to 199 mm on the
+0.6 m test patch. It confirmed the direct spring-length input works in
+this build. The Lord probe uses the same control at only four interior
+points in the affected fan. All other vertices get weight 1 and retain
+their existing spring-length factor. The helmet and the rest of its
+settings match the 6 mm candidate.
+
+## Why the Lord job takes longer
+
+The concurrent bake used two CPU threads and a 3 GiB owned Job. Admission
+uses measured RAM and commit headroom. Its runtime reserves remain active
+while other Blender work proceeds.
+
+The measured bottlenecks are native simulation, repeated static signature
+collection, and three-view rendering. Rebuilding the temporary body clock
+is 2.69 seconds of the measured solve. An isolated read-only test of the
+existing dependency validators took roughly 1.9 seconds per call under the
+observed cache conditions, so repeated file hashes alone do not explain
+the 107-second entry group. The existing streaming signature saves
+temporary allocation in synthetic tests, but did not make them faster.
+The next performance test should time opening, collider checks, and static
+signature collection separately on the exact greeting scene. Blender can
+read keyframe coordinates and handles in bulk. Compare all five signature
+categories, all 194 action digests, and intentional changes to keys and
+handles before adopting a faster collector.

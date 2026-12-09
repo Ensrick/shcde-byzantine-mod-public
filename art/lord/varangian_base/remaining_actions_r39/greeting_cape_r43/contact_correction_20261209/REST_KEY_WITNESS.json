@@ -1,0 +1,21 @@
+{
+  "status": "REST_SHAPE_KEY_HAD_NO_MEASURED_EFFECT",
+  "blender": "4.4.0",
+  "source_sha256": "a41d8bbbe6c5877a3fa1229cc65e4183aea7a1da293e528b6d451d63f3b217b3",
+  "native_witness_sha256": "1ac950d500ed7b7ef027df394892e1e8df37e910f7956e2e269e7932efd1938b",
+  "host_receipt_sha256": "b37a1559786e22341a298c45f49f95e6c898c2f1307159402fdce77911b89fe0",
+  "guardian_receipt_sha256": "9d2da208eda5ff827af8889bdd554bca762e35cbf56fbed007d888223a606152",
+  "simulations": 4,
+  "frames_per_simulation": 24,
+  "rest_key_length_scale_y": 1.6,
+  "cloth_moved_under_gravity": true,
+  "results": {
+    "cloth_only": {"exact_same_poses_with_and_without_rest_key": true, "max_pose_delta_m": 0.0},
+    "triangulate_before_cloth": {"exact_same_poses_with_and_without_rest_key": true, "max_pose_delta_m": 0.0}
+  },
+  "owned_child_seconds": 7.4144721,
+  "owned_child_exit_code": 0,
+  "owned_child_exit_proven_and_disposed": true,
+  "native_save_count": 0,
+  "limits": "This test isolates the tested rest-key route and rules out Triangulate as a necessary part of the observed zero response. It does not qualify a different Blender version or establish the cause inside the installed solver."
+}
