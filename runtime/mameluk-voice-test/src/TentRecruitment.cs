@@ -27,6 +27,7 @@ namespace MamelukVoiceTest
         private byte[] portrait, panelArt;
         private bool attemptedRecruitment;
         internal bool ArtAvailable => sprites?.Available == true;
+        private bool TentTestOrArtReady => ArtAvailable || (sprites == null && PaidProbeEnabled());
         internal void PaintUnits() => sprites?.Flush();
 
         private void UpdateRecruitment()
@@ -35,7 +36,8 @@ namespace MamelukVoiceTest
             {
                 attemptedRecruitment = true;
                 string art = Path.Combine(directory, "art");
-                if (!File.Exists(Path.Combine(art, "catalog.tsv")))
+                bool hasBank = File.Exists(Path.Combine(art, "catalog.tsv"));
+                if (!hasBank && !PaidProbeEnabled())
                 {
                     log.LogWarning("[MMVOX] tent unavailable because the Mameluk animation bank is missing.");
                     return;
@@ -45,20 +47,21 @@ namespace MamelukVoiceTest
 
                 portrait = File.ReadAllBytes(Path.Combine(art, "portrait.png"));
                 panelArt = File.ReadAllBytes(Path.Combine(art, "arabian-tent.png"));
-                sprites = new MamelukSprites(art, ReadVisualIdentity, Evidence);
-                hybrid = HybridUnits.RegisterIdentityProvider("arabian:mameluk", ReadHybridIdentity, new HybridSettings());
+                if (hasBank) sprites = new MamelukSprites(art, ReadVisualIdentity, Evidence);
+                if (hasBank) hybrid = HybridUnits.RegisterIdentityProvider("arabian:mameluk", ReadHybridIdentity, new HybridSettings());
                 offer = new RecruitmentOffer("arabian:mameluk", eChimps.CHIMP_TYPE_ARAB_HORSEMAN, Price,
                     new UnitGoodCosts(eGoods32.STORED_NULL, eGoods32.STORED_NULL, eGoods32.STORED_NULL, eGoods32.STORED_NULL));
                 hiring = GameRecruitmentAPI.CreateSession(IsArabianTent, CanPlay,
-                    candidate => Ready && !failed && sprites.Available && ReferenceEquals(offer, candidate), OnPaid);
+                    candidate => Ready && !failed && TentTestOrArtReady && ReferenceEquals(offer, candidate), OnPaid);
                 Evidence("registry", "key=Mameluk fields=saved_identity,sprite_assignment hook=SDK_recruitment,visual_interpolate stats_written=none");
-                Evidence("profile", $"key=Mameluk carrier=74 origin=ArabianTent gold={Price} art=private_atlas hybrid=exact_identity");
+                Evidence("profile", $"key=Mameluk carrier=74 origin=ArabianTent gold={Price} " +
+                    (hasBank ? "art=private_atlas hybrid=exact_identity" : "art=fixture_carrier hybrid=disabled_for_fixture"));
             }
             if (hiring == null) return;
 
             var vm = EditorPanel.VM();
             int buildingId = SelectedTent(vm);
-            if (!sprites.Available || !IsArabianTent(buildingId)) tentTile.Detach();
+            if (!TentTestOrArtReady || !IsArabianTent(buildingId)) tentTile.Detach();
             else
             {
                 tentTile.Update(vm, portrait, panelArt, Price, () => SubmitCurrentTent(vm), log);
@@ -96,7 +99,7 @@ namespace MamelukVoiceTest
 
         private bool SubmitCurrentTent(MainViewModel vm)
         {
-            if (!ReferenceEquals(vm, EditorPanel.VM()) || hiring == null || !Ready || !sprites.Available) return false;
+            if (!ReferenceEquals(vm, EditorPanel.VM()) || hiring == null || !Ready || !TentTestOrArtReady) return false;
             int id = SelectedTent(vm);
             if (id <= 0) return false;
             bool accepted = IsArabianTent(id) && hiring.RequestRecruitment(id, offer);

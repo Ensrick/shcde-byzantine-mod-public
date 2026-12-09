@@ -19,7 +19,7 @@ namespace MamelukVoiceTest
         private uint tentProbeGlobal;
         private bool tentProbePlaced, tentProbeBark;
 
-        private void ProbeTent(MainViewModel vm)
+        private bool PaidProbeEnabled()
         {
             if (tentProbeEnabled == null)
             {
@@ -28,8 +28,13 @@ namespace MamelukVoiceTest
                 tentProbeEnabled = marker != null && File.Exists(marker) && new FileInfo(marker).Length <= 128 &&
                     File.ReadAllText(marker).Trim() == Environment.GetEnvironmentVariable("BYZ_SELFTEST_RUN");
             }
-            if (tentProbeEnabled != true || tentProbeStage == TentProbeStage.Done || vm == null ||
-                GameData.Instance?.game_type != 3 || Director.instance?.Paused != false || !CanPlay() || !ArtAvailable) return;
+            return tentProbeEnabled == true;
+        }
+
+        private void ProbeTent(MainViewModel vm)
+        {
+            if (!PaidProbeEnabled() || tentProbeStage == TentProbeStage.Done || vm == null ||
+                GameData.Instance?.game_type != 3 || Director.instance?.Paused != false || !CanPlay() || !TentTestOrArtReady) return;
             try
             {
                 if (tentProbeDeadline == 0) tentProbeDeadline = Time.realtimeSinceStartup + 60;
