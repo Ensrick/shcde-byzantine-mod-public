@@ -45,6 +45,19 @@ if '--show-shoulder' in sys.argv:
         )):
             obj.hide_render = True
 """ + anchor
+if '--expose-left-quarter' in sys.argv:
+    sys.argv.remove('--expose-left-quarter')
+    anchor = "            for view in a.views:"
+    edits[anchor] = anchor + """
+                # Keep the equipped sword-arm view and expose the left bicep.
+                board = bpy.data.objects['R9 board | templar_heater']
+                for obj in visible:
+                    if obj == board or obj.name.startswith((
+                        'R9 board | templar_heater | ', 'R9 support | templar_heater | ',
+                        'R6 shield | templar_heater | ',
+                    )):
+                        obj.hide_render = view == 'quarter'
+"""
 for old, new in edits.items():
     assert code.count(old) == 1
     code = code.replace(old, new)

@@ -100,3 +100,18 @@ and Heater1 board. It keeps the original UVs, hard pins, body and equipment
 motion, cape and matching ready endpoint shapes. The contact audit still
 reports mantle self-folds and inherited helmet and cape-layer intersections.
 See `bicep_checkpoint.json` for the candidate and render evidence.
+
+## R43 Thrust Cloth Snag
+
+The R42 bicep clearance left a compressed fold on the shield-side mantle.
+The separate audit of both sleeves and hands also found the mantle and
+cape catching the sword-side arm, especially during recovery. The fit
+relaxes the existing shoulder folds, guides the free edge of the cape
+behind the arm, and gives the cape its original swing through follow-through.
+It uses baked cloth samples with the existing collar pins and torso motion.
+
+The saved half-frame audit clears the left arm and shield board. It reduces
+mantle self-intersections and sword-arm crossings in both layers. Residual
+sword-arm, helmet, cloth-layer, and self-intersections are recorded for
+review. See `snag_checkpoint.json` for the two-angle preview and the fit
+measurements.

@@ -65,6 +65,7 @@ def main():
     p.add_argument('--sheets', type=Path, required=True)
     p.add_argument('--clothed-only', action='store_true')
     p.add_argument('--equipped', type=Path)
+    p.add_argument('--arm-review', action='store_true')
     a = p.parse_args()
     report = json.loads((a.render/'render.json').read_text())
     assert report['engine'] == 'CYCLES' and not report['live_physics']
@@ -77,6 +78,9 @@ def main():
     assert frames[0] == 121 and frames[-1] == 193 and len(frames) >= 19
     labels = {'game': 'Game', 'right': 'Side', 'rear': 'Rear', 'left': 'Left side',
               'quarter': 'Left three-quarter'}
+    if a.arm_review:
+        assert views == ['quarter', 'right'] and states == ['clothed']
+        labels.update(quarter='Left shoulder · shield hidden', right='Sword arm · shield equipped')
     assert views and len(set(views)) == len(views) and set(views) <= labels.keys()
     width, height = report['dimensions']
     panels = {}

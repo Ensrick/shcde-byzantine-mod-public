@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-09",
+  "issue": "X-ORDERS-03",
+  "state": "Proposed for review",
+  "author_report": "The cloth seems to be getting caught up around the arm",
+  "scene": "_work/hospitaller-thrust-snag-r43/fit_release/inspection_frozen.blend",
+  "scene_sha256": "6450ccb1c39f6e9f3636ad3c5a1760eb7de040a7e3060e589ecd45f9ba06f16b",
+  "bank_sha256": "ddf48f02366c5c638e5209febb3d8de33584e975fc5dee3fe6e5dd505b5c0647",
+  "measurements": {
+    "source_sha256": "ec0d0043ebc0a67b88a388fa8fe13e59bf98df7db58cf98198321dc0470cda20",
+    "trial": "drape",
+    "samples": 145,
+    "baseline_totals": {
+      "mantle": {
+        "self": 17833,
+        "Left": 0,
+        "Right": 3608,
+        "Bicep": 0,
+        "R9 board | templar_heater": 0,
+        "Helmet": 69,
+        "layers": 10504
+      },
+      "cloak": {
+        "self": 148,
+        "Left": 0,
+        "Right": 2150,
+        "Bicep": 0,
+        "R9 board | templar_heater": 0,
+        "Helmet": 0
+      }
+    },
+    "candidate_totals": {
+      "mantle": {
+        "self": 3505,
+        "Left": 0,
+        "Right": 66,
+        "Bicep": 0,
+        "R9 board | templar_heater": 0,
+        "Helmet": 70,
+        "layers": 8386
+      },
+      "cloak": {
+        "self": 88,
+        "Left": 0,
+        "Right": 407,
+        "Bicep": 0,
+        "R9 board | templar_heater": 0,
+        "Helmet": 0
+      }
+    },
+    "protected_signature": "5cddafa5f3f755f90244578011416a3579b4b50a294fba67e582fd055db283ee",
+    "pins": {
+      "mantle": 123,
+      "cloak": 41
+    }
+  },
+  "rejected_full_action_release": {
+    "mantle": {
+      "self": 3554,
+      "Left": 0,
+      "Right": 171,
+      "Bicep": 0,
+      "R9 board | templar_heater": 0,
+      "Helmet": 70,
+      "layers": 8210
+    },
+    "cloak": {
+      "self": 451,
+      "Left": 0,
+      "Right": 406,
+      "Bicep": 0,
+      "R9 board | templar_heater": 0,
+      "Helmet": 0
+    }
+  },
+  "saved_audit_sha256": "0f7ab442febf76c1eb5e513e8f74e4ee742d26f51c4ae9cd51e2719b805a0892",
+  "media": {
+    "candidate_sha256": "6450ccb1c39f6e9f3636ad3c5a1760eb7de040a7e3060e589ecd45f9ba06f16b",
+    "gif": "C:\\CodexArtReviews\\hospitaller-thrust-snag-r43\\thrust_cloth.gif",
+    "gif_sha256": "6d773b50c3007ad4bc2d1c3739466f737d84661cb4052b94c1127b0ac4ad37df",
+    "frames": [
+      121.0,
+      125.0,
+      129.0,
+      133.0,
+      137.0,
+      141.0,
+      145.0,
+      149.0,
+      153.0,
+      157.0,
+      161.0,
+      165.0,
+      169.0,
+      173.0,
+      177.0,
+      181.0,
+      185.0,
+      189.0,
+      193.0
+    ],
+    "frame_durations_ms": [
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130
+    ],
+    "views": [
+      "quarter",
+      "right"
+    ],
+    "states": [
+      "clothed"
+    ],
+    "crops": {
+      "quarter": [
+        63,
+        145,
+        284,
+        349
+      ],
+      "right": [
+        69,
+        150,
+        347,
+        346
+      ]
+    },
+    "sheets": {
+      "quarter": {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-snag-r43\\sheets\\quarter.png",
+        "sha256": "098c5e074ba865f36525bac168d231c96a63069281c198606ce4f7896893595e"
+      },
+      "right": {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-snag-r43\\sheets\\right.png",
+        "sha256": "e7971d9ae65cb54aa7b8e6a91de451ff60f179458c24b0694475a68162d11c2a"
+      }
+    },
+    "native_team_palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321"
+  },
+  "preview_visibility": {
+    "quarter": "Shield hidden",
+    "right": "Shield equipped"
+  },
+  "review": "Inspected both contact sheets across the full motion.",
+  "open": [
+    "Residual sword-arm, helmet and cloth-layer intersections",
+    "Author visual verdict",
+    "Other attacks and game export"
+  ]
+}
