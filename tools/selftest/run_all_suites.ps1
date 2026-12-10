@@ -564,29 +564,37 @@ function Invoke-L3($suite) {
         $commit = "$($tree.Commit.Substring(0, 12)) (driver); $commit"
     }
     $cmd = Format-Cmd 'pwsh' $rargs
-    # 1. preflight: the runner's own dry run (writes nothing, takes no lock)
-    Add-Content -LiteralPath $log -Value "===== [dry run] $cmd -DryRun"
-    $r = [ScRun]::Run($pwshExe, [string[]]($rargs + '-DryRun'), $ByzRepo, (ConvertTo-Dict $BaseEnv), 900, $log)
-    $secs += $r.Seconds
-    $dry = Get-Content -Raw -LiteralPath $log
-    $m = [regex]::Match($dry, 'A real run would be REFUSED \(\d+\): ([^\r\n]+)')
-    if ($m.Success) {
-        $reasons = foreach ($line in [regex]::Matches($dry, '(?m)^\s*REFUSE\s+(.+)$')) {
-            $t = $line.Groups[1].Value.Trim(); if ($t.Length -gt 240) { $t.Substring(0, 237) + '...' } else { $t } }
-        Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd ("runner preflight refused: " + (@($reasons) -join ' | ')); return
-    }
-    if ($dry -notmatch 'A real run would start') { Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "runner dry run gave no verdict (exit $($r.ExitCode))"; return }
-    # 2. hold: the author's game, RAM admission
+    # Hold for the author's game and RAM, then the runner's own dry run (writes nothing, takes no lock). Refusals that
+    # pass with time (RAM, commit, a game or another runner running, the install lock) go back to holding until
+    # -L3HoldMinutes; any other refusal (for example the rig lacks the plugin build the scenario needs) is BLOCKED now.
+    $transient = '^(Available physical RAM|Available system commitment|Game not running|No other self-test runner|Install lock free)'
     $deadline = (Get-Date).AddMinutes($L3HoldMinutes)
+    $held = $false
     while ($true) {
         $why = @()
         if (Test-AuthorGame) { $why += "the author's game ($AuthorGame) is running" }
         $avail = [ScRun]::AvailablePhysGiB()
         if ($avail -lt $L3MinAvailableGB) { $why += ('available RAM {0:N2} GiB < {1} GiB' -f $avail, $L3MinAvailableGB) }
-        if (-not $why.Count) { break }
-        if ((Get-Date) -gt $deadline) { Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "held $L3HoldMinutes min: $($why -join '; ')"; return }
-        Add-Content -LiteralPath $log -Value "$(Get-Date -Format o) holding: $($why -join '; ')"
-        Start-Sleep -Seconds 30
+        if (-not $why.Count) {
+            Add-Content -LiteralPath $log -Value "===== [dry run] $cmd -DryRun"
+            $start = (Get-Item -LiteralPath $log).Length
+            $r = [ScRun]::Run($pwshExe, [string[]]($rargs + '-DryRun'), $ByzRepo, (ConvertTo-Dict $BaseEnv), 900, $log)
+            $secs += $r.Seconds
+            $bytes = [IO.File]::ReadAllBytes($log)
+            $dry = [Text.Encoding]::UTF8.GetString($bytes, [int]$start, [int]($bytes.Length - $start))
+            if ($dry -match 'A real run would start') { break }
+            if ($dry -notmatch 'A real run would be REFUSED') { Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "runner dry run gave no verdict (exit $($r.ExitCode))"; return }
+            $reasons = @(foreach ($line in [regex]::Matches($dry, '(?m)^\s*REFUSE\s+(.+)$')) {
+                    $t = $line.Groups[1].Value.Trim(); if ($t.Length -gt 240) { $t.Substring(0, 237) + '...' } else { $t } })
+            $hard = @($reasons | Where-Object { $_ -notmatch $transient })
+            if ($hard.Count) { Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd ("runner preflight refused: " + ($reasons -join ' | ')); return }
+            $why = $reasons
+        }
+        if ((Get-Date) -gt $deadline) { Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "held $L3HoldMinutes min: $($why -join ' | ')"; return }
+        if (-not $held) { Write-Host "  $($suite.Id): holding (up to $L3HoldMinutes min): $($why -join ' | ')" }
+        $held = $true
+        Add-Content -LiteralPath $log -Value "$(Get-Date -Format o) holding: $($why -join ' | ')"
+        Start-Sleep -Seconds 60
     }
     $note += ('admitted at {0:N2} GiB available' -f [ScRun]::AvailablePhysGiB())
     # 3. Bugfixes and QoL sprite-sheet merge Off for the run (rig memory workaround), restored by hash afterwards
