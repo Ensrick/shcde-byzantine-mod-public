@@ -19,6 +19,7 @@ ROOT=next(p for p in Path(__file__).resolve().parents if (p/'runtime/cataphract-
 FAST=ROOT/'runtime/cataphract-fast-export-20261102'
 sys.path.insert(0,str(FAST))
 import action_export as original
+from git_batch_reader import GitBatchReader
 import metadata_option
 import test_action_export as actions
 import test_action_shadow_preflight as preflight
@@ -207,7 +208,10 @@ class MainTests(preflight.ShadowPreflightTests):
             if name=='bpy':self.events.append('asset-import');raise preflight.AssetBoundary()
             return original_import(name,*args,**kwargs)
         def pin_sources(ref,paths):self.events.append('source-pins');self.paths.extend(paths);return {}
-        def execution(*args):self.events.append('execution');return NS()
+        def execution(*args, committed_reader):
+            self.assertIs(committed_reader, GitBatchReader)
+            self.events.append('execution')
+            return NS()
         token=self.outputs/'start-token'
         constructor=metadata_option.MetadataOption
         def metadata_constructor(reference,*,work_root):

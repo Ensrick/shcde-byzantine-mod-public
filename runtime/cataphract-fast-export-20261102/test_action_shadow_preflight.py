@@ -9,6 +9,7 @@ from unittest.mock import patch
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 import action_export as subject
+from git_batch_reader import GitBatchReader
 import test_action_export as actions
 import test_adaptive_action as adaptive
 
@@ -36,7 +37,10 @@ class ShadowPreflightTests(unittest.TestCase):
             if name=='bpy':self.events.append('asset-import');raise AssetBoundary()
             return original(name,*args,**kwargs)
         def pin_sources(ref,paths):self.events.append('source-pins');self.paths.extend(paths);return {}
-        def execution(*args):self.events.append('execution');return NS()
+        def execution(*args, committed_reader):
+            self.assertIs(committed_reader, GitBatchReader)
+            self.events.append('execution')
+            return NS()
         token=self.outputs/'start-token'
         modules=dict(material_probe=NS(await_start=lambda path:self.events.append('START')),
             pressure_gate=NS(PressureGate=NS(from_start=lambda path:NS(token=token)),

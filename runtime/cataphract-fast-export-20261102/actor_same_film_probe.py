@@ -659,6 +659,7 @@ def main(argv=None):
     from hybrid_batch_probe import pin_sources,source_paths,current_memory_sampler,StageLog
     from action_export import ExecutedHelperWitness,catalog_action,sha,CleanupProgress
     from execution_inputs import ExecutionInputs
+    from git_batch_reader import GitBatchReader
     from metadata_option import MetadataOption
     out,scratch=validate_output(args.out,args.scratch)
     need(out==args.start_token.resolve().parent/'numeric'and scratch==args.start_token.resolve().parent/'scratch',
@@ -683,7 +684,8 @@ def main(argv=None):
         own.extend(FAST/name for name in ('phase2_warm_prefix.py', 'action_readback.py'))
     if idle is not None:own.append(FAST/'gpu_process_priority.py')  # Depth roles already pin ordinary_profiles.
     pins=pin_sources(args.source_ref,paths=source_paths()+own);executed=ExecutedHelperWitness(pins)
-    execution=ExecutionInputs(ROOT,args.source_ref,ACTION);metadata=MetadataOption(ORACLE,work_root=ROOT/'_work')
+    execution=ExecutionInputs(ROOT,args.source_ref,ACTION,committed_reader=GitBatchReader)
+    metadata=MetadataOption(ORACLE,work_root=ROOT/'_work')
     need(CACHE.is_file()and CACHE.stat().st_size==3157905 and sha(CACHE)==CACHE_SHA,'Fixed current prepared cache required')
     result=dict(complete=False,errors=[],cleanup_errors=[],quality_equivalence_verified=False,phase_credit=False,
         complete_bank=False,installed=False,full_evaluated_identity_proven=False,
@@ -751,6 +753,7 @@ def main(argv=None):
         result['prepared_cache']=preparation
         spec=importlib.util.spec_from_file_location('samefilm_frozen_reference',FAST.parent/'cataphract-low-memory-pilot-20261029/reference.py')
         reference=importlib.util.module_from_spec(spec);spec.loader.exec_module(reference)
+        reference.committed_reader=GitBatchReader
         item=catalog_action(json.loads((FROZEN/'inputs.json').read_bytes()),ACTION)
         need(item['frames'][0]==0,'Exact sourceframe0 required')
         if single_film is not None:

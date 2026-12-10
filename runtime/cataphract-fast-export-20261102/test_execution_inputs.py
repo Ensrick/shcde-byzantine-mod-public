@@ -11,6 +11,8 @@ from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import patch
 
+from git_batch_reader import GitBatchReader
+
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 REF='a7c1d4a49af4a419922886d77060a448502e52bf'
@@ -126,7 +128,11 @@ class InputTests(unittest.TestCase):
 class WiringTests(unittest.TestCase):
     def test_actual11_small_inputs_match_committed_source_without_loading_assets(self):
         source_ref=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
-        manifest=subject.ExecutionInputs(ROOT,source_ref,'lance_walk')
+        legacy=subject.ExecutionInputs(ROOT,source_ref,'lance_walk',blob_reader=subject.git_blob)
+        with patch.object(subprocess,'Popen',wraps=subprocess.Popen) as process:
+            manifest=subject.ExecutionInputs(ROOT,source_ref,'lance_walk',committed_reader=GitBatchReader)
+        self.assertEqual([call.args[0][-1] for call in process.call_args_list],['--batch-check','--batch'])
+        self.assertEqual(manifest.receipt()['files'],legacy.receipt()['files'])
         self.assertEqual(len(manifest.receipt()['files']),10)
         self.assertLess(sum(r['bytes'] for r in manifest.receipt()['files']),300_000)
         manifest.verify('offline_source_control')

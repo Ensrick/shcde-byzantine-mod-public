@@ -9,6 +9,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 CORE = '826179ba507e59334417179da7214797dd2d8a75'
 FROZEN = ROOT / 'art/cataphract/production/full_variants_20261028'
+committed_reader = None
 SCENARIOS = {'lance_walk': [74, 75], 'mace_walk': [127]}
 
 
@@ -38,11 +39,29 @@ def save(path, value):
 def frozen_sources(recipe):
     assert recipe['producer_commit'] == CORE
     assert sha(FROZEN / 'inputs.json') == recipe['input_catalog_sha256']
+    sources = {}
     for name, digest in recipe['recipe_sha256'].items():
         path = FROZEN / name
-        assert path.parent == FROZEN and sha(path) == digest, name
-        canonical = subprocess.check_output(['git', '-C', str(ROOT), 'show', CORE + ':' + path.relative_to(ROOT).as_posix()])
-        assert path.read_bytes().replace(b'\r\n', b'\n') == canonical, name
+        assert path.parent == FROZEN, name
+        sources[path] = digest
+    # Fast workers already pin and load this helper. Standalone readers keep
+    # their own source set and the original per-file verification path.
+    if committed_reader is None:
+        for path, digest in sources.items():
+            assert sha(path) == digest, path.name
+            canonical = subprocess.check_output(
+                ['git', '-C', str(ROOT), 'show', CORE + ':' + path.relative_to(ROOT).as_posix()])
+            assert path.read_bytes().replace(b'\r\n', b'\n') == canonical, path.name
+        return
+    with committed_reader(ROOT, CORE, sources) as committed:
+        for path, digest in sources.items():
+            canonical = committed(path.relative_to(ROOT).as_posix())
+            maximum = len(canonical) + canonical.count(b'\n')
+            with path.open('rb') as stream:
+                raw = stream.read(maximum + 1)
+            assert len(raw) <= maximum, path.name
+            assert hashlib.sha256(raw).hexdigest() == digest, path.name
+            assert raw.replace(b'\r\n', b'\n') == canonical, path.name
 
 
 def packet(data, index, slot, *, closed):

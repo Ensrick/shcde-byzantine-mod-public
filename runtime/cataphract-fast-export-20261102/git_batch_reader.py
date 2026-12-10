@@ -79,9 +79,15 @@ class GitBatchReader:
     MAX_FILES, MAX_PATH_BYTES = 512, 4096
     MAX_BLOB_BYTES, MAX_TOTAL_BYTES = 16 * 2**20, 64 * 2**20
 
-    def __init__(self, root, source_ref, paths, *, run=_run_git):
+    def __init__(self, root, source_ref, paths, *, run=_run_git,
+                 max_blob_bytes=None, max_total_bytes=None):
         if type(source_ref) is not str or not re.fullmatch('[0-9a-f]{40}', source_ref):
             raise ValueError('A complete immutable commit reference is required')
+        if max_blob_bytes is None: max_blob_bytes = self.MAX_BLOB_BYTES
+        if max_total_bytes is None: max_total_bytes = self.MAX_TOTAL_BYTES
+        if (type(max_blob_bytes) is not int or not 0 < max_blob_bytes <= self.MAX_BLOB_BYTES
+                or type(max_total_bytes) is not int or not 0 < max_total_bytes <= self.MAX_TOTAL_BYTES):
+            raise ValueError('Git batch byte limits must stay within the reader limits')
         self._blobs, self._closed = {}, False
         root = Path(root)
         relative = [path.relative_to(root).as_posix()
@@ -119,7 +125,7 @@ class GitBatchReader:
                     raise RuntimeError('Requested source must be the exact commit object')
                 continue
             total += size
-            if kind != b'blob' or size > self.MAX_BLOB_BYTES or total > self.MAX_TOTAL_BYTES:
+            if kind != b'blob' or size > max_blob_bytes or total > max_total_bytes:
                 raise RuntimeError('Committed helper blob type or byte bound differs')
             rows.append((oid, size))
         raw = invoke('--batch', b''.join(oid + b'\n' for oid, _ in rows),

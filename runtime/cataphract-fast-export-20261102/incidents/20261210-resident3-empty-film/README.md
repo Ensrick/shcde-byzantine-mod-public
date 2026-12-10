@@ -148,8 +148,25 @@ and the restrictive HOLD SHA and both CLOSED stage markers verified.
 The attempt log SHA is
 `b44e5f071f02973f1f09b97e0dbaa475f9dd54f1eab07f9c26f2ea15bf7cae80`.
 The ten-minute headroom watch from 08:18 UTC never reached the same existing
-startup floor. Use the reviewed launch exactly once when fresh headroom and
-all other guards pass. Retain the first refusal and avoid concurrent retries.
+startup floor. The next eligible launch at 09:05 UTC used the proposal once.
+Blender PID 27696 (creation FILETIME 134413671279800888) sampled frame 0's
+facing-6 core film and the final facing-7 group in 0.733 and 0.237 seconds.
+The first render began about 129 seconds after the actor started. The two
+calls took 7.734 and 1.953 seconds in the renderer and readback path. The
+outer guard cancelled after 149.765 seconds because the Windows Job member
+list failed to stabilize within three observations. It recorded incomplete
+lists and two raced process opens. Frame 2 was never reached.
+
+Root failure evidence SHA-256 is
+`df1b9ebb31e20736db73cc43d58ed92932531fe92fe4bb5f351283efa138d9fa`.
+All 58 held identities have terminal proof under cancellation, and 222
+already retired identities have separate saved proof. The ordinary closure
+check refused the incomplete census. Following independent review, a
+restrictive-only recovery restored the prior exact HOLD bytes under the
+shared lock. Receipt SHA-256 is
+`32edb491a5bee916bff3841fc8da08cc38934b2ccf5aeda273f3f5e474f7dc4b`.
+The native stage remains `INTERRUPTED_CLOSURE_PENDING`. Preserve the
+original logs and use no further native authority from this attempt.
 
 The native path has 24 render calls per approved source frame. The two
 completed walking frames in the failed window spent 8.503 and 8.685 seconds
@@ -167,4 +184,14 @@ encoded contents. Exact cached bank bytes are worth preserving. Simple
 whole-frame deduplication on these saved outputs would save zero frames.
 The audited receipt is `BANK_REUSE_AUDIT.json`, SHA-256
 `e2d0eb3af934999abc6ab0eb6975165b6cf54fb233e5ab15c796423e237de2b6`.
+That leaves 1,271 of 1,504 source frames. Fifteen minutes would permit
+0.708 seconds per remaining frame for the entire pipeline before fixed
+costs. The updated workers batch one execution manifest and one frozen
+source check into four Git processes, down from 43. Three alternating
+read-only comparisons on real source bytes measured median 2.199 seconds
+before and 0.231 seconds after. The input receipt fields matched exactly.
+Focused tests also verify rejection of a changed worktree file. The render
+schedule, texture transfers and pose preparation still need separate measured
+improvements to reach that target. The CPU comparison does not measure
+end-to-end export speed or clear the native stage.
 The full variant install remains pending.

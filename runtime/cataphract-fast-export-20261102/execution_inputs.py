@@ -4,6 +4,7 @@ Capture before asset/helper imports; bookend after construction and final close.
 The original action/library guards remain authoritative and unchanged. This is
 an explicit audited list, never a filesystem scan or prepared-cache invalidator.
 """
+from contextlib import nullcontext
 from dataclasses import dataclass
 import copy
 import hashlib
@@ -75,7 +76,7 @@ def git_blob(root,source_ref,path):
 
 
 class ExecutionInputs:
-    def __init__(self,root,source_ref,action,*,blob_reader=git_blob):
+    def __init__(self,root,source_ref,action,*,blob_reader=git_blob,committed_reader=None):
         if not isinstance(source_ref,str) or not re.fullmatch('[0-9a-f]{40}',source_ref):
             raise ValueError('Full committed source reference required')
         if not isinstance(action,str) or not re.fullmatch('[a-z][a-z0-9_]{0,63}',action):
@@ -83,20 +84,30 @@ class ExecutionInputs:
         self.root,self.source_ref,self.action=Path(root).resolve(),source_ref,action
         self._files,self._bookends,self._last_failure=[],[],None
         started=time.monotonic();total=0
-        for item in INPUTS:
-            if not item.applies(action):continue
-            raw=self._read(item.path)
-            canonical=blob_reader(self.root,source_ref,item.path)
-            if not 0<len(canonical)<=MAX_FILE_BYTES:
-                raise ExecutionInputError('Committed execution input exceeds byte bound: '+item.path)
-            if normalized(raw)!=normalized(canonical):
-                raise ExecutionInputError('Execution input differs from committed source: '+item.path)
-            row=self._row(item,raw)
-            row.update(committed_bytes=len(canonical),committed_sha256=digest(canonical),
-                       committed_normalized_sha256=digest(normalized(canonical)))
-            self._files.append(row);total+=len(raw)
-            if total>MAX_TOTAL_BYTES:raise ExecutionInputError('Total execution input byte bound exceeded')
+        selected = [item for item in INPUTS if item.applies(action)]
+        reader = self._committed_inputs(selected, committed_reader) if committed_reader is not None else nullcontext(
+            lambda path: blob_reader(self.root, source_ref, path))
+        with reader as committed:
+            for item in selected:
+                raw=self._read(item.path)
+                canonical=committed(item.path)
+                if not 0<len(canonical)<=MAX_FILE_BYTES:
+                    raise ExecutionInputError('Committed execution input exceeds byte bound: '+item.path)
+                if normalized(raw)!=normalized(canonical):
+                    raise ExecutionInputError('Execution input differs from committed source: '+item.path)
+                row=self._row(item,raw)
+                row.update(committed_bytes=len(canonical),committed_sha256=digest(canonical),
+                           committed_normalized_sha256=digest(normalized(canonical)))
+                self._files.append(row);total+=len(raw)
+                if total>MAX_TOTAL_BYTES:raise ExecutionInputError('Total execution input byte bound exceeded')
         self.initial_seconds=time.monotonic()-started
+
+    def _committed_inputs(self, selected, committed_reader):
+        try:
+            return committed_reader(self.root, self.source_ref, [self.root / item.path for item in selected],
+                max_blob_bytes=MAX_FILE_BYTES, max_total_bytes=MAX_TOTAL_BYTES)
+        except (OSError, RuntimeError, ValueError) as error:
+            raise ExecutionInputError('Committed execution input batch refused: ' + str(error)) from error
 
     def _read(self,path):
         target=self.root/logical_path(path)

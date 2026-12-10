@@ -64,16 +64,18 @@ the original frame, with the other 556 packets as matching original controls.
 Masks, alpha, shadows and bounds matched, maximum RGB difference was one
 byte and all TEAM words matched. This verifies the observed prefix only.
 
-The independently reviewed 11-film warm prefix is ready in
-`_work/cataphract-warm-prefix-20261210`. Its first attempt stopped before
-Blender startup because available RAM was below the 11.75 GiB physical
-admission floor. The original HOLD and both closed stage markers verified.
-Check actual owner and native state before retrying the exact reviewed
-one-use proposal. This tests both pose transitions and a reduced film history.
-Resume wider depth/TEAM qualification after the missing coverage is fixed.
-Preserve the 233 existing frames. The new complete hash audit found no
-byte-identical whole-frame duplicates among them. Measured render and
-readback costs make a sub-15-minute finish unverified with the current path.
+The 11-film warm prefix proposal has been used. Its first attempt refused
+before startup on RAM headroom. The eligible 09:05 UTC attempt reached two
+frame-0 films and cancelled on an unstable Windows Job process census before
+frame 2. The prior exact restrictive HOLD is restored. The native stage
+remains `INTERRUPTED_CLOSURE_PENDING` with the cancelled evidence retained.
+Use source-only and read-only work until that pending state is independently
+reconciled, then require a fresh reviewed diagnostic binding with positive
+closure. Do not repeat the closed fresh controls or reuse consumed authority.
+Resume wider depth/TEAM qualification after resolving missing coverage.
+Preserve the 233 existing frames. The hash audit found no byte-identical
+whole-frame duplicates among them. Fifteen minutes allows only 0.708 seconds
+per remaining frame before startup and verification.
 
 1. The explicit **read-only retained-artifact** consumer is now CPU-qualified:
    `retained_phase1_checkpoint.RetainedPhaseOneCheckpoint` authenticates the

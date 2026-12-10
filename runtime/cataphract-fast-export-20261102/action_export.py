@@ -881,7 +881,8 @@ def main(argv=None):
     if args.cooperative_memory:
         own.extend((HERE/'source_file_hashes.py',ROOT/'art/cataphract/review/relaxed_idle_r109/native.py'))
     pins=pin_sources(args.source_ref,paths=source_paths()+own)
-    execution=ExecutionInputs(ROOT,args.source_ref,args.action)
+    from git_batch_reader import GitBatchReader
+    execution=ExecutionInputs(ROOT,args.source_ref,args.action,committed_reader=GitBatchReader)
     metadata_option=None
     if args.metadata_oracle is not None:
         from metadata_option import MetadataOption
@@ -910,6 +911,7 @@ def main(argv=None):
     low=HERE.parent/'cataphract-low-memory-pilot-20261029'
     spec=importlib.util.spec_from_file_location('cat_fast_action_reference',low/'reference.py')
     reference=importlib.util.module_from_spec(spec);spec.loader.exec_module(reference)
+    reference.committed_reader=GitBatchReader
     catalog=read(FROZEN/'inputs.json');item=catalog_action(catalog,args.action)
     recipe=dict(producer_commit=CORE,recipe_sha256={p.name:reference.sha(p) for p in FROZEN.glob('*.py')},
                 input_catalog_sha256=reference.sha(FROZEN/'inputs.json'),action=item)
