@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-09",
+  "issue": "X-ORDERS-03",
+  "state": "First clothed motion preview",
+  "body_source_sha256": "f596a2ea81711d9c3f8cdf9972c49b54d89f7b0ccc5bb0aac01edd44261debb1",
+  "scene": "_work/hospitaller-overhead-cloth-r46/bake_retry/inspection_frozen.blend",
+  "scene_sha256": "58724ab860a89c54300f033e3226a9fe9d9e4321b9d160edf6a7ba2987b53e8a",
+  "simulation_sha256": "3d4114378807922ad443f5fdd1cdb1688909a9ef214d16755634a39deef0bf9e",
+  "frozen_bank_sha256": "f340dce2dca3c6387d41231ec29c11ad87d6cd580914b815a7fbe045e63d2724",
+  "saved_readback": {
+    "source_sha256": "f596a2ea81711d9c3f8cdf9972c49b54d89f7b0ccc5bb0aac01edd44261debb1",
+    "candidate_sha256": "58724ab860a89c54300f033e3226a9fe9d9e4321b9d160edf6a7ba2987b53e8a",
+    "checked_body_equipment_poses": 153,
+    "body_equipment_exact": true,
+    "live_physics": false,
+    "garment_keys_match": true,
+    "sewn_points_match_rest": true,
+    "cloth_loop_match": true
+  },
+  "saved_readback_sha256": "729e7fa47ffe1b856909d3e90a66879ecff73d8a2cc8963496652d25e544dc5e",
+  "contact_report_sha256": "4cfd22a6aef38bcd9f582a3d7308466161931cb5eec365679b5009eff5d66643",
+  "contact_totals": {
+    "maximum_layer_pairs": 201,
+    "total_layer_pairs": 14972,
+    "mantle": {
+      "intersections": {
+        "Foot R1 | body": 17305,
+        "Helmet": 53,
+        "R6 shield | templar_heater | Strap": 158
+      },
+      "self_pairs": 282
+    },
+    "cloak": {
+      "intersections": {
+        "Foot R1 | body": 6227,
+        "Foot R6 | R4 | Arming Sword D octagonal pommel": 14051,
+        "Foot R6 | Hild_low": 1138,
+        "Foot R6 | Guard_low": 612
+      },
+      "self_pairs": 2070
+    }
+  },
+  "media": {
+    "candidate_sha256": "58724ab860a89c54300f033e3226a9fe9d9e4321b9d160edf6a7ba2987b53e8a",
+    "gif": "C:\\CodexArtReviews\\hospitaller-overhead-cloth-r46\\overhead_cloth.gif",
+    "gif_sha256": "947f0e86651cff487eb39c50863a66149262ca467e2233ea0ca3bc513fad23b1",
+    "frames": [
+      121.0,
+      125.0,
+      129.0,
+      133.0,
+      137.0,
+      141.0,
+      145.0,
+      149.0,
+      153.0,
+      157.0,
+      161.0,
+      165.0,
+      169.0,
+      173.0,
+      177.0,
+      181.0,
+      185.0,
+      189.0,
+      193.0,
+      197.0
+    ],
+    "frame_durations_ms": [
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      130
+    ],
+    "views": [
+      "right",
+      "rear_quarter"
+    ],
+    "states": [
+      "clothed"
+    ],
+    "crops": {
+      "right": [
+        64,
+        32,
+        292,
+        326
+      ],
+      "rear_quarter": [
+        98,
+        37,
+        286,
+        330
+      ]
+    },
+    "sheets": {
+      "right": {
+        "path": "C:\\CodexArtReviews\\hospitaller-overhead-cloth-r46\\sheets\\right.png",
+        "sha256": "bea6ee0daaaf4b499e9c6024098ffcaffdcceef8626808a3fcafb1d123b40358"
+      },
+      "rear_quarter": {
+        "path": "C:\\CodexArtReviews\\hospitaller-overhead-cloth-r46\\sheets\\rear_quarter.png",
+        "sha256": "71dcea939c8f7ed617cd3bc645a7bb4638463825433d5397b2c80a7aa6ebfc15"
+      }
+    },
+    "native_team_palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321"
+  },
+  "limitations": [
+    "Residual cape and hilt contacts during recovery",
+    "Other cloth-layer, body and shoulder intersections",
+    "Author clothed review and action joins remain open",
+    "No game export"
+  ]
+}

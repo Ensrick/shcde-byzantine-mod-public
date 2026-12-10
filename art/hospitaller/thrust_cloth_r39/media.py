@@ -66,6 +66,7 @@ def main():
     p.add_argument('--clothed-only', action='store_true')
     p.add_argument('--equipped', type=Path)
     p.add_argument('--arm-review', action='store_true')
+    p.add_argument('--end-frame', type=int, default=193)
     a = p.parse_args()
     report = json.loads((a.render/'render.json').read_text())
     assert report['engine'] == 'CYCLES' and not report['live_physics']
@@ -75,7 +76,7 @@ def main():
     assert report['states'] in (['clothed'], ['clothed', 'bare'])
     states = ['clothed'] if a.clothed_only else report['states']
     frames = report['frames']
-    assert frames[0] == 121 and frames[-1] == 193 and len(frames) >= 19
+    assert frames[0] == 121 and frames[-1] == a.end_frame and len(frames) >= 19
     labels = {'game': 'Game', 'right': 'Side', 'rear': 'Rear', 'left': 'Left side',
               'quarter': 'Left three-quarter', 'rear_quarter': 'Rear three-quarter'}
     if a.arm_review:

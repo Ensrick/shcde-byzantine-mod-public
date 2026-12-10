@@ -43,3 +43,20 @@ matched right-camera R36/R37 comparison verified. This is body-only first review
 not anatomical universality, timing/effort approval or a cloth/game completion.
 See checkpoint.json for exact hashes. Raw intermediates removed after verification;
 editable source/recipes/audits remain outside disposable storage.
+
+## First Overhead Cloth Pass
+
+After the author accepted the weighted thrust as sufficient to continue,
+the exact R37 body scene received a fresh sequential mantle and cape bake.
+The cape uses a lighter headwind and a smaller delayed swing below the
+shoulders. A first bake showed slight drift in the sewn points. The
+retained playback fixes those points to the sewn rest shape and eases
+both garments back to their starting drape. The raw simulation samples
+are preserved separately.
+
+The reopened scene matches the approved rig and equipment matrices at all
+153 half-frame poses. The frozen keys and the two garment endpoints match
+their saved samples. The audit still finds cloth-layer, body and hilt
+crossings, particularly on recovery. This is a first cloth preview with
+the fitted shield, a preserved body action and deferred fabric refinement.
+See `cloth_checkpoint.json` for the preview and contact audit.

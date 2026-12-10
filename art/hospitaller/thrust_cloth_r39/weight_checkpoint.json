@@ -1,7 +1,8 @@
 {
   "issue": "X-ORDERS-03",
   "date": "2026-12-09",
-  "status": "Proposed drape review",
+  "status": "Accepted as a working version, with refinement deferred",
+  "author_verdict_20261209": "I guess that's fine, let's continue just to have something done and we'll refine later",
   "author_feedback": "Seems like the cape isn't really hanging naturally and the force of the movement has too strong an effect on the cloth, we might need to re-review all cloth.",
   "scene": "_work/hospitaller-thrust-weight-r45/fit/inspection_frozen.blend",
   "sha256": "207fabb74424fbc9e184e113f2cf731de3082a0c3bfe213b935bb607e8b9bb93",
@@ -209,7 +210,7 @@
   "remaining": [
     "Mantle/cape overlap increased",
     "Small residual body and self contacts",
-    "Author visual review",
+    "Refinement review",
     "Other action cloth and joins",
     "Game export"
   ]

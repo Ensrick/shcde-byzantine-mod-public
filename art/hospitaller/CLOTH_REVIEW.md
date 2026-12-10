@@ -8,13 +8,14 @@ speed on each side of a comparison.
 
 | Clip | What the existing evidence covers | Open for the cloth review |
 | --- | --- | --- |
-| Thrust | R44 equipped rear and sword-side comparison with a complete sampled contact audit. The author found the cape unnatural and too reactive. | Establish an acceptable resting drape and quieter follow-through. |
+| Thrust | The author accepted the weighted R45 cape as sufficient to continue. The equipped comparison shows a lower drape and quieter follow-through. | Revisit the cape-to-mantle overlap and shared ready join during refinement. |
 | Relaxed idle and sword inspection | Quiet-idle R14 and inspection R12 cloth previews. The correction targeted catching during the inspection gesture. | Check the look of the hanging fabric and sustained movement during the pause. Use the relaxed pose as the idle handoff. |
 | Combat-ready idle and entry | R23 adjusts the mantle around the shield. The preserved start and late-wind close-ups show a raised fold near the sword-side neckline. R17 shows the entry and ready pose. | Check shield clearance, shoulder fit, and how the cape settles into the shared ready drape. Check the reverse join separately. |
 | Walk | R19 motion approved in the 3D review, with residual left/back contacts and loop cleanup still open. | Check that the two garment layers hang cleanly from the side and rear and settle to the correct loop. |
 | Run | R26 preview accepted for now. Existing dense contact checks passed. Its visual record describes large moving folds and billow, and the raw cloth endpoints differ. | Check the visual amount of movement against the walk and make the loop continuous. Retain the accepted run as a comparison. |
 | Rising cut | R17 has a clothed preview and documented contact failures. | Check both mantle edges and cape follow-through after the thrust drape is reviewed. |
-| Overhead and opposite diagonal cuts | R37 and R38 have body and equipment approval. The action-specific cape and mantle work is open. | Fit both cloth layers and inspect the shoulder and gear at maximum reach and on return to ready. |
+| Overhead cut | R37 body and equipment are approved. The first baked mantle and cape pass includes a matched ready return and two equipped views. | Refine the shoulder, cape and hilt clearances during recovery. Check the join to other actions. |
+| Opposite diagonal cut | R38 has body and equipment approval. | Fit both cloth layers and inspect the shoulder and gear at maximum reach and on return to ready. |
 | Reactions, deaths and victory | No finished one-handed cloth clips to review in the current action bank. | Review with their body motions when available. |
 
 The contact audit and the visual drape are separate checks. The previous

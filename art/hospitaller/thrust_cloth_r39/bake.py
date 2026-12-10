@@ -191,7 +191,7 @@ def audit(scene, source_objects, garments, first, last, step):
     return rows
 
 
-def main():
+def main(shape=None, headwind=6):
     p = argparse.ArgumentParser()
     p.add_argument('--source', type=Path, required=True)
     p.add_argument('--seed', type=Path, required=True)
@@ -260,10 +260,11 @@ def main():
         collection.objects.unlink(wind)
     effects.objects.link(wind)
     wind.name = 'R39 steady headwind'
-    wind.field.strength, wind.field.noise, wind.field.flow = 6, 0, 1
+    wind.field.strength, wind.field.noise, wind.field.flow = headwind, 0, 1
     wind.rotation_euler = Vector((0,1,.02)).to_track_quat('Z','Y').to_euler()
     wind.hide_render = True
     displays, output, records = {}, {}, []
+    native = {}
     for role in ROLES:
         frame(scene.frame_start)
         pattern = seed['garments'][role]
@@ -281,6 +282,9 @@ def main():
             samples.append(coordinates(evaluated))
         samples = np.array(samples, dtype=np.float32)
         assert np.isfinite(samples).all() and np.abs(samples).max()<12
+        if shape:
+            native[role] = samples[WARMUP:].copy()
+            samples[WARMUP:] = shape(role, obj, native[role])
         freeze(obj, samples, scene.frame_start)
         output[role] = samples[WARMUP:]
         displays[role] = obj
@@ -293,6 +297,8 @@ def main():
     physics_off(scene)
     scene.frame_start = START
     np.savez_compressed(a.out/'native_cloth.npz', **output)
+    if shape:
+        np.savez_compressed(a.out/'simulation_cloth.npz', **native)
     maximum_error = 0.
     for phase, original in zip(source_phases, before):
         frame(float(phase))
@@ -317,10 +323,12 @@ def main():
     bpy.ops.wm.save_as_mainfile(filepath=str(save), compress=True)
     dump(a.out/'bake.json', dict(candidate_sha256=sha(save), source_sha256=SOURCE_SHA,
         seed_sha256=sha(a.seed), action=action.name, trial=a.trial, start=START, end=END, fps=30,
-        garments=records, wind_strength=6, wind_noise=0, live_physics=False,
+        garments=records, wind_strength=headwind, wind_noise=0, live_physics=False,
         source_pose_max_error=maximum_error, checked_source_phases=len(source_phases),
         checked_unthickened_phases=len(rows), raw_samples_sha256=sha(a.out/'native_cloth.npz'),
-        work='Native mantle bake, then native cloak against the frozen mantle; 36 settling frames.'))
+        work='Native mantle bake, then native cloak against the frozen mantle; 36 settling frames.',
+        **(dict(simulation_sha256=sha(a.out/'simulation_cloth.npz'),
+                cloth_shaping='Applied to native samples before final frozen playback') if shape else {})))
     print('FROZEN THRUST READY', str(save), flush=True)
 
 
