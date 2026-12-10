@@ -1,0 +1,8 @@
+# Local proprietary game disassembly/decompilation; do not redistribute.
+*.asm
+*.cs.txt
+__pycache__/
+
+# Local audit executable outputs
+il-audit/bin/
+il-audit/obj/

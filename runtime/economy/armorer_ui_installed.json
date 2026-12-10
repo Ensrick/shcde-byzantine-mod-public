@@ -1,0 +1,202 @@
+{
+  "schema": "byzantine_armorer_ui_installed/1",
+  "installed": true,
+  "version": "0.2.4",
+  "installedAt": "2026-10-04T16:31:18.5960992-05:00",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "target": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\ByzantineArmorerUI",
+  "packageManifestSha256": "e7ec60106be927d44f3fe25d91a22d4b110d79c897aff48caacc03361d071a34",
+  "files": [
+    {
+      "path": "ByzantineArmorerUI.dll",
+      "sha256": "ccfdff6651fd4735c0e59a9d1664319425e290f503f67907a7ef2afc4b8c41bb",
+      "bytes": 70144,
+      "source": "runtime/economy/bin/Release/net481/ByzantineArmorerUI.dll"
+    },
+    {
+      "path": "info.json",
+      "sha256": "7caee4afe053877e55535fcba6dddc7268ddcaa9f9e3f314666f71ce85688b3a",
+      "bytes": 329,
+      "source": "runtime/economy/armorer-ui/info.json"
+    },
+    {
+      "path": "assets/medium_armor_normal.png",
+      "sha256": "edc6b0d5ddf520c1a0043b2a1c320513e2d2444e9433dc7dd12bd35b563c5150",
+      "bytes": 14944,
+      "source": "art/medium_armor/gui/r10/medium_armor_normal.png"
+    },
+    {
+      "path": "assets/medium_armor_hover.png",
+      "sha256": "21324158e31a1ff1ad2eaa99201bac49e89b1ca16445ac7c792779590ff9a2b7",
+      "bytes": 15344,
+      "source": "art/medium_armor/gui/r10/medium_armor_hover.png"
+    },
+    {
+      "path": "assets/medium_armor_selected.png",
+      "sha256": "b140af659ed5f19e99895ab883fe9dc41a1663070601f6da6bc396083192d45a",
+      "bytes": 15624,
+      "source": "art/medium_armor/gui/r11/medium_armor_selected.png"
+    },
+    {
+      "path": "assets/medium_button_normal.png",
+      "sha256": "0c79206f98da054bc150b678926eb4dd0d0f0c4be0565e3a289b725d4ebcc23f",
+      "bytes": 28875,
+      "source": "art/medium_armor/_native/gui_r10/approved/medium_button_normal.png"
+    },
+    {
+      "path": "assets/medium_button_hover.png",
+      "sha256": "0c79206f98da054bc150b678926eb4dd0d0f0c4be0565e3a289b725d4ebcc23f",
+      "bytes": 28875,
+      "source": "art/medium_armor/_native/gui_r10/approved/medium_button_hover.png"
+    },
+    {
+      "path": "assets/medium_button_selected.png",
+      "sha256": "81d09d1da11ee2b93cac7d3ec2dd0b93c4d35e127dfced54b5591eef72a9fbcf",
+      "bytes": 28919,
+      "source": "art/medium_armor/_native/gui_r11/medium_button_selected.png"
+    },
+    {
+      "path": "assets/heavy_button_normal.png",
+      "sha256": "0c10aaba3bc9237270e0b6b62e649f7875479abbaadb6d3d4bd6a6681cdba246",
+      "bytes": 26944,
+      "source": "art/medium_armor/_native/gui_r10/approved/heavy_button_normal.png"
+    },
+    {
+      "path": "assets/heavy_button_hover.png",
+      "sha256": "0c10aaba3bc9237270e0b6b62e649f7875479abbaadb6d3d4bd6a6681cdba246",
+      "bytes": 26944,
+      "source": "art/medium_armor/_native/gui_r10/approved/heavy_button_hover.png"
+    },
+    {
+      "path": "assets/heavy_button_selected.png",
+      "sha256": "219d84d46b49584601ba4dba0b96c96f640c380b35abbc2521abf1673c2e5dd6",
+      "bytes": 27284,
+      "source": "art/medium_armor/_native/gui_r10/approved/heavy_button_selected.png"
+    },
+    {
+      "path": "assets/medium_armor_market.png",
+      "sha256": "9d6c7c8d99c8ccb934603f4380c9f983322de73cfb188aa91b186c969416859c",
+      "bytes": 14794,
+      "source": "art/medium_armor/gui/r13/medium_armor_market.png"
+    },
+    {
+      "path": "assets/world/carry.png",
+      "sha256": "442cee78f88d28c2dceaf4fed44c079ec2c3fabd8e11cae4491140e66342f900",
+      "bytes": 1588749,
+      "source": "art/medium_armor/_native/carry_walk_r4/carry.png"
+    },
+    {
+      "path": "assets/world/carry_m.png",
+      "sha256": "0233d5f27b36964490da983eef3022bce61e8aefa27970b81eb0a2d662d7dd90",
+      "bytes": 830861,
+      "source": "art/medium_armor/_native/carry_walk_r4/carry_m.png"
+    },
+    {
+      "path": "assets/world/rack_01.png",
+      "sha256": "bbecd64d001323fee54d70241dfeeedf73a11d6384535c4cab77817727bdf11c",
+      "bytes": 18731,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_01.png"
+    },
+    {
+      "path": "assets/world/rack_02.png",
+      "sha256": "c4cee5807d5ab409368c2df43d6f46fba99a9eaa1ba6683e5ef8a96d2f6e37d4",
+      "bytes": 18646,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_02.png"
+    },
+    {
+      "path": "assets/world/rack_03.png",
+      "sha256": "cf920352cba241c4d964e3c0cf066aaf156b2a8c277fb09d693d4369c2263242",
+      "bytes": 18157,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_03.png"
+    },
+    {
+      "path": "assets/world/rack_04.png",
+      "sha256": "4204cd92cdce2721e14537b30ff58231e81ee5fec35499f856621584b29ff1f6",
+      "bytes": 17653,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_04.png"
+    },
+    {
+      "path": "assets/world/rack_05.png",
+      "sha256": "ccc53ff3bcfd1addeb27a50ca13ceb08d0345d8107f276935b9d44ce0b8d0e4d",
+      "bytes": 17312,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_05.png"
+    },
+    {
+      "path": "assets/world/rack_06.png",
+      "sha256": "9f47e13881fb264703edf71d9c7a57cad01d5218ba8d886b8a1a1c059280135e",
+      "bytes": 16613,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_06.png"
+    },
+    {
+      "path": "assets/world/rack_07.png",
+      "sha256": "9337619a74a86959d72661f244c15ea50c0b01c763f0e8c67bb7cffa3e2ba8c5",
+      "bytes": 15881,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_07.png"
+    },
+    {
+      "path": "assets/world/rack_08.png",
+      "sha256": "ba55ff5c0f01d5e650ca3a6df7287a71ffbea1c072797019fb1f21a0932239c1",
+      "bytes": 15168,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_08.png"
+    },
+    {
+      "path": "assets/world/rack_09.png",
+      "sha256": "4ef6da8007ab92fb09b10a50094586d16cbed7dcc589146ffbe9fb0a983eb946",
+      "bytes": 15337,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_09.png"
+    },
+    {
+      "path": "assets/world/rack_10.png",
+      "sha256": "528fdd421d361374c3434aa38af8a9d16b37d8b4096504bba9dbccc1bb5cb280",
+      "bytes": 15307,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_10.png"
+    },
+    {
+      "path": "assets/world/rack_11.png",
+      "sha256": "1703cf75cae238854b2920808b745fe82d1a408b975904c848416abbc0d6e63d",
+      "bytes": 15279,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_11.png"
+    },
+    {
+      "path": "assets/world/rack_12.png",
+      "sha256": "b75b7d38d8239eb90b6ef91d3bfc14883468c4815db37a1eed6bd1e66502c963",
+      "bytes": 15099,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_12.png"
+    },
+    {
+      "path": "assets/world/rack_13.png",
+      "sha256": "83ae874f027f3da6f3c0463f1ccfe1b31d7b25236e60697c62b8f0112d8111fb",
+      "bytes": 14946,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_13.png"
+    },
+    {
+      "path": "assets/world/rack_14.png",
+      "sha256": "b65ec78087956b34a23bfa2e9c7f34a414f762f894e7dd99eaf488acdf8617d9",
+      "bytes": 14791,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_14.png"
+    },
+    {
+      "path": "assets/world/rack_15.png",
+      "sha256": "0b3b2f9c859af1f2b088b7b3bdc934f027b398d6dee6d1ed6247c1cd44752f47",
+      "bytes": 14824,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_15.png"
+    },
+    {
+      "path": "assets/world/rack_16.png",
+      "sha256": "2a7f11f73773f6e4956fa45901805f3a090c7e36c3bdef9fa80abf2ee63d34bf",
+      "bytes": 14955,
+      "source": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_16.png"
+    },
+    {
+      "path": "CREDITS.txt",
+      "sha256": "d5cd3754201fa16775fa80f846ba8d8743c723eaede2c375a096f45909ecc8db",
+      "bytes": 535,
+      "source": "generated attribution"
+    }
+  ],
+  "scope": "0.2.4 adds the shared Medium recruitment stock/debit API for Icon Bearer and Cataphract. Install with Garrison 0.5.4 and Units 0.1.40 for checked equipment receipts. 0.2.3 corrects the trade icon to a lossless 81x84 crop displayed at 70x73 (neighbors 35x36), keeping native margins and all previous button images. Leather and Medium occupy separate display piles; only Armory animation frames 161..176 use lamellar; native Leather 129..144 and other goods outside the Armory remain unchanged. Medium uses the actual native mode-57 market panel and controls, gold display, back and previous/next navigation between Leather and Heavy. Market ownership does not dim its inventory icon. Five-unit trades (Shift 25), native successful-trade sound. Stronger Heavy production checked image restored; Medium retains its softer R11 selection. Approved R10 camera/model, 256 carry frames, 16 rack stages and base yield of two before productivity bonus unchanged. Singleplayer; Medium auto-trading is not implemented.",
+  "validation": "Zero-warning net481 build; 37 selection, 2758 economy, 4989 visual-plan and 17474 market assertions. Native cycle table, successful-trade sound path, managed command callsites and native XAML bindings audited. All 29 art/credit files unchanged from 0.2.3. 1512 controlled production-source Garrison checks exercise the real Medium ledger/API, bulk purchase and market/recruitment regressions. Native Armory file selection and building-animation ID decoding audited. All legal mixed Leather/Medium inventories checked against the four-rack display budget. Runtime hooks and screen rendering require in-game validation; game not launched by agent.",
+  "liveQA": "Offline integration verified; live recruitment acceptance pending.",
+  "previousBackup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\economy\\backups\\medium-recruitment-20261004-163111-431",
+  "rollback": "Restore all six files/receipts using coordinated rollback.json; do not downgrade one payment component alone."
+}

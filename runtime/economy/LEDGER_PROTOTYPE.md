@@ -58,8 +58,12 @@ a changed payload with that ID is rejected. Buy requires sufficient gold and
 stock headroom; sell requires unreserved stock and wallet credit capacity.
 The provisional per-piece Lamellar price helper takes **live** Heavy Armour
 buy/sell quotes, dividing by two with buy rounded up and sell rounded down.
-The current local 290/150 Heavy Armour prices yield 145/75 Lamellar; these
-are not fixed prices imposed on players with different Tweaker configs. It
+The native table's 290/150 quotes are for five Heavy Armour. Normalize them
+to **58/30 per piece** before calling this helper, yielding **29/15 per
+Lamellar** under literal half pricing. These are not fixed prices imposed
+on players with different Tweaker configs; the
+[2026-10-02 balance proposal](../BYZANTINE_BALANCE_PROPOSAL_2026-10-02.md)
+instead recommends rounded 30/15 per piece. The helper
 rejects custom quotes whose rounded Lamellar buy price would be less than or
 equal to its sell price, preventing a buy/sell arbitrage loop.
 

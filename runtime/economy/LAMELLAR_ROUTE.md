@@ -1,5 +1,11 @@
 # Lamellar as a Byzantine good (architecture, not installed)
 
+**Balance review, 2026-10-02:** the author is reconsidering production timing.
+The [new proposal](../BYZANTINE_BALANCE_PROPOSAL_2026-10-02.md) recommends two
+suits from one iron in 1.5 Heavy Armour work cycles, with 30/15 per-piece
+buy/sell prices. Those are proposed values, not installed or approved changes.
+The one-cycle route below records the earlier architecture target.
+
 The author wants Armorers to choose **Heavy Armour** or **Lamellar**, like a
 bow/crossbow production choice. One iron ingot and one current Heavy Armour
 production cycle should yield two Lamellar. The preferred later variant
@@ -63,8 +69,10 @@ sprite route can use the same worker-to-building check in each facing.
    transaction must check funds/stock and debit and credit exactly once.
    A provisional price policy can follow the live configured Heavy Armour
    market: Lamellar buy = `ceil(heavyBuy / 2)`, sell =
-   `floor(heavySell / 2)`. The local Tweaker defaults are 290/150, giving
-   145/75 per Lamellar. Verify buy remains above sell under custom prices
+   `floor(heavySell / 2)`. Normalize native **five-item** trade quotes to
+   one-item prices first: the local defaults are 290/150 per five, or 58/30
+   per Heavy Armour, giving 29/15 per Lamellar under literal half pricing.
+   Verify buy remains above sell under custom prices
    and let the author balance the final values after in-game economy tests.
 4. Extend the Imperial Garrison's provider/payment contract with a virtual
    Lamellar reservation **before** native recruitment. Its current

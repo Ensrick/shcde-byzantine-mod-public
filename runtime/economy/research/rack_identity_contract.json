@@ -1,0 +1,108 @@
+{
+  "schema": "medium_armory_identity_contract/1",
+  "native_sha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+  "managed_sha256": "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789",
+  "native_allocator_rva": "0xAF210",
+  "native_rack_bases": [
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    0,
+    128
+  ],
+  "medium_rack_base": 160,
+  "native_leather_images": [
+    129,
+    144
+  ],
+  "medium_images": [
+    161,
+    176
+  ],
+  "medium_file": 28,
+  "native_file_choice_rva": "0x4E639",
+  "gm28_min_image": 32,
+  "object_id_stride_rva": "0x19D1D7",
+  "object_id_stride": 4000,
+  "rack_sub_animations": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "building_slots": [
+    1,
+    3999
+  ],
+  "existing_native_frame_bank": [
+    {
+      "image": 161,
+      "sha256": "22ccf5da0a8c8901c6a17801da1da089bb23b85d775414ac98143d857f2ca32e"
+    },
+    {
+      "image": 162,
+      "sha256": "252cdf63cb012713deba565410a6427a5d08fd21ab21411f2f4577280f44a2bb"
+    },
+    {
+      "image": 163,
+      "sha256": "e066249a566ba315f8e580f380c35f7df91021dc21d992f9f01ad6371fa0e467"
+    },
+    {
+      "image": 164,
+      "sha256": "8698c20b813cdc1a94e6a319721e2bd007c52907d30a0761c81ba9d14195bf25"
+    },
+    {
+      "image": 165,
+      "sha256": "1b7a8278783fae6f8f337b64b366829bd56fe31e0cc258100b76bed34df09ff9"
+    },
+    {
+      "image": 166,
+      "sha256": "da45c21280b0fc1251c678bc6628a6bf9fdb29b6d92205fc90673c0614f8b141"
+    },
+    {
+      "image": 167,
+      "sha256": "983c8a76d97cb0764585843bf2f66602a533259f85bcdcd904dc6d4166776d37"
+    },
+    {
+      "image": 168,
+      "sha256": "e8027b6ac786f485bf52a74372f2252af873891767fe634e846cf1afd4b40815"
+    },
+    {
+      "image": 169,
+      "sha256": "943e18473ac16120b9002dad31167452c04090faad878d237e40cea413a5c4f5"
+    },
+    {
+      "image": 170,
+      "sha256": "20e108bc768eb7c87864e4428f754f1920411ac8c784bee947ba98b82e405d89"
+    },
+    {
+      "image": 171,
+      "sha256": "4411d2dc9f684c34a771fb27bcdc802178b4de480bd3a3a7d78ede238494752f"
+    },
+    {
+      "image": 172,
+      "sha256": "7a713e50646df78c289c376c104a850991df52e110589d61531d66ff35652976"
+    },
+    {
+      "image": 173,
+      "sha256": "a0d0552e787d599bcc57a1b8f6c557270e5d05b29b93ca24a209bc8c2bf3efed"
+    },
+    {
+      "image": 174,
+      "sha256": "053ad9130ca3c9eaf1cb366633fef1b7edf2750c63a7746bb6edaf3b8089f700"
+    },
+    {
+      "image": 175,
+      "sha256": "c17c4765a33f60f9442f21ab39f848a096153204b45822bcb1007e69b5eddbd8"
+    },
+    {
+      "image": 176,
+      "sha256": "5c754cc01a2b6bb40d7b3b09971910f92de6ae741ff0afd1b6939c9c952dddc7"
+    }
+  ],
+  "scope": "Lamellar override only inside GameMap.addUpdateBuildingAnim for a validated live Armory. Same frame bank elsewhere and native Leather remain native.",
+  "coverage": "Pinned local PE bytes, managed assembly hash and existing frame hashes. Pure behavior tests separately exercise mixed stocks, four-rack budget and scope guards. Live renderer hooks still require author in-game review."
+}

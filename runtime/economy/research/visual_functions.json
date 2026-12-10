@@ -1,0 +1,31 @@
+{
+  "building_visual": {
+    "rva": "0xc05b0",
+    "end": "0xc062f",
+    "sha256": "67e2476ff157f79a62a5727f69989b8311c6590c20b5afd6348b3195c0dd14d3",
+    "first16": "4863c24533db4c69c02c030000488d05"
+  },
+  "tile_visual": {
+    "rva": "0x6e620",
+    "end": "0x6f228",
+    "sha256": "cdff33471dddaf74f1e2f1b7c90e971483e1888142065282f8d5f39ff35eb0c4",
+    "first16": "48895c24185556574154415541564157"
+  },
+  "armory_update": {
+    "rva": "0xaf210",
+    "end": "0xafa1a",
+    "sha256": "c86f092a1020560493eaaf20762abc1376536b015e2b2828b52492b19ed6110a",
+    "dispatch_slot_rva": "0x8f9be4",
+    "manager_rva": "0x64ccbb0",
+    "record_base_in_manager": "0x5c",
+    "rack_image_offsets": [
+      "0x5c",
+      "0x64",
+      "0x7c",
+      "0x84"
+    ],
+    "display_enabled_offset": "0x34",
+    "visible_offset": "0x9e",
+    "recent_stock_timer_offset": "0xa4"
+  }
+}

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net9.0</TargetFramework><AssemblyName>ByzantineArmorerUI</AssemblyName><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../armorer-ui/MediumState.cs"/><Compile Include="../armorer-ui/ArmorerSelection.cs"/><Compile Include="../armorer-ui/MediumRecruitmentApi.cs"/>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo"><_Parameter1>NativeIntegrationChecks</_Parameter1></AssemblyAttribute>
+  </ItemGroup>
+</Project>
