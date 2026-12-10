@@ -570,95 +570,117 @@ function Invoke-L3($suite) {
     # share one hold budget, -L3HoldMinutes. The dry run repeats every 5 minutes while holding and right before a launch.
     $transient = '^(Available physical RAM|Available system commitment|Game not running|No other self-test runner|Install lock free)'
     $lastDry = [datetime]::MinValue; $dryOk = $false; $dryWhy = @(); $held = $false; $dryLog = $log
-    while ($true) {
-        $why = @()
-        if (Test-AuthorGame) { $why += "the author's game ($AuthorGame) is running" }
-        $avail = [ScRun]::AvailablePhysGiB()
-        if ($avail -lt $L3MinAvailableGB) { $why += ('available RAM {0:N2} GiB < {1} GiB' -f $avail, $L3MinAvailableGB) }
-        $age = ((Get-Date) - $lastDry).TotalSeconds
-        if ($age -ge 300 -or (-not $why.Count -and $age -ge 60)) {
-            Add-Content -LiteralPath $dryLog -Value "===== [dry run] $cmd -DryRun  $(Get-Date -Format o)"
-            $start = (Get-Item -LiteralPath $dryLog).Length
-            $r = [ScRun]::Run($pwshExe, [string[]]($rargs + '-DryRun'), $ByzRepo, (ConvertTo-Dict $BaseEnv), 900, $dryLog)
-            $secs += $r.Seconds; $lastDry = Get-Date
-            $bytes = [IO.File]::ReadAllBytes($dryLog)
-            $dry = [Text.Encoding]::UTF8.GetString($bytes, [int]$start, [int]($bytes.Length - $start))
-            $dryLog = Join-Path $logDir "$($suite.Id)-dryrun-latest.log"   # later dry runs: one overwritten file
-            Remove-Item -LiteralPath $dryLog -ErrorAction SilentlyContinue; New-Item -ItemType File -Path $dryLog | Out-Null
-            $dryOk = $dry -match 'A real run would start'
-            if (-not $dryOk) {
-                if ($dry -notmatch 'A real run would be REFUSED') { Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "runner dry run gave no verdict (exit $($r.ExitCode))"; return }
-                $dryWhy = @(foreach ($line in [regex]::Matches($dry, '(?m)^\s*REFUSE\s+(.+)$')) {
-                        $t = $line.Groups[1].Value.Trim(); if ($t.Length -gt 240) { $t.Substring(0, 237) + '...' } else { $t } })
-                if (@($dryWhy | Where-Object { $_ -notmatch $transient }).Count) {
-                    Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd ("runner preflight refused: " + ($dryWhy -join ' | ')); return
+    :attempt while ($true) {
+        while ($true) {
+            $why = @()
+            if (Test-AuthorGame) { $why += "the author's game ($AuthorGame) is running" }
+            $avail = [ScRun]::AvailablePhysGiB()
+            if ($avail -lt $L3MinAvailableGB) { $why += ('available RAM {0:N2} GiB < {1} GiB' -f $avail, $L3MinAvailableGB) }
+            $age = ((Get-Date) - $lastDry).TotalSeconds
+            if ($age -ge 300 -or (-not $why.Count -and $age -ge 60)) {
+                Add-Content -LiteralPath $dryLog -Value "===== [dry run] $cmd -DryRun  $(Get-Date -Format o)"
+                $start = (Get-Item -LiteralPath $dryLog).Length
+                $r = [ScRun]::Run($pwshExe, [string[]]($rargs + '-DryRun'), $ByzRepo, (ConvertTo-Dict $BaseEnv), 900, $dryLog)
+                $secs += $r.Seconds; $lastDry = Get-Date
+                $bytes = [IO.File]::ReadAllBytes($dryLog)
+                $dry = [Text.Encoding]::UTF8.GetString($bytes, [int]$start, [int]($bytes.Length - $start))
+                $dryLog = Join-Path $logDir "$($suite.Id)-dryrun-latest.log"   # later dry runs: one overwritten file
+                Remove-Item -LiteralPath $dryLog -ErrorAction SilentlyContinue; New-Item -ItemType File -Path $dryLog | Out-Null
+                $dryOk = $dry -match 'A real run would start'
+                if (-not $dryOk) {
+                    if ($dry -notmatch 'A real run would be REFUSED') { Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "runner dry run gave no verdict (exit $($r.ExitCode))"; return }
+                    $dryWhy = @(Get-RefuseReasons $dry)
+                    if (@($dryWhy | Where-Object { $_ -notmatch $transient }).Count) {
+                        Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd ("runner preflight refused: " + ($dryWhy -join ' | ')); return
+                    }
                 }
             }
+            if (-not $dryOk) { $why += $dryWhy }
+            if (-not $why.Count) { break }
+            if ($script:L3HeldSeconds -ge $L3HoldMinutes * 60) {
+                Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "L3 hold budget ($L3HoldMinutes min) spent: $($why -join ' | ')"; return
+            }
+            if (-not $held) { Write-Host "  $($suite.Id): holding (shared budget $L3HoldMinutes min): $($why -join ' | ')" }
+            $held = $true
+            Add-Content -LiteralPath $log -Value "$(Get-Date -Format o) holding: $($why -join ' | ')"
+            Start-Sleep -Seconds 60
+            $script:L3HeldSeconds += 60; $secs += 60
         }
-        if (-not $dryOk) { $why += $dryWhy }
-        if (-not $why.Count) { break }
-        if ($script:L3HeldSeconds -ge $L3HoldMinutes * 60) {
-            Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "L3 hold budget ($L3HoldMinutes min) spent: $($why -join ' | ')"; return
+        $admitted = 'admitted at {0:N2} GiB available' -f [ScRun]::AvailablePhysGiB()
+        # Bugfixes and QoL sprite-sheet merge Off for the run (rig memory workaround), restored by hash afterwards
+        $bqolFile = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'SHCDE\APIShared\BugfixesAndQoL_Serp\settings.msgpack'
+        $bqolLoaded = [bool](Get-ChildItem -LiteralPath (Join-Path $gameFull 'BepInEx\plugins') -Directory -ErrorAction SilentlyContinue | Where-Object Name -match 'BugfixesAndQoL')
+        $bqolHash = $null; $bqolCopy = $null; $bqolNote = $null
+        if ($bqolLoaded -and (Test-Path -LiteralPath $bqolFile)) {
+            $bqolHash = Get-Sha256 $bqolFile
+            $bqolCopy = Join-Path $outDir "bqol-settings-before-$($suite.Id).msgpack"
+            Copy-Item -LiteralPath $bqolFile -Destination $bqolCopy -Force
+            $bqolNote = "BQoL SpriteSheetMergeMode Off at $(Set-BqolSpriteMerge $bqolFile 2) place(s) for the run"
+        } elseif (-not $bqolLoaded) { $bqolNote = 'BQoL not in the rig profile: no sprite-merge workaround' }
+        try {
+            # the real run, detached (the runner finishes and restores even if this script dies)
+            Add-Content -LiteralPath $log -Value "===== [run] $cmd -Detach  $(Get-Date -Format o)"
+            $before = (Get-Item -LiteralPath $log).Length
+            $r = [ScRun]::Run($pwshExe, [string[]]($rargs + '-Detach'), $ByzRepo, (ConvertTo-Dict $BaseEnv), 900, $log)
+            $secs += $r.Seconds
+            $bytes = [IO.File]::ReadAllBytes($log)
+            $out = [Text.Encoding]::UTF8.GetString($bytes, [int]$before, [int]($bytes.Length - $before))
+            $rm = [regex]::Match($out, 'DETACHED:[^\r\n]*Run folder ([A-Za-z]:\\[^\r\n]+)')
+            if (-not $rm.Success) {
+                $why = @(Get-RefuseReasons $out)
+                if ($why.Count -and -not @($why | Where-Object { $_ -notmatch $transient }).Count -and $script:L3HeldSeconds -lt $L3HoldMinutes * 60) { $lastDry = [datetime]::MinValue; continue attempt }
+                Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "runner did not start (exit $($r.ExitCode)): $($why -join ' | ')"; return
+            }
+            $runDir = $rm.Groups[1].Value.Trim()
+            $overall = Join-Path $runDir 'overall.txt'
+            $sw = [Diagnostics.Stopwatch]::StartNew()
+            while (-not (Test-Path -LiteralPath $overall) -and $sw.Elapsed.TotalMinutes -lt 120) { Start-Sleep -Seconds 20 }
+            $secs += $sw.Elapsed.TotalSeconds
+            if (-not (Test-Path -LiteralPath $overall)) { Add-Result $suite 'INCOMPLETE' $counts $secs $runDir $commit $cmd "no overall.txt after 120 min; runner still running? see $runDir\runner.log"; return }
+            Start-Sleep -Seconds 2
+            $ov = @(Get-Content -LiteralPath $overall)
+            $verdict = if ($ov.Count -and $ov[0] -match '^OVERALL\s+(\w+)') { $Matches[1] } else { 'UNKNOWN' }
+            if ($verdict -eq 'REFUSED') {
+                # the detached child's own preflight refused (RAM moves between the dry run and the launch)
+                $why = @(Get-RefuseReasons ($ov -join "`n"))
+                Add-Content -LiteralPath $log -Value "$(Get-Date -Format o) detached run $runDir REFUSED: $($why -join ' | ')"
+                if ($why.Count -and -not @($why | Where-Object { $_ -notmatch $transient }).Count -and $script:L3HeldSeconds -lt $L3HoldMinutes * 60) {
+                    Start-Sleep -Seconds 60; $script:L3HeldSeconds += 60; $secs += 60; $lastDry = [datetime]::MinValue
+                    continue attempt
+                }
+                Add-Result $suite 'BLOCKED' $counts $secs $runDir $commit $cmd "runner refused: $($why -join ' | ')"; return
+            }
+            foreach ($f in 'overall.txt', 'result.txt', 'hc-result.txt', 'cdt-result.txt') { $src = Join-Path $runDir $f; if (Test-Path -LiteralPath $src) { Copy-Item -LiteralPath $src -Destination (Join-Path $logDir "$($suite.Id)-$f") } }
+            $counts.Passed = @($ov | Where-Object { $_ -match '^PASS\b' }).Count
+            $counts.Failed = @($ov | Where-Object { $_ -match '^FAIL\b' }).Count
+            $counts.Skipped = @($ov | Where-Object { $_ -match '^SKIP\b' }).Count
+            $note = @($admitted, $bqolNote) + @($ov | Where-Object { $_ -match '^END ' } | Select-Object -Last 1) | Where-Object { $_ }
+            $res = switch ($verdict) { 'PASS' { 'PASS' } 'FAIL' { 'FAIL' } 'INCOMPLETE' { 'INCOMPLETE' } default { 'FAIL' } }
+            Add-Result $suite $res $counts $secs $runDir $commit $cmd ($note -join '; ')
+            return
+        } finally {
+            if ($bqolHash) {
+                Copy-Item -LiteralPath $bqolCopy -Destination $bqolFile -Force
+                if ((Get-Sha256 $bqolFile) -ne $bqolHash) { Write-Warning "BQoL settings restore hash mismatch: $bqolFile (copy at $bqolCopy)" }
+                else { Add-Content -LiteralPath $log -Value "BQoL settings restored to sha256 $bqolHash" }
+            }
         }
-        if (-not $held) { Write-Host "  $($suite.Id): holding (shared budget $L3HoldMinutes min): $($why -join ' | ')" }
-        $held = $true
-        Add-Content -LiteralPath $log -Value "$(Get-Date -Format o) holding: $($why -join ' | ')"
-        Start-Sleep -Seconds 60
-        $script:L3HeldSeconds += 60; $secs += 60
     }
-    $note += ('admitted at {0:N2} GiB available' -f [ScRun]::AvailablePhysGiB())
-    # 3. Bugfixes and QoL sprite-sheet merge Off for the run (rig memory workaround), restored by hash afterwards
-    $bqolFile = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'SHCDE\APIShared\BugfixesAndQoL_Serp\settings.msgpack'
-    $bqolLoaded = [bool](Get-ChildItem -LiteralPath (Join-Path $gameFull 'BepInEx\plugins') -Directory -ErrorAction SilentlyContinue | Where-Object Name -match 'BugfixesAndQoL')
-    $bqolHash = $null; $bqolCopy = $null
-    if ($bqolLoaded -and (Test-Path -LiteralPath $bqolFile)) {
-        $bqolHash = Get-Sha256 $bqolFile
-        $bqolCopy = Join-Path $outDir "bqol-settings-before-$($suite.Id).msgpack"
-        Copy-Item -LiteralPath $bqolFile -Destination $bqolCopy
-        $n = Set-BqolSpriteMerge $bqolFile 2
-        $note += "BQoL SpriteSheetMergeMode Off at $n place(s) for the run"
-    } elseif (-not $bqolLoaded) { $note += 'BQoL not in the rig profile: no sprite-merge workaround' }
-    try {
-        # 4. the real run, detached (the runner finishes and restores even if this script dies)
-        Add-Content -LiteralPath $log -Value "===== [run] $cmd -Detach"
-        $before = (Get-Item -LiteralPath $log).Length
-        $r = [ScRun]::Run($pwshExe, [string[]]($rargs + '-Detach'), $ByzRepo, (ConvertTo-Dict $BaseEnv), 900, $log)
-        $secs += $r.Seconds
-        $all = Get-Content -Raw -LiteralPath $log
-        $rm = [regex]::Match($all.Substring([int]$before), 'Run folder ([^\r\n]+)')
-        if (-not $rm.Success) { Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "runner did not start (exit $($r.ExitCode))"; return }
-        $runDir = $rm.Groups[1].Value.Trim()
-        $overall = Join-Path $runDir 'overall.txt'
-        $sw = [Diagnostics.Stopwatch]::StartNew()
-        while (-not (Test-Path -LiteralPath $overall) -and $sw.Elapsed.TotalMinutes -lt 120) { Start-Sleep -Seconds 20 }
-        $secs += $sw.Elapsed.TotalSeconds
-        if (-not (Test-Path -LiteralPath $overall)) { Add-Result $suite 'INCOMPLETE' $counts $secs $runDir $commit $cmd "no overall.txt after 120 min; runner still running? see $runDir\runner.log"; return }
-        Start-Sleep -Seconds 2
-        $ov = Get-Content -LiteralPath $overall
-        foreach ($f in 'overall.txt', 'result.txt', 'hc-result.txt', 'cdt-result.txt') { $src = Join-Path $runDir $f; if (Test-Path -LiteralPath $src) { Copy-Item -LiteralPath $src -Destination (Join-Path $logDir "$($suite.Id)-$f") } }
-        $verdict = if ($ov[0] -match '^OVERALL\s+(\w+)') { $Matches[1] } else { 'UNKNOWN' }
-        $counts.Passed = @($ov | Where-Object { $_ -match '^PASS\b' }).Count
-        $counts.Failed = @($ov | Where-Object { $_ -match '^FAIL\b' }).Count
-        $counts.Skipped = @($ov | Where-Object { $_ -match '^SKIP\b' }).Count
-        $end = $ov | Where-Object { $_ -match '^END ' } | Select-Object -Last 1
-        if ($end) { $note += $end }
-        $res = switch ($verdict) { 'PASS' { 'PASS' } 'FAIL' { 'FAIL' } 'INCOMPLETE' { 'INCOMPLETE' } 'REFUSED' { 'BLOCKED' } default { 'FAIL' } }
-        Add-Result $suite $res $counts $secs $runDir $commit $cmd ($note -join '; ')
-    } finally {
-        if ($bqolHash) {
-            Copy-Item -LiteralPath $bqolCopy -Destination $bqolFile -Force
-            if ((Get-Sha256 $bqolFile) -ne $bqolHash) { Write-Warning "BQoL settings restore hash mismatch: $bqolFile (copy at $bqolCopy)" }
-            else { Add-Content -LiteralPath $log -Value "BQoL settings restored to sha256 $bqolHash" }
-        }
+}
+
+function Get-RefuseReasons([string]$Text) {
+    foreach ($line in [regex]::Matches($Text, '(?m)^\s*REFUSE\s+(?:\[\w+\]\s*)?(.+)$')) {
+        $t = $line.Groups[1].Value.Trim(); if ($t.Length -gt 240) { $t.Substring(0, 237) + '...' } else { $t }
     }
 }
 
 # ------------------------------------------------------------------ run
 try {
-    foreach ($suite in ($selected | Where-Object Layer -ne 'L3')) { Invoke-Suite $suite }
     $script:L3HeldSeconds = 0
-    $l3 = @($selected | Where-Object Layer -eq 'L3')
-    foreach ($suite in $l3) { Invoke-L3 $suite }
+    foreach ($suite in $selected) {
+        try { if ($suite.Layer -eq 'L3') { Invoke-L3 $suite } else { Invoke-Suite $suite } }
+        catch { Add-Result $suite 'FAIL' @{ Passed = $null; Failed = $null; Skipped = $null } 0 '' '' '' "run_all_suites error: $($_.Exception.Message) (line $($_.InvocationInfo.ScriptLineNumber))" }
+    }
 } finally {
     if (-not $KeepWorktrees) {
         foreach ($t in $trees.Values) {
