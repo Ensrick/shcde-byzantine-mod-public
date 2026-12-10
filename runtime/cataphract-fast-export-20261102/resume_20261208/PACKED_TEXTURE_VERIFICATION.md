@@ -100,4 +100,23 @@ test harnesses for the separate same-film stage. Their logs are retained
 under `_work/cataphract-fast-export-20261102/matched_film_20261209`.
 The failed December 9 render comparison and its original inputs are intact.
 The matched native arms await independent review and appropriate host
+Both independent one-film reviews are now committed. Run the unchanged
+launcher at `fe06e79819ea68f6bbe38d805da309a2015fa3b3` with
+`--payload-mode uncached` and
+`--review runtime/cataphract-fast-export-20261102/resume_20261208/MATCHED_FILM_UNCACHED_REVIEW.json`.
+After positive Job/process closure, repeat with `cached` and
+`MATCHED_FILM_CACHED_REVIEW.json` if fresh admission passes. Record both
+outer outcomes before the matched packet/HDR comparison. A mixed output
+difference requires repeat evidence to determine its cause. On December 9
+the uncached run deferred before spawn at 10.31 GiB physical headroom
+against the 11.5 GiB requirement.
+
+The authenticated retained frame 1 progress receipt (SHA-256 begins
+`582781e8c6f7`) supplies dimensions for each separate TEAM capture.
+Facing 4 group 1 is 1536×243 at (382, 321) for shield 10 black.
+Facing 5 group 2 is 1536×328 at (332, 316) for shield 15 black.
+Each is one unchanged 30-context film. Timing observations in that closed
+resident window were 0.438 and 0.500 seconds for render plus direct
+readback. This supports fixing the exact diagnostic scope. It grants
+neither a fresh capture nor a memory/safety estimate for a cold worker.
 conditions. No larger phase, bank, or installation is qualified here.
