@@ -1,0 +1,21 @@
+{
+  "schema": "cat-actor-film-independent-review/1",
+  "approved": true,
+  "stage": "actor-single-film",
+  "reviewer": "safety_review",
+  "sourceRef": "fe06e79819ea68f6bbe38d805da309a2015fa3b3",
+  "launcherSha256": "09dfb7f13c3db45c1016f9761c6beda6afee6eb7dbd84905e5b8381fef56ba69",
+  "stageHelperSha256": "819b101dfaf2092e4c1d94698b5f8466783c30aab04018f820f4e55d73dbecef",
+  "workerSha256": "70b06cd460004fc398177849a01fb56f173c20054de6bf753382294e7dde77e5",
+  "supervisorSha256": "445285a39d5d24a125eb75fdaa8408a220c7206ea059a770c697884a4b4ce713",
+  "holdSha256": "099d19840ebb5b6b6cd23980d218a231be1462db90b318dcc9773573b0b55381",
+  "gpuQuerySha256": "6731036358575f3df7f74381e4e9acd35a4845025b241031fb4c5bbdc42e2488",
+  "packedWitnessSourceSha256": {
+    "frozen_packed_payload.py": "cf573126c71c8028635b37a0fb5822f151e3c74367aef418bd5876c46e41a596",
+    "frozen_catalogue.py": "b5efbefdadda4922a3709b67953c68f60f7a86e4331d3fd75ddfd73217f9d75b",
+    "frozen_shader_fields.py": "9b799a4a9587259ceffebfcbd568ed949b57416cdabf0006713890210faa9c0e",
+    "variant_materials.py": "537be8a9a887931e4cb04fbb5f07e06aaf23667799eda79fb48ff110aad1fc53"
+  },
+  "scope": "One sealed phase 96 film with 11 views; 119 exact source and input pins. Fresh whole-host memory, process, GPU and storage admission, and positive Job/process closure. No second film within one Job. Source review only; no native equivalence, bank or installation credit.",
+  "filmPayloadVerification": "cached"
+}
