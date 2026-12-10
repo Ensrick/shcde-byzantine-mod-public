@@ -1,6 +1,6 @@
 # Cataphract full-variant continuation — current entry point
 
-Updated 2026-12-09. The objective remains all approved variants in game, with
+Updated 2026-12-10. The objective remains all approved variants in game, with
 approved animations unchanged. **The full-variant upgrade is not installed.**
 Do not use the October continuation command or its historical PIDs as a resume
 plan. The previous contents of this file remain available in Git history.
@@ -47,6 +47,20 @@ not evidence of bank corruption. Preserve the refusal and receipt unchanged.
 Evidence and limits: [resume review](../../cataphract-fast-export-20261102/resume_20261208/README.md).
 
 ## Next work, in order
+
+The independently reviewed `resident3` walking run is closed and its HOLD
+has been restored. Phase 2, facing 6 failed with missing color coverage for
+the first core component in the 14-context film. It is the first new frame
+beyond the earlier two. The original matching packet has 24,150 covered pixels.
+The native run reached the failure in its 55th film and completed cleanup
+in 252.3 seconds of supervised wall time. No saved bank was replaced.
+The [failure review](../../cataphract-fast-export-20261102/incidents/20261210-resident3-empty-film/README.md)
+pins the evidence. The capture now reports the failed source tile and field
+coverage before encoding. The next native scope is a matched stock/direct
+check of that one exact film, to distinguish lost data in warm readback from
+an incorrect scene or crop. Do not rerender the consumed three-frame scope or
+the earlier shield experiments to test this. Resume wider depth/TEAM
+qualification after the missing coverage is fixed.
 
 1. The explicit **read-only retained-artifact** consumer is now CPU-qualified:
    `retained_phase1_checkpoint.RetainedPhaseOneCheckpoint` authenticates the
