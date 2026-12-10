@@ -294,8 +294,8 @@ class NativeLogTests(unittest.TestCase):
         def sampling_assignment(node):
             return isinstance(node,ast.Assign)and any(isinstance(t,ast.Subscript)
                 and isinstance(t.value,ast.Name)and t.value.id=='result'and isinstance(t.slice,ast.Constant)
-                and t.slice.value=='native_sampling'for t in node.targets)
-        bodies=[n.body for n in ast.walk(main)if isinstance(n,ast.Try)]
+                and t.slice.value=='native_sampling'for t in node.targets) and isinstance(node.value,ast.ListComp)
+        bodies=[body for n in ast.walk(main) if isinstance(n,(ast.Try,ast.If)) for body in (n.body,n.orelse)]
         matches=[(body,i)for body in bodies for i,node in enumerate(body)if sampling_assignment(node)]
         self.assertEqual(len(matches),1,'One actual native sampling publication required')
         body,index=matches[0];nodes=[]

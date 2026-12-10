@@ -637,6 +637,7 @@ def main(argv=None):
     from material_probe import await_start
     await_start(args.start_token);authority=authorize(**authority_args)
     coverage = args.phase2_coverage is not None
+    warm_prefix = args.phase2_coverage == 'phase2-coverage-warm-prefix'
     single_film = authority['qualificationScope'] if args.phase1_team is not None or coverage else None
     original_film = single_film is not None and single_film['arm'] == 'original'
     process_exit_retirement = args.depth_arm == 'original' or original_film
@@ -678,6 +679,8 @@ def main(argv=None):
             'ordinary_profiles.py'))
     if coverage:
         own.append(FAST/'phase2_coverage.py')
+    if warm_prefix:
+        own.extend(FAST/name for name in ('phase2_warm_prefix.py', 'action_readback.py'))
     if idle is not None:own.append(FAST/'gpu_process_priority.py')  # Depth roles already pin ordinary_profiles.
     pins=pin_sources(args.source_ref,paths=source_paths()+own);executed=ExecutedHelperWitness(pins)
     execution=ExecutionInputs(ROOT,args.source_ref,ACTION);metadata=MetadataOption(ORACLE,work_root=ROOT/'_work')
@@ -759,6 +762,9 @@ def main(argv=None):
             if coverage:
                 from phase2_coverage import capture_current as capture_phase2, run_observation
                 from pool_readback import DirectPoolReadback
+            if warm_prefix:
+                from phase2_warm_prefix import run_warm_prefix
+                need(tuple(item['frames'][:3]) == (0, 1, 2), 'Exact three approved source frames required')
         recipe=dict(producer_commit='826179ba507e59334417179da7214797dd2d8a75',
             recipe_sha256={p.name:sha(p)for p in FROZEN.glob('*.py')},input_catalog_sha256=sha(FROZEN/'inputs.json'),action=item)
         if 'originalDepth14Arm' in authority:
@@ -779,7 +785,7 @@ def main(argv=None):
         result['gpu_selection']=selection
         if args.depth_arm!='original':verify_sources('before-construction')
         check('before_constructor');constructing=True
-        from catalogue_slice_probe import gpu_entry_check,parse_native_log
+        from catalogue_slice_probe import gpu_entry_check,parse_native_log,parse_native_sequence
         if original_film:
             constructing = False
             run_phase1_original(item, native_scratch, prepared, np, bpy, out, single_film,
@@ -832,16 +838,21 @@ def main(argv=None):
                     witness=verify_sources('before-close')
                     image=image_guard()
                     return dict(source=source,image=image,executed_source=witness)
-            check('before_snapshot');cap.snapshot(0 if single_film is None else single_film['sourceFrame'])
+            check('before_snapshot');cap.snapshot(0 if single_film is None or warm_prefix else single_film['sourceFrame'])
             result['snapshot_coordinate_observation']=coordinate_receipt(cap)
-            guard()
-            from catalogue_slice_probe import gpu_entry_check,parse_native_log
+            entry_guard=guard()
             selected_run=run_film
             if args.keeper14:
                 from keeper14_control import run_film as selected_run
             if args.depth_arm=='current':
                 from original_depth14_control import run_current as selected_run
-            if coverage:
+            if warm_prefix:
+                entry = dict(source_guard=entry_guard['source'], image_bookend=result['image_before'],
+                    execution_inputs=execution.receipt(), source_ref=args.source_ref,
+                    action=execution.action, main_identity=identity())
+                run_warm_prefix(cap,np,bpy,single_film,guard,entry,check,gpu_entry_check,result,
+                                wait_gpu_entry=wait_gpu_entry)
+            elif coverage:
                 with DirectPoolReadback(cap, 'pbr2x', guard) as owner:
                     run_observation(cap,np,single_film,capture_phase2,check,gpu_entry_check,result,
                                     wait_gpu_entry=wait_gpu_entry)
@@ -858,11 +869,16 @@ def main(argv=None):
             expected_labels=('O','O2') if args.depth_arm=='original' else ('C','C2')
             need(tuple(row['label'] for row in result['jobs'])==expected_labels,
                 'Exact depth arm native proof pair required')
-        if single_film is not None:
-            need(len(result['jobs']) == 1, 'Exactly one native film required')
-        result['native_sampling']=[parse_native_log(raw,active[0]['id'],row['nonce'],**(
-            {'prior_nonce':result['jobs'][0]['nonce']} if args.depth_arm is not None and index==1 else {}))
-            for index,row in enumerate(result['jobs'])]
+        if warm_prefix:
+            need(len(result['jobs']) == single_film['renderJobs'], 'Exactly eleven native films required')
+            result['native_sampling'] = parse_native_sequence(raw, active[0]['id'],
+                tuple(row['nonce'] for row in result['jobs']))
+        else:
+            if single_film is not None:
+                need(len(result['jobs']) == 1, 'Exactly one native film required')
+            result['native_sampling']=[parse_native_log(raw,active[0]['id'],row['nonce'],**(
+                {'prior_nonce':result['jobs'][0]['nonce']} if args.depth_arm is not None and index==1 else {}))
+                for index,row in enumerate(result['jobs'])]
         result['complete']=True
     except BaseException as error:
         from pressure_gate import CooperativeMemoryYield

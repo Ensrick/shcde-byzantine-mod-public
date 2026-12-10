@@ -105,6 +105,24 @@ def current_film(schedule):
     return film
 
 
+def original_schedule(cap):
+    from original_facing_group import OriginalFacingGroupPlanner
+    from view_batch import plan_batches
+
+    if cap.full_source is not True or cap.plan_policy is not OriginalFacingGroupPlanner:
+        raise ValueError("Exact complete original-layout appearance planner required")
+    boxes = cap._boxes(tuple(cap.entry_views))
+    return boxes, OriginalFacingGroupPlanner(cap.render_keys, cap.entry_views, boxes, plan_batches,
+        full_source=True, mode="pbr2x", max_contexts=cap.max_contexts, max_pixels=cap.max_pixels)
+
+
+def current_observer(film, boxes, np):
+    tiles = {entry: (x, y) for entry, x, y in film.plan.placements}
+    entries = {case: f"{case}__face_{FACING}" for case in film.cases}
+    return FilmCoverage(film.cases, EXTENT, {case: boxes[entry] for case, entry in entries.items()},
+                        {case: tiles[entry] for case, entry in entries.items()}, np)
+
+
 def capture_original(cap, np, before_sampling, report):
     """Observe the original renderer at its EXR read boundary."""
     import bpy
@@ -152,16 +170,12 @@ def capture_current(cap, np, before_sampling, report):
     import bpy
     from native_scale_probe import PixelScale
     from original_depth14_control import _restore_current
-    from original_facing_group import OriginalFacingGroupPlanner
     from pool_readback import DirectPoolReadback
-    from view_batch import plan_batches
 
     _check_source(cap, before_sampling)
     backend = cap.render_backend
     if type(backend) is not DirectPoolReadback or backend.cap is not cap or not backend.entered or backend.closed:
         raise ValueError("One entered fresh direct film owner required")
-    if cap.full_source is not True or cap.plan_policy is not OriginalFacingGroupPlanner:
-        raise ValueError("Exact complete original-layout appearance planner required")
     camera = PixelScale(cap)
     saved = None
     muted = cap.fields.mute
@@ -169,14 +183,11 @@ def capture_current(cap, np, before_sampling, report):
     try:
         cap.restore_single()
         camera.set(2)
-        boxes = cap._boxes(tuple(cap.entry_views))
-        schedule = OriginalFacingGroupPlanner(cap.render_keys, cap.entry_views, boxes, plan_batches,
-            full_source=True, mode="pbr2x", max_contexts=cap.max_contexts, max_pixels=cap.max_pixels)
+        boxes, schedule = original_schedule(cap)
         film = current_film(schedule)
         tiles = {entry: (x,y) for entry,x,y in film.plan.placements}
         entries = {case: f"{case}__face_{FACING}" for case in film.cases}
-        observer = FilmCoverage(film.cases, EXTENT, {case:boxes[entry] for case,entry in entries.items()},
-                                {case:tiles[entry] for case,entry in entries.items()}, np)
+        observer = current_observer(film, boxes, np)
         active = {entry: index for index, entry in enumerate(tiles)}
         cap._stage_pool(tuple(active))
         saved = cap._field_layout()

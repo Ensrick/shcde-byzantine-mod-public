@@ -70,7 +70,7 @@ class OrdinaryProfile:
     def single_film_marker(self):
         if self.phase1_team:
             return 'phase1Team'
-        if self.name in ('phase2-coverage-original', 'phase2-coverage-current'):
+        if self.name in ('phase2-coverage-original', 'phase2-coverage-current', 'phase2-coverage-warm-prefix'):
             return 'phase2Coverage'
         return None
     @property
@@ -337,8 +337,23 @@ PHASE2_COVERAGE_ROLES = tuple(_frozen(f'phase2-coverage-{arm}',
     dict(action='lance_walk', phase=2, target='core_lamellar_steel__face_6', maximumContexts=14,
          renderJobs=1, samples=64, seed=0, scale=2, processArms=[arm]))
     for arm in ('original', 'current'))
+PHASE2_PREFIX = (
+    (0, 6, 0, 1035, 14), (0, 7, 2, 243, 30),
+    (1, 6, 0, 1039, 14), (1, 7, 2, 242, 30),
+    (2, 0, 0, 796, 14), (2, 1, 0, 918, 14), (2, 2, 0, 782, 14),
+    (2, 3, 0, 489, 14), (2, 4, 0, 520, 14), (2, 5, 0, 818, 14),
+    (2, 6, 0, 1034, 14),
+)
+PHASE2_WARM_PREFIX = _frozen('phase2-coverage-warm-prefix',
+    dict(workload='phase2-coverage-warm-prefix', renderJobs=len(PHASE2_PREFIX), arms=['warm-prefix'],
+         target='core_lamellar_steel__face_6'),
+    dict(PHASE2_COVERAGE_ROLES[1].qualification, schema='cat-phase2-coverage-warm-prefix/1',
+         arm='warm-prefix', prefix=PHASE2_PREFIX, renderJobs=len(PHASE2_PREFIX)),
+    dict(PHASE2_COVERAGE_ROLES[1].films, maximumContexts=30, processArms=['warm-prefix'],
+         renderJobs=len(PHASE2_PREFIX), prefix=PHASE2_PREFIX))
 PROFILES = (RESIDENT2, RESIDENT3, KEEPER14, ORIGINAL_DEPTH14, ORIGINAL_DEPTH14_TIGHT3,
-            ORIGINAL_DEPTH14_ORIGINAL_ONLY, ORIGINAL_DEPTH14_CURRENT_ONLY, *PHASE1_TEAM_ROLES, *PHASE2_COVERAGE_ROLES)
+            ORIGINAL_DEPTH14_ORIGINAL_ONLY, ORIGINAL_DEPTH14_CURRENT_ONLY, *PHASE1_TEAM_ROLES, *PHASE2_COVERAGE_ROLES,
+            PHASE2_WARM_PREFIX)
 
 
 def phase1_profile_for_actor(hold, selector):
@@ -349,7 +364,8 @@ def phase1_profile_for_actor(hold, selector):
 
 
 def phase2_profile_for_actor(hold, selector):
-    selected = next((profile for profile in PHASE2_COVERAGE_ROLES if profile.name == selector), None)
+    selected = next((profile for profile in (*PHASE2_COVERAGE_ROLES, PHASE2_WARM_PREFIX)
+                     if profile.name == selector), None)
     need(selected is not None, 'Unknown ordinary phase 2 coverage film')
     selected.validate_single_film_hold(hold)
     return selected

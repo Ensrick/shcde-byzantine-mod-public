@@ -114,10 +114,8 @@ def check_output(out, scratch, unit, *, reserve=REPORT_RESERVE, scope=None):
     return FreshOutputCensus(out, scratch, unit, limits).check(reserve=reserve).allocated_bytes
 
 
-def parse_native_log(raw, device_id, nonce, *, prior_nonce=None):
-    need(type(raw) is bytes and 0 < len(raw) <= MAX_LOG_BYTES, "Bounded current native log required")
+def _native_film_summary(lines, device_id, nonce, *, allow_warm):
     need(type(nonce) is str and re.fullmatch(r"[0-9]+-[0-9]+", nonce), "Exact film log nonce required")
-    lines = raw.decode("utf8", errors="replace").splitlines()
     begin, end = "CAT_CATALOGUE_FILM_BEGIN "+nonce, "CAT_CATALOGUE_FILM_END "+nonce
     need(lines.count(begin) == lines.count(end) == 1 and lines.index(begin) < lines.index(end),
         "Current single-film native log scope missing/repeated")
@@ -129,8 +127,16 @@ def parse_native_log(raw, device_id, nonce, *, prior_nonce=None):
         and events[1][1] == "64", "Exactly one actual OptiX64-sample render required")
     elapsed = float(events[1][2])
     pipeline_here = "All OptiX knobs on default." in scoped and "Buffer allocate: __sbt," in scoped
-    need(math.isfinite(elapsed) and 0 < elapsed <= MAX_SECONDS and (pipeline_here or prior_nonce is not None),
+    need(math.isfinite(elapsed) and 0 < elapsed <= MAX_SECONDS and (pipeline_here or allow_warm),
         "Actual finite OptiX sampling/pipeline evidence absent")
+    return expected, elapsed, pipeline_here
+
+
+def parse_native_log(raw, device_id, nonce, *, prior_nonce=None):
+    need(type(raw) is bytes and 0 < len(raw) <= MAX_LOG_BYTES, "Bounded current native log required")
+    lines = raw.decode("utf8", errors="replace").splitlines()
+    expected, elapsed, pipeline_here = _native_film_summary(lines, device_id, nonce, allow_warm=prior_nonce is not None)
+    begin, end = "CAT_CATALOGUE_FILM_BEGIN "+nonce, "CAT_CATALOGUE_FILM_END "+nonce
     prior = None
     if prior_nonce is not None:
         # A depth repeat may reuse initialization, never sampling/device proof.
@@ -153,6 +159,30 @@ def parse_native_log(raw, device_id, nonce, *, prior_nonce=None):
         result.update(pipeline_evidence_in_current=pipeline_here, pipeline_initialization=dict(
             source="strict-earlier-film-in-same-process", prior_nonce=prior_nonce, prior=prior))
     return result
+
+
+def parse_native_sequence(raw, device_id, nonces):
+    """Prove exact ordered markers and sampling for every film in one process."""
+    need(type(raw) is bytes and 0 < len(raw) <= MAX_LOG_BYTES, "Bounded current native log required")
+    need(type(nonces) is tuple and 2 <= len(nonces) <= 11 and all(
+        type(nonce) is str and re.fullmatch(r"[1-9][0-9]*-[1-9][0-9]*", nonce) for nonce in nonces),
+        "Bounded native warm sequence nonces required")
+    process = {nonce.split("-")[0] for nonce in nonces}
+    times = [int(nonce.split("-")[1]) for nonce in nonces]
+    need(len(process) == 1 and times == sorted(set(times)), "One process and strictly ordered films required")
+    lines = raw.decode("utf8", errors="replace").splitlines()
+    expected_markers = [prefix + nonce for nonce in nonces
+                        for prefix in ("CAT_CATALOGUE_FILM_BEGIN ", "CAT_CATALOGUE_FILM_END ")]
+    observed_markers = [line for line in lines if line.startswith("CAT_CATALOGUE_FILM_")]
+    need(observed_markers == expected_markers, "Exact native sequence markers missing or interleaved")
+    digest = hashlib.sha256(raw).hexdigest()
+    records = []
+    for index, nonce in enumerate(nonces):
+        device, seconds, initialized = _native_film_summary(lines, device_id, nonce, allow_warm=index > 0)
+        records.append(dict(verified=True, device=device, samples=64, sampling_seconds=seconds,
+                            nonce=nonce, log_sha256=digest, log_bytes=len(raw),
+                            pipeline_evidence_in_current=initialized))
+    return records
 
 
 class SlicePacketSink(PacketSink):
