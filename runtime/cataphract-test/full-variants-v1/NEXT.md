@@ -101,6 +101,15 @@ verification. Its supervisor stopped on a newly active conflicting renderer
 before sampling. The owned Job closed and the restrictive hold was restored.
 Keep the failed stage/log files under `_work/cataphract-fast-export-20261102`.
 Wait for the reviewed no-conflict and headroom checks before retrying.
+On December 9 the [optimized 11-view run](../../cataphract-fast-export-20261102/resume_20261208/PACKED_TEXTURE_VERIFICATION.md#native-retry-on-december-9)
+completed and restored the hold. Source verification dropped from 163.27
+seconds to 46.63. Sealed inputs, camera plan and captured canonical state
+match the retained run apart from per-launch identity. All 11 packet
+headers, alpha, TEAM and coverage matched. The strict comparison still
+fails on 96 RGB words and 702 one-millimeter depth differences. This
+preserves a reproducible exact film for the next matched repeat and does
+not qualify the larger phase 1 or the remaining banks. Do not rerun the
+optimized film alone to decide whether the cache caused the difference.
 
 The phase 1 TEAM adapter now selects the unchanged original 30-context film for
 either affected facing and captures one sample before encoding. Ten offline
@@ -118,3 +127,6 @@ release binding belongs to the full-variant package and preserves both
 accepted fallback art inventories. The complete banks, actual-packet
 verification, installation, silent native verification and author acceptance
 remain pending.
+A later readback found a changed MamelukVoiceTest DLL and two unreadable
+LandscapeFramework DLLs. Refresh qualification using the current dependency
+cohort before packaging.
