@@ -79,6 +79,14 @@ in ten tiles. Both one-use warm proposals are consumed. The original
 and stream-only stages under a fresh reviewed scope before adopting a
 correction. Preserve the original and warm readbacks, and do not repeat
 the closed fresh controls or reuse consumed authority.
+
+The exact 55-film renderer-history diagnostic is source-qualified at
+`d5c861d8ce`. The independently reviewed operational package is
+`_work/cataphract-film-history-20261210/binding/PROPOSAL.json` SHA
+`0f75df1eb8a715ed0b867abad722feb6c0a108059f8274912172c54c658802af`.
+Read actual owned process and closure receipts before use. The package
+keeps the encoder and shadow stages out of scope so those can be tested
+separately if the entire renderer sequence stays covered.
 Preserve the 233 existing frames. The hash audit found no byte-identical
 whole-frame duplicates among them. Fifteen minutes allows only 0.708 seconds
 per remaining frame before startup and verification.

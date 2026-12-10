@@ -209,6 +209,17 @@ The closed report is `PHASE2_WARM_CLOSED.json` under
 The Root receipt begins `ffc88a947559` and verified restore begins
 `a5bc8c332670`. The second one-use diagnostic is consumed.
 
+## Exact renderer history
+
+Source `d5c861d8ce` and the independent proposal `0f75df1e` bind all
+24, 24 and 7 original films through the affected tile. The original
+film dimensions are pinned to the two authenticated intermediate
+receipts and the first seven frame-2 layouts. Source readiness closed
+on all 178 files using the same resource bounds. This isolates the
+omitted film history from packet encoding and shadow dispatch. The
+reader compares the native result to both the fresh direct control and
+the 11-film retry. Nothing in this proposal completes a production bank.
+
 The native path has 24 render calls per approved source frame. The two
 completed walking frames in the failed window spent 8.503 and 8.685 seconds
 in GPU sampling, 24.252 and 20.342 seconds in render and readback, and
