@@ -27,6 +27,7 @@ This page is the entry point for people and for every AI session. Read it, then
 | Tester releases | [tools/release/README.md](tools/release/README.md), published at https://github.com/Ensrick/shcde-byzantine-mod-builds/releases |
 | Private source backup and original-history recovery | [tools/GITLAB_MIRROR.md](tools/GITLAB_MIRROR.md), https://gitlab.com/ensrick7/shcde-byzantine-mod |
 | Private second copy of that backup (same commit IDs, since 2026-12-10) | https://github.com/Ensrick/shcde-byzantine-mod, refreshed with GitLab by `tools/gitlab_mirror.py --refresh` |
+| Uncommitted work backup (nightly 03:30, task "SHCDE Byzantine Source Backup") | Branches `backup/worktree-YYYYMMDD` on both hosts, newest 7 kept; renders, scenes and files of 25 MiB or more stay local ([tools/GITLAB_MIRROR.md](tools/GITLAB_MIRROR.md)) |
 | The audit of 2026-10-03 and its plan | [AUDIT_2026-10-03.md](AUDIT_2026-10-03.md) |
 | The deep audit of 2026-10-08 (after the SE 2.14 incident) and its recommendations | [AUDIT_2026-10-08.md](AUDIT_2026-10-08.md) |
 | Incidents and their postmortems | [docs/incidents/](docs/incidents/) (2026-10-08: SE 2.14 broke seven plugins) |

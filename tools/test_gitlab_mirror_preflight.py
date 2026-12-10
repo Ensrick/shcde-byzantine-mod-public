@@ -124,8 +124,9 @@ class MirrorPreflightTests(unittest.TestCase):
         command = tuple(str(arg) for arg in args)
         self.assertEqual(command[:3], ('git', '-C', str(self.repo)))
         self.assertEqual(kwargs.get('check'), True)
-        if command[3:7] == ('lfs', 'push', '--all', self.remote_name):
-            self.assertEqual(len(command), 7)
+        if command[3:8] == ('lfs', 'push', '--object-id', self.remote_name, '--stdin'):
+            self.assertEqual(len(command), 8)
+            self.assertEqual(kwargs['input'].decode().split(), sorted({item['oid'] for item in self.document['lfs_objects']}))
             self.events.append(('lfs', command))
             if self.after_lfs is not None:
                 self.after_lfs()
@@ -720,6 +721,99 @@ class MirrorAppendTests(unittest.TestCase):
         repository = self.source / '_work/transaction-failed/mirror.git'
         self.assertTrue(repository.is_dir(), 'The injected refusal must reach the real final ref transaction')
         self.assertEqual(mirror.refs(repository), {})
+
+    def worktree_state(self):
+        files = {}
+        for path in sorted(self.source.rglob('*')):
+            relative = path.relative_to(self.source).as_posix()
+            if path.is_file() and not relative.startswith(('.git/', '_work/')):
+                files[relative] = (path.read_bytes(), path.stat().st_mtime_ns)
+        store = self.source / '.git/objects'
+        return files, sorted(path.relative_to(store).as_posix() for path in store.rglob('*') if path.is_file())
+
+    def test_worktree_backup_captures_policy_without_writing_the_checkout(self):
+        (self.source / 'base.txt').write_bytes(b'Uncommitted edit.\n')
+        (self.source / 'replace-dir/leaf.txt').unlink()
+        (self.source / 'notes.md').write_bytes(b'New untracked note.\n')
+        (self.source / 'render.png').write_bytes(b'png bytes')
+        (self.source / 'big.dat').write_bytes(b'x' * 200)
+        (self.source / '.gitattributes').write_bytes(self.native_attrs + b'*.md text\n')
+        (self.source / 'large.bin').write_bytes(b'Edited raw payload at the LFS path.\n')
+        (self.source / 'staged.txt').write_bytes(b'Staged by another session.\n')
+        self.git(self.source, 'add', 'staged.txt')
+        nested = self.source / 'nested'
+        nested.mkdir()
+        self.git(nested, 'init', '--quiet')
+        (nested / 'inner.txt').write_bytes(b'Inner repository file.\n')
+        before, state = self.source_snapshot(), self.worktree_state()
+        store = mirror.backup_store()
+        with mock.patch.object(mirror, 'BACKUP_FILE_LIMIT', 100):
+            capture = mirror.capture_worktree(store)
+        summary = mirror.convert_worktree(store, self.baseline, capture, '20261210')
+        self.assertEqual(self.source_snapshot(), before, 'Capture wrote the checkout refs/index/config')
+        self.assertEqual(self.worktree_state(), state, 'Capture wrote working files or the native object store')
+        self.assertEqual(self.baseline_snapshot(), self.base_snapshot)
+        commit = mirror.refs(store)['refs/heads/backup/worktree-20261210']
+        self.assertEqual(summary['commit'], commit)
+        self.assertEqual(self.git(store, 'rev-parse', commit + '^').decode().strip(), self.converted)
+        entries = self.tree_entries(store, commit)
+        content = lambda path: self.git(store, 'cat-file', 'blob', entries[path][2].decode())
+        self.assertEqual(content(b'base.txt'), b'Uncommitted edit.\n')
+        self.assertEqual(content(b'notes.md'), b'New untracked note.\n')
+        self.assertEqual(content(b'staged.txt'), b'Staged by another session.\n')
+        self.assertEqual(content(b'.gitattributes'), self.converted_attrs)
+        self.assertEqual(content(b'large.bin'), self.pointer)
+        for absent in (b'replace-dir/leaf.txt', b'render.png', b'big.dat', b'nested/inner.txt'):
+            self.assertNotIn(absent, entries)
+        reasons = {json.loads(line)['path']: json.loads(line)['reason']
+                   for line in content(b'.worktree-backup/excluded.jsonl').decode().splitlines()}
+        self.assertEqual(reasons, {'render.png': 'render-scene-or-binary', 'big.dat': 'over-file-limit',
+                                   'nested/': 'nested-repository', '.gitattributes': 'attribute-policy',
+                                   'large.bin': 'lfs-path'})
+        manifest = json.loads(content(b'.worktree-backup/manifest.json'))
+        self.assertEqual((manifest['native_head'], manifest['converted_parent']), (self.native, self.converted))
+
+    def test_worktree_backup_over_budget_refuses_before_hashing(self):
+        (self.source / 'notes.md').write_bytes(b'n' * 64)
+        before = self.source_snapshot()
+        store = mirror.backup_store()
+        with mock.patch.object(mirror, 'BACKUP_TOTAL_LIMIT', 10), self.assertRaises(RuntimeError):
+            mirror.capture_worktree(store)
+        self.assertEqual(self.source_snapshot(), before)
+        self.assertEqual(mirror.refs(store), {})
+        blob = hashlib.sha1(b'blob 64\0' + b'n' * 64).hexdigest()
+        self.assertFalse((store / 'objects' / blob[:2] / blob[2:]).exists())
+
+    def test_worktree_backup_publish_creates_dated_branch_and_keeps_newest_seven(self):
+        # Local bare repositories stand in for the hosts; no network or LFS.
+        (self.source / 'notes.md').write_bytes(b'Note.\n')
+        store = mirror.backup_store()
+        mirror.convert_worktree(store, self.baseline, mirror.capture_worktree(store), '20261210')
+        hosts = {'github': self.folder / 'github.git', 'gitlab': self.folder / 'gitlab.git'}
+        for remote in hosts.values():
+            self.git(self.folder, 'init', '--bare', '--quiet', str(remote))
+        self.git(self.repo, 'push', '--quiet', str(hosts['github']), 'main', 'feature')
+        old = [f'202611{day:02d}' for day in range(20, 28)]
+        for day in old:
+            self.git(hosts['github'], 'update-ref', mirror.BACKUP_REF + day, self.converted)
+        self.git(hosts['github'], 'update-ref', 'refs/heads/backup/keep-me', self.converted)
+        configure = lambda repository, host: self.git(
+            repository, 'config', 'remote.' + mirror.HOSTS[host]['remote'] + '.url', str(hosts[host]))
+        with mock.patch.object(mirror, 'remote_project', lambda host: None), \
+                mock.patch.object(mirror, 'configure_remote', configure):
+            result = mirror.publish_worktree_backup(store, self.baseline, '20261210', ['github', 'gitlab'])
+            again = mirror.publish_worktree_backup(store, self.baseline, '20261210', ['github'])
+        heads = mirror.refs(hosts['github'])
+        dated = sorted(ref for ref in heads if mirror.BACKUP_NAME.match(ref))
+        self.assertEqual(dated, sorted([mirror.BACKUP_REF + day for day in old[-6:]] + [mirror.BACKUP_REF + '20261210']))
+        self.assertEqual(heads['refs/heads/backup/worktree-20261210'], mirror.refs(store)[mirror.BACKUP_REF + '20261210'])
+        self.assertEqual((heads['refs/heads/main'], heads['refs/heads/feature'], heads['refs/heads/backup/keep-me']),
+                         (self.converted, self.identity, self.converted))
+        self.assertEqual(result['github']['status'], 'published')
+        self.assertEqual(result['github']['deleted'], [mirror.BACKUP_REF + day for day in old[1::-1]])
+        self.assertEqual(result['gitlab']['status'], 'skipped')
+        self.assertEqual(mirror.refs(hosts['gitlab']), {})
+        self.assertEqual((again['github']['status'], again['github']['deleted']), ('published', []))
 
 
 if __name__ == '__main__':

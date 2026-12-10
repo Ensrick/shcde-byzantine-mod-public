@@ -1,0 +1,77 @@
+{
+  "schema": "byzantine_source_mirror_receipt/1",
+  "recorded_utc": "2026-12-10T23:05:00+00:00",
+  "agent": "Claude (Opus 5.5)",
+  "prepared_directory": "_work/gitlab-mirror/2026-12-10-refresh6",
+  "appended_from": "_work/gitlab-mirror/2026-12-10-append5",
+  "native_head": "63fc97cae2e3fd48e64e99819a235cc187c19ee4",
+  "converted_main": "24f143f1e4abea99c9a103614460b468f318211d",
+  "provenance_commit": "2dbeec05f954c52614095af78275087223b52f78",
+  "appended_commits": 5,
+  "economy_commit_included": "3fda63583 (ancestor of the native head)",
+  "source_refs": 109,
+  "lfs_objects": 75,
+  "lfs_bytes": 1743406830,
+  "consolidation": {
+    "reachable_objects": 80232,
+    "own_objects_packed": 13256,
+    "pack_bytes": 8129752
+  },
+  "hosts": {
+    "github": {
+      "repository": "Ensrick/shcde-byzantine-mod (private)",
+      "refs_verified": 110,
+      "pushed_raw_bytes": 17398965,
+      "lfs_push": "git lfs push --object-id, 75 objects already held",
+      "worktree_backup": "published and read back"
+    },
+    "gitlab": {
+      "status": "refused before upload by the capacity preflight; unchanged at the 2026-10-07 snapshot",
+      "limit_bytes": 10737418240,
+      "used_bytes": 5779825868,
+      "git_raw_increment_bytes": 12519739109,
+      "new_lfs_bytes": 750971498
+    }
+  },
+  "worktree_backup": {
+    "ref": "refs/heads/backup/worktree-20261210",
+    "commit": "3c2fb253571be12168ac19bac4ca3a0257a356bc",
+    "parent": "24f143f1e4abea99c9a103614460b468f318211d",
+    "native_head": "63fc97cae2e3fd48e64e99819a235cc187c19ee4",
+    "tracked_changes": 1274,
+    "untracked_files_seen": 54159,
+    "included_files": 15728,
+    "included_bytes": 1774862685,
+    "tree_changes_applied": 15573,
+    "excluded_files": 39705,
+    "excluded_bytes": 180131472068,
+    "excluded_by_reason": {
+      "attribute-policy": {
+        "files": 1,
+        "bytes": 738
+      },
+      "render-scene-or-binary": {
+        "files": 39692,
+        "bytes": 177273781693
+      },
+      "over-file-limit": {
+        "files": 10,
+        "bytes": 2857689637
+      },
+      "nested-repository": {
+        "files": 2,
+        "bytes": 0
+      }
+    },
+    "isolated_store_loose_bytes": 427556864,
+    "kept_dated_branches": 7
+  },
+  "nightly": {
+    "task": "SHCDE Byzantine Source Backup",
+    "schedule": "daily 03:30",
+    "action": "pyw.exe -3 tools/nightly_source_backup.pyw",
+    "validation_run_utc": "2026-12-10T22:42:40+00:00",
+    "validation_result": "GitHub refs and backup branch verified; GitLab refused for capacity"
+  },
+  "tests": "py -3 -I -B tools/test_gitlab_mirror_preflight.py"
+}

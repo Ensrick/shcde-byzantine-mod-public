@@ -154,7 +154,9 @@ py -3 tools/gitlab_mirror.py --refresh _work/gitlab-mirror/<date>-refresh --base
    reached that depth. A consolidated directory depends only on the native
    object store and the LFS storage named by its `lfs.storage`.
 3. For each host in `--hosts` (default `gitlab,github`): private-project check,
-   ref preflight, first-parent check, capacity preflight, LFS upload, ordinary
+   ref preflight, first-parent check, capacity preflight, LFS upload of exactly
+   the plan's object IDs (`git lfs push --object-id`; `--all` rescanned all
+   history once per ref and took over 20 minutes for 110 refs), ordinary
    fast-forward pushes chunked at 1.5 GiB of uncompressed objects (main first,
    along first-parent history; other heads batched; tags last), then ref readback.
    `--with-content` adds `--verify-content` per host, which downloads every LFS
@@ -189,19 +191,80 @@ GitLab current needs about 12.1 GB against its 10 GiB Free limit (5.78 GB used +
 5.21 GiB compressed increment + 0.75 GB new LFS), so the capacity preflight
 refuses it; a purchased storage pack is the author's decision.
 
-Current baseline: `_work/gitlab-mirror/2026-12-10-append5` (consolidated; needs
-only the native object store and the LFS payloads under
-`2026-11-12-e99e1af9-prepare1/mirror.git/lfs`). It was appended from
+Later on 2026-12-10 ([receipt](SOURCE_MIRROR_RECEIPT_2026-12-10-worktree.json)):
+GitHub moved to native `63fc97ca` (5 more commits, including the economy commit
+`3fda6358`; converted main `24f143f1`, provenance `2dbeec05`, 110 refs verified)
+and received the first `backup/worktree-20261210`.
+
+Current baseline: whatever `_work/gitlab-mirror/LATEST_PREPARED.json` names (every
+refresh that published writes it; the nightly run reads it). On 2026-12-10 that
+is `2026-12-10-refresh6`, appended from `2026-12-10-append5` and consolidated.
+Both need only the native object store and the LFS payloads under
+`2026-11-12-e99e1af9-prepare1/mirror.git/lfs`. `append5` was appended from
 `2026-12-10-f56cd77e-append3-packed`, a content-identical packed copy of the
 verified `2026-11-30-f56cd77e-append3` made because lookups through the six-level
 alternates chain timed out (`2026-12-10-append4` keeps that failed attempt).
-Older directories stay as recorded above; nothing was deleted.
+Older directories stay as recorded above. Frozen `<dir>-source.git` ref
+snapshots (refs only, borrowing the native store) are disposable once their run
+has finished; the nightly run deletes its own.
 
 For each successful backup, keep a dated receipt with its captured native head,
 converted remote head, branch/tag mappings, LFS counts and verification results.
 The private repository includes the original source's historical local paths and
 author metadata; it is a source backup, not an audited public release package.
 New mirror scripts/receipts follow the portable-path rule.
+
+## Uncommitted work: dated worktree branches (2026-12-10)
+
+The author asked that all local changes reach both hosts, committed or not.
+`--refresh` therefore also publishes `backup/worktree-YYYYMMDD` (skip it with
+`--no-worktree-backup`): one commit on top of converted main holding the
+checkout's uncommitted state. It is a backup of other sessions' unreviewed work,
+never merged into main. Nothing in the checkout is written: the capture copies
+the real index into `_work/gitlab-mirror/worktree-backups.git/capture.index`,
+hashes working files into that isolated store (alternates to the native
+objects), and reads HEAD; the checkout's index, HEAD, refs, working files and
+object store stay as they were (regression-tested).
+
+1. Capture, before the ref freeze: HEAD plus every staged change plus tracked
+   working changes and deletions plus the untracked, non-ignored files the
+   policy admits. Left out and listed, with size and reason, in
+   `.worktree-backup/excluded.jsonl`: renders, Blender scenes, numeric caches
+   and compiled binaries (`BACKUP_SKIP_SUFFIXES` in the script), untracked files
+   of 25 MiB or more, nested repositories, and changes to the root
+   `.gitattributes`, `.lfsconfig` or a nested `.gitattributes` naming LFS. A
+   capture above 3 GiB of new bytes is refused whole, never truncated.
+2. Conversion replays the native HEAD-to-capture diff over HEAD's converted
+   commit, exactly as append replays commits: LFS-held paths keep their pointers
+   (a working change there is listed as `lfs-path`), blobs of 100 MiB or more
+   are listed, never sent raw, and the attribute audit must pass before the ref
+   is created. `.worktree-backup/manifest.json` records counts, bytes, native
+   HEAD, converted parent and the policy.
+3. Publication goes only to hosts whose `main` already holds that parent (a host
+   refused for capacity is skipped, never sent the history), as an ordinary
+   create-only push. Then every ref named exactly
+   `refs/heads/backup/worktree-YYYYMMDD` beyond the newest seven is deleted on
+   that host and locally; no other ref is touched. One capture per date: a
+   second run that day republishes the same commit.
+
+The full working tree does not fit either free host: on 2026-12-10 it held
+181.9 GB of uncommitted files, 143 GB of them in 502 files of 100 MiB or more
+(mostly Varangian review `.blend` scenes, about 69 GiB after removing same-size
+duplicates), against at most about 8 GiB of GitHub LFS allowance left and no
+GitLab headroom. Those files stay local until the author chooses paid storage
+or another backup target.
+
+The nightly run: Scheduled Task "SHCDE Byzantine Source Backup", daily 03:30,
+`pyw.exe -3 tools/nightly_source_backup.pyw` (no console; the wrapper starts one
+hidden console that every git/gh/glab child inherits). It reads the last
+published directory from `_work/gitlab-mirror/LATEST_PREPARED.json` (written by
+every refresh that published), checks free space with the storage script, runs
+`--refresh <date>-nightly`, writes `nightly-status.json` and keeps 30 logs in
+`nightly-logs/`. It deletes only directories whose names contain `-nightly`,
+except the current and previous baseline and anything another kept repository
+borrows objects from. Pause it with an empty file `_work/gitlab-mirror/NIGHTLY_PAUSE`.
+While GitLab stays over its limit every nightly run ends `partial` (GitHub
+current, GitLab refused) and says so in the status file.
 
 ## Recover native commit IDs
 

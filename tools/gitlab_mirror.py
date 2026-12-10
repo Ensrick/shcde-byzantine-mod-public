@@ -12,8 +12,10 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
+import time
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -962,8 +964,12 @@ def publish(work, host='gitlab'):
     expected, remote = preflight_publish_refs(mirror, document, HOSTS[host]['remote'])
     preflight_first_parent(mirror, expected, remote)
     capacity_preflight(host, mirror, document, expected, remote)
-    subprocess.run(['git', '-C', str(mirror), 'lfs', 'push', '--all', HOSTS[host]['remote']], env=ENV, check=True)
-    log('LFS uploaded', host=host)
+    # The plan names every LFS object; pushing those IDs skips the per-ref history
+    # scan of --all (20+ minutes over 110 refs). The host's batch API skips what it holds.
+    oids = sorted({item['oid'] for item in document['lfs_objects']})
+    subprocess.run(['git', '-C', str(mirror), 'lfs', 'push', '--object-id', HOSTS[host]['remote'], '--stdin'],
+                   input=''.join(oid + '\n' for oid in oids).encode(), env=ENV, check=True)
+    log('LFS uploaded', host=host, objects=len(oids))
     push_all(host, mirror, expected, remote)
     verify(work, host)
 
@@ -1055,14 +1061,425 @@ def verify_content(work, host='gitlab'):
         lfs_bytes=receipt['remote_lfs_bytes'])
 
 
-def refresh(work, baseline, hosts, content=False):
+# Uncommitted work (author, 2026-12-10: "make sure all our local changes make it to
+# gitlab and github"). A dated backup/worktree-YYYYMMDD branch carries the shared
+# checkout's tracked changes and small untracked files on top of converted main.
+# Hashing uses a copy of the index and an isolated object store, so the checkout's
+# index, HEAD, working files and object store are never written.
+BACKUP_REF = 'refs/heads/backup/worktree-'
+BACKUP_NAME = re.compile(r'^refs/heads/backup/worktree-(\d{8})$')
+BACKUP_KEEP = 7
+BACKUP_FILE_LIMIT = 25 * 1024**2   # untracked files this size or larger stay local and are listed
+BACKUP_TOTAL_LIMIT = 3 * 1024**3   # a capture with more new bytes is refused, never truncated
+LARGE_BLOB = 100 * 1024**2
+# Renders, Blender scenes, numeric caches and compiled binaries stay local (listed).
+BACKUP_SKIP_SUFFIXES = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.tga', '.tif', '.tiff', '.exr',
+                        '.hdr', '.mp4', '.webm', '.mov', '.avi', '.mkv', '.blend', '.blend1', '.npz', '.npy',
+                        '.dll', '.exe', '.pdb', '.lib', '.pyd', '.so', '.dylib', '.iobj', '.ipdb', '.pyc')
+LFS_HEADER = b'version https://git-lfs.github.com/spec/v1'
+NO_WINDOW = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
+
+
+def backup_store():
+    return ROOT.resolve() / '_work' / 'gitlab-mirror' / 'worktree-backups.git'
+
+
+def run_git(repository, *args, env=None, data=None, accept=(0,), timeout=3600):
+    result = subprocess.run(['git', '--no-optional-locks', '-C', str(repository), *args], input=data,
+                            stdin=None if data is not None else subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, env=env or ENV, timeout=timeout, creationflags=NO_WINDOW)
+    if result.returncode not in accept:
+        raise RuntimeError('git ' + args[0] + ' failed: ' + result.stderr.decode(errors='replace')[-2000:])
+    return result.stdout
+
+
+def is_ancestor(repository, older, newer):
+    result = subprocess.run(['git', '-C', str(repository), 'merge-base', '--is-ancestor', older, newer],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=ENV, creationflags=NO_WINDOW)
+    if result.returncode not in (0, 1):
+        raise RuntimeError('Ancestry check failed.')
+    return result.returncode == 0
+
+
+def ensure_backup_store(store):
+    store = store.resolve()
+    if not store.is_relative_to(ROOT.resolve() / '_work'):
+        raise RuntimeError('Worktree backup store must sit under _work.')
+    if not (store / 'objects').is_dir():
+        store.parent.mkdir(parents=True, exist_ok=True)
+        run_git(ROOT, 'init', '--bare', '--quiet', '--template=', str(store))
+    (store / 'objects/info').mkdir(parents=True, exist_ok=True)
+    (store / 'empty-hooks').mkdir(exist_ok=True)
+    (store / 'empty-attributes').write_bytes(b'')
+    run_git(store, 'config', '--local', 'core.hooksPath', str(store / 'empty-hooks'))
+    alternates = store / 'objects/info/alternates'
+    if alternates.is_file():  # drop a link to a prepared mirror that was cleaned up
+        rows = [row for row in alternates.read_bytes().decode().splitlines() if row and Path(row).is_dir()]
+        alternates.write_bytes(''.join(row + '\n' for row in rows).encode())
+    return store
+
+
+def attribute_policy(path, full):
+    name = path.rsplit('/', 1)[-1]
+    if path == '.gitattributes' or name == '.lfsconfig':
+        return True
+    return name == '.gitattributes' and b'lfs' in full.read_bytes().lower()
+
+
+def capture_worktree(store):
+    """Hash the checkout's uncommitted state into the isolated store; nothing in the checkout is written.
+
+    Starts from a copy of the real index (HEAD plus every staged change), adds
+    tracked working-file changes and deletions and the untracked, non-ignored
+    files the policy admits, and returns that native tree with what was left out.
+    """
+    root, store = ROOT.resolve(), ensure_backup_store(store)
+    index = store / 'capture.index'
+    env = ENV | {'GIT_INDEX_FILE': str(index), 'GIT_OBJECT_DIRECTORY': str(store / 'objects'),
+                 'GIT_ALTERNATE_OBJECT_DIRECTORIES': str(native_objects()), 'GIT_OPTIONAL_LOCKS': '0'}
+    real = Path(run_git(root, 'rev-parse', '--git-path', 'index').decode().strip())
+    real = real if real.is_absolute() else root / real
+    for attempt in range(10):
+        head = run_git(root, 'rev-parse', '--verify', 'HEAD^{commit}').decode().strip()
+        before = real.stat()
+        shutil.copyfile(real, index)
+        after = real.stat()
+        if (head == run_git(root, 'rev-parse', '--verify', 'HEAD^{commit}').decode().strip()
+                and (before.st_mtime_ns, before.st_size) == (after.st_mtime_ns, after.st_size)):
+            try:  # refreshes stat data in the copy only; a torn copy fails its checksum here
+                run_git(root, 'update-index', '-q', '--refresh', env=env, accept=(0, 1))
+                break
+            except RuntimeError:
+                pass
+        time.sleep(3)
+    else:
+        raise RuntimeError('HEAD or the index kept changing; no worktree capture taken.')
+    raw = run_git(root, 'diff-files', '-z', '--name-status', env=env).split(b'\0')
+    tracked = [(raw[at], raw[at + 1]) for at in range(0, len(raw) - 1, 2)]
+    untracked = [row for row in run_git(root, 'ls-files', '-o', '--exclude-standard', '-z', env=env).split(b'\0') if row]
+    include, excluded, total = [], [], 0
+
+    def skip(path, reason, full=None):
+        size, modified = 0, None
+        if full is not None:
+            try:
+                info = full.stat()
+                size = info.st_size
+                modified = datetime.fromtimestamp(info.st_mtime, timezone.utc).isoformat(timespec='seconds')
+            except OSError:
+                pass
+        excluded.append({'path': path, 'bytes': size, 'modified_utc': modified, 'reason': reason})
+
+    for status, name in tracked:
+        try:
+            path = name.decode()
+        except UnicodeDecodeError:
+            skip(name.decode('utf-8', 'replace'), 'undecodable-name')
+            continue
+        full = root / path
+        if status == b'D' or not os.path.lexists(full):
+            include.append(name)
+        elif full.is_dir():
+            skip(path, 'nested-repository')
+        elif attribute_policy(path, full):
+            skip(path, 'attribute-policy', full)
+        elif full.stat().st_size >= LARGE_BLOB:
+            skip(path, 'over-100MiB', full)
+        else:
+            include.append(name)
+            total += full.stat().st_size
+    for name in untracked:
+        try:
+            path = name.decode()
+        except UnicodeDecodeError:
+            skip(name.decode('utf-8', 'replace'), 'undecodable-name')
+            continue
+        full = root / path
+        if path.endswith('/'):
+            skip(path, 'nested-repository')
+            continue
+        if not full.is_file():
+            continue  # removed since the listing
+        size = full.stat().st_size
+        if attribute_policy(path, full):
+            skip(path, 'attribute-policy', full)
+        elif path.lower().endswith(BACKUP_SKIP_SUFFIXES):
+            skip(path, 'render-scene-or-binary', full)
+        elif size >= BACKUP_FILE_LIMIT:
+            skip(path, 'over-file-limit', full)
+        else:
+            include.append(name)
+            total += size
+    if total > BACKUP_TOTAL_LIMIT:
+        raise RuntimeError(f'Worktree capture would add {total} bytes, above {BACKUP_TOTAL_LIMIT}; not taken.')
+    # --remove drops tracked deletions; a path removed since the listing is skipped.
+    run_git(root, 'update-index', '--add', '--remove', '-z', '--stdin', env=env,
+            data=b''.join(name + b'\0' for name in include), timeout=4 * 3600)
+    tree = run_git(root, 'write-tree', env=env).decode().strip()
+    index.unlink()
+    return {'head': head, 'tree': tree, 'tracked_changes': len(tracked), 'untracked_files': len(untracked),
+            'included_files': len(include), 'included_bytes': total, 'excluded': excluded}
+
+
+def lfs_pointer_ids(document):
+    result = {}
+    for item in document['lfs_objects']:
+        raw = (LFS_HEADER.decode() + '\noid sha256:' + item['oid'] + '\nsize ' + str(item['size']) + '\n').encode()
+        result[hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()] = item
+    return result
+
+
+def check_attributes(store, commit, paths):
+    if not paths:
+        return {}
+    values = run_git(store, '-c', 'core.attributesFile=' + str(store / 'empty-attributes'), 'check-attr',
+                     '--source=' + commit, '-z', '--stdin', 'filter', 'diff', 'merge', 'text',
+                     env=ENV | {'GIT_ATTR_NOSYSTEM': '1'}, data=b'\0'.join(paths) + b'\0').split(b'\0')
+    if values[-1] != b'' or len(values) - 1 != len(paths) * 12:
+        raise RuntimeError('Attribute readback incomplete.')
+    result = {}
+    for at in range(0, len(values) - 1, 3):
+        result.setdefault(values[at], {})[values[at + 1]] = values[at + 2]
+    return result
+
+
+def convert_worktree(store, work, capture, date):
+    """Project a captured native tree onto converted history as backup/worktree-<date>.
+
+    Replays the native HEAD-to-capture diff over HEAD's converted commit, as
+    append does for commits: LFS-held paths keep their pointers, attribute and
+    LFS policy changes and blobs of 100 MiB or more stay out (listed), and the
+    attribute audit must pass before the ref is created.
+    """
+    work, mirror, document = load(work)
+    store = store.resolve()
+    mapping = dict(line.strip().split(',') for line in (work / 'commit-map.csv').read_text(encoding='utf-8').splitlines()
+                   if line.strip())
+    head = capture['head']
+    parent = mapping.get(head, head)
+    heads = [oid for ref, oid in document['converted_refs'].items() if ref.startswith('refs/heads/')]
+    if not any(is_ancestor(mirror, parent, oid) for oid in heads):
+        raise RuntimeError('Captured HEAD is not in the prepared converted history.')
+    (store / 'objects/info/alternates').write_bytes(''.join(
+        str(path).replace('\\', '/') + '\n' for path in ((mirror / 'objects').resolve(), native_objects())).encode())
+    env = ENV | {'GIT_INDEX_FILE': str(store / 'convert.index')}
+    run_git(store, 'read-tree', parent, env=env)
+    fields = run_git(store, 'diff-tree', '-r', '-z', '--raw', '--no-renames', head, capture['tree']).split(b'\0')
+    rows = []
+    for at in range(0, len(fields) - 1, 2):
+        modes = fields[at].split()
+        rows.append((modes[1], modes[3].decode(), fields[at + 1]))
+    pointers = lfs_pointer_ids(document)
+    blobs = sorted({oid for mode, oid, path in rows if mode not in (b'000000', b'160000')})
+    sizes = {}
+    if blobs:
+        listing = run_git(store, 'cat-file', '--batch-check=%(objectname) %(objectsize)',
+                          data=('\n'.join(blobs) + '\n').encode()).decode().split()
+        sizes = {listing[at]: int(listing[at + 1]) for at in range(0, len(listing), 2)}
+    filtered = check_attributes(store, parent, [path for mode, oid, path in rows if mode not in (b'000000', b'160000')])
+    small = sorted({oid for mode, oid, path in rows if oid in sizes and
+                    (sizes[oid] <= 1024 or path.rsplit(b'/', 1)[-1] == b'.gitattributes')})
+    contents = {}
+    if small:
+        raw = run_git(store, 'cat-file', '--batch', data=('\n'.join(small) + '\n').encode())
+        at = 0
+        while at < len(raw):
+            end = raw.index(b'\n', at)
+            oid, kind, size = raw[at:end].split()
+            contents[oid.decode()] = raw[end + 1:end + 1 + int(size)]
+            at = end + 2 + int(size)
+    excluded = list(capture['excluded'])
+    removals, additions, raw_paths = [], [], []
+    for mode, oid, path in rows:
+        name = path.rsplit(b'/', 1)[-1]
+        reason = None
+        if path == b'.gitattributes' or name == b'.lfsconfig':
+            reason = 'attribute-policy'
+        elif mode == b'000000':
+            removals.append(b'0 ' + b'0' * 40 + b'\t' + path + b'\0')
+            continue
+        elif mode == b'160000':
+            pass
+        elif name == b'.gitattributes' and b'lfs' in contents[oid].lower():
+            reason = 'attribute-policy'
+        elif sizes[oid] >= LARGE_BLOB:
+            reason = 'over-100MiB'
+        elif oid in pointers or contents.get(oid, b'').startswith(LFS_HEADER):
+            reason = 'lfs-pointer'
+        elif filtered[path][b'filter'] == b'lfs':
+            reason = 'lfs-path'
+        if reason:
+            excluded.append({'path': path.decode('utf-8', 'replace'), 'bytes': sizes.get(oid, 0),
+                             'modified_utc': None, 'reason': reason})
+            continue
+        additions.append(mode + b' ' + oid.encode() + b'\t' + path + b'\0')
+        if mode in (b'100644', b'100755'):
+            raw_paths.append(path)
+    reasons = {}
+    for item in excluded:
+        entry = reasons.setdefault(item['reason'], {'files': 0, 'bytes': 0})
+        entry['files'] += 1
+        entry['bytes'] += item['bytes']
+    summary = {'schema': 'byzantine_worktree_backup/1', 'date': f'{date[:4]}-{date[4:6]}-{date[6:]}',
+               'captured_at_utc': stamp(), 'native_head': head, 'converted_parent': parent,
+               'tracked_changes': capture['tracked_changes'], 'untracked_files_seen': capture['untracked_files'],
+               'included_files': capture['included_files'], 'included_bytes': capture['included_bytes'],
+               'tree_changes_applied': len(removals) + len(additions), 'excluded_files': len(excluded),
+               'excluded_bytes': sum(item['bytes'] for item in excluded), 'excluded_by_reason': reasons,
+               'policy': {'untracked_file_limit_bytes': BACKUP_FILE_LIMIT, 'capture_limit_bytes': BACKUP_TOTAL_LIMIT,
+                          'large_blob_bytes': LARGE_BLOB, 'skipped_suffixes': list(BACKUP_SKIP_SUFFIXES),
+                          'kept_dated_branches': BACKUP_KEEP},
+               'agent': AGENT}
+    files = {'.worktree-backup/manifest.json': (json.dumps(summary, indent=2) + '\n').encode(),
+             '.worktree-backup/excluded.jsonl': ''.join(json.dumps(item) + '\n' for item in excluded).encode()}
+    for name, raw in files.items():
+        oid = run_git(store, 'hash-object', '-w', '--stdin', data=raw).decode().strip()
+        additions.append(b'100644 ' + oid.encode() + b'\t' + name.encode() + b'\0')
+    run_git(store, 'update-index', '-z', '--index-info', env=env, data=b''.join(removals + additions))
+    tree = run_git(store, 'write-tree', env=env).decode().strip()
+    (store / 'convert.index').unlink()
+    identity = {'GIT_AUTHOR_NAME': 'Byzantine source mirror', 'GIT_COMMITTER_NAME': 'Byzantine source mirror',
+                'GIT_AUTHOR_EMAIL': 'mirror@localhost', 'GIT_COMMITTER_EMAIL': 'mirror@localhost'}
+    message = (f'Worktree backup {summary["date"]} over {head[:12]}\n\n'
+               'Uncommitted tracked changes and small untracked files of the shared checkout,\n'
+               'not reviewed work. Contents and exclusions: .worktree-backup/manifest.json.\n\n'
+               f'Agent: {AGENT}\n')
+    commit = run_git(store, 'commit-tree', tree, '-p', parent, env=ENV | identity, data=message.encode()).decode().strip()
+    pointer_paths = []
+    for row in run_git(store, 'ls-tree', '-r', '-z', commit).split(b'\0'):
+        if row:
+            header, path = row.split(b'\t', 1)
+            if header.split()[2].decode() in pointers:
+                pointer_paths.append(path)
+    audit = check_attributes(store, commit, sorted(set(pointer_paths) | set(raw_paths)))
+    if any(audit[path] != {b'filter': b'lfs', b'diff': b'lfs', b'merge': b'lfs', b'text': b'unset'}
+           for path in pointer_paths):
+        raise RuntimeError('Worktree backup strands a held LFS pointer.')
+    if any(audit[path][b'filter'] == b'lfs' for path in raw_paths):
+        raise RuntimeError('Worktree backup puts raw bytes under an LFS filter.')
+    run_git(store, 'update-ref', BACKUP_REF + date, commit, '0' * 40)
+    summary['commit'] = commit
+    log('worktree backup prepared', ref=BACKUP_REF + date, commit=commit, parent=parent,
+        included_files=summary['included_files'], included_bytes=summary['included_bytes'],
+        excluded_files=summary['excluded_files'], excluded_bytes=summary['excluded_bytes'])
+    return summary
+
+
+def push_logged(repository, *args):
+    """Push with output captured: a CREATE_NO_WINDOW child writes to its own hidden
+    console, so an inherited log never sees its error. One retry for a transient failure."""
+    for attempt in (1, 2):
+        result = subprocess.run(['git', '-C', str(repository), 'push', *args], stdin=subprocess.DEVNULL,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=ENV, timeout=4 * 3600,
+                                creationflags=NO_WINDOW)
+        lines = [line for line in result.stderr.decode(errors='replace').replace('\r', '\n').splitlines()
+                 if line.strip() and not line.lstrip('remote: ').startswith(
+                     ('Counting', 'Compressing', 'Writing', 'Resolving', 'Enumerating'))]
+        log('push output', args=list(args), attempt=attempt, exit_code=result.returncode, lines=lines[-12:])
+        if result.returncode == 0:
+            return
+        time.sleep(30)
+    raise RuntimeError('git push failed twice: ' + ' | '.join(lines[-6:]))
+
+
+def remote_heads(repository, remote_name):
+    rows = run_git(repository, 'ls-remote', '--heads', remote_name, timeout=600).decode().splitlines()
+    return dict((ref, oid) for oid, ref in (row.split() for row in rows if row.strip()))
+
+
+def publish_worktree_backup(store, work, date, hosts):
+    """Push backup/worktree-<date> to each host, then keep only the newest BACKUP_KEEP dated ones.
+
+    Ordinary create-only pushes; deletion is limited to refs named exactly
+    refs/heads/backup/worktree-YYYYMMDD. A host whose main lacks the backup's
+    parent (not yet published there) is skipped, never sent that history.
+    """
+    work, mirror, document = load(work)
+    ref = BACKUP_REF + date
+    commit = refs(store)[ref]
+    parent = run_git(store, 'rev-parse', commit + '^').decode().strip()
+    results = {}
+    for host in hosts:
+        name = HOSTS[host]['remote']
+        remote_project(host)
+        configure_remote(store, host)
+        remote = remote_heads(store, name)
+        main = remote.get('refs/heads/main')
+        if not main or not present(store, main) or not is_ancestor(store, parent, main):
+            results[host] = {'status': 'skipped', 'reason': 'host main does not hold the backup parent'}
+            log('worktree backup skipped', host=host, reason=results[host]['reason'])
+            continue
+        if remote.get(ref) not in (None, commit):
+            results[host] = {'status': 'refused', 'reason': 'host holds a different backup of this date'}
+            log('worktree backup refused', host=host, reason=results[host]['reason'])
+            continue
+        if remote.get(ref) is None:
+            try:
+                capacity = capacity_preflight(host, store, document, {ref: commit}, remote)
+            except CapacityError as error:
+                results[host] = {'status': 'refused', 'reason': 'capacity', 'capacity': error.args[0]}
+                continue
+            if capacity['git_raw_increment_bytes'] >= 4 * 1024**3:
+                raise RuntimeError('Worktree backup exceeds one safe push.')
+            push_logged(store, name, commit + ':' + ref)
+        dated = sorted({match.group(1) for match in map(BACKUP_NAME.match, remote) if match} | {date}, reverse=True)
+        stale = [BACKUP_REF + day for day in dated[BACKUP_KEEP:]]
+        if stale:
+            push_logged(store, name, '--delete', *stale)
+        after = remote_heads(store, name)
+        if after.get(ref) != commit or any(item in after for item in stale):
+            raise RuntimeError('Worktree backup readback differs on ' + host)
+        kept = sorted(item for item in after if BACKUP_NAME.match(item))
+        results[host] = {'status': 'published', 'ref': ref, 'commit': commit, 'deleted': stale, 'kept': kept}
+        log('worktree backup verified', host=host, ref=ref, commit=commit, deleted=stale, kept=len(kept))
+    local = sorted((item for item in refs(store) if BACKUP_NAME.match(item)), reverse=True)
+    for item in local[BACKUP_KEEP:]:
+        run_git(store, 'update-ref', '-d', item)
+    run_git(store, 'prune', '--expire=now')  # own unreachable objects only; alternates are never pruned
+    return results
+
+
+def refresh(work, baseline, hosts, content=False, backup=True):
     """One command for both hosts: append once, then publish and verify each host.
 
+    With backup (default) the checkout's uncommitted state is captured first
+    and published as backup/worktree-<today> to every host that took main.
     A host refused for capacity is recorded and the others still publish; the
     command then exits non-zero so an incomplete backup is never silent.
     """
+    lock = ROOT.resolve() / '_work' / 'gitlab-mirror' / 'refresh.lock'
+    try:  # one refresh at a time (manual or nightly); a lock older than 12 hours is from a dead run
+        handle = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        if time.time() - lock.stat().st_mtime < 12 * 3600:
+            raise RuntimeError('Another refresh is running (' + str(lock) + ').')
+        lock.unlink()
+        handle = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    os.write(handle, str(os.getpid()).encode())
+    os.close(handle)
+    try:
+        return refresh_locked(work, baseline, hosts, content, backup)
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def refresh_locked(work, baseline, hosts, content, backup):
     baseline, work = baseline.resolve(), work.resolve()
     old = json.loads((baseline / 'plan.json').read_bytes())
+    store, date = backup_store(), datetime.now().strftime('%Y%m%d')
+    capture, backup_error, backup_result = None, None, {}
+    if backup:
+        try:  # before the ref freeze, so the captured HEAD is inside the history appended below
+            ensure_backup_store(store)
+            if BACKUP_REF + date in refs(store):
+                log('worktree backup of this date already taken', ref=BACKUP_REF + date)
+            else:
+                capture = capture_worktree(store)
+                log('worktree captured', head=capture['head'], included_files=capture['included_files'],
+                    included_bytes=capture['included_bytes'], excluded_files=len(capture['excluded']))
+        except Exception as error:
+            backup_error = str(error)
+            log('worktree backup failed', error=backup_error)
     snapshot = snapshot_source(work.with_name(work.name + '-source.git'))
     if refs(snapshot) == old['source_refs']:
         log('source refs unchanged; republishing the baseline', baseline=str(baseline))
@@ -1080,10 +1497,27 @@ def refresh(work, baseline, hosts, content=False):
             continue
         if content:
             verify_content(target, host)
-    log('refresh finished', prepared=str(target), published=[h for h in hosts if h not in refused],
-        refused=sorted(refused))
-    if refused:
-        raise SystemExit('Not published for capacity: ' + json.dumps(refused))
+    published = [host for host in hosts if host not in refused]
+    if backup and backup_error is None:
+        try:
+            if capture is not None:
+                convert_worktree(store, target, capture, date)
+            backup_result = publish_worktree_backup(store, target, date, published)
+        except Exception as error:
+            backup_error = str(error)
+            log('worktree backup failed', error=backup_error)
+        for host in refused:
+            backup_result[host] = {'status': 'skipped', 'reason': 'main not published to this host'}
+    if published:
+        save(ROOT.resolve() / '_work' / 'gitlab-mirror' / 'LATEST_PREPARED.json',
+             {'prepared': target.name, 'at_utc': stamp(), 'published': published, 'refused': sorted(refused),
+              'worktree_backup': backup_result, 'worktree_backup_error': backup_error})
+    log('refresh finished', prepared=str(target), published=published, refused=sorted(refused),
+        worktree_backup={host: value['status'] for host, value in backup_result.items()},
+        worktree_backup_error=backup_error)
+    if refused or backup_error or any(value['status'] != 'published' for value in backup_result.values()):
+        raise SystemExit('Incomplete: ' + json.dumps({'capacity_refused': refused, 'backup_error': backup_error,
+                                                     'backup': backup_result}, default=str))
     return target
 
 
@@ -1106,6 +1540,8 @@ if __name__ == '__main__':
     parser.add_argument('--hosts', default='gitlab,github', help='comma-separated hosts for --refresh')
     parser.add_argument('--with-content', action='store_true',
                         help='--refresh also runs --verify-content (downloads every LFS object per host)')
+    parser.add_argument('--no-worktree-backup', action='store_true',
+                        help='--refresh skips the dated backup/worktree-* branch of uncommitted work')
     parser.add_argument('--agent', help='session named in the provenance commit trailer')
     args = parser.parse_args()
     if args.agent:
@@ -1123,7 +1559,8 @@ if __name__ == '__main__':
             hosts = [host.strip() for host in args.hosts.split(',') if host.strip()]
             if not hosts or any(host not in HOSTS for host in hosts):
                 parser.error('--hosts must name ' + ' and/or '.join(sorted(HOSTS)))
-            refresh(args.refresh, args.baseline, hosts, content=args.with_content)
+            refresh(args.refresh, args.baseline, hosts, content=args.with_content,
+                    backup=not args.no_worktree_backup)
     elif args.baseline is not None:
         parser.error('--baseline is only valid with --append or --refresh')
     elif args.prepare or args.adopt_prepared:

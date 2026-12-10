@@ -149,8 +149,11 @@ isolated LFS conversion and publish committed heads/tags. Never rewrite this
 shared checkout's history with `git lfs migrate`, force-push it, or set its native
 main branch upstream to the converted GitLab branch. The provenance branch and
 restoration tool preserve original source IDs for approvals and receipts.
-Keep other owners' dirty/untracked/ignored work outside a backup until they
-commit it; record the actual mirrored source head and verification results.
+Keep other owners' dirty/untracked/ignored work out of main and the mirrored
+branches until they commit it; record the actual mirrored source head and
+verification results. The one exception is the dated `backup/worktree-*`
+branches (author, 2026-12-10: all local changes go to both hosts): the
+`--refresh` worktree capture, which never writes the checkout (GITLAB_MIRROR.md).
 Sound quarantine (author, 2026-10-09): all mod non-dialogue sound changes are
 withdrawn except the 10% nonfatal melee/projectile hurt filters. Greek troop
 dialogue remains enabled. Read runtime/combat-audio/quarantine/README.md before
