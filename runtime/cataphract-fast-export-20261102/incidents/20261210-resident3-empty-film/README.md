@@ -352,3 +352,54 @@ and decoded depth and TEAM fidelity. Earlier blanket recoloring and
 one-times-resolution controls failed measured quality checks. Continue
 from actual component or scene timing and compare any narrower change
 against original packets and the production compositor.
+
+### December 10 native retry
+
+The first two watches expired at physical-memory admission. The third
+passed the existing gates with 11.83 GiB available and no competing
+renderer or game. The exact reviewed attempt ran as Blender PID 32276,
+creation FILETIME 134413724794221204. The original action's frame 0
+completed rendering and provisional packet publication in 44.360 seconds.
+After 26 completed render samplesets, Blender began writing the next
+film's render result in frame 1. The native allocator logged
+`Calloc returns null: len=4773888 in Depth, total 2661406628`, then Blender
+reported an access violation and exited 11 before Python's frame-2 observer.
+The first omitted phase-2 tile from the older incident remains unresolved.
+
+The inner Job cap was 6,442,450,944 bytes. Its observed historical peak
+was 6,456,950,784 and the supervisor's maximum observed sum of current
+member-private allocations was 6,441,549,824. Minimum host physical
+headroom was 8,682,156,032 bytes and host commit headroom was
+30,023,274,496 bytes. These show a local allocation failure near the
+worker's Job limit with substantial system headroom. The exact kernel
+charge when the allocation failed was unavailable. The terminal exit
+was native and no watchdog stop was recorded.
+
+The scoped Job closed in 160.993 seconds and Root positively verified
+retirement and restored the exact restrictive HOLD. All failed output
+remains at
+`_work/cataphract-fast-export-20261102/ordinary_production_handoff_20261210`.
+The reference bank and installation were not written.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Native stderr | `5e1901e1f298da49a39bec8e0502cdc8936bee491c9f6a6b4630bebe13d63681` |
+| Native crash report | `a880fab56039476db36af6a12aaf5a96f61e3e8b62e51dcf90f1809d965e8f53` |
+| Supervisor samples | `fec384d154f65b4e8441db240849b7ace87a15971e0a725328d4214f11557d7f` |
+| Provisional frame 0 | `a1047c85de8bf17b78f663093fea538a62ea51faedd3380a192aea304aa6482e` |
+| Root result | `ab49aa2dc33399f12a0121603b79e67b2140291ede895ae38965318eb47fdd10` |
+| HOLD restoration | `5a99308cb9de29b58cb28b2ebf31441d9da5615c41070537659d14c1ef13f67a` |
+| Closed independent readback | `e3d6a3d82ecff184f4e73dcd8c3ba0ac262c9bbd20227b89437721c68fa1ac41` |
+
+The failed allocation named the built-in Depth render pass. The production
+packet uses sampled camera depth `CAT_NATIVE_Z` divided by
+`CAT_NATIVE_WEIGHT` and reads `CAT_NATIVE_TEAM` and Combined. The pooled
+path removes the built-in Depth compositor output slot but leaves the
+view-layer pass enabled. This is a concrete place to test memory
+reduction. The native allocation could occur at another pass if headroom
+remains too tight. First prove that direct pass capture can omit just
+built-in Depth with all four consumed passes bit-identical and the scene
+flags and compositor links restored. Preserve the original renderer,
+camera, geometry, timing, actual depth and TEAM gates and resource caps.
+Measure the whole-path memory effect before a new licensed production
+scope. The consumed binding cannot be reused.

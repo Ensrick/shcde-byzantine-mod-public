@@ -92,20 +92,23 @@ ten tiles. Receipt `e77a642af0fa` under
 HOLD. Do not replay the consumed proposal. Investigate the remaining
 production-only stages with preserved evidence first.
 
-The production handoff trace is committed at `f605d1827c`. Its fresh,
+The production handoff trace is committed at `f605d1827c`. Its now consumed,
 independently reviewed three-frame `lance_walk` package is at
 `_work/cataphract-production-handoff-20261210/binding-2/PROPOSAL.json`
 SHA-256 `09afec74ae650431d2fdc300b13a7ed29fc49cffdd44c70ea97ab371fc8a8514`.
-Use the matching `NATIVE_REVIEW.json` and `await_headroom.py` in that
-work directory only if the earlier watcher has exited and all four output
-leaves remain absent. The watcher checks actual process identities, the
-original HOLD and 11.75 GiB available physical RAM before the maintained
-wrapper's own native admission. First compare the closed report's raw
-tile, normalized callback and immutable encoder input against the
-55-film control with `read_handoff.py`. If the three-frame window
-completes, extract the third frame with `prepare_actual_phase2.py` and
-run the pinned production comparator on all 640 original packet pairs.
-Source instrumentation and readiness grant no export or installation credit.
+The reviewed third watch passed admission. Blender completed provisional
+frame 0 and then crashed while allocating 4,773,888 bytes for the built-in
+Depth pass during frame 1 at nearly the full 6 GiB Job commit limit.
+System memory remained available. Root verified closure and restored the
+restrictive HOLD. The failure occurred before the frame-2 observer, and
+no new source frame is credited. See the native retry in the
+[failure review](../../cataphract-fast-export-20261102/incidents/20261210-resident3-empty-film/README.md).
+Keep this run, both prior successful controls and all saved banks intact.
+Test omitting only the unused built-in Depth pass while preserving the
+production sampled depth, TEAM, weight and Combined fields, then bind a
+fresh production scope only if the evidence supports it. The existing
+comparison helpers can read the eventual frame-2 trace and all 640 exact
+reference packet pairs after a positive native closure.
 
 Preserve the 233 existing frames. The hash audit found no byte-identical
 whole-frame duplicates among them. Fifteen minutes allows only 0.708 seconds
