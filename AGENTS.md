@@ -34,6 +34,9 @@ For art, model, equipment, pose, animation or sprite work, read
 [art/AGENTS.md](art/AGENTS.md) before editing. It routes you to the relevant
 modeling and animation procedures. Read the unit's latest notes and the user's
 current correction; historical plans do not override current direction.
+For static 2D art (stockpile goods piles, armory weapons and armour, granary food, goods icons,
+build-menu buttons, building tiles), read [art/2D_ASSETS.md](art/2D_ASSETS.md): it uses the
+`shc-nanobanana-assets` skill (author, 2026-12-10).
 
 The user should be able to open a chat in this repository and describe the
 desired result in ordinary language. You identify the files, anatomy, references,
