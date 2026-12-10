@@ -28,7 +28,7 @@ class Matrix:
 
 
 class OriginalObserverChecks(unittest.TestCase):
-    def exercise(self, entry, *, recorded_extent=None, wrong_site=False):
+    def exercise(self, entry, *, recorded_extent=None, wrong_site=False, stale=False, duplicate=False):
         face = int(entry[-1])
         group = FILM_GROUPS[entry]
         target = entry.removesuffix(f"__face_{face}")
@@ -55,6 +55,7 @@ class OriginalObserverChecks(unittest.TestCase):
                                   temp_override=lambda **_: nullcontext())
         events = []
         fields = {}
+        remaining = {"rgba"} if stale else set()
 
         def render():
             events.append("render")
@@ -64,6 +65,7 @@ class OriginalObserverChecks(unittest.TestCase):
                     y, x = divmod(index, per_row)
                     pixels[y * (crop_height + 8) + 13, x * (crop_width + 8) + 13, :] = value
                 fields[name] = pixels
+                remaining.add(name)
 
         class Images:
             def load(self, path, **_):
@@ -75,14 +77,33 @@ class OriginalObserverChecks(unittest.TestCase):
                 pass
 
         class Scratch:
+            def resolve(self):
+                return self
+
             def glob(self, pattern):
                 name = pattern.removeprefix("current_").removesuffix("_*.exr")
+                scratch = self
                 class Path(str):
+                    def resolve(self):
+                        return SimpleNamespace(parent=scratch)
+
+                    def is_symlink(self):
+                        return False
+
+                    def is_file(self):
+                        return True
+
+                    def stat(self):
+                        return SimpleNamespace(st_size=256)
 
                     def unlink(self):
                         events.append("unlink")
+                        remaining.remove(str(self))
 
-                return iter([Path(name)])
+                if pattern == "current_*.exr":
+                    return iter(map(Path, remaining))
+                count = 2 if duplicate and name == "team" else 1
+                return iter([Path(name)] * count if name in remaining else [])
 
         bpy = SimpleNamespace(context=context, data=SimpleNamespace(images=Images()),
                               ops=SimpleNamespace(render=SimpleNamespace(render=render)))
@@ -124,6 +145,12 @@ class OriginalObserverChecks(unittest.TestCase):
 
         with patch.dict(sys.modules, {"bpy": bpy, "hybrid_batch": hybrid}), patch.dict(
                 FILM_EXTENTS, {} if recorded_extent is None else {entry: recorded_extent}):
+            if stale or duplicate:
+                expected = "fresh EXR scratch" if stale else "bounded owned stock EXR"
+                with self.assertRaisesRegex(ValueError, expected):
+                    capture_original_film(capture, np, entry, before_sampling=lambda: events.append("admit"))
+                self.assertEqual(events, [face] if stale else [face, "admit", "render", *["unlink"] * 4])
+                return
             if wrong_site:
                 with self.assertRaisesRegex(ValueError, "outside"):
                     capture_original_film(capture, np, entry, before_sampling=lambda: events.append("admit"))
@@ -154,6 +181,10 @@ class OriginalObserverChecks(unittest.TestCase):
 
     def test_wrong_sample_coordinate_refuses(self):
         self.exercise("shield_10_black__face_4", wrong_site=True)
+
+    def test_stale_and_duplicate_exr_files_refuse(self):
+        self.exercise("shield_10_black__face_4", stale=True)
+        self.exercise("shield_10_black__face_4", duplicate=True)
 
     def test_loaded_code_must_match_the_pinned_batch(self):
         from phase1_original_observer import instrumented_batch

@@ -43,13 +43,28 @@ def instrumented_batch(original, before_render, receive_fields):
     begin = next(i for i, node in enumerate(body) if ast.unparse(node) == "bpy.ops.render.render()")
     field = next(i for i, node in enumerate(body)
                  if ast.unparse(node) == "team_field = array('team')[:, :, 0]")
+    reader = next(node for node in body if isinstance(node, ast.FunctionDef) and node.name == "array")
+    path_read = reader.body[0]
+    reader.body[0] = ast.copy_location(ast.parse("path = _cat_exr_leaf(self.scratch, name)").body[0], path_read)
     observe = ast.parse("_cat_observe(width, height, rgba, aid, weight, team_field)").body[0]
     before = ast.parse("_cat_before_render(width, height, boxes, packing)").body[0]
     body.insert(field + 1, ast.copy_location(observe, body[field]))
     body.insert(begin, ast.copy_location(before, body[begin]))
-    scoped = dict(original.__globals__, _cat_observe=receive_fields, _cat_before_render=before_render)
+    scoped = dict(original.__globals__, _cat_observe=receive_fields, _cat_before_render=before_render,
+                  _cat_exr_leaf=unique_exr_leaf)
     compiled = compile(ast.fix_missing_locations(tree), filename, "exec", dont_inherit=True)
     return FunctionType(original_method_code(compiled), scoped, "observed_original_batch")
+
+
+def unique_exr_leaf(scratch, name):
+    if name not in ("rgba", "z", "zaid", "weight", "team"):
+        raise ValueError("Unknown stock render field")
+    paths = iter(scratch.glob(f"current_{name}_*.exr"))
+    path = next(paths, None)
+    if (path is None or next(paths, None) is not None or path.resolve().parent != scratch.resolve()
+            or path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= 16 * 2**20):
+        raise ValueError(f"Expected one bounded owned stock EXR field for {name}")
+    return path
 
 
 def capture_original_film(cap, np, entry, *, before_sampling):
@@ -87,6 +102,8 @@ def capture_original_film(cap, np, entry, *, before_sampling):
         plan = SimpleNamespace(width=width, height=height, placements=((entry, *packing[target]),))
         observer = PhaseOneTeamObserver(entry, plan, {entry: boxes[target]}, np,
                                         action="lance_walk", source_frame=cap.phase)
+        if next(iter(cap.scratch.glob("current_*.exr")), None) is not None:
+            raise ValueError("Original film requires fresh EXR scratch")
         before_sampling()
 
     def receive_fields(width, height, rgba, aid, weight, team):
@@ -105,7 +122,8 @@ def capture_original_film(cap, np, entry, *, before_sampling):
     with bpy.context.temp_override(scene=cap.s, view_layer=cap.s.view_layers[0]):
         records = batch(cap, list(keys), face)
     try:
-        if not observed or observer is None or tuple(records) != keys:
+        if (not observed or observer is None or tuple(records) != keys
+                or next(iter(cap.scratch.glob("current_*.exr")), None) is not None):
             raise ValueError("Original film did not return its complete context group")
         packet, info, _ = records[target]
         if (info["case"], info["phase"], info["facing"], info["batch_count"], info["tile_wh"]) != (

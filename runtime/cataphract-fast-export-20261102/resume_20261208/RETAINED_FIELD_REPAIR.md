@@ -93,3 +93,9 @@ The original mute flag is restored even if the film fails. The focused
 CPU suite passed all 24 checks after these changes. A native owner still
 has to supply positive process closure, both source/image bookends and
 fresh owned scratch for the original EXR capture.
+The original diagnostic now refuses stale scratch before sampling and
+requires one bounded regular EXR per field. The original method's EXR
+decode and deletion still execute. A duplicate read is refused before
+decoding it. Both original target fixtures, the refusal cases and the
+current path passed all 25 focused CPU checks. Native storage admission
+and independent process closure remain prerequisites for a fresh capture.
