@@ -121,10 +121,13 @@ class CyclesReadback:
 
     def __init__(self,bpy,np,cycles,scene,view_layer,*,max_pixels=MAX_PIXELS,stage=None,pre_close=None,
                  diagnostic_compositor=False,postprocess_capability=None,original_facing_groups=False,
-                 omit_builtin_depth=False):
+                 omit_builtin_depth=False, fixed_threads=2):
         require(type(diagnostic_compositor) is bool,"diagnostic_compositor must be an exact bool")
         require(type(omit_builtin_depth) is bool and not (omit_builtin_depth and diagnostic_compositor),
                 "Omitting built-in Depth requires direct readback without a compositor")
+        require(type(fixed_threads) is int and (fixed_threads == 2 or fixed_threads == 1
+                and not (original_facing_groups or diagnostic_compositor) and scene.cycles.device == "CPU"),
+                "One thread is limited to a bounded direct CPU control")
         require(diagnostic_compositor or postprocess_capability is None,"Capability is diagnostic-only")
         if postprocess_capability is not None:
             from postprocess_capability import require_capability
@@ -142,6 +145,7 @@ class CyclesReadback:
         self.signature=official_signature(bpy,cycles);self.stock=cycles.CyclesRender
         self._diagnostic_compositor=diagnostic_compositor
         self._omit_builtin_depth=omit_builtin_depth
+        self._fixed_threads=fixed_threads
         self._postprocess_capability=postprocess_capability
         if postprocess_capability is not None:postprocess_capability.recheck(self.signature)
         if diagnostic_compositor:self._postprocess_flag()
@@ -254,8 +258,8 @@ class CyclesReadback:
         self._check();require(not self._entered,"Readback manager cannot re-enter")
         require(registered_engine(self.bpy,ENGINE_ID) is None,"Readback engine identifier already registered")
         render=self.scene.render
-        require(render.engine=="CYCLES" and render.threads_mode=="FIXED" and render.threads==2,
-                "Owned stock-Cycles scene with two fixed threads required")
+        require(render.engine=="CYCLES" and render.threads_mode=="FIXED" and render.threads==self._fixed_threads,
+                "Owned stock-Cycles scene with the requested fixed thread count required")
         if self._omit_builtin_depth:
             require(self.layer.use_pass_z is True, "Original enabled built-in Depth required before omission")
         self._saved=dict(engine=render.engine,**{name:getattr(render,name) for name in SAVED_FLAGS})
@@ -283,8 +287,9 @@ class CyclesReadback:
                 "Owned readback scene flags changed")
         if self._omit_builtin_depth:
             require(self.layer.use_pass_z is False, "Built-in Depth setting changed during direct readback")
-        require(r.threads_mode=="FIXED" and r.threads==2 and r.resolution_percentage==100
-                and not r.use_border and not r.use_crop_to_border,"Exact uncropped two-thread film required")
+        require(r.threads_mode=="FIXED" and r.threads==self._fixed_threads and r.resolution_percentage==100
+                and not r.use_border and not r.use_crop_to_border,
+                "Uncropped film with the requested fixed thread count required")
         extent=(r.resolution_x,r.resolution_y)
         require(all(type(x) is int and x>0 for x in extent) and extent[0]*extent[1]<=self.max_pixels,"Readback film exceeds bound")
         self._busy=True;self._sequence+=1;self._fields=None

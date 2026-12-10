@@ -22,7 +22,7 @@ def fixture(bpy, cycles, np):
     cube = scene.objects["Cube"]
     scene.render.engine = "CYCLES"
     scene.render.threads_mode = "FIXED"
-    scene.render.threads = 2  # API contract; the enclosing OS Job retains one-core affinity.
+    scene.render.threads = 1
     scene.render.resolution_x = 12
     scene.render.resolution_y = 12
     scene.render.resolution_percentage = 100
@@ -58,7 +58,8 @@ def fixture(bpy, cycles, np):
 
     for omit in (False, True, False):
         with patch.object(cycles_readback, "read_native_passes", record_passes):
-            with cycles_readback.CyclesReadback(bpy, np, cycles, scene, layer, omit_builtin_depth=omit) as owner:
+            with cycles_readback.CyclesReadback(bpy, np, cycles, scene, layer,
+                    omit_builtin_depth=omit, fixed_threads=1) as owner:
                 need(layer.use_pass_z is not omit, "Actual live built-in Depth flag differs")
                 fields, render = owner.render()
                 need(render["render_calls"] == render["finish_calls"] == 1
