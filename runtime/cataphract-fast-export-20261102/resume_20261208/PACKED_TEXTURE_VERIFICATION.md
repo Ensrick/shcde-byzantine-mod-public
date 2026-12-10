@@ -121,3 +121,34 @@ Each is one unchanged 30-context film. Timing observations in that closed
 resident window were 0.438 and 0.500 seconds for render plus direct
 readback. This supports fixing the exact diagnostic scope. It grants
 neither a fresh capture nor a memory/safety estimate for a cold worker.
+## Matched native results
+
+Both reviewed runs used source `fe06e79819`. The uncached run
+`actor_film_stage_20261210T025634Z` closed in 234.84 seconds and the cached
+run `actor_film_stage_20261210T030130Z` closed in 77.48 seconds. The six
+source checks took 201.02 and 46.00 seconds, respectively. Sampling took
+0.427 and 0.424 seconds. Peak owned Job commit was 4,535,586,816 and
+4,459,900,928 bytes. Minimum host physical headroom was 9,644,101,632
+and 9,663,954,944 bytes. Each run verified its process and Job closure,
+source pins and exact restrictive hold restoration. Two earlier cached
+entry attempts deferred before spawn on host and GPU admission.
+
+The strict comparison accepted the matched source, device, plan, all
+11 headers, alpha and TEAM. Raw weight and TEAM matched exactly. It still
+found 101 changed RGB half-float words (maximum delta 0.0004883) and
+650 depth words that differed by 1 mm. The old/current uncached
+comparison independently exhibited 94 RGB and 682 depth differences.
+The two cached runs, across revisions, exhibit 89 RGB and 656 depth
+differences. Both same-policy comparisons have the same maximum packed
+RGB and depth deltas as the matched pair. This rules out cache reuse as
+a necessary condition for this class of variation. It does not isolate
+the renderer mechanism or establish complete sprite equivalence.
+
+The closed receipts and comparisons are in
+`_work/cataphract-fast-export-20261102/matched_film_20261209`.
+`MATCHED_RUN_AUDIT.json` SHA-256 starts `054a94ef15df`.
+`MATCHED_FIELD_COMPARISON.json` SHA-256 starts `771d6de60801`.
+The matched experiment measured the guard speedup. The strict export
+failure, missing action banks and installation remain open. The next
+discriminating native work is at the actual phase 1 shield samples and
+at overlap-sensitive depth, under separate scope and review.
