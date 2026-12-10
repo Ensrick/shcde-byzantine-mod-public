@@ -63,6 +63,7 @@ It checks the TEAM and alpha words against the existing encoder before
 reporting a sample. Two CPU controls passed using the actual packet
 encoder, including wrong-frame, wrong-crop and wrong-word refusals.
 Native worker integration and qualification remain pending.
+
 ### Original renderer observation
 
 The [original scalar adapter](../phase1_original_observer.py) is ready for
@@ -81,11 +82,13 @@ coordinates. The adapter refuses an altered loaded batch, film extent
 changes and an out-of-crop sample. Current and original native samples
 are still unavailable. The active hold and previous comparisons are
 preserved.
+
 Both sample adapters now require the measured film extents and validate
 that the captured TEAM and depth numerators and weight reproduce the
 actual encoded sample. This uses the original float32 normalization and
 millimeter rounding. The 24 focused CPU tests passed, including refusal
 of a packet carrying a different depth word and mismatched extents.
+
 Independent source review identified that the current observer could use
 the stock EXR fallback and leave a changed compositor mute flag. It now
 requires the entered direct readback owner and verifies direct transport.
@@ -93,6 +96,7 @@ The original mute flag is restored even if the film fails. The focused
 CPU suite passed all 24 checks after these changes. A native owner still
 has to supply positive process closure, both source/image bookends and
 fresh owned scratch for the original EXR capture.
+
 The original diagnostic now refuses stale scratch before sampling and
 requires one bounded regular EXR per field. The original method's EXR
 decode and deletion still execute. A duplicate read is refused before
