@@ -564,37 +564,47 @@ function Invoke-L3($suite) {
         $commit = "$($tree.Commit.Substring(0, 12)) (driver); $commit"
     }
     $cmd = Format-Cmd 'pwsh' $rargs
-    # Hold for the author's game and RAM, then the runner's own dry run (writes nothing, takes no lock). Refusals that
-    # pass with time (RAM, commit, a game or another runner running, the install lock) go back to holding until
-    # -L3HoldMinutes; any other refusal (for example the rig lacks the plugin build the scenario needs) is BLOCKED now.
+    # The runner's own dry run (writes nothing, takes no lock) decides first: a refusal that passes with time (RAM,
+    # commit, a game or another runner running, the install lock) holds; any other refusal (for example the rig lacks
+    # the plugin build the scenario needs) is BLOCKED at once. Then hold for the author's game and RAM. All L3 suites
+    # share one hold budget, -L3HoldMinutes. The dry run repeats every 5 minutes while holding and right before a launch.
     $transient = '^(Available physical RAM|Available system commitment|Game not running|No other self-test runner|Install lock free)'
-    $deadline = (Get-Date).AddMinutes($L3HoldMinutes)
-    $held = $false
+    $lastDry = [datetime]::MinValue; $dryOk = $false; $dryWhy = @(); $held = $false; $dryLog = $log
     while ($true) {
         $why = @()
         if (Test-AuthorGame) { $why += "the author's game ($AuthorGame) is running" }
         $avail = [ScRun]::AvailablePhysGiB()
         if ($avail -lt $L3MinAvailableGB) { $why += ('available RAM {0:N2} GiB < {1} GiB' -f $avail, $L3MinAvailableGB) }
-        if (-not $why.Count) {
-            Add-Content -LiteralPath $log -Value "===== [dry run] $cmd -DryRun"
-            $start = (Get-Item -LiteralPath $log).Length
-            $r = [ScRun]::Run($pwshExe, [string[]]($rargs + '-DryRun'), $ByzRepo, (ConvertTo-Dict $BaseEnv), 900, $log)
-            $secs += $r.Seconds
-            $bytes = [IO.File]::ReadAllBytes($log)
+        $age = ((Get-Date) - $lastDry).TotalSeconds
+        if ($age -ge 300 -or (-not $why.Count -and $age -ge 60)) {
+            Add-Content -LiteralPath $dryLog -Value "===== [dry run] $cmd -DryRun  $(Get-Date -Format o)"
+            $start = (Get-Item -LiteralPath $dryLog).Length
+            $r = [ScRun]::Run($pwshExe, [string[]]($rargs + '-DryRun'), $ByzRepo, (ConvertTo-Dict $BaseEnv), 900, $dryLog)
+            $secs += $r.Seconds; $lastDry = Get-Date
+            $bytes = [IO.File]::ReadAllBytes($dryLog)
             $dry = [Text.Encoding]::UTF8.GetString($bytes, [int]$start, [int]($bytes.Length - $start))
-            if ($dry -match 'A real run would start') { break }
-            if ($dry -notmatch 'A real run would be REFUSED') { Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "runner dry run gave no verdict (exit $($r.ExitCode))"; return }
-            $reasons = @(foreach ($line in [regex]::Matches($dry, '(?m)^\s*REFUSE\s+(.+)$')) {
-                    $t = $line.Groups[1].Value.Trim(); if ($t.Length -gt 240) { $t.Substring(0, 237) + '...' } else { $t } })
-            $hard = @($reasons | Where-Object { $_ -notmatch $transient })
-            if ($hard.Count) { Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd ("runner preflight refused: " + ($reasons -join ' | ')); return }
-            $why = $reasons
+            $dryLog = Join-Path $logDir "$($suite.Id)-dryrun-latest.log"   # later dry runs: one overwritten file
+            Remove-Item -LiteralPath $dryLog -ErrorAction SilentlyContinue; New-Item -ItemType File -Path $dryLog | Out-Null
+            $dryOk = $dry -match 'A real run would start'
+            if (-not $dryOk) {
+                if ($dry -notmatch 'A real run would be REFUSED') { Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "runner dry run gave no verdict (exit $($r.ExitCode))"; return }
+                $dryWhy = @(foreach ($line in [regex]::Matches($dry, '(?m)^\s*REFUSE\s+(.+)$')) {
+                        $t = $line.Groups[1].Value.Trim(); if ($t.Length -gt 240) { $t.Substring(0, 237) + '...' } else { $t } })
+                if (@($dryWhy | Where-Object { $_ -notmatch $transient }).Count) {
+                    Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd ("runner preflight refused: " + ($dryWhy -join ' | ')); return
+                }
+            }
         }
-        if ((Get-Date) -gt $deadline) { Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "held $L3HoldMinutes min: $($why -join ' | ')"; return }
-        if (-not $held) { Write-Host "  $($suite.Id): holding (up to $L3HoldMinutes min): $($why -join ' | ')" }
+        if (-not $dryOk) { $why += $dryWhy }
+        if (-not $why.Count) { break }
+        if ($script:L3HeldSeconds -ge $L3HoldMinutes * 60) {
+            Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "L3 hold budget ($L3HoldMinutes min) spent: $($why -join ' | ')"; return
+        }
+        if (-not $held) { Write-Host "  $($suite.Id): holding (shared budget $L3HoldMinutes min): $($why -join ' | ')" }
         $held = $true
         Add-Content -LiteralPath $log -Value "$(Get-Date -Format o) holding: $($why -join ' | ')"
         Start-Sleep -Seconds 60
+        $script:L3HeldSeconds += 60; $secs += 60
     }
     $note += ('admitted at {0:N2} GiB available' -f [ScRun]::AvailablePhysGiB())
     # 3. Bugfixes and QoL sprite-sheet merge Off for the run (rig memory workaround), restored by hash afterwards
@@ -646,6 +656,7 @@ function Invoke-L3($suite) {
 # ------------------------------------------------------------------ run
 try {
     foreach ($suite in ($selected | Where-Object Layer -ne 'L3')) { Invoke-Suite $suite }
+    $script:L3HeldSeconds = 0
     $l3 = @($selected | Where-Object Layer -eq 'L3')
     foreach ($suite in $l3) { Invoke-L3 $suite }
 } finally {
