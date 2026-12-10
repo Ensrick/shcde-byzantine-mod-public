@@ -103,3 +103,22 @@ decode and deletion still execute. A duplicate read is refused before
 decoding it. Both original target fixtures, the refusal cases and the
 current path passed all 25 focused CPU checks. Native storage admission
 and independent process closure remain prerequisites for a fresh capture.
+## Matched facing-four observation
+
+The original and current phase 1 renders of shield 10 black used the same
+30-context film, exact source and 64-sample policy. The whole decoded target
+packet matched in all five color/coverage channels and every depth word.
+At (382, 321), raw TEAM differs by one float32 step. Both runs encode
+TEAM `14272` while the historical original encodes `14271`. Raw weight,
+alpha and depth match. Both Jobs retired, with the restrictive hold
+restored. Native sampling took 0.197 and 0.185 seconds and guarded wall
+time was 191.72 and 214.43 seconds. The report is
+`_work/cataphract-fast-export-20261102/phase1_owned_film_20261209/PHASE1_TEAM_FACE4_MATCHED.json`
+(SHA-256 begins `f961ca829a72`). The facing-five run tests the other site.
+
+In the authenticated phase 0 and 1 packet pairs, 9,824 of 14,597 changed
+covered depth words overlap another eligible appearance layer. Five changed
+words alter a depth comparison or equality at one or more eligible pairs.
+This isolates where an exact-reference substitution can affect layering.
+An unchanged compositor run is still required to validate the five-word
+repair and all output gates.
