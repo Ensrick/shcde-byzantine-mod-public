@@ -161,10 +161,11 @@ def parse_native_log(raw, device_id, nonce, *, prior_nonce=None):
     return result
 
 
-def parse_native_sequence(raw, device_id, nonces):
+def parse_native_sequence(raw, device_id, nonces, *, expected_count=None):
     """Prove exact ordered markers and sampling for every film in one process."""
     need(type(raw) is bytes and 0 < len(raw) <= MAX_LOG_BYTES, "Bounded current native log required")
-    need(type(nonces) is tuple and 2 <= len(nonces) <= 11 and all(
+    need(type(nonces) is tuple and (2 <= len(nonces) <= 11 if expected_count is None
+         else type(expected_count) is int and expected_count == 55 and len(nonces) == expected_count) and all(
         type(nonce) is str and re.fullmatch(r"[1-9][0-9]*-[1-9][0-9]*", nonce) for nonce in nonces),
         "Bounded native warm sequence nonces required")
     process = {nonce.split("-")[0] for nonce in nonces}

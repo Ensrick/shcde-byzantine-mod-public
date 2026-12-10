@@ -7,14 +7,15 @@ import unittest
 from unittest.mock import patch
 
 from catalogue_slice_probe import GPU_NAME, parse_native_sequence
-from ordinary_profiles import PHASE2_PREFIX, PHASE2_WARM_PREFIX, phase2_profile_for_actor, profile_for_scope
+from ordinary_profiles import (PHASE2_FILM_HISTORY, PHASE2_HISTORY_ROLE, PHASE2_PREFIX, PHASE2_WARM_PREFIX,
+                               phase2_profile_for_actor, profile_for_scope)
 from original_facing_group import OriginalFacingGroupPlanner
 import phase2_warm_prefix as warm
 
 
-def schedule(frame):
+def schedule(frame, prefix=PHASE2_PREFIX):
     made = object.__new__(OriginalFacingGroupPlanner)
-    sizes = {(group, facing): height for f, facing, group, height, _ in PHASE2_PREFIX if f == frame}
+    sizes = {(group, facing): height for f, facing, group, height, _ in prefix if f == frame}
     made.films = tuple(NS(group=group, facing=facing, cases=('component',) * count,
         plan=NS(width=1536, height=sizes.get((group, facing), 1), placements=(('entry', 3, 4),) * count))
         for group, count in enumerate((14, 30, 30)) for facing in range(8))
@@ -83,6 +84,29 @@ class WarmPrefixTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             parse_native_sequence(raw, 'dev2', nonces)
 
+    def test_full_history_is_explicit_and_replays_all_original_films(self):
+        role = PHASE2_HISTORY_ROLE
+        hold = dict(phase2Coverage=role.name, qualificationScope=role.qualification,
+                    sameFilmScope=role.films, ordinaryDiagnosticOwner=dict(schema=role.owner_schema))
+        self.assertIs(phase2_profile_for_actor(hold, role.name), role)
+        self.assertEqual(role.qualification['renderJobs'], 55)
+        self.assertEqual(role.limits, PHASE2_WARM_PREFIX.limits)
+        observed = []
+        for frame, count in ((0, 24), (1, 24), (2, 7)):
+            selected = warm.select_prefix(frame, schedule(frame, PHASE2_FILM_HISTORY), PHASE2_FILM_HISTORY)
+            self.assertEqual(len(selected), count)
+            observed.extend((frame, film.facing, film.group, film.plan.height, len(film.cases))
+                            for film in selected)
+        self.assertEqual(tuple(observed), PHASE2_FILM_HISTORY)
+        self.assertEqual(observed[-1], (2, 6, 0, 1034, 14))
+        nonces = tuple(f'123-{400+index}' for index in range(55))
+        raw = native_log(nonces)
+        self.assertEqual(len(parse_native_sequence(raw, 'device', nonces, expected_count=55)), 55)
+        with self.assertRaises(RuntimeError):
+            parse_native_sequence(raw, 'device', nonces)
+        with self.assertRaises(RuntimeError):
+            parse_native_sequence(raw, 'device', nonces[:-1], expected_count=55)
+
     def test_target_owned_job_records_an_observed_blank_without_faking_packets(self):
         film = schedule(2).films[6]
         observer = NS(record=None)
@@ -145,7 +169,8 @@ class WarmPrefixTests(unittest.TestCase):
         cap.snapshot = snapshot
         report = {}
         with patch.object(warm, 'ActionPoolReadback', Owner), \
-             patch.object(warm, 'staged_phase', lambda cap, _: nullcontext(({}, warm.select_prefix(cap.phase, schedule(cap.phase))))), \
+             patch.object(warm, 'staged_phase', lambda cap, _, prefix: nullcontext((
+                 {}, warm.select_prefix(cap.phase, schedule(cap.phase, prefix), prefix)))), \
              patch.object(warm, '_check_source'), patch.object(warm, 'current_observer', lambda *_: NS(record=None)), \
              patch.object(warm, '_render_film', render):
             warm.run_warm_prefix(cap, None, None, PHASE2_WARM_PREFIX.qualification,

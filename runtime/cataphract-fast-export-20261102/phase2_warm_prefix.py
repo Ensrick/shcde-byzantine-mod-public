@@ -1,4 +1,4 @@
-"""Retain the action owner through a fixed, reduced prefix of the failed film."""
+"""Retain one action owner through a fixed history of the affected film."""
 from contextlib import contextmanager
 import os
 import sys
@@ -6,17 +6,17 @@ import time
 
 from action_readback import ActionPoolReadback
 from native_scale_probe import PixelScale
-from ordinary_profiles import PHASE2_PREFIX, PHASE2_WARM_PREFIX, exact, need
+from ordinary_profiles import PHASE2_FILM_HISTORY, PHASE2_HISTORY_ROLE, PHASE2_PREFIX, PHASE2_WARM_PREFIX, exact, need
 from original_depth14_control import _restore_current
 from phase2_coverage import ACTION, FRAME, _check_source, current_film, current_observer, original_schedule
 
 
-def select_prefix(frame, schedule):
+def select_prefix(frame, schedule, prefix=PHASE2_PREFIX):
     films = schedule.films
     order = tuple((group, facing) for group in range(3) for facing in range(8))
     need(tuple((film.group, film.facing) for film in films) == order,
          "Complete native group/facing order required before selecting the warm prefix")
-    rows = [row for row in PHASE2_PREFIX if row[0] == frame]
+    rows = [row for row in prefix if row[0] == frame]
     need(rows, "Warm prefix only observes source frames 0, 1 and 2")
     selected = []
     for _, facing, group, height, count in rows:
@@ -31,7 +31,7 @@ def select_prefix(frame, schedule):
 
 
 @contextmanager
-def staged_phase(cap, report):
+def staged_phase(cap, report, prefix):
     camera = PixelScale(cap)
     saved = None
     muted = cap.fields.mute
@@ -39,7 +39,7 @@ def staged_phase(cap, report):
         cap.restore_single()
         camera.set(2)
         boxes, schedule = original_schedule(cap)
-        selected = select_prefix(cap.phase, schedule)
+        selected = select_prefix(cap.phase, schedule, prefix)
         saved = cap._field_layout()
         yield boxes, selected
     finally:
@@ -94,8 +94,13 @@ def _render_film(cap, bpy, owner, film, boxes, jobs, before_first, observer=None
 
 
 def run_warm_prefix(cap, np, bpy, scope, guard, entry, check, gpu_check, report, *, wait_gpu_entry):
-    if (not exact(scope, PHASE2_WARM_PREFIX.qualification) or cap.phase != 0
-            or cap.item["action"] != ACTION or "jobs" in report):
+    if cap.phase != 0 or cap.item["action"] != ACTION or "jobs" in report:
+        raise ValueError("Exact reviewed native time-ordered warm prefix required")
+    if exact(scope, PHASE2_WARM_PREFIX.qualification):
+        prefix = PHASE2_PREFIX
+    elif exact(scope, PHASE2_HISTORY_ROLE.qualification):
+        prefix = PHASE2_FILM_HISTORY
+    else:
         raise ValueError("Exact reviewed native time-ordered warm prefix required")
     jobs = report.setdefault("jobs", [])
     observation = report.setdefault("phase2_coverage", dict(transport="direct", cleanup_errors=[]))
@@ -110,7 +115,7 @@ def run_warm_prefix(cap, np, bpy, scope, guard, entry, check, gpu_check, report,
                 check(f"before_warm_source_frame_{frame}")
                 if frame:
                     cap.snapshot(frame)
-                with staged_phase(cap, observation) as (boxes, films):
+                with staged_phase(cap, observation, prefix) as (boxes, films):
                     if frame == FRAME:
                         _check_source(cap, before_first)
                     for film in films:
@@ -123,6 +128,6 @@ def run_warm_prefix(cap, np, bpy, scope, guard, entry, check, gpu_check, report,
             check("after_phase2_warm_prefix")
     finally:
         report["phase2_readback_owner"] = owner.record
-    need(owner.closed is True and owner.calls == len(jobs) == len(PHASE2_PREFIX)
+    need(owner.closed is True and owner.calls == len(jobs) == len(prefix)
          and owner.transitions == FRAME and not observation["cleanup_errors"],
          "Closed bounded prefix with both native pose transitions required")

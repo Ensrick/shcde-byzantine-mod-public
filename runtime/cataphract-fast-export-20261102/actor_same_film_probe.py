@@ -637,7 +637,8 @@ def main(argv=None):
     from material_probe import await_start
     await_start(args.start_token);authority=authorize(**authority_args)
     coverage = args.phase2_coverage is not None
-    warm_prefix = args.phase2_coverage == 'phase2-coverage-warm-prefix'
+    film_history = args.phase2_coverage == 'phase2-coverage-film-history'
+    warm_prefix = film_history or args.phase2_coverage == 'phase2-coverage-warm-prefix'
     single_film = authority['qualificationScope'] if args.phase1_team is not None or coverage else None
     original_film = single_film is not None and single_film['arm'] == 'original'
     process_exit_retirement = args.depth_arm == 'original' or original_film
@@ -873,9 +874,10 @@ def main(argv=None):
             need(tuple(row['label'] for row in result['jobs'])==expected_labels,
                 'Exact depth arm native proof pair required')
         if warm_prefix:
-            need(len(result['jobs']) == single_film['renderJobs'], 'Exactly eleven native films required')
+            need(len(result['jobs']) == single_film['renderJobs'], 'Exact number of native films required')
             result['native_sampling'] = parse_native_sequence(raw, active[0]['id'],
-                tuple(row['nonce'] for row in result['jobs']))
+                tuple(row['nonce'] for row in result['jobs']),
+                expected_count=single_film['renderJobs'] if film_history else None)
         else:
             if single_film is not None:
                 need(len(result['jobs']) == 1, 'Exactly one native film required')

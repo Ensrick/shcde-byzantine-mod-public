@@ -70,7 +70,8 @@ class OrdinaryProfile:
     def single_film_marker(self):
         if self.phase1_team:
             return 'phase1Team'
-        if self.name in ('phase2-coverage-original', 'phase2-coverage-current', 'phase2-coverage-warm-prefix'):
+        if self.name in ('phase2-coverage-original', 'phase2-coverage-current', 'phase2-coverage-warm-prefix',
+                         'phase2-coverage-film-history'):
             return 'phase2Coverage'
         return None
     @property
@@ -351,9 +352,27 @@ PHASE2_WARM_PREFIX = _frozen('phase2-coverage-warm-prefix',
          arm='warm-prefix', prefix=PHASE2_PREFIX, renderJobs=len(PHASE2_PREFIX)),
     dict(PHASE2_COVERAGE_ROLES[1].films, maximumContexts=30, processArms=['warm-prefix'],
          renderJobs=len(PHASE2_PREFIX), prefix=PHASE2_PREFIX))
+PHASE2_EARLY_FILM_HEIGHTS = (
+    (794, 904, 765, 483, 510, 806, 1035, 721, 206, 261, 270, 289, 242, 309, 302, 285,
+     218, 274, 290, 245, 253, 326, 334, 243),
+    (796, 915, 777, 489, 518, 816, 1039, 724, 206, 260, 272, 291, 243, 309, 298, 283,
+     218, 276, 290, 247, 254, 328, 332, 242),
+)
+PHASE2_FILM_HISTORY = tuple(
+    (frame, index % 8, index // 8, height, 14 if index < 8 else 30)
+    for frame, heights in enumerate(PHASE2_EARLY_FILM_HEIGHTS)
+    for index, height in enumerate(heights)
+) + PHASE2_PREFIX[4:]
+PHASE2_HISTORY_ROLE = _frozen('phase2-coverage-film-history',
+    dict(PHASE2_WARM_PREFIX.selection, workload='phase2-coverage-film-history',
+         renderJobs=len(PHASE2_FILM_HISTORY), arms=['film-history']),
+    dict(PHASE2_WARM_PREFIX.qualification, schema='cat-phase2-coverage-film-history/1',
+         arm='film-history', prefix=PHASE2_FILM_HISTORY, renderJobs=len(PHASE2_FILM_HISTORY)),
+    dict(PHASE2_WARM_PREFIX.films, processArms=['film-history'],
+         prefix=PHASE2_FILM_HISTORY, renderJobs=len(PHASE2_FILM_HISTORY)))
 PROFILES = (RESIDENT2, RESIDENT3, KEEPER14, ORIGINAL_DEPTH14, ORIGINAL_DEPTH14_TIGHT3,
             ORIGINAL_DEPTH14_ORIGINAL_ONLY, ORIGINAL_DEPTH14_CURRENT_ONLY, *PHASE1_TEAM_ROLES, *PHASE2_COVERAGE_ROLES,
-            PHASE2_WARM_PREFIX)
+            PHASE2_WARM_PREFIX, PHASE2_HISTORY_ROLE)
 
 
 def phase1_profile_for_actor(hold, selector):
@@ -364,7 +383,7 @@ def phase1_profile_for_actor(hold, selector):
 
 
 def phase2_profile_for_actor(hold, selector):
-    selected = next((profile for profile in (*PHASE2_COVERAGE_ROLES, PHASE2_WARM_PREFIX)
+    selected = next((profile for profile in (*PHASE2_COVERAGE_ROLES, PHASE2_WARM_PREFIX, PHASE2_HISTORY_ROLE)
                      if profile.name == selector), None)
     need(selected is not None, 'Unknown ordinary phase 2 coverage film')
     selected.validate_single_film_hold(hold)
