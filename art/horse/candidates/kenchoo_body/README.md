@@ -14,7 +14,7 @@ Cataphract, Border Rider, or any production atlas.
   Sketchfab, **CC BY-NC-SA** as displayed on its model page. Kenchoo credits
   [Horse basemesh by Sid Ahearne](https://sketchfab.com/3d-models/horse-basemesh-0ef074acfc834c769a6ec37d6a4be1b9),
   **CC BY**. Both attributions must be retained if the body is ever released.
-- The exact local download is `C:\Users\danjo\Downloads\horse.zip`, SHA-256
+- The exact local download is `D:\Game Mods\Stronghold\Stronghold Crusader DE\horse.zip`, SHA-256
   `f68fc7e3d816aed44601dafbff2471456383d446404ca7100b69940a9e34bf41`.
   It contains `source/horse.glb` and two PNG textures. The Kenchoo GLB has
   7,422 body vertices, a 38-bone rig, and one 44-frame `Horse_walk` action.

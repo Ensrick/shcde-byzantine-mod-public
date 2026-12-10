@@ -1,7 +1,7 @@
 # Armored horse binding proof (isolated)
 
 This is a **headless art experiment**, not an in-game unit or replacement atlas. It reads the author's
-`C:\Users\danjo\Downloads\armored-horse.zip` and the already-approved
+`D:\Game Mods\Stronghold\Stronghold Crusader DE\armored-horse.zip` and the already-approved
 `art/horse/Horse_Gaits.blend`, and writes only under this candidate's ignored `_work/`. It does not edit
 the production horse, Border Rider, Cataphract, their sprites, or any installed game files.
 
