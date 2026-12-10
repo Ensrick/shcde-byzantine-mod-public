@@ -1,9 +1,13 @@
 # Strategos: talking-video candidates
 
+**Location (2026-12-10):** the Krea originals and the converted copies are in
+`D:\Game Mods\Stronghold\Stronghold Crusader DE\Byzantine_Lord_Videos\Strategos` (`originals\` = the MP4s, `MANIFEST.csv` = ids and hashes).
+A Downloads sort moved them there on 2026-11-09; older lines below that say Downloads mean this folder.
+
 These five author-supplied Krea clips for the **Strategos** were prepared on
 2026-10-10 for a future custom-lord package. They are not installed or mapped to
 message events yet. The original MP4s remain unchanged in Downloads. Converted
-copies are also in `C:\Users\danjo\Downloads\Byzantine_Lord_Videos\Strategos`.
+copies are also in `D:\Game Mods\Stronghold\Stronghold Crusader DE\Byzantine_Lord_Videos\Strategos`.
 
 | Action | VideoPath within a local Strategos lord package | Source suffix | Output SHA-256 |
 | --- | --- | --- | --- |

@@ -1,10 +1,14 @@
 # Isaac II Angelos: four talking videos
 
+**Location (2026-12-10):** the Krea originals and the converted copies are in
+`D:\Game Mods\Stronghold\Stronghold Crusader DE\Byzantine_Lord_Videos\Isaac_II_Angelos` (`originals\` = the MP4s, `MANIFEST.csv` = ids and hashes).
+A Downloads sort moved them there on 2026-11-09; older lines below that say Downloads mean this folder.
+
 These are the author's four new Krea clips for the **easy Byzantine AI lord**,
 prepared on 2026-10-09. They are media ready for a future Isaac custom-lord
 package, not an installed lord or a finished `lordmeta.json` message mapping.
 The original MP4s remain unchanged in Downloads. Copies of the converted files
-are in `C:\Users\danjo\Downloads\Byzantine_Lord_Videos\Isaac_II_Angelos`.
+are in `D:\Game Mods\Stronghold\Stronghold Crusader DE\Byzantine_Lord_Videos\Isaac_II_Angelos`.
 
 | Expression | VideoPath within a local Isaac lord package | Source cue | Output SHA-256 |
 | --- | --- | --- | --- |

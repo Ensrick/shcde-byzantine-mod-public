@@ -1,10 +1,14 @@
 # Alexios I Komnenos: four talking videos
 
+**Location (2026-12-10):** the Krea originals and the converted copies are in
+`D:\Game Mods\Stronghold\Stronghold Crusader DE\Byzantine_Lord_Videos\Alexios_I_Komnenos` (`originals\` = the MP4s, `MANIFEST.csv` = ids and hashes).
+A Downloads sort moved them there on 2026-11-09; older lines below that say Downloads mean this folder.
+
 These are the author's four Krea clips for **Alexios I Komnenos**, prepared on
 2026-10-09. They are ready for a future custom-lord package; Alexios is not yet
 installed, and no `lordmeta.json` message mapping is implied here. Original MP4s
 remain unchanged in Downloads. Copies of the converted videos are in
-`C:\Users\danjo\Downloads\Byzantine_Lord_Videos\Alexios_I_Komnenos`.
+`D:\Game Mods\Stronghold\Stronghold Crusader DE\Byzantine_Lord_Videos\Alexios_I_Komnenos`.
 
 | Expression | VideoPath within a local Alexios lord package | Source cue | Output SHA-256 |
 | --- | --- | --- | --- |
