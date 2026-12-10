@@ -1,4 +1,4 @@
-"""File readiness for the original frame-1 shield on facing four."""
+"""File readiness for the matched frame-1 shield films on facing four."""
 
 from functools import partial
 from hashlib import sha256
@@ -14,9 +14,14 @@ FRAMEWORK = PROJECT.parent / "shcde-framework-plan/.local/autonomous-20261130"
 BASE = FRAMEWORK / "ordinary-depth14-single-arm-binding-3"
 WORK = PROJECT / "_work/cataphract-fast-export-20261102/phase1_owned_film_20261209"
 SOURCE = "ebc048f7329c313b965883da4d77ba7016925955"
-ROLE = "phase1-team-4-original"
-PROPOSAL = WORK / "PROPOSED_ROOT_DECLARATIONS-20261210T052154Z.json"
-PROPOSAL_SHA = "bf708496fa006c8cfdd739f127cd97f02a12fb22ac9d232df5b6a95faf00446d"
+PROPOSALS = {
+    "phase1-team-4-original": ("PROPOSED_ROOT_DECLARATIONS-20261210T052154Z.json",
+                               "bf708496fa006c8cfdd739f127cd97f02a12fb22ac9d232df5b6a95faf00446d"),
+    "phase1-team-4-current": ("PROPOSED_CURRENT_FACE4-20261210T061912Z.json",
+                              "d0df0bff18a5fd76bfed779c150a316b9d1c5e821300e98f9ef3d6cb103fb766"),
+}
+ORIGINAL_RECEIPT = WORK / "PHASE1_TEAM_FACE4_ORIGINAL_CLOSED.json"
+ORIGINAL_RECEIPT_SHA = "3c916aabdd093c7206027e3dc15b9a1277eee6548218b0573d24424b1e4f712c"
 BASE_VERIFIER_SHA = "abb37f9ff1f30d1c8e084fbe63e3504da7f4e7c3f6101ae7eb3fa31047cd43bc"
 
 sys.path.insert(0, str(FAST))
@@ -27,6 +32,11 @@ def load_verifier():
     path = BASE / "verify_tight_inputs.py"
     raw = read_regular(path, 256 * 1024)
     need(sha256(raw).hexdigest() == BASE_VERIFIER_SHA, "Maintained ordinary verifier changed")
+    # The old successor check consumes a two-film phase-0 depth checkpoint.
+    # Phase-1 uses its separately retired one-film witness in calibrate().
+    old = b"and profile.split_arm=='current':"
+    need(raw.count(old) == 1, "Maintained predecessor gate changed")
+    raw = raw.replace(old, b"and profile.split_arm=='current' and not profile.phase1_team:")
     spec = importlib.util.spec_from_file_location("phase1_verified_ordinary_readiness", path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
@@ -34,14 +44,13 @@ def load_verifier():
     return module
 
 
-def exact_proposal():
-    raw = read_regular(PROPOSAL, 128 * 1024)
-    need(sha256(raw).hexdigest() == PROPOSAL_SHA, "Independently reviewed shield declaration changed")
-    return parsed(raw)
-
-
 def calibrate(inputs, source_ref, root, pins):
-    proposal = exact_proposal()
+    role = inputs["holdTemplate"]["phase1Team"]
+    need(role in PROPOSALS, "Exact fixed facing-four film proposal required")
+    name, digest = PROPOSALS[role]
+    raw = read_regular(WORK / name, 128 * 1024)
+    need(sha256(raw).hexdigest() == digest, "Pinned shield declaration changed")
+    proposal = parsed(raw)
     scope = proposal["scope"]
     need(root == PROJECT and source_ref == scope["sourceRef"] == SOURCE
          and inputs["scopeTemplate"] == scope and inputs["holdTemplate"] == proposal["proposedHold"]
@@ -49,18 +58,28 @@ def calibrate(inputs, source_ref, root, pins):
          "Exact committed phase-1 source pins and declaration required")
     need(proposal["nativeLaunchAuthorized"] is False and proposal["launched"] is False,
          "Prospective source declaration only")
-    return dict(proposalSha256=PROPOSAL_SHA, admittedFiles=len(pins), exactCommittedBytes=True,
+    evidence = dict(proposalSha256=digest, admittedFiles=len(pins), exactCommittedBytes=True,
                 priorParentAdmissionCredit=False, launchAuthority=False, executedNewSourceClaim=False)
+    if role.endswith("-current"):
+        raw = read_regular(ORIGINAL_RECEIPT, 32 * 1024)
+        need(sha256(raw).hexdigest() == ORIGINAL_RECEIPT_SHA, "Exact closed original shield evidence required")
+        restored = parsed(raw)
+        need(restored["source"] == source_ref and restored["arm"] == "original"
+             and restored["observation"]["sample"]["entry"] == proposal["proposedHold"]["qualificationScope"]["target"]
+             and restored["sampling"]["verified"] is True,
+             "Current shield must match the measured original film source and target")
+        evidence["closedOriginalSha256"] = ORIGINAL_RECEIPT_SHA
+    return evidence
 
 
 def actor_admission(ordinary_admission, actor, hold, profile):
     # The maintained verifier's existing negative control disables native and
     # subprocess creation, and restores all process-local doubles afterwards.
-    need(profile.name == ROLE and profile.arms == ("original",), "Exact original frame-1 shield role required")
+    need(profile.name in PROPOSALS and len(profile.arms) == 1, "Exact facing-four shield role required")
 
     def authorize(*, depth_arm):
-        need(depth_arm == "original", "Exact original phase-1 film required")
-        return actor.authorize(phase1_team=ROLE)
+        need(depth_arm == profile.arms[0], "Exact selected phase-1 film required")
+        return actor.authorize(phase1_team=profile.name)
 
     return ordinary_admission(SimpleNamespace(authorize=authorize), hold, profile)
 
