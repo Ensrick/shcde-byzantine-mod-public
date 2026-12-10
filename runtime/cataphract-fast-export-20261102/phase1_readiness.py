@@ -21,9 +21,15 @@ PROPOSALS = {
                               "d0df0bff18a5fd76bfed779c150a316b9d1c5e821300e98f9ef3d6cb103fb766"),
     "phase1-team-5-original": ("PROPOSED_ORIGINAL_FACE5-20261210T062552Z.json",
                                "3b50b8b98c4f33d7aa9b958d9705a3649512d0ff2303ae2b7a78b8f733255c5f"),
+    "phase1-team-5-current": ("PROPOSED_CURRENT_FACE5-20261210T063136Z.json",
+                              "a2398a5249aece320e21ad094071101dca1633da2a0078aa60d33fe1b671bba8"),
 }
-ORIGINAL_RECEIPT = WORK / "PHASE1_TEAM_FACE4_ORIGINAL_CLOSED.json"
-ORIGINAL_RECEIPT_SHA = "3c916aabdd093c7206027e3dc15b9a1277eee6548218b0573d24424b1e4f712c"
+ORIGINAL_RECEIPTS = {
+    "phase1-team-4-current": ("PHASE1_TEAM_FACE4_ORIGINAL_CLOSED.json",
+                              "3c916aabdd093c7206027e3dc15b9a1277eee6548218b0573d24424b1e4f712c"),
+    "phase1-team-5-current": ("PHASE1_TEAM_FACE5_ORIGINAL_CLOSED.json",
+                              "64218e64b979dffdb131759e2bb0186cfce1b51dc1465ba1c4ed45ca7ae4ded1"),
+}
 BASE_VERIFIER_SHA = "abb37f9ff1f30d1c8e084fbe63e3504da7f4e7c3f6101ae7eb3fa31047cd43bc"
 
 sys.path.insert(0, str(FAST))
@@ -62,15 +68,16 @@ def calibrate(inputs, source_ref, root, pins):
          "Prospective source declaration only")
     evidence = dict(proposalSha256=digest, admittedFiles=len(pins), exactCommittedBytes=True,
                 priorParentAdmissionCredit=False, launchAuthority=False, executedNewSourceClaim=False)
-    if role.endswith("-current"):
-        raw = read_regular(ORIGINAL_RECEIPT, 32 * 1024)
-        need(sha256(raw).hexdigest() == ORIGINAL_RECEIPT_SHA, "Exact closed original shield evidence required")
+    if role in ORIGINAL_RECEIPTS:
+        original_name, original_sha = ORIGINAL_RECEIPTS[role]
+        raw = read_regular(WORK / original_name, 32 * 1024)
+        need(sha256(raw).hexdigest() == original_sha, "Exact closed original shield evidence required")
         restored = parsed(raw)
         need(restored["source"] == source_ref and restored["arm"] == "original"
              and restored["observation"]["sample"]["entry"] == proposal["proposedHold"]["qualificationScope"]["target"]
              and restored["sampling"]["verified"] is True,
              "Current shield must match the measured original film source and target")
-        evidence["closedOriginalSha256"] = ORIGINAL_RECEIPT_SHA
+        evidence["closedOriginalSha256"] = original_sha
     return evidence
 
 
