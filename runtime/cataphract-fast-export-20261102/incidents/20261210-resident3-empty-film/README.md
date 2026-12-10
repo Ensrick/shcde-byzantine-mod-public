@@ -401,5 +401,30 @@ remains too tight. First prove that direct pass capture can omit just
 built-in Depth with all four consumed passes bit-identical and the scene
 flags and compositor links restored. Preserve the original renderer,
 camera, geometry, timing, actual depth and TEAM gates and resource caps.
-Measure the whole-path memory effect before a new licensed production
+Measure the whole-path memory effect before a new reviewed production
 scope. The consumed binding cannot be reused.
+
+### Native factory control
+
+The first factory attempt stopped before rendering because Blender's
+one-thread CLI setting overrode the manager's two-thread RNA check.
+Its stderr `c6d357d3ce4f` and verified close `ed358003f1f1` are preserved.
+The corrected fixture admits one thread only for the direct CPU control.
+The production manager still defaults to two. All 121 focused checks
+passed, including existing action scope, restoration and work-envelope tests.
+
+Source `427fc9c0e3` ran three actual 12×12 CPU Cycles renders in an owned
+factory scene. Built-in Depth was present, absent and present in the
+actual result. Combined, sampled camera depth, TEAM and weight matched
+bit for bit across all three runs, including 22 occupied pixels. Blender
+exited zero. The measured peak Job commit was 327,995,392 bytes under
+the existing 512 MiB cap. The launcher closed in 2.932 seconds and
+restored the exact original HOLD. Field result `5c2621b5d163` and owner
+outcome `835ceca72193` are in the `builtin_depth_api_20261210T104644Z`
+run and its Root control leaf.
+
+The next test must exercise the actual sprite compositor's original
+Depth socket and stock restore boundary, which the factory scene lacks.
+Qualify the candidate with a fresh matched Cataphract film, exact packet
+comparison and memory measurements. The factory result supplies no
+production quality, memory-savings or installation credit.

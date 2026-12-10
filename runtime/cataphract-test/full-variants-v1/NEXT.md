@@ -110,6 +110,15 @@ fresh production scope only if the evidence supports it. The existing
 comparison helpers can read the eventual frame-2 trace and all 640 exact
 reference packet pairs after a positive native closure.
 
+The asset-free native CPU prerequisite has passed at `427fc9c0e3`.
+Actual Depth pass presence was yes/no/yes, with all four consumed
+float outputs bit-identical and byte-exact restrictive HOLD restoration.
+The pass omission remains off by default. Qualify the original sprite
+compositor's Depth socket restoration and a matched actual Cataphract
+film under fresh review and admission. Then measure whether this change
+gets the production window past the allocation failure without changing
+normalized depth, TEAM, shadows or the approved motion.
+
 Preserve the 233 existing frames. The hash audit found no byte-identical
 whole-frame duplicates among them. Fifteen minutes allows only 0.708 seconds
 per remaining frame before startup and verification.
