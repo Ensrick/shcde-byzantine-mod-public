@@ -115,9 +115,10 @@ class LeaseTests(unittest.TestCase):
             with self.subTest(window=window), self.assertRaisesRegex(RuntimeError, 'alternate action policy'):
                 LEASE.checked_scope(self.scope, self.safety)
         self.hold['residentWindow'] = dict(action='lance_walk', maxPhases=3)
-        self.hold['ordinaryDiagnosticOwner'] = {}
-        with self.assertRaisesRegex(RuntimeError, 'alternate action policy'):
-            LEASE.checked_scope(self.scope, self.safety)
+        for marker in ('ordinaryDiagnosticOwner','phase1Team','phase2Coverage'):
+            with self.subTest(marker=marker), patch.dict(self.hold,{marker:{}}):
+                with self.assertRaisesRegex(RuntimeError, 'alternate action policy'):
+                    LEASE.checked_scope(self.scope, self.safety)
 
     def test_default_resident_scope_cannot_inherit_tight_memory_hold_marker(self):
         self.hold['ordinaryMemoryPreset']=sys.modules['ordinary_profiles'].ORIGINAL_DEPTH14_TIGHT3.memory_preset

@@ -55,7 +55,7 @@ def _observe(cap, np, out, scope, capture, check, gpu_check, report, *, wait_gpu
 
 def run_original(item, scratch, prepared, np, bpy, out, scope, *,
                  check, verify_sources, reference, recipe, gpu_check, report, target_getters,
-                 wait_gpu_entry):
+                 wait_gpu_entry, coverage=False):
     """The original capture's native resources retire with its proven process exit."""
     from assembly_probe import shadow_catalog
     from hybrid_batch import staged
@@ -79,12 +79,17 @@ def run_original(item, scratch, prepared, np, bpy, out, scope, *,
             raise RuntimeError("Original phase 1 image graph is incomplete")
         verify_sources("after-construction")
         check("before_original_phase1_snapshot")
-        cap.snapshot(1)
+        cap.snapshot(2 if coverage else 1)
         cap.verify()
         reference.frozen_sources(recipe)
         verify_sources("before_original_phase1_film")
-        _observe(cap, np, out, scope, capture_original_film, check, gpu_check, report,
-                 wait_gpu_entry=wait_gpu_entry)
+        if coverage:
+            from phase2_coverage import capture_original, run_observation
+            run_observation(cap, np, scope, capture_original, check, gpu_check, report,
+                            wait_gpu_entry=wait_gpu_entry)
+        else:
+            _observe(cap, np, out, scope, capture_original_film, check, gpu_check, report,
+                     wait_gpu_entry=wait_gpu_entry)
     except BaseException as error:
         primary = error
         raise

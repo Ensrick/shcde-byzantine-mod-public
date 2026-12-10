@@ -248,6 +248,7 @@ else:raise AssertionError('Source seal was weakened')
             for name in ('_adaptive_last_observation','_adaptive_last_job_usage','_adaptive_last_current_private','_adaptive_postexit_counter_error'):
                 setattr(pilot,name,None)
             pilot._adaptive_max_current_private=0;pilot._adaptive_export=False;pilot._adaptive_same_film=True
+            pilot._raw_admission_request=None
             pilot._pressure_protocol=pressure_gate;pilot._adaptive_start_hash=gate.signature;pilot._adaptive_child=NS(poll=lambda:0)
             pilot.clock=lambda:10.;pilot.deadline=100.;pilot.watchdog=NS(reason=None);validated=[]
             pilot.validate_work_envelope=lambda:validated.append('authority')
@@ -296,7 +297,7 @@ else:raise AssertionError('Source seal was weakened')
             blenderThreads=2,issuedUtc=datetime.now(timezone.utc).isoformat())
         path=self.out/'START';path.write_text(json.dumps(token))
         identity=dict(pid=10,parent_pid=9,native_arguments=['blender','-t','2'])
-        scope=dict(args=NS(start_token=path),JOB=probe.JOB,Cpu1ToGpu2Role=role.Cpu1ToGpu2Role,
+        scope=dict(args=NS(start_token=path),job_budget=probe.JOB,Cpu1ToGpu2Role=role.Cpu1ToGpu2Role,
             current_memory_sampler=sampler.current_memory_sampler)
         with patch.object(sampler.importlib.util,'spec_from_file_location',side_effect=fake_spec), \
                 patch.object(sampler.importlib.util,'module_from_spec',side_effect=lambda spec:NS()), \

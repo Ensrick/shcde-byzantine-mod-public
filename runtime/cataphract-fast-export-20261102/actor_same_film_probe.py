@@ -284,12 +284,14 @@ def memory_budget(hold, *, keeper14=False, depth_arm=None):
     return (JOB,RESIDENT) if profile is None else (profile.limits['innerJobBytes'],profile.resident_bytes)
 
 
-def authorize(*, keeper14=False, depth_arm=None, phase1_team=None):
+def authorize(*, keeper14=False, depth_arm=None, phase1_team=None, phase2_coverage=None):
     need(depth_arm in (None,'original','current') and not (keeper14 and depth_arm is not None),
         'One explicit diagnostic selection required')
     need(type(keeper14)is bool, 'Keeper14 selection must be an exact bool')
     need(phase1_team is None or (type(phase1_team) is str and not keeper14 and depth_arm is None),
          'Phase 1 TEAM requires an exclusive diagnostic selection')
+    need(phase2_coverage is None or (type(phase2_coverage) is str and not keeper14
+         and depth_arm is None and phase1_team is None), 'Phase 2 coverage requires an exclusive selection')
     qualification, films = QUALIFICATION_SCOPE, SAME_FILM_SCOPE
     if keeper14:
         from keeper14_control import QUALIFICATION_SCOPE as qualification, SAME_FILM_SCOPE as films
@@ -304,6 +306,12 @@ def authorize(*, keeper14=False, depth_arm=None, phase1_team=None):
         qualification, films = selected.qualification, selected.films
     else:
         need('phase1Team' not in hold, 'Different actor roles cannot inherit phase 1 TEAM authority')
+    if phase2_coverage is not None:
+        from ordinary_profiles import phase2_profile_for_actor
+        selected = phase2_profile_for_actor(hold, phase2_coverage)
+        qualification, films = selected.qualification, selected.films
+    else:
+        need('phase2Coverage' not in hold, 'Different actor roles cannot inherit phase 2 coverage authority')
     if depth_arm is not None:
         from ordinary_profiles import depth_profile_for_actor
         selected=depth_profile_for_actor(hold,depth_arm)
@@ -374,6 +382,7 @@ def parse(argv):
     selection.add_argument('--depth-arm',choices=('original','current'),
         help='One of two separately supervised original-depth processes')
     selection.add_argument('--phase1-team', help='Exact retained-owner phase 1 TEAM film')
+    selection.add_argument('--phase2-coverage', help='Exact affected walking frame 2 film')
     for name in ('out','scratch','start-token'):parser.add_argument('--'+name,type=Path,required=True)
     args=parser.parse_args(argv)
     need(re.fullmatch('[0-9a-f]{40}',args.source_ref) is not None,'Immutable source commit required')
@@ -622,12 +631,15 @@ def run_film(cap,np,bpy,cycles,out,*,check,guard,stage,gpu_check,report):
 def main(argv=None):
     args=parse(argv if argv is not None else sys.argv[sys.argv.index('--')+1:])
     authority_args = dict(keeper14=args.keeper14, depth_arm=args.depth_arm, phase1_team=args.phase1_team)
+    if args.phase2_coverage is not None:
+        authority_args['phase2_coverage'] = args.phase2_coverage
     authorize(**authority_args)
     from material_probe import await_start
     await_start(args.start_token);authority=authorize(**authority_args)
-    phase1_scope = authority['qualificationScope'] if args.phase1_team is not None else None
-    original_phase1 = phase1_scope is not None and phase1_scope['arm'] == 'original'
-    process_exit_retirement = args.depth_arm == 'original' or original_phase1
+    coverage = args.phase2_coverage is not None
+    single_film = authority['qualificationScope'] if args.phase1_team is not None or coverage else None
+    original_film = single_film is not None and single_film['arm'] == 'original'
+    process_exit_retirement = args.depth_arm == 'original' or original_film
     idle=idle_gpu_proof(authority,args.start_token,depth_arm=args.depth_arm)
     job_budget,resident_estimate=memory_budget(authority,keeper14=args.keeper14,depth_arm=args.depth_arm)
     began=time.monotonic()
@@ -660,10 +672,12 @@ def main(argv=None):
         own.extend(FAST/name for name in ('keeper14_control.py','camera_geometry_keeper.py','original_facing_group.py','raw_float_mode.py','ordinary_profiles.py'))
     if args.depth_arm is not None:
         own.extend(FAST/name for name in ('original_depth14_control.py','original_facing_group.py','raw_float_mode.py','ordinary_profiles.py'))
-    if phase1_scope is not None:
+    if single_film is not None:
         own.extend(FAST/name for name in ('phase1_film_control.py', 'phase1_original_observer.py',
             'phase1_team_observer.py', 'original_depth14_control.py', 'original_facing_group.py',
             'ordinary_profiles.py'))
+    if coverage:
+        own.append(FAST/'phase2_coverage.py')
     if idle is not None:own.append(FAST/'gpu_process_priority.py')  # Depth roles already pin ordinary_profiles.
     pins=pin_sources(args.source_ref,paths=source_paths()+own);executed=ExecutedHelperWitness(pins)
     execution=ExecutionInputs(ROOT,args.source_ref,ACTION);metadata=MetadataOption(ORACLE,work_root=ROOT/'_work')
@@ -679,8 +693,8 @@ def main(argv=None):
     if args.keeper14:result['keeper14_reference']=dict(authority['keeper14Reference'])
     if args.depth_arm is not None:
         result.update(depth_arm=args.depth_arm,original_depth14_reference=dict(authority['originalDepth14Reference']))
-    if phase1_scope is not None:
-        result['phase1_team_scope'] = phase1_scope
+    if single_film is not None:
+        result['phase2_coverage_scope' if coverage else 'phase1_team_scope'] = single_film
     cap=images=boundary=devices=stage=target_getters=None;constructing=False;yielded=False;gpu_deferred=False
     progress=CleanupProgress(out/'CLEANUP.progress.jsonl')
     def check(where):
@@ -705,7 +719,7 @@ def main(argv=None):
         from hybrid_batch import create_capture,staged
         if args.keeper14:
             from keeper14_control import create_capture
-        elif args.depth_arm=='current' or phase1_scope is not None:
+        elif args.depth_arm=='current' or single_film is not None:
             from original_depth14_control import create_current_capture as create_capture
         from assembly_probe import freeze_snapshot_boundary,clear_owned_snapshot
         from source_refs import load_prepared
@@ -724,7 +738,7 @@ def main(argv=None):
         base_check=check
         def bounded(where):base_check(where);census.check(reserve=REPORT_RESERVE)
         check=bounded
-        logger_options={} if not (args.keeper14 or args.depth_arm is not None or phase1_scope is not None) else dict(max_pixels=2**21)
+        logger_options={} if not (args.keeper14 or args.depth_arm is not None or single_film is not None) else dict(max_pixels=2**21)
         stage=StageLog(out/'STAGES.jsonl',sample,max_rows=512,**logger_options)
         identity=lambda:(bpy.data.filepath,tuple((s.name,s.as_pointer())for s in bpy.data.scenes))
         def cached_only(path,root,loadout,**kwargs):
@@ -736,10 +750,15 @@ def main(argv=None):
         reference=importlib.util.module_from_spec(spec);spec.loader.exec_module(reference)
         item=catalog_action(json.loads((FROZEN/'inputs.json').read_bytes()),ACTION)
         need(item['frames'][0]==0,'Exact sourceframe0 required')
-        if phase1_scope is not None:
-            need(item['frames'][1] == 1, 'Exact source frame 1 required')
+        if single_film is not None:
+            frame = single_film['sourceFrame']
+            need(frame == (2 if coverage else 1) and item['frames'][frame] == frame,
+                 'Exact natural source frame required')
             from phase1_film_control import preload_phase1_helpers, run_original as run_phase1_original, run_current as run_phase1_current
             result['preloaded_phase1_helpers'] = preload_phase1_helpers()
+            if coverage:
+                from phase2_coverage import capture_current as capture_phase2, run_observation
+                from pool_readback import DirectPoolReadback
         recipe=dict(producer_commit='826179ba507e59334417179da7214797dd2d8a75',
             recipe_sha256={p.name:sha(p)for p in FROZEN.glob('*.py')},input_catalog_sha256=sha(FROZEN/'inputs.json'),action=item)
         if 'originalDepth14Arm' in authority:
@@ -761,12 +780,12 @@ def main(argv=None):
         if args.depth_arm!='original':verify_sources('before-construction')
         check('before_constructor');constructing=True
         from catalogue_slice_probe import gpu_entry_check,parse_native_log
-        if original_phase1:
+        if original_film:
             constructing = False
-            run_phase1_original(item, native_scratch, prepared, np, bpy, out, phase1_scope,
+            run_phase1_original(item, native_scratch, prepared, np, bpy, out, single_film,
                 check=check, verify_sources=verify_sources, reference=reference, recipe=recipe,
                 gpu_check=gpu_entry_check, report=result, target_getters=target_getters,
-                wait_gpu_entry=wait_gpu_entry)
+                wait_gpu_entry=wait_gpu_entry, coverage=coverage)
             need(result['target_original_getters']['method_restored'] is True
                  and target_getters.closed is True, 'Original phase 1 metadata restoration required')
             target_getters = None
@@ -813,7 +832,7 @@ def main(argv=None):
                     witness=verify_sources('before-close')
                     image=image_guard()
                     return dict(source=source,image=image,executed_source=witness)
-            check('before_snapshot');cap.snapshot(0 if phase1_scope is None else 1)
+            check('before_snapshot');cap.snapshot(0 if single_film is None else single_film['sourceFrame'])
             result['snapshot_coordinate_observation']=coordinate_receipt(cap)
             guard()
             from catalogue_slice_probe import gpu_entry_check,parse_native_log
@@ -822,8 +841,14 @@ def main(argv=None):
                 from keeper14_control import run_film as selected_run
             if args.depth_arm=='current':
                 from original_depth14_control import run_current as selected_run
-            if phase1_scope is not None:
-                run_phase1_current(cap, np, out, phase1_scope, check=check, guard=guard,
+            if coverage:
+                with DirectPoolReadback(cap, 'pbr2x', guard) as owner:
+                    run_observation(cap,np,single_film,capture_phase2,check,gpu_entry_check,result,
+                                    wait_gpu_entry=wait_gpu_entry)
+                need(owner.closed is True and owner.calls == 1, 'One retired direct frame-2 film required')
+                result['phase2_readback_owner'] = owner.record
+            elif single_film is not None:
+                run_phase1_current(cap, np, out, single_film, check=check, guard=guard,
                                    gpu_check=gpu_entry_check, report=result, wait_gpu_entry=wait_gpu_entry)
             else:
                 result.update(selected_run(cap,np,bpy,cycles,out,check=check,guard=guard,stage=stage,gpu_check=gpu_entry_check,report=result,**({} if idle is None else dict(idle_proof=idle))))
@@ -833,8 +858,8 @@ def main(argv=None):
             expected_labels=('O','O2') if args.depth_arm=='original' else ('C','C2')
             need(tuple(row['label'] for row in result['jobs'])==expected_labels,
                 'Exact depth arm native proof pair required')
-        if phase1_scope is not None:
-            need(len(result['jobs']) == 1, 'Exact one phase 1 native film required')
+        if single_film is not None:
+            need(len(result['jobs']) == 1, 'Exactly one native film required')
         result['native_sampling']=[parse_native_log(raw,active[0]['id'],row['nonce'],**(
             {'prior_nonce':result['jobs'][0]['nonce']} if args.depth_arm is not None and index==1 else {}))
             for index,row in enumerate(result['jobs'])]

@@ -1,5 +1,8 @@
 """Read actual float32 coverage for the one failed Cataphract walking film."""
 from hashlib import sha256
+import os
+import sys
+import time
 
 ACTION = "lance_walk"
 FRAME = 2
@@ -8,6 +11,33 @@ GROUP = 0
 EXTENT = (1536, 1034)
 TARGET = "core_lamellar_steel"
 REFERENCE_POSITIVE_ALPHA = 24150
+
+
+def run_observation(cap, np, scope, capture, check, gpu_check, report, *, wait_gpu_entry):
+    if (scope["sourceFrame"], scope["facing"], scope["groupIndex"], scope["contexts"],
+        scope["width"], scope["height"]) != (FRAME,FACING,GROUP,14,*EXTENT):
+        raise ValueError("Exact affected native film scope required")
+    jobs = report.setdefault("jobs", [])
+    if jobs:
+        raise RuntimeError("Only one native frame-2 coverage film per process")
+    observation = report.setdefault("phase2_coverage", {})
+    nonce = f"{os.getpid()}-{time.time_ns()}"
+
+    def before_sampling():
+        if jobs:
+            raise RuntimeError("Only one native frame-2 coverage film per process")
+        wait_gpu_entry(check,gpu_check,report.setdefault("phase2_gpu_entry", {}))
+        jobs.append(dict(label=scope["arm"],nonce=nonce))
+        print("CAT_CATALOGUE_FILM_BEGIN " + nonce,file=sys.stderr,flush=True)
+
+    try:
+        capture(cap,np,before_sampling,observation)
+    finally:
+        if len(jobs) == 1:
+            print("CAT_CATALOGUE_FILM_END " + nonce,file=sys.stderr,flush=True)
+    if len(jobs) != 1 or "coverage" not in observation:
+        raise RuntimeError("Actual bounded render and detached coverage required")
+    check("after_phase2_coverage")
 
 
 class FilmCoverage:
@@ -157,8 +187,16 @@ def capture_current(cap, np, before_sampling, report):
             report["coverage"] = observer.record
 
         before_sampling()
-        with bpy.context.temp_override(scene=cap.s, view_layer=cap.s.view_layers[0]):
-            records, timing = cap._render_arm(film.plan, boxes, "pbr2x", active, field_observer=observe)
+        try:
+            with bpy.context.temp_override(scene=cap.s, view_layer=cap.s.view_layers[0]):
+                records, timing = cap._render_arm(film.plan, boxes, "pbr2x", active, field_observer=observe)
+        except RuntimeError as error:
+            # A fully observed blank tile is valid diagnostic evidence.
+            # It still cannot produce even one packet or a completed bank.
+            if not str(error).startswith("Empty native pbr2x component:") or "coverage" not in report:
+                raise
+            report["blankComponent"] = str(error)
+            return
         if records.keys() != active.keys() or timing["transport"] != "direct" or "coverage" not in report:
             raise ValueError("Current direct film did not return its exact coverage")
         report["timing"] = timing

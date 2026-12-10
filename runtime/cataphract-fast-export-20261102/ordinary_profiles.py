@@ -57,7 +57,7 @@ class OrdinaryProfile:
         'original-depth14-original-only', 'original-depth14-current-only')
     @property
     def split_arm(self):
-        if self.phase1_team:
+        if self.single_film_marker:
             return self.qualification['arm']
         if self.name == 'original-depth14-original-only': return 'original'
         if self.name == 'original-depth14-current-only': return 'current'
@@ -66,6 +66,13 @@ class OrdinaryProfile:
     def phase1_team(self): return self.name in (
         'phase1-team-4-original', 'phase1-team-4-current',
         'phase1-team-5-original', 'phase1-team-5-current')
+    @property
+    def single_film_marker(self):
+        if self.phase1_team:
+            return 'phase1Team'
+        if self.name in ('phase2-coverage-original', 'phase2-coverage-current'):
+            return 'phase2Coverage'
+        return None
     @property
     def tight_memory(self): return self.name == 'original-depth14-tight3'
     @property
@@ -123,7 +130,7 @@ class OrdinaryProfile:
         """Diagnostic-only contract, called at each original scope checkpoint."""
         self.validate_selection(scope)
         need(self.diagnostic, 'Diagnostic validation cannot replace resident bank validation')
-        if self.split_arm is None or self.phase1_team:
+        if self.split_arm is None or self.single_film_marker:
             need('originalDepth14Arm' not in hold, 'Paired/default roles cannot inherit a single-arm selection')
         else:
             need(hold.get('originalDepth14Arm') == self.split_arm,
@@ -143,11 +150,12 @@ class OrdinaryProfile:
              and exact(hold.get('qualificationScope'), self.qualification)
              and exact(hold.get('sameFilmScope'), self.films)
              and hold.get('cyclesConcurrentStatesFactor') == '0.25', 'Exact diagnostic owner and film scope required')
-        if self.phase1_team:
-            self.validate_phase1_hold(hold)
+        if self.single_film_marker:
+            self.validate_single_film_hold(hold)
             selected_gpu_scheduling(hold, scope)
             return
-        need('phase1Team' not in hold, 'Different diagnostic cannot inherit phase 1 TEAM authority')
+        need(all(key not in hold for key in ('phase1Team', 'phase2Coverage')),
+             'Different diagnostic cannot inherit single-film authority')
         selected = 'keeper14' if self.name == 'keeper14' else 'originalDepth14'
         other = 'originalDepth14' if self.name == 'keeper14' else 'keeper14'
         need(hold.get(selected) is True and other not in hold and other + 'Reference' not in hold,
@@ -156,8 +164,10 @@ class OrdinaryProfile:
         need(exact(hold.get(selected + 'Reference'), reference), 'Authenticated historical reference association required')
         selected_gpu_scheduling(hold, scope)
 
-    def validate_phase1_hold(self, hold):
-        need(self.phase1_team and hold.get('phase1Team') == self.name
+    def validate_single_film_hold(self, hold):
+        marker = self.single_film_marker
+        need(marker is not None and hold.get(marker) == self.name
+             and all(key == marker or key not in hold for key in ('phase1Team', 'phase2Coverage'))
              and type(hold.get(self.owner_field)) is dict
              and hold[self.owner_field].get('schema') == self.owner_schema
              and exact(hold.get('qualificationScope'), self.qualification)
@@ -167,7 +177,7 @@ class OrdinaryProfile:
                  'ordinaryResidentOwner', 'residentWindow', 'originalFacingGroups', 'actionReadback',
                  'ordinaryMemoryPreset'))
              and not any(key.lower().startswith('raw') for key in hold),
-             'One exact ordinary phase 1 TEAM film authority required')
+             'One exact ordinary phase 1 TEAM or phase 2 coverage film authority required')
 
     def worker_args(self, paths, source_ref, arm='single'):
         need(self.diagnostic, 'Resident argv belongs to FiniteBankCapability')
@@ -175,6 +185,8 @@ class OrdinaryProfile:
         value = ('--source-ref', source_ref, '--out', str(paths['out']), '--scratch', str(paths['scratch']))
         if self.phase1_team:
             return value + ('--phase1-team', self.name)
+        if self.single_film_marker == 'phase2Coverage':
+            return value + ('--phase2-coverage', self.name)
         return value + ('--depth-arm', arm) if self.depth14 else value + (self.worker_cli,)
 
     def arm_paths(self, paths, arm):
@@ -317,14 +329,29 @@ def _phase1_team_roles():
 
 
 PHASE1_TEAM_ROLES = tuple(_phase1_team_roles())
+PHASE2_COVERAGE_ROLES = tuple(_frozen(f'phase2-coverage-{arm}',
+    dict(workload='phase2-coverage', renderJobs=1, arms=[arm], target='core_lamellar_steel__face_6'),
+    dict(schema='cat-phase2-coverage-film/1', action='lance_walk', sourceFrame=2, facing=6,
+         groupIndex=0, contexts=14, width=1536, height=1034, target='core_lamellar_steel__face_6',
+         samples=64, seed=0, scale=2, renderJobs=1, arm=arm, fullPhase=False, qualityCredit=False),
+    dict(action='lance_walk', phase=2, target='core_lamellar_steel__face_6', maximumContexts=14,
+         renderJobs=1, samples=64, seed=0, scale=2, processArms=[arm]))
+    for arm in ('original', 'current'))
 PROFILES = (RESIDENT2, RESIDENT3, KEEPER14, ORIGINAL_DEPTH14, ORIGINAL_DEPTH14_TIGHT3,
-            ORIGINAL_DEPTH14_ORIGINAL_ONLY, ORIGINAL_DEPTH14_CURRENT_ONLY, *PHASE1_TEAM_ROLES)
+            ORIGINAL_DEPTH14_ORIGINAL_ONLY, ORIGINAL_DEPTH14_CURRENT_ONLY, *PHASE1_TEAM_ROLES, *PHASE2_COVERAGE_ROLES)
 
 
 def phase1_profile_for_actor(hold, selector):
     selected = next((profile for profile in PHASE1_TEAM_ROLES if profile.name == selector), None)
     need(selected is not None, 'Unknown ordinary phase 1 TEAM film')
-    selected.validate_phase1_hold(hold)
+    selected.validate_single_film_hold(hold)
+    return selected
+
+
+def phase2_profile_for_actor(hold, selector):
+    selected = next((profile for profile in PHASE2_COVERAGE_ROLES if profile.name == selector), None)
+    need(selected is not None, 'Unknown ordinary phase 2 coverage film')
+    selected.validate_single_film_hold(hold)
     return selected
 
 

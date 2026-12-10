@@ -1,11 +1,16 @@
 """Offline checks of the affected coverage observer and exact original plan selection."""
+from contextlib import redirect_stderr
+from io import StringIO
+from pathlib import Path
 from types import SimpleNamespace
 import unittest
 
 import numpy as np
 
 from original_facing_group import OriginalFacingGroupPlanner
-from phase2_coverage import EXTENT, FilmCoverage, TARGET, current_film
+from actor_same_film_probe import parse
+from ordinary_profiles import PHASE2_COVERAGE_ROLES, phase2_profile_for_actor, profile_for_scope
+from phase2_coverage import EXTENT, FilmCoverage, TARGET, current_film, run_observation
 
 
 class CoverageTests(unittest.TestCase):
@@ -55,6 +60,45 @@ class CoverageTests(unittest.TestCase):
         plan.height += 1
         with self.assertRaises(ValueError):
             current_film(schedule)
+
+    def test_fixed_profile_binds_exact_hold_and_worker_cli(self):
+        for role in PHASE2_COVERAGE_ROLES:
+            hold = dict(phase2Coverage=role.name, qualificationScope=role.qualification,
+                        sameFilmScope=role.films, cyclesConcurrentStatesFactor="0.25",
+                        ordinaryDiagnosticOwner=dict(schema=role.owner_schema))
+            scope = dict(schema=role.scope_schema, selection=role.selection,
+                         owner=hold["ordinaryDiagnosticOwner"])
+            role.validate_hold(hold, scope, Path.cwd())
+            self.assertIs(profile_for_scope(scope), role)
+            self.assertIs(phase2_profile_for_actor(hold,role.name), role)
+            args = parse([*role.worker_args(dict(out=Path("numeric"),scratch=Path("scratch")),
+                                            "f"*40,role.arms[0]), "--start-token", "START"])
+            self.assertEqual(args.phase2_coverage, role.name)
+            for invalid in (dict(hold,phase1Team="phase1-team-4-current"),
+                            dict(hold,residentWindow={}),dict(hold,rawA0Authority={})):
+                with self.assertRaises(RuntimeError):
+                    phase2_profile_for_actor(invalid,role.name)
+
+    def test_native_marker_claims_one_film_with_detached_coverage(self):
+        scope = PHASE2_COVERAGE_ROLES[1].qualification
+        events, report = [], {}
+
+        def capture(cap,np,before,record):
+            before()
+            events.append("field")
+            record["coverage"] = {"fullFilmPositiveAlpha": 0}
+
+        def admit(*_):
+            events.append("admit")
+
+        with redirect_stderr(StringIO()) as log:
+            run_observation(None,None,scope,capture,events.append,None,report,wait_gpu_entry=admit)
+            with self.assertRaises(RuntimeError):
+                run_observation(None,None,scope,capture,events.append,None,report,wait_gpu_entry=admit)
+        self.assertEqual(events, ["admit","field","after_phase2_coverage"])
+        self.assertEqual(len(report["jobs"]), 1)
+        first,second = log.getvalue().splitlines()
+        self.assertEqual(first.split()[-1],second.split()[-1])
 
 
 if __name__ == "__main__":
