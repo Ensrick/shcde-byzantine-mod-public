@@ -57,9 +57,15 @@ class OrdinaryProfile:
         'original-depth14-original-only', 'original-depth14-current-only')
     @property
     def split_arm(self):
+        if self.phase1_team:
+            return self.qualification['arm']
         if self.name == 'original-depth14-original-only': return 'original'
         if self.name == 'original-depth14-current-only': return 'current'
         return None
+    @property
+    def phase1_team(self): return self.name in (
+        'phase1-team-4-original', 'phase1-team-4-current',
+        'phase1-team-5-original', 'phase1-team-5-current')
     @property
     def tight_memory(self): return self.name == 'original-depth14-tight3'
     @property
@@ -112,7 +118,7 @@ class OrdinaryProfile:
         """Diagnostic-only contract, called at each original scope checkpoint."""
         self.validate_selection(scope)
         need(self.diagnostic, 'Diagnostic validation cannot replace resident bank validation')
-        if self.split_arm is None:
+        if self.split_arm is None or self.phase1_team:
             need('originalDepth14Arm' not in hold, 'Paired/default roles cannot inherit a single-arm selection')
         else:
             need(hold.get('originalDepth14Arm') == self.split_arm,
@@ -132,6 +138,11 @@ class OrdinaryProfile:
              and exact(hold.get('qualificationScope'), self.qualification)
              and exact(hold.get('sameFilmScope'), self.films)
              and hold.get('cyclesConcurrentStatesFactor') == '0.25', 'Exact diagnostic owner and film scope required')
+        if self.phase1_team:
+            self.validate_phase1_hold(hold)
+            selected_gpu_scheduling(hold, scope)
+            return
+        need('phase1Team' not in hold, 'Different diagnostic cannot inherit phase 1 TEAM authority')
         selected = 'keeper14' if self.name == 'keeper14' else 'originalDepth14'
         other = 'originalDepth14' if self.name == 'keeper14' else 'keeper14'
         need(hold.get(selected) is True and other not in hold and other + 'Reference' not in hold,
@@ -140,10 +151,25 @@ class OrdinaryProfile:
         need(exact(hold.get(selected + 'Reference'), reference), 'Authenticated historical reference association required')
         selected_gpu_scheduling(hold, scope)
 
+    def validate_phase1_hold(self, hold):
+        need(self.phase1_team and hold.get('phase1Team') == self.name
+             and type(hold.get(self.owner_field)) is dict
+             and hold[self.owner_field].get('schema') == self.owner_schema
+             and exact(hold.get('qualificationScope'), self.qualification)
+             and exact(hold.get('sameFilmScope'), self.films)
+             and all(key not in hold for key in ('originalDepth14', 'originalDepth14Reference',
+                 'originalDepth14Arm', 'keeper14', 'keeper14Reference', 'gpuScheduling',
+                 'ordinaryResidentOwner', 'residentWindow', 'originalFacingGroups', 'actionReadback',
+                 'ordinaryMemoryPreset'))
+             and not any(key.lower().startswith('raw') for key in hold),
+             'One exact ordinary phase 1 TEAM film authority required')
+
     def worker_args(self, paths, source_ref, arm='single'):
         need(self.diagnostic, 'Resident argv belongs to FiniteBankCapability')
         need(arm in self.arms, 'Exact diagnostic sequence arm required')
         value = ('--source-ref', source_ref, '--out', str(paths['out']), '--scratch', str(paths['scratch']))
+        if self.phase1_team:
+            return value + ('--phase1-team', self.name)
         return value + ('--depth-arm', arm) if self.depth14 else value + (self.worker_cli,)
 
     def arm_paths(self, paths, arm):
@@ -261,8 +287,34 @@ def _single_depth_arm(arm):
 
 ORIGINAL_DEPTH14_ORIGINAL_ONLY = _single_depth_arm('original')
 ORIGINAL_DEPTH14_CURRENT_ONLY = _single_depth_arm('current')
+
+
+def _phase1_team_roles():
+    from phase1_team_observer import FILM_EXTENTS, FILM_GROUPS, SITES
+
+    for entry, (width, height) in FILM_EXTENTS.items():
+        facing, group = int(entry[-1]), FILM_GROUPS[entry]
+        for arm in ('original', 'current'):
+            name = f'phase1-team-{facing}-{arm}'
+            film = dict(action='lance_walk', phase=1, target=entry, maximumContexts=30,
+                        renderJobs=1, samples=64, seed=0, scale=2, processArms=[arm])
+            yield _frozen(name, dict(workload='phase1-team', renderJobs=1, arms=[arm], target=entry),
+                dict(schema='cat-phase1-team-film/1', action='lance_walk', sourceFrame=1,
+                     facing=facing, groupIndex=group, contexts=30, width=width, height=height,
+                     target=entry, targetNativeXY=list(SITES[entry]), samples=64, seed=0, scale=2,
+                     renderJobs=1, arm=arm, fullPhase=False, qualityCredit=False), film)
+
+
+PHASE1_TEAM_ROLES = tuple(_phase1_team_roles())
 PROFILES = (RESIDENT2, KEEPER14, ORIGINAL_DEPTH14, ORIGINAL_DEPTH14_TIGHT3,
-            ORIGINAL_DEPTH14_ORIGINAL_ONLY, ORIGINAL_DEPTH14_CURRENT_ONLY)
+            ORIGINAL_DEPTH14_ORIGINAL_ONLY, ORIGINAL_DEPTH14_CURRENT_ONLY, *PHASE1_TEAM_ROLES)
+
+
+def phase1_profile_for_actor(hold, selector):
+    selected = next((profile for profile in PHASE1_TEAM_ROLES if profile.name == selector), None)
+    need(selected is not None, 'Unknown ordinary phase 1 TEAM film')
+    selected.validate_phase1_hold(hold)
+    return selected
 
 
 def depth_profile_for_actor(hold, depth_arm):

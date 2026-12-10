@@ -29,7 +29,7 @@ from raw_float_mode import need,parsed,pin,pinned,publish,read_regular
 from ordinary_resident_lease import OrdinaryResidentLease,SELECTION,LIMITS,checked_scope,process_image,inner_limits,outer_limits
 import owned_run_native as native
 import resource_safety as safety
-from ordinary_profiles import profile_for_scope, profile_for_cli, RESIDENT2, selected_gpu_scheduling, validate_gpu_scheduling_proof
+from ordinary_profiles import PROFILES, profile_for_scope, profile_for_cli, RESIDENT2, selected_gpu_scheduling, validate_gpu_scheduling_proof
 # Shared retained-census/conflict/VRAM helpers only. No raw entry, authority,
 # lease, pair controller, selector or one-capture counter is invoked here.
 from raw_float_a0_entry import RetainedOuterMembers,observe_host_conflicts,gpu_sample
@@ -398,9 +398,8 @@ class OrdinaryResidentOwner:
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     choices=parser.add_mutually_exclusive_group(required=True)
-    for name in ('resident2','keeper14','original-depth14','original-depth14-tight3',
-                 'original-depth14-original-only','original-depth14-current-only'):
-        choices.add_argument('--ordinary-'+name,action='store_const',const='--ordinary-'+name,dest='selector')
+    for profile in PROFILES:
+        choices.add_argument(profile.cli,action='store_const',const=profile.cli,dest='selector')
     parser.add_argument('--scope',type=Path,required=True);parser.add_argument('--scope-sha',required=True)
     parser.add_argument('--run-root',type=Path,required=True)
     parser.add_argument('--inner-descriptor',type=Path,help=argparse.SUPPRESS)
