@@ -69,3 +69,11 @@ viewport/render draw sets and their projected bounds with the untouched
 original. Each check needs a fresh separately reviewed scope and positive
 retirement. Preserve all prior data, strict depth/TEAM comparisons, approved
 animations and in-game acceptance requirements.
+
+The [affected-film observer](../../phase2_coverage.py) selects the existing
+1536×1034 original-layout film, observes Combined alpha plus weight, depth
+numerator and TEAM before cropping or normalization, and keeps detached counts
+and checksums for all 14 contexts. It has explicit stock and current capture
+adapters. Three offline tests passed field discrimination, extent rejection
+and selection of the existing plan. Native owner wiring and a real matched
+readback are pending.
