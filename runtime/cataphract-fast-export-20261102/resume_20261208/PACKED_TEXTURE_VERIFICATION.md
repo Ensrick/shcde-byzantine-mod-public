@@ -79,3 +79,25 @@ The subsequent game cohort readback identified a changed
 `MamelukVoiceTest.dll` and denied access to two LandscapeFramework DLLs
 among the 244 pinned dependencies. The earlier qualification must be
 refreshed against the readable current cohort before promotion.
+## Matched native control prepared
+
+The next control uses the same committed worker, executable, source snapshot,
+11-view camera plan, texture witness code, sampling, independent owned Job,
+and six source checks for both arms. The scoped hold selects uncached or
+cached packed-byte reads for that worker. Each arm requires its own exact
+independent review and fresh process, memory, GPU and storage admission.
+The measured worker records the mode it actually used. The comparator
+option `--matched-payload-policies` requires the expected arm order, exact
+source and device identity, and all six completed checks before comparing
+the headers, payloads and the four HDR rasters with the original strictness.
+Keep each process's results even if the equality comparison fails.
+
+The focused suite passed 154 tests including the preserved native-log replay.
+Additional CPU checks exercised both hold-bound worker policies and rejected
+missing mode, differing source/device, and omitted guards. Earlier broad
+runs also exposed missing historical Git fixture objects and two stale
+test harnesses for the separate same-film stage. Their logs are retained
+under `_work/cataphract-fast-export-20261102/matched_film_20261209`.
+The failed December 9 render comparison and its original inputs are intact.
+The matched native arms await independent review and appropriate host
+conditions. No larger phase, bank, or installation is qualified here.

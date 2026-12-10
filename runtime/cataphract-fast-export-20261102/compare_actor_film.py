@@ -96,12 +96,28 @@ def sha256_file(stream):
     return digest.hexdigest()
 
 
-def compare_actor_film(baseline, candidate):
+def matched_read_policies(uncached, cached):
+    for mode, receipt in (("uncached", uncached), ("cached", cached)):
+        guard = receipt["canonical_verification"]
+        if (receipt.get("film_payload_verification") != mode or guard["calls"] != 6
+                or guard["guards_skipped"] != 0 or len(guard["rows"]) != 6
+                or any(row["ordinal"] != i or row["complete"] is not True
+                       for i, row in enumerate(guard["rows"], 1))):
+            raise ValueError("Each arm must attest its expected policy and six complete source checks")
+    if (uncached["source_ref"] != cached["source_ref"]
+            or uncached["source_files"] != cached["source_files"]
+            or uncached["gpu_selection"] != cached["gpu_selection"]):
+        raise ValueError("Matched film arms must use the same committed sources and device")
+
+
+def compare_actor_film(baseline, candidate, *, matched_payload_policies=False):
     baseline, candidate = baseline.resolve(), candidate.resolve()
     if baseline == candidate:
         raise ValueError("Use distinct actor runs")
     old, old_packets, old_sha = read_film(baseline)
     new, new_packets, new_sha = read_film(candidate)
+    if matched_payload_policies:
+        matched_read_policies(old, new)
     shared = ("first_plan", "input_files_before", "render_policy", "original_plan_sha256")
     if old_packets.keys() != new_packets.keys() or any(old[key] != new[key] for key in shared):
         raise ValueError("Actor source, camera plan, settings, or views differ")
@@ -124,8 +140,11 @@ def main():
     parser = argparse.ArgumentParser(allow_abbrev=False)
     parser.add_argument("baseline", type=Path)
     parser.add_argument("candidate", type=Path)
+    parser.add_argument("--matched-payload-policies", action="store_true",
+                        help="Require the uncached arm followed by the cached arm of the same source")
     args = parser.parse_args()
-    result = compare_actor_film(args.baseline, args.candidate)
+    result = compare_actor_film(args.baseline, args.candidate,
+                                matched_payload_policies=args.matched_payload_policies)
     print(json.dumps(result, indent=2))
     return 0 if result["exact_packets"] and all(result["raw_film_field_hashes_equal"].values()) else 1
 

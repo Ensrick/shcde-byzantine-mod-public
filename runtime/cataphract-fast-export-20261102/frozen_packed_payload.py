@@ -5,6 +5,9 @@ from dataclasses import dataclass
 import hashlib
 
 _witness = ContextVar("cataphract_packed_texture_witness", default=None)
+_reuse_payloads = ContextVar("cataphract_reuse_packed_texture_payloads", default=True)
+_UNCACHED = object()
+FILM_PAYLOAD_MODES = ("uncached", "cached")
 
 
 def _read_digest(packed, size):
@@ -16,20 +19,35 @@ def _read_digest(packed, size):
 
 def packed_digest(image, packed, *, size=None):
     witness = _witness.get()
-    return _read_digest(packed, size) if witness is None else witness(image, packed, size=size)
+    if witness is None or witness is _UNCACHED:
+        return _read_digest(packed, size)
+    return witness(image, packed, size=size)
+
+
+@contextmanager
+def diagnostic_payload_mode(mode):
+    """Select the read policy for one worker's matched film."""
+    if mode not in FILM_PAYLOAD_MODES or _witness.get() is not None:
+        raise ValueError("Select a diagnostic read policy before catalogue verification")
+    token = _reuse_payloads.set(mode == "cached")
+    try:
+        yield
+    finally:
+        _reuse_payloads.reset(token)
 
 
 @contextmanager
 def catalogue_payload_witness():
     if _witness.get() is not None:
         raise ValueError("A packed-image verification is already active")
-    witness = _PackedPayloadWitness()
+    witness = _PackedPayloadWitness() if _reuse_payloads.get() else _UNCACHED
     token = _witness.set(witness)
     try:
-        yield witness
+        yield None if witness is _UNCACHED else witness
     finally:
         _witness.reset(token)
-        witness.clear()
+        if witness is not _UNCACHED:
+            witness.clear()
 
 
 @dataclass(frozen=True)

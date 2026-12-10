@@ -406,6 +406,10 @@ def authorize():
     hold = safety.require_released_hold()
     safety.load_work_envelope(hold).validate_pilot(Path(__file__).relative_to(ROOT).as_posix(), file_sha(__file__),
         budget=MAX_JOB_BYTES, resident=RESIDENT_BYTES, timeout=MAX_SECONDS, blender_threads=2, cycles_allocation_log=True)
+    from frozen_packed_payload import FILM_PAYLOAD_MODES
+    mode = hold.get("filmPayloadVerification")
+    need(mode in FILM_PAYLOAD_MODES, "Independently scoped film payload read policy required")
+    return mode
 
 
 def main():
@@ -413,7 +417,7 @@ def main():
     for name in ("start-token", "out", "scratch"): parser.add_argument("--"+name, type=Path, required=True)
     parser.add_argument("--source-ref", required=True)
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else None)
-    authorize()  # Current tiny-only authority must refuse before input/START/native work.
+    payload_mode = authorize()  # Refuse before input/START/native work.
     split = sys.argv.index("--")
     need(sys.argv[1:split] == ["--background", "--factory-startup", "-t", "2", "--python-exit-code", "1",
         "--debug-cycles", "--verbose", "3", "--python", str(Path(__file__).resolve())],
@@ -454,7 +458,9 @@ def main():
         active = [d for d in selection["devices"] if d["use"]]
         need(len(active) == 1 and active[0]["type"] == "OPTIX" and active[0]["name"] == GPU_NAME,
             "Exactly one qualified RTX3080Ti OptiX device required")
-        result = run_slice(bpy, np, out, scratch, stage, role, check=check)
+        from frozen_packed_payload import diagnostic_payload_mode
+        with diagnostic_payload_mode(payload_mode):
+            result = run_slice(bpy, np, out, scratch, stage, role, check=check)
         result["gpu_selection"] = selection
         with (out.parent/"stderr.log").open("rb") as stream:
             raw = stream.read(MAX_LOG_BYTES+1)
@@ -472,6 +478,7 @@ def main():
             result["output_allocated_bytes"] = check_output(out, scratch, unit)
         except BaseException as error: result["errors"].append("final source/output bookend: "+repr(error))
         result.update(source_ref=args.source_ref, source_files=pins, hard_job_bytes=budget, resident_estimate_bytes=RESIDENT_BYTES,
+            film_payload_verification=payload_mode,
             memory_startup=startup, stage_memory=stage.summary(), timing_scope="Nested QA-inclusive wall spans; native_sampling alone is sampling",
             clock=dict(perf_counter=clock_info("perf_counter"), inherited_monotonic=clock_info("monotonic")))
         result["complete"] = bool(result["complete"] and not result["errors"] and not result["cleanup_errors"])

@@ -10,11 +10,12 @@ import time
 
 import run_tiny_render_stage as stage
 from catalogue_slice_probe import gpu_entry_check
+from frozen_packed_payload import FILM_PAYLOAD_MODES
 from hybrid_batch_probe import pin_sources, source_paths
 
 HERE, ROOT, WORK, GIB = stage.HERE, stage.ROOT, stage.WORK, stage.GIB
 WORKER = HERE / "catalogue_slice_probe.py"
-WORKER_SHA = "b8007db42f2e5dcb5f371bc067b092596fc26b3f9b2c8fd672f50900e140d48b"
+WORKER_SHA = "70b06cd460004fc398177849a01fb56f173c20054de6bf753382294e7dde77e5"
 ARCHIVE = WORK / "full_catalogue_20261104T201802Z/numeric"
 HISTORICAL = WORK / "root/LATEST_ACTOR_SLICE.json"
 HISTORICAL_SHA = "ca9916b43d6fe96a608ed2154508d358db0441bdc5b9232da7fcb255a560e5c4"
@@ -78,13 +79,15 @@ def qualified_inputs(source):
     return pins
 
 
-def released_hold(source, review_hash):
+def released_hold(source, review_hash, payload_mode):
+    need(payload_mode in FILM_PAYLOAD_MODES, "Select one exact film payload policy")
     envelope = dict(schema="cat-actor-single-film-work-envelope/1", stage="actor-single-film",
         maxJobBytes=JOB, maxResidentBytes=RESIDENT, maxTimeoutSeconds=DEADLINE,
         blenderThreads=2, cyclesAllocationLog=True,
         allowedWorkers=[dict(path=WORKER.relative_to(ROOT).as_posix(), sha256=WORKER_SHA)])
     scoped = dict(schema="cat-export-resource-safety-hold/1", active=False, authoritySource=source,
         priorHoldSha256=stage.HOLD_SHA, safetyReviewSha256=review_hash, workEnvelope=envelope,
+        filmPayloadVerification=payload_mode,
         reason="One original phase96 film, first 11 views, using the sealed approved snapshot.",
         recordedUtc=datetime.now(timezone.utc).isoformat())
     stage.supervise.resource_safety.load_work_envelope(scoped)
@@ -198,7 +201,8 @@ def run_stage(source, probe, windows, run, control, restrictive, scoped, pins):
     film = json.loads((run / "numeric/CATALOGUE_SLICE.json").read_bytes())
     need(film["complete"] is True and film["phase"] == 96 and film["expected_views"] == 11
          and film["render_calls"] == 1 and film["native_sampling"]["verified"] is True
-         and film["source_ref"] == source and film["complete_bank"] is False,
+         and film["source_ref"] == source and film["complete_bank"] is False
+         and film["film_payload_verification"] == json.loads(scoped)["filmPayloadVerification"],
          "One actual approved actor film did not pass")
 
 
@@ -207,6 +211,7 @@ def main():
     parser.add_argument("--preflight", action="store_true")
     parser.add_argument("--source")
     parser.add_argument("--review", type=Path)
+    parser.add_argument("--payload-mode", choices=FILM_PAYLOAD_MODES)
     args = parser.parse_args()
     probe, windows = stage.supervise.MemoryProbe(), stage.supervise.legacy.Windows()
     if args.preflight:
@@ -214,10 +219,13 @@ def main():
         return
     source = args.source
     need(source is not None and len(source) == 40 and all(c in "0123456789abcdef" for c in source)
-         and args.review is not None, "Exact committed source and independent review required")
+         and args.review is not None and args.payload_mode is not None,
+         "Exact committed source, film payload mode and independent review required")
     review_bytes = args.review.read_bytes()
     review = json.loads(review_bytes)
     need(review.get("approved") is True and review.get("stage") == "actor-single-film"
+         and review.get("filmPayloadVerification") == args.payload_mode
+         and review.get("sourceRef") == source
          and review.get("launcherSha256") == stage.file_sha(Path(__file__))
          and review.get("stageHelperSha256") == STAGE_HELPER_SHA
          and review.get("workerSha256") == WORKER_SHA
@@ -232,7 +240,7 @@ def main():
         "frozen_packed_payload.py", "frozen_shader_fields.py", "frozen_catalogue.py", "variant_materials.py")}
     need(review.get("packedWitnessSourceSha256") == native_helpers,
          "Independent review does not bind the exact packed texture witness and its consumers")
-    scoped = released_hold(source, stage.sha(review_bytes))
+    scoped = released_hold(source, stage.sha(review_bytes), args.payload_mode)
     run = WORK / ("actor_film_stage_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
     control = WORK / "root" / run.name
     storage = ROOT.parent / ".storage-maintenance/ai_storage_maintenance.py"

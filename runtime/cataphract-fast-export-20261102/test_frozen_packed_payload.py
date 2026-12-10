@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import unittest
 
 import frozen_shader_fields
-from frozen_packed_payload import catalogue_payload_witness, packed_digest
+from frozen_packed_payload import catalogue_payload_witness, diagnostic_payload_mode, packed_digest
 import variant_materials
 
 
@@ -112,6 +112,41 @@ class CataloguePayloadChecks(unittest.TestCase):
                     self.fail("Unexpected nested payload witness")
             variant_materials._image(image)
         self.assertEqual(image.packed_file.reads, 1)
+
+    def test_matched_uncached_and_cached_reads_emit_same_witnesses(self):
+        image = self.image
+        observed = {}
+        for mode in ("uncached", "cached"):
+            image.packed_file.reads = 0
+            with diagnostic_payload_mode(mode), catalogue_payload_witness():
+                observed[mode] = [frozen_shader_fields.image_state(image),
+                                  variant_materials._image(image)]
+            self.assertEqual(image.packed_file.reads, 2 if mode == "uncached" else 1)
+        self.assertEqual(observed["uncached"], observed["cached"])
+
+    def test_diagnostic_mode_restores_default_after_failure(self):
+        with self.assertRaisesRegex(RuntimeError, "stop"):
+            with diagnostic_payload_mode("uncached"):
+                raise RuntimeError("stop")
+        with catalogue_payload_witness() as witness:
+            self.assertIsNotNone(witness)
+            with self.assertRaisesRegex(ValueError, "before catalogue"):
+                with diagnostic_payload_mode("uncached"):
+                    self.fail("Changed read policy inside a live verification")
+
+    def test_diagnostic_mode_requires_exact_policy(self):
+        with self.assertRaisesRegex(ValueError, "diagnostic read policy"):
+            with diagnostic_payload_mode(None):
+                self.fail("Missing read policy accepted")
+
+    def test_uncached_verification_cannot_switch_policy_or_nest(self):
+        with diagnostic_payload_mode("uncached"), catalogue_payload_witness():
+            with self.assertRaisesRegex(ValueError, "before catalogue"):
+                with diagnostic_payload_mode("cached"):
+                    self.fail("Changed policy inside an uncached verification")
+            with self.assertRaisesRegex(ValueError, "already active"):
+                with catalogue_payload_witness():
+                    self.fail("Nested an uncached verification")
 
 
 if __name__ == "__main__":
