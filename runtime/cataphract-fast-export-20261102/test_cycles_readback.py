@@ -109,7 +109,7 @@ class FakeJobs:
                     instance.__del__()
                 render._engine = value
 
-        self.layer = NS(name="OwnedLayer", as_pointer=lambda: 21)
+        self.layer = NS(name="OwnedLayer", as_pointer=lambda: 21, use_pass_z=True)
         self.scene = NS(name="OwnedScene", as_pointer=lambda: 20,
                         view_layers=[self.layer], render=Render())
         self.factory = NS(as_pointer=lambda: 10)
@@ -176,6 +176,7 @@ class FakeJobs:
             self.operator_calls += 1
             assert kwargs == dict(scene=self.scene.name, layer=self.layer.name, write_still=False)
             assert self.context.scene is self.scene and self.context.view_layer is self.layer
+            self.events.append(("depth_enabled_at_render", self.layer.use_pass_z))
             if self.instance is None:
                 self.instance = self.registry[subject.ENGINE_ID]()
             dg = NS(mode="RENDER", scene=self.scene)
@@ -328,6 +329,34 @@ class PostprocessProofTests(unittest.TestCase):
 
 
 class ManagerTests(unittest.TestCase):
+    def test_opt_in_omits_only_unused_depth_and_restores_after_failure(self):
+        fake = FakeJobs()
+        with fake.manager() as manager:
+            baseline, _ = manager.render()
+        with self.assertRaisesRegex(RuntimeError, "controlled post-render error"):
+            with fake.manager(omit_builtin_depth=True) as manager:
+                self.assertIs(fake.layer.use_pass_z, False)
+                candidate, receipt = manager.render()
+                self.assertIs(receipt["builtin_depth_omitted"], True)
+                for before, after in zip(baseline, candidate, strict=True):
+                    np.testing.assert_array_equal(before, after)
+                raise RuntimeError("controlled post-render error")
+        self.assertIs(fake.layer.use_pass_z, True)
+        self.assertEqual([event[1] for event in fake.events
+                          if isinstance(event, tuple) and event[0] == "depth_enabled_at_render"],
+                         [True, False])
+
+    def test_omission_refuses_compositor_and_pre_render_flag_drift(self):
+        fake = FakeJobs()
+        with self.assertRaisesRegex(RuntimeError, "requires direct readback"):
+            fake.manager(diagnostic_compositor=True, omit_builtin_depth=True)
+        with fake.manager(omit_builtin_depth=True) as manager:
+            fake.layer.use_pass_z = True
+            with self.assertRaisesRegex(RuntimeError, "Built-in Depth setting changed"):
+                manager.render()
+        self.assertEqual(fake.operator_calls, 0)
+        self.assertIs(fake.layer.use_pass_z, True)
+
     def test_diagnostic_bool_refuses_before_signature_probe_or_mutation(self):
         fake = FakeJobs()
         for value in (0, 1, None, "true", [], object(), np.bool_(True)):

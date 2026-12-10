@@ -120,8 +120,11 @@ class CyclesReadback:
     engine_id=ENGINE_ID
 
     def __init__(self,bpy,np,cycles,scene,view_layer,*,max_pixels=MAX_PIXELS,stage=None,pre_close=None,
-                 diagnostic_compositor=False,postprocess_capability=None,original_facing_groups=False):
+                 diagnostic_compositor=False,postprocess_capability=None,original_facing_groups=False,
+                 omit_builtin_depth=False):
         require(type(diagnostic_compositor) is bool,"diagnostic_compositor must be an exact bool")
+        require(type(omit_builtin_depth) is bool and not (omit_builtin_depth and diagnostic_compositor),
+                "Omitting built-in Depth requires direct readback without a compositor")
         require(diagnostic_compositor or postprocess_capability is None,"Capability is diagnostic-only")
         if postprocess_capability is not None:
             from postprocess_capability import require_capability
@@ -138,6 +141,7 @@ class CyclesReadback:
         self.pre_close=pre_close;self._preclose_checked=False
         self.signature=official_signature(bpy,cycles);self.stock=cycles.CyclesRender
         self._diagnostic_compositor=diagnostic_compositor
+        self._omit_builtin_depth=omit_builtin_depth
         self._postprocess_capability=postprocess_capability
         if postprocess_capability is not None:postprocess_capability.recheck(self.signature)
         if diagnostic_compositor:self._postprocess_flag()
@@ -230,7 +234,12 @@ class CyclesReadback:
                     official.render_frame_finish(self);owner._finishes+=1;owner._job["finish_calls"]+=1
                     require(owner._fields is None,"Duplicate native pass delivery")
                     options={} if not owner._original_facing_groups else dict(max_pixels=owner.max_pixels)
-                    owner._fields=read_native_passes(self.get_result(),owner._job["extent"],owner.layer.name,owner.np,**options)
+                    result=self.get_result()
+                    owner._fields=read_native_passes(result,owner._job["extent"],owner.layer.name,owner.np,**options)
+                    if owner._omit_builtin_depth:
+                        require(result.layers[0].passes.get("Depth") is None,
+                                "Native result retained the unused built-in Depth pass")
+                        owner._job["builtin_depth_omitted"]=True
                     owner._job.update(engine_pointer=pointer(self),outer_session_handle=int(self.session),
                         constructor_generation=self._cat_generation,constructors=owner._constructors,
                         inner_session_reuse_directly_observed=False)
@@ -247,10 +256,13 @@ class CyclesReadback:
         render=self.scene.render
         require(render.engine=="CYCLES" and render.threads_mode=="FIXED" and render.threads==2,
                 "Owned stock-Cycles scene with two fixed threads required")
+        if self._omit_builtin_depth:
+            require(self.layer.use_pass_z is True, "Original enabled built-in Depth required before omission")
         self._saved=dict(engine=render.engine,**{name:getattr(render,name) for name in SAVED_FLAGS})
         self._type=self._make_type()
         try:
             self.bpy.utils.register_class(self._type)
+            if self._omit_builtin_depth:self.layer.use_pass_z=False
             render.use_compositing=self._diagnostic_compositor;render.use_sequencer=False;render.use_persistent_data=True
             render.engine=ENGINE_ID  # Never repeat this setter between render jobs.
             self._entered=True
@@ -269,6 +281,8 @@ class CyclesReadback:
         require(r.engine==ENGINE_ID and r.use_persistent_data
                 and r.use_compositing is self._diagnostic_compositor and not r.use_sequencer,
                 "Owned readback scene flags changed")
+        if self._omit_builtin_depth:
+            require(self.layer.use_pass_z is False, "Built-in Depth setting changed during direct readback")
         require(r.threads_mode=="FIXED" and r.threads==2 and r.resolution_percentage==100
                 and not r.use_border and not r.use_crop_to_border,"Exact uncropped two-thread film required")
         extent=(r.resolution_x,r.resolution_y)
@@ -317,6 +331,9 @@ class CyclesReadback:
         # persistent render data. Stock __del__/official.free owns native release.
         r.engine=self._saved["engine"]
         for name in SAVED_FLAGS:setattr(r,name,self._saved[name])
+        if self._omit_builtin_depth:
+            self.layer.use_pass_z=True
+            require(self.layer.use_pass_z is True,"Built-in Depth setting did not restore")
         if current is self._type:self.bpy.utils.unregister_class(self._type)
         require(registered_engine(self.bpy,ENGINE_ID) is None and registered_engine(self.bpy,"CYCLES") is self.stock,
                 "Readback/stock engine registry cleanup failed")

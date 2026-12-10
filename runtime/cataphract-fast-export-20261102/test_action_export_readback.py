@@ -88,7 +88,7 @@ class Tests(unittest.TestCase):
                     if isinstance(n, ast.FunctionDef) and n.name == 'main')
         node = next(n for n in main.body if isinstance(n, ast.ClassDef) and n.name == 'Capture')
         namespace = dict(need=subject.need,cleanup_progress=None,clear_owned_snapshot=lambda *a, **k: dict(complete=True),
-            bpy=NS(data=NS(objects=[], meshes=[])), identity=lambda: self.main)
+            bpy=NS(data=NS(objects=[], meshes=[])), identity=lambda: self.main, nullcontext=subject.nullcontext)
         exec(compile(ast.Module(body=[node], type_ignores=[]), subject.__file__, 'exec'), namespace)
         wrapper = namespace['Capture'].__new__(namespace['Capture'])
         wrapper.capture, wrapper.boundary = inner, None
