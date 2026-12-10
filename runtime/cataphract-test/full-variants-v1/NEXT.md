@@ -191,8 +191,20 @@ A later readback found a changed MamelukVoiceTest DLL and two unreadable
 LandscapeFramework DLLs. Refresh qualification using the current dependency
 cohort before packaging.
 
-The 2026-12-10 exact-path recheck confirmed the MamelukVoiceTest DLL change
-and Windows access-denied errors on both previously pinned LandscapeFramework
-DLLs. The current installed Cataphract DLL still matches `3db60705f6b7…`.
+The 2026-12-10 recheck read all 244 installed DLLs with the approved
+read-only access. It confirmed the MamelukVoiceTest change and matched the
+two previously inaccessible LandscapeFramework DLLs to their earlier
+hashes. The installed Cataphract DLL still matches `3db60705f6b7…`.
 Read-only evidence is
-`_work/cataphract-warm-prefix-20261210/DEPENDENCY_READBACK_2.json`.
+`_work/cataphract-warm-prefix-20261210/DEPENDENCY_READBACK_3.json`.
+
+The [refreshed offline qualification](../../../_work/cataphract-full-variants-20261028/runtime_checks_9/qualification.json)
+passed all nine gates on source `f8c317bb0252bb17e788aa16e4caf46ed1d61bbf`.
+It exported 71 committed sources and pinned the 244 DLL cohort. The
+official currency gate matched installed Script Extender 2.15.2. The
+candidate ABI matched all 370 native locations with zero warnings and
+zero errors. Candidate SHA-256 is
+`108e2256b1696b7ab19741d20e4e7facb2eae60e110598fb46607c54f26e2fa7`.
+Check the current cohort again before packaging. This is offline candidate
+qualification. Bank closure, installation and actual silent native checks
+remain pending.
