@@ -130,13 +130,15 @@ requires actual completion, renderer retirement, native log replay and the
 decoded target packet. Offline tests cover both facings and both renderer
 paths.
 
-The independently reviewed original and current phase 1 facing-4 jobs
-closed and restored the restrictive hold. The complete decoded shield
-packets matched in RGB, alpha, TEAM and depth. Both targets encoded TEAM
-`14272` even though their raw TEAM values differed by one float32 step.
-The historical original encoded `14271`. Sampling took 0.197 and 0.185
-seconds within 191.72 and 214.43 seconds of wall time. The facing-5 pair
-remains separate.
+Both independently reviewed phase 1 shield pairs closed and restored the
+restrictive hold. At facing 4 the complete decoded shield packets match.
+At facing 5 the target TEAM differs by one packed word, `15096` original
+and `15095` current. Both sites show an adjacent float32 pair in the raw
+TEAM field with exact alpha, weight and depth. Full facing-5 packet
+comparison found one RGB word and one TEAM word different, with exact
+alpha and depth. Each film took 0.185–0.441 seconds of GPU sampling
+within 191.72–215.13 seconds of guarded wall time. Preserve these pairs.
+They qualify the measured samples and do not authorize broad export.
 
 The two saved walking frames contain 14,597 one-millimeter depth
 changes. Five of those affect the relative depth or equality of a pair
