@@ -306,3 +306,49 @@ The profile does not support simplifying approved model geometry by itself.
 The measured source reads and the separate prior compact-scene evidence
 give us bounded baselines for testing ways to reduce that work.
 The full variant install remains pending.
+
+## Production handoff measurement
+
+Source `f605d1827c` records the original phase-2, facing-6 film before
+cropping, checks native alpha against the normalized callback and checks
+RGBA, depth and TEAM against the immutable encoder input. The record
+identifies every blank native tile and the first changed handoff when
+present. It saves counts, origins and digests for fourteen tiles. It keeps
+the existing coverage rejection and reports a successful phase spool
+separately from owner closure and packet quality. Render settings, source
+art and approved animation data are the same.
+
+All 99 focused checks passed. The isolated CPU readiness job authenticated
+107 exact sources and closed in 1.985 seconds. Its result SHA-256 starts
+`5bfdc42c50fa`. The independently reviewed native binding
+`09afec74ae65` and wrapper `3800384a5e78` are under
+`_work/cataphract-production-handoff-20261210`. Use that exact package
+only while all four output leaves are fresh and the existing resource
+and ownership checks pass. An expired preflight watch consumes no run.
+The previously run 11- and 55-film diagnostic bindings are consumed.
+
+The old frozen `mace_walk` logs record a median of 121.10 seconds across
+128 completed source frames. The two retained faster `lance_walk` samples
+took 30.58 and 41.88 seconds including encoding and phase publication.
+They are measurements of two different workloads, so they do not establish
+a general speedup. Applying the current 24-call schedule to the 1,271
+remaining frames would mean 30,504 Blender submissions and 752,432 color
+component views. At the measured 8.50–8.69 seconds of sampling per walking
+frame, sampling alone would be about three hours if those two samples
+were representative of everything left. That extrapolation excludes
+startup, synchronization, encoding, validation and installation.
+
+The earlier window spent another 42.09 seconds on four image inventory
+checks, each hashing 968,121,356 packed bytes. Consolidation would need to
+preserve each protection boundary. A read-only benchmark on the approved
+241,560,399-byte walk scene found median full SHA-256 reads of 0.214,
+0.177 and 0.191 seconds with 64 KiB, 256 KiB and 1 MiB blocks. All nine
+hashes matched. The result `c7d016137411` is preserved. Those measurements
+do not justify spending a new native run on a read-buffer change.
+
+The large time reduction has to come from fewer render submissions or
+less rendering work per submission while maintaining complete coverage
+and decoded depth and TEAM fidelity. Earlier blanket recoloring and
+one-times-resolution controls failed measured quality checks. Continue
+from actual component or scene timing and compare any narrower change
+against original packets and the production compositor.
