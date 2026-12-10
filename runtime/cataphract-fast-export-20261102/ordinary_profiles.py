@@ -76,9 +76,14 @@ class OrdinaryProfile:
     def resident_bytes(self): return self.memory_preset['estimatedResidentBytes'] if self.tight_memory else 4*GIB
 
     @property
-    def diagnostic(self): return self.name != 'resident2'
+    def diagnostic(self): return self.name not in ('resident2', 'resident3')
     @property
     def selection(self): return json.loads(self.selection_json)
+    @property
+    def resident_window(self):
+        need(not self.diagnostic, 'A diagnostic has no resident bank window')
+        selection = self.selection
+        return dict(action=selection['action'], maxPhases=selection['maxPhases'])
     @property
     def qualification(self): return json.loads(self.qualification_json)
     @property
@@ -252,6 +257,7 @@ def _frozen(name, selection, qualification=None, films=None, *, memory=None):
 
 
 RESIDENT2 = _frozen('resident2', dict(action='lance_walk', maxPhases=2, originalFacingGroups=True, actionReadback=True))
+RESIDENT3 = _frozen('resident3', dict(RESIDENT2.selection, maxPhases=3))
 KEEPER14 = _frozen('keeper14', dict(workload='keeper14', renderJobs=6),
     dict(schema='cat-original-keeper14-control/1', action='lance_walk', sourceFrame=0, facings=[2,3,2],
          groupIndex=0, contexts=14, width=1536, maximumFilmPixels=2097152, renderJobs=6, keepersPerMesh=2,
@@ -311,7 +317,7 @@ def _phase1_team_roles():
 
 
 PHASE1_TEAM_ROLES = tuple(_phase1_team_roles())
-PROFILES = (RESIDENT2, KEEPER14, ORIGINAL_DEPTH14, ORIGINAL_DEPTH14_TIGHT3,
+PROFILES = (RESIDENT2, RESIDENT3, KEEPER14, ORIGINAL_DEPTH14, ORIGINAL_DEPTH14_TIGHT3,
             ORIGINAL_DEPTH14_ORIGINAL_ONLY, ORIGINAL_DEPTH14_CURRENT_ONLY, *PHASE1_TEAM_ROLES)
 
 

@@ -33,6 +33,24 @@ import ordinary_resident_lease as L
 
 
 class Descriptors(unittest.TestCase):
+    def test_resident3_is_a_fixed_additive_bank_profile(self):
+        profile = P.RESIDENT3
+        self.assertIs(P.profile_for_cli('--ordinary-resident3'), profile)
+        self.assertFalse(profile.diagnostic)
+        self.assertEqual(profile.resident_window, dict(action='lance_walk', maxPhases=3))
+        self.assertEqual(profile.limits, P.RESIDENT2.limits)
+        self.assertEqual(profile.worker, P.RESIDENT2.worker)
+        self.assertEqual(profile.arms, P.RESIDENT2.arms)
+        self.assertEqual(profile.output_cap, P.RESIDENT2.output_cap)
+        self.assertEqual(profile.control_cap, P.RESIDENT2.control_cap)
+        self.assertEqual(P.RESIDENT2.resident_window, dict(action='lance_walk', maxPhases=2))
+        for schema, selection in ((P.RESIDENT2.scope_schema, profile.selection),
+                                  (profile.scope_schema, P.RESIDENT2.selection)):
+            with self.subTest(schema=schema), self.assertRaises(RuntimeError):
+                P.profile_for_scope(dict(schema=schema, selection=selection))
+        with self.assertRaises(RuntimeError):
+            _ = P.ORIGINAL_DEPTH14.resident_window
+
     def test_tight3_named_preset_preserves_standard_defaults_and_exact_film_contract(self):
         tight=P.ORIGINAL_DEPTH14_TIGHT3
         self.assertIs(P.profile_for_cli('--ordinary-original-depth14-tight3'),tight)

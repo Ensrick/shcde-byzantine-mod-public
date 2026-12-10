@@ -1,4 +1,4 @@
-"""Ordinary lance-walk resident2 retained-parent lease; no Raw/A0 authority.
+"""Ordinary lance-walk retained-parent lease; no Raw/A0 authority.
 
 The independent parent retains the sole anonymous outer Job handle. This lease
 opens only a read-only parent process proof. Before asset START, both owners
@@ -42,7 +42,7 @@ def checked_scope(scope,safety):
     limits=profile.limits
     need(type(scope)is dict and set(scope)==keys
          and scope['schema']==profile.scope_schema and exact(scope['selection'],profile.selection) and exact(scope['limits'],limits),
-         'Exact ordinary resident2 scope; no unknown role fields')
+         'Exact ordinary scope; no unknown role fields')
     need(all(type(scope['limits'][key])is int for key in limits), 'Exact ordinary limit scalar types required')
     if not profile.diagnostic:
         need(type(scope['selection']['maxPhases'])is int and scope['selection']['originalFacingGroups']is True
@@ -55,7 +55,7 @@ def checked_scope(scope,safety):
     else:
         need('originalDepth14Arm' not in hold and 'ordinaryDiagnosticOwner' not in hold and 'ordinaryMemoryPreset' not in hold and 'rawFloatWitness'not in hold and 'rawFloatOwner'not in hold
              and hold.get('originalFacingGroups')is True and hold.get('actionReadback')is True
-             and hold.get('residentWindow')==dict(action='lance_walk',maxPhases=2)
+             and exact(hold.get('residentWindow'),profile.resident_window)
              and hold.get('cyclesConcurrentStatesFactor')=='0.25','Ordinary selector cannot inherit raw or alternate action policy')
     owner=scope['owner']
     expected_owner={'schema','entry','lease','supervisor','native','sharedHelpers'}
@@ -172,13 +172,15 @@ class OrdinaryResidentLease:
             self._pilot=pilot;return
         need(type(pilot)is supervise.PilotSupervisor and self.scope['owner']['supervisor']==pin(supervise.__file__)
              and self._pilot is None and type(cap)is FiniteBankCapability and type(cap.resident_window)is ResidentWindow
-             and cap.action=='lance_walk' and cap.maximum==2 and cap.resident_window.record==dict(action='lance_walk',maxPhases=2)
+             and exact(dict(action=cap.action,maxPhases=cap.maximum),self.profile.resident_window)
+             and exact(cap.resident_window.record,self.profile.resident_window)
+             and cap.copy_manifest is None and cap.closed_checkpoint_proof is None
              and cap.original_facing_groups is True and cap.action_readback is True and cap.cooperative_memory is True
              and cap.raw_a0_authority is None and cap.raw_float_witness_spec is None
              and pilot.raw_guardian is None and pilot.raw_a0_authority is None and pilot._raw_initial_request is None
              and pilot.adaptive_memory is True and pilot.budget==6*GIB and pilot.resident==4*GIB and pilot.timeout==300
              and pilot.blender_threads==2 and pilot.cycles_allocation_log is True and cap.source_ref==self.scope['sourceRef'],
-             'One exact ordinary resident2 pilot; raw/default/unknown scopes refuse')
+             'One exact ordinary resident pilot; raw/default/unknown scopes refuse')
         expected={key:Path(value).resolve() for key,value in self.scope['paths'].items()}
         need(cap.paths==expected and pilot.run==cap.run==expected['out'].parent
              and pilot.worker==Path(self.scope['owner']['supervisor']['path']).with_name('action_export.py')

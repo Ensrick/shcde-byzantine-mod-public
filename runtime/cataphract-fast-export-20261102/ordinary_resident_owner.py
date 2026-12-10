@@ -139,8 +139,9 @@ def controller(scope,scope_pin,descriptor):
                 timeout=300,blender_threads=2,cycles_allocation_log=True,adaptive_memory=True,ordinary_guardian=lease,
                 pin=lambda path: batch.verify_source(path,scope['sourceRef']))
         else:
-            cap=FiniteBankCapability(paths['out'].parent,**paths,source_ref=scope['sourceRef'],action='lance_walk',max_phases=2,
-                action_readback=True,cooperative_memory=True,resident_window=ResidentWindow('lance_walk',2),original_facing_groups=True,
+            window=ResidentWindow.read(profile.resident_window)
+            cap=FiniteBankCapability(paths['out'].parent,**paths,source_ref=scope['sourceRef'],action=window.action,max_phases=window.max_phases,
+                action_readback=True,cooperative_memory=True,resident_window=window,original_facing_groups=True,
                 metadata_oracle=WORK/'image_key_oracle_20261103T064321Z/numeric/ORACLE.json',verify_source=batch.verify_source)
             pilot=supervise.PilotSupervisor(paths['out'].parent,HERE/'action_export.py',cap.args,job_gib=6,resident_gib=4,
                 timeout=300,blender_threads=2,cycles_allocation_log=True,bank_capability=cap,adaptive_memory=True,ordinary_guardian=lease)

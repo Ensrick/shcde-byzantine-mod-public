@@ -77,6 +77,48 @@ class WindowsBoundary:
 
 
 class LeaseTests(unittest.TestCase):
+    def test_resident3_requires_its_own_scope_hold_and_exact_capability(self):
+        previous = self.pilot()
+        profile = sys.modules['ordinary_profiles'].profile_for_cli('--ordinary-resident3')
+        self.assertEqual(profile.limits, LEASE.LIMITS)
+        self.assertFalse(profile.diagnostic)
+        self.assertEqual(profile.selection, dict(LEASE.SELECTION, maxPhases=3))
+        self.scope.update(schema=profile.scope_schema, selection=profile.selection)
+        with self.assertRaisesRegex(RuntimeError, 'alternate action policy'):
+            LEASE.checked_scope(self.scope, self.safety)
+        self.hold['residentWindow']['maxPhases'] = 3
+        self.descriptor['selection'] = profile.selection
+        self.scope_path.write_text(json.dumps(self.scope), encoding='utf-8')
+        self.descriptor['scope'] = LEASE.pin(self.scope_path)
+        self.rewrite_descriptor()
+        lease = self.lease()
+        with self.assertRaisesRegex(RuntimeError, 'resident pilot'):
+            lease.bind_pilot(previous)
+        for field in ('copy_manifest', 'closed_checkpoint_proof'):
+            candidate = self.pilot()
+            setattr(candidate.bank_capability, field, self.root/'stale.json')
+            with self.subTest(field=field), self.assertRaisesRegex(RuntimeError, 'resident pilot'):
+                lease.bind_pilot(candidate)
+        current = self.pilot()
+        lease.bind_pilot(current)
+        self.assertEqual(current.bank_capability.maximum, 3)
+        self.assertEqual(current.bank_capability.resident_window.record, self.hold['residentWindow'])
+        self.assertIsNone(current.bank_capability.closed_checkpoint_proof)
+        self.assertIsNone(current.bank_capability.copy_manifest)
+
+    def test_resident3_rejects_untyped_window_and_extra_diagnostic_role(self):
+        profile = sys.modules['ordinary_profiles'].profile_for_cli('--ordinary-resident3')
+        self.scope.update(schema=profile.scope_schema, selection=profile.selection)
+        for window in (dict(action='lance_walk', maxPhases=3.0), dict(action='mace_walk', maxPhases=3),
+                       dict(action='lance_walk', maxPhases=4)):
+            self.hold['residentWindow'] = window
+            with self.subTest(window=window), self.assertRaisesRegex(RuntimeError, 'alternate action policy'):
+                LEASE.checked_scope(self.scope, self.safety)
+        self.hold['residentWindow'] = dict(action='lance_walk', maxPhases=3)
+        self.hold['ordinaryDiagnosticOwner'] = {}
+        with self.assertRaisesRegex(RuntimeError, 'alternate action policy'):
+            LEASE.checked_scope(self.scope, self.safety)
+
     def test_default_resident_scope_cannot_inherit_tight_memory_hold_marker(self):
         self.hold['ordinaryMemoryPreset']=sys.modules['ordinary_profiles'].ORIGINAL_DEPTH14_TIGHT3.memory_preset
         with self.assertRaises(RuntimeError):LEASE.checked_scope(self.scope,self.safety)
@@ -196,8 +238,10 @@ class LeaseTests(unittest.TestCase):
                     watchdog=NS(check=lambda:None,heartbeat=lambda:None),ordinary_gpu_scheduling_proof=self.idle_bundle).items():setattr(p,key,value)
             return p
         paths = {k:Path(v) for k,v in self.scope['paths'].items()}
-        cap = FiniteBankCapability(paths['out'].parent,**paths,source_ref='f'*40,action='lance_walk',max_phases=2,
-            resident_window=ResidentWindow('lance_walk',2),action_readback=True,cooperative_memory=True,original_facing_groups=True)
+        selection = self.scope['selection']
+        window = ResidentWindow(selection['action'], selection['maxPhases'])
+        cap = FiniteBankCapability(paths['out'].parent,**paths,source_ref='f'*40,action=window.action,max_phases=window.max_phases,
+            resident_window=window,action_readback=True,cooperative_memory=True,original_facing_groups=True)
         p = object.__new__(supervise.PilotSupervisor)
         for key,value in dict(bank_capability=cap,raw_guardian=None,raw_a0_authority=None,_raw_initial_request=None,
                 adaptive_memory=True,budget=6*GIB,resident=4*GIB,timeout=300,blender_threads=2,cycles_allocation_log=True,
