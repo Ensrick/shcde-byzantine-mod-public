@@ -75,5 +75,30 @@ The [affected-film observer](../../phase2_coverage.py) selects the existing
 numerator and TEAM before cropping or normalization, and keeps detached counts
 and checksums for all 14 contexts. It has explicit stock and current capture
 adapters. Three offline tests passed field discrimination, extent rejection
-and selection of the existing plan. Native owner wiring and a real matched
-readback are pending.
+and selection of the existing plan.
+
+## Fresh native controls
+
+Both independently reviewed arms completed on `9b26e14cf4`, retired their
+owned processes and restored the exact original HOLD. The stock EXR render
+and the fresh direct readback each returned 282,958 positive-alpha pixels
+across the film. They matched per-tile coverage counts across all 14 contexts
+and had bit-identical alpha, raw TEAM and weight in every tile. The target
+`core_lamellar_steel` had 24,150 positive-alpha pixels in both arms, matching
+the retained reference's count. Raw depth numerator hashes matched in four
+tiles and differed in ten. This was a float field comparison. It grants no
+encoded depth, overlap/compositor or full-frame quality credit.
+
+| Film | GPU sampling | Supervised wall | Exact closed receipt SHA-256 |
+| --- | ---: | ---: | --- |
+| Stock EXR | 0.693 s | 172.459 s | `b8bb7e0d150433ac3dceab5738a7e22b95bd0c0d1b1c6d945ad2d7a686d00a3d` |
+| Fresh direct | 0.663 s | 197.827 s | `fae64b1cfa4b07bf25007b706291298619689f6fcc97f2359757ae6ea649062a` |
+
+Exact matched report `bd279a0368a3af3bc607929fbf16f6e1c19061631a6e1c2d5c8031d16906d825`
+and control receipts are under `_work/cataphract-resident3-20261210`. These
+results narrow the loss to the resident render sequence or another difference
+between that sequence and the fresh control. A warm control should preserve
+the native source frame progression while distinguishing pose transition,
+prior film history and the protected input policy. Compare the same raw field
+observations before promoting any session-reset or capture reuse correction.
+The model and approved animations were preserved.

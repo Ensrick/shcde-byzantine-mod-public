@@ -56,11 +56,13 @@ The native run reached the failure in its 55th film and completed cleanup
 in 252.3 seconds of supervised wall time. No saved bank was replaced.
 The [failure review](../../cataphract-fast-export-20261102/incidents/20261210-resident3-empty-film/README.md)
 pins the evidence. The capture now reports the failed source tile and field
-coverage before encoding. The next native scope is a matched stock/direct
-check of that one exact film, to distinguish lost data in warm readback from
-an incorrect scene or crop. Do not rerender the consumed three-frame scope or
-the earlier shield experiments to test this. Resume wider depth/TEAM
-qualification after the missing coverage is fixed.
+coverage before encoding. Both independently owned fresh control films have
+closed. Stock EXR and direct readback matched coverage in all 14 tiles and
+had identical raw alpha, TEAM and weight. The target was covered in both.
+The next separately scoped check exercises the warm render sequence to
+distinguish pose transitions from prior film history, while preserving the
+fresh controls and failed spool. Resume wider depth/TEAM qualification after
+the missing coverage is fixed.
 
 1. The explicit **read-only retained-artifact** consumer is now CPU-qualified:
    `retained_phase1_checkpoint.RetainedPhaseOneCheckpoint` authenticates the
