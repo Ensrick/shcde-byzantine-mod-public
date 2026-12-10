@@ -122,8 +122,14 @@ either affected facing and captures one sample before encoding. Ten offline
 checks passed through the existing planner and encoder. The original-side adapter now uses the original batch and EXR readback.
 Both arms bind the exact retained film extents and reproduce packed TEAM
 and depth from the sampled float32 AOVs. See the [adapter evidence](../../cataphract-fast-export-20261102/resume_20261208/RETAINED_FIELD_REPAIR.md#original-renderer-observation).
-A separately reviewed phase 1 worker and positive native process retirement
-are still required. The phase 96 checks do not qualify these larger films.
+The phase 96 checks do not qualify these larger films.
+
+The four one-film roles are wired into the retained owner at `b1551af3bd`
+and independently reviewed for source integration. The [output reader](../../cataphract-fast-export-20261102/phase1_film_receipt.py)
+requires actual completion, renderer retirement, native log replay and the
+decoded target packet. Offline tests cover both facings and both renderer
+paths. A new root readiness packet and independently admitted launch are
+still pending. The restrictive hold remains active.
 
 The [committed offline runtime qualification](../../../_work/cataphract-full-variants-20261028/runtime_checks_8/qualification.json)
 used source `479339d864214f61016be9ed7412b1c9dbd2250f`, exported 71
