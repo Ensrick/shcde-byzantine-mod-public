@@ -47,3 +47,34 @@ Only one of 17 production action banks is complete. The existing game
 installation still has the one-appearance test build. A complete full-variant
 bank, actual-packet verification and silent installation verification remain
 open.
+## Native retry on December 9
+
+Run `actor_film_stage_20261210T005653Z` completed the approved 11-view
+scope from source `ade777db91` and stopped after one render. The controller
+took 81.03 seconds. The six unchanged verification calls took 46.63 seconds
+versus 163.27 in the retained baseline. GPU sampling took 0.407 seconds
+versus 0.429. Peak owned Job commit was 4,463,001,600 bytes. Minimum
+available physical memory was 10,239,138,176 bytes. Job/process closure and
+exact original hold restoration passed. Two earlier entry checks deferred
+on GPU utilization before spawning Blender.
+
+The maintained checker authenticated the full receipts, all 11 packet
+headers and payloads, and all four raw HDR rasters. Exact comparison failed.
+Raw TEAM and weight were bit-identical. Packed alpha, TEAM, coverage and
+bounds were exact for all views. The 96 changed RGB words differed by at
+most 0.0004883, and the 702 changed covered depth words moved by exactly
+one millimeter. The raw maximum Aid difference was 0.00002098 m, at the
+same scale as the November 5 original-repeat control. That control used a
+different film and cannot attribute these differences to a cause. There is
+no quality or bank promotion from this run. Phase 1 shield TEAM remains
+a separate test.
+
+Evidence is in `_work/cataphract-fast-export-20261102/actor_film_stage_20261210T005653Z`.
+`OPTIMIZED_FILM_COMPARISON.json` SHA-256 starts `cf4909860bb7`.
+`FIELD_DIFFERENCES.json` SHA-256 starts `f86192c1c0ab`.
+`SUPERVISION.json` SHA-256 starts `5befa91bc53c`.
+
+The subsequent game cohort readback identified a changed
+`MamelukVoiceTest.dll` and denied access to two LandscapeFramework DLLs
+among the 244 pinned dependencies. The earlier qualification must be
+refreshed against the readable current cohort before promotion.
