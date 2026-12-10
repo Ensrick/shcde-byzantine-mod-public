@@ -237,6 +237,27 @@ check the first differing observable. Use original decoded packets and
 the compositor for equivalent output checks. This run publishes no
 packet, bank, or installation credit.
 
+The production ordering rules out frame-2 shadow dispatch as a direct
+trigger. Each phase streams every color film before that phase's first
+shadow call. Only frames 0 and 1 ran the shadow stage. Within the stream,
+the maintained queue copies each scoped raw array into owned immutable
+bytes before the encoder runs. The 11- and 55-film diagnostic paths crop
+with the real render method and discard the resulting arrays. The next
+test should bind each observed raster and planned tile to its raw alpha
+peak and positive-pixel count at the crop, callback and queue admission
+boundaries. This can tell whether an empty raster precedes any encoder
+work or a mismatch first appears during handoff. The earlier rejection
+message came from the encoder and did not preserve that preceding
+observation.
+
+The detached native call-55 receipts match extent 1536×1034, constructor
+generation 14, 158 constructors, one render and one finish call, top-down
+float32 layout and 44,470,272 bytes. They both report no callback errors.
+An outer handle is process-local. Neither receipt proves reuse of the
+inner session or pixel identity. The checked structural matches let the
+next production capture focus on the first changed field and concurrent
+handoff.
+
 The exact readback report is
 `_work/cataphract-film-history-20261210/PHASE2_FILM_HISTORY_CLOSED.json`,
 SHA-256 `e77a642af0fa4eee1863a8c94106fe06f3d007fb39ef5a4f51100875529d2442`.
