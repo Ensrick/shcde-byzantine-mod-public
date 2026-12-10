@@ -59,10 +59,21 @@ pins the evidence. The capture now reports the failed source tile and field
 coverage before encoding. Both independently owned fresh control films have
 closed. Stock EXR and direct readback matched coverage in all 14 tiles and
 had identical raw alpha, TEAM and weight. The target was covered in both.
-The next separately scoped check exercises the warm render sequence to
-distinguish pose transitions from prior film history, while preserving the
-fresh controls and failed spool. Resume wider depth/TEAM qualification after
-the missing coverage is fixed.
+The unchanged C# compositor compared the 84 retained color packets against
+the original frame, with the other 556 packets as matching original controls.
+Masks, alpha, shadows and bounds matched, maximum RGB difference was one
+byte and all TEAM words matched. This verifies the observed prefix only.
+
+The independently reviewed 11-film warm prefix is ready in
+`_work/cataphract-warm-prefix-20261210`. Its first attempt stopped before
+Blender startup because available RAM was below the 11.75 GiB physical
+admission floor. The original HOLD and both closed stage markers verified.
+Check actual owner and native state before retrying the exact reviewed
+one-use proposal. This tests both pose transitions and a reduced film history.
+Resume wider depth/TEAM qualification after the missing coverage is fixed.
+Preserve the 233 existing frames. The new complete hash audit found no
+byte-identical whole-frame duplicates among them. Measured render and
+readback costs make a sub-15-minute finish unverified with the current path.
 
 1. The explicit **read-only retained-artifact** consumer is now CPU-qualified:
    `retained_phase1_checkpoint.RetainedPhaseOneCheckpoint` authenticates the
@@ -179,3 +190,9 @@ remain pending.
 A later readback found a changed MamelukVoiceTest DLL and two unreadable
 LandscapeFramework DLLs. Refresh qualification using the current dependency
 cohort before packaging.
+
+The 2026-12-10 exact-path recheck confirmed the MamelukVoiceTest DLL change
+and Windows access-denied errors on both previously pinned LandscapeFramework
+DLLs. The current installed Cataphract DLL still matches `3db60705f6b7…`.
+Read-only evidence is
+`_work/cataphract-warm-prefix-20261210/DEPENDENCY_READBACK_2.json`.

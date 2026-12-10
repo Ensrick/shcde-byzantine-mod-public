@@ -102,3 +102,69 @@ the native source frame progression while distinguishing pose transition,
 prior film history and the protected input policy. Compare the same raw field
 observations before promoting any session-reset or capture reuse correction.
 The model and approved animations were preserved.
+
+## Retained packet and compositor checks
+
+The 84 completed color packets before the failed film decoded successfully.
+All crop bounds and alpha matched their exact original counterparts. The
+84 pairs differed at 641 RGB half words and 4,382 depth words, all within
+1 mm. All stored TEAM words matched. The original C# compositor compared
+13,248 appearances with those 84 actual packets substituted into the
+original source frame. The other 556 color and shadow packets stayed
+identical in both inputs. Final masks, alpha, shadows and bounds matched
+throughout, with a maximum difference of one RGB byte. This qualifies the
+observed prefix in that comparison. It leaves the missing film, the rest
+of the frame and the all-appearance bank open.
+
+The read-only packet audit is `FAILED_PREFIX_FIELDS.json`, SHA-256
+`161febea05d4b24c1c5c2d9084940c8f845b7d5671670bcbf1951e5579a3c335`,
+under `_work/cataphract-warm-prefix-20261210`. The bounded comparator run is
+under the sibling framework's `.local/autonomous-20261130/cpu-runs/` at
+`cat-failed-prefix-composition-20261210-3`. Its summary SHA-256 is
+`9b0e0ea6a4dc18d3802772f78445d44d3990834c62e1a339df0b7be1f4dc7b47`.
+Its owned Job closed in 56.985 seconds at 321,024,000 bytes of peak commit.
+Two earlier local harness attempts are retained. The first failed isolated
+module discovery and the second hit its process cap while importing
+unnecessary Python dependencies. The passing runner uses only the
+standard library for input preparation and the same committed C# binary.
+
+## Warm prefix admission and throughput
+
+Source `295e582df3df41fb60a6ee5d268b4c59652f0f99` fixes the scope to
+11 films with both native pose transitions. On frames 0 and 1 it renders
+the original facing-6 core/horse film and the original final 30-context
+film. On frame 2 it renders original core/horse facings 0 through 6.
+It keeps one action owner and directly observes the exact last film before
+encoding. This samples a subset of the failed history. Passing it would
+qualify the selected transitions and prefix while leaving the longer
+history to be tested.
+
+The 178-source file readiness and exact independent review passed.
+Review `9f2da61116831e6ef5b136af41e3d107025d2eda2fef75a221fcd28a972cd065`
+binds proposal `3c7872a78c7411c6c7109179b15a272407e7735ea6e86fc27d11d9ed345e8f9b`.
+The first launch attempt stopped at the 11.75 GiB physical RAM admission
+check. No Blender process started, no token or materialization was created
+and the restrictive HOLD SHA and both CLOSED stage markers verified.
+The attempt log SHA is
+`b44e5f071f02973f1f09b97e0dbaa475f9dd54f1eab07f9c26f2ea15bf7cae80`.
+The ten-minute headroom watch from 08:18 UTC never reached the same existing
+startup floor. Use the reviewed launch exactly once when fresh headroom and
+all other guards pass. Retain the first refusal and avoid concurrent retries.
+
+The native path has 24 render calls per approved source frame. The two
+completed walking frames in the failed window spent 8.503 and 8.685 seconds
+in GPU sampling, 24.252 and 20.342 seconds in render and readback, and
+41.875 and 30.578 seconds end to end. Those are two samples from one action.
+The constructor took a separate 70.531 seconds. Its hashing calls took
+25.852 seconds of profiled Python self time. Optimizing the constructor can
+help short runs. The complete export needs fewer repeated render operations
+as well to approach the author's under-15-minute expectation.
+
+A read-only audit checked 149,120 retained packets across all 80 streams
+and 233 existing frames, including the completed mace walk and the partial
+lance walk and mace rest. None of those frames had identical complete
+encoded contents. Exact cached bank bytes are worth preserving. Simple
+whole-frame deduplication on these saved outputs would save zero frames.
+The audited receipt is `BANK_REUSE_AUDIT.json`, SHA-256
+`e2d0eb3af934999abc6ab0eb6975165b6cf54fb233e5ab15c796423e237de2b6`.
+The full variant install remains pending.
