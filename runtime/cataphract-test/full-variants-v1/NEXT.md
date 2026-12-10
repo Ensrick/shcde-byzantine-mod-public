@@ -130,12 +130,13 @@ requires actual completion, renderer retirement, native log replay and the
 decoded target packet. Offline tests cover both facings and both renderer
 paths.
 
-The verified original render of phase 1 facing 4 produced TEAM `14272`,
-the same value as the retained current packet. The historical original
-packet contains `14271`. Sampling took 0.197 seconds within 191.72 seconds
-of guarded setup, sampling, readback and cleanup. The retained Jobs closed
-and the restrictive hold was restored. The matching current run and the
-two facing-5 runs remain separate checks.
+The independently reviewed original and current phase 1 facing-4 jobs
+closed and restored the restrictive hold. The complete decoded shield
+packets matched in RGB, alpha, TEAM and depth. Both targets encoded TEAM
+`14272` even though their raw TEAM values differed by one float32 step.
+The historical original encoded `14271`. Sampling took 0.197 and 0.185
+seconds within 191.72 and 214.43 seconds of wall time. The facing-5 pair
+remains separate.
 
 The two saved walking frames contain 14,597 one-millimeter depth
 changes. Five of those affect the relative depth or equality of a pair

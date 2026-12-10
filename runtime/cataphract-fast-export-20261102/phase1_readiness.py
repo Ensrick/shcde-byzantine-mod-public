@@ -1,4 +1,4 @@
-"""File readiness for the matched frame-1 shield films on facing four."""
+"""File readiness for individually pinned frame-1 shield films."""
 
 from functools import partial
 from hashlib import sha256
@@ -19,6 +19,8 @@ PROPOSALS = {
                                "bf708496fa006c8cfdd739f127cd97f02a12fb22ac9d232df5b6a95faf00446d"),
     "phase1-team-4-current": ("PROPOSED_CURRENT_FACE4-20261210T061912Z.json",
                               "d0df0bff18a5fd76bfed779c150a316b9d1c5e821300e98f9ef3d6cb103fb766"),
+    "phase1-team-5-original": ("PROPOSED_ORIGINAL_FACE5-20261210T062552Z.json",
+                               "3b50b8b98c4f33d7aa9b958d9705a3649512d0ff2303ae2b7a78b8f733255c5f"),
 }
 ORIGINAL_RECEIPT = WORK / "PHASE1_TEAM_FACE4_ORIGINAL_CLOSED.json"
 ORIGINAL_RECEIPT_SHA = "3c916aabdd093c7206027e3dc15b9a1277eee6548218b0573d24424b1e4f712c"
@@ -46,7 +48,7 @@ def load_verifier():
 
 def calibrate(inputs, source_ref, root, pins):
     role = inputs["holdTemplate"]["phase1Team"]
-    need(role in PROPOSALS, "Exact fixed facing-four film proposal required")
+    need(role in PROPOSALS, "Exact fixed shield film proposal required")
     name, digest = PROPOSALS[role]
     raw = read_regular(WORK / name, 128 * 1024)
     need(sha256(raw).hexdigest() == digest, "Pinned shield declaration changed")
@@ -75,7 +77,7 @@ def calibrate(inputs, source_ref, root, pins):
 def actor_admission(ordinary_admission, actor, hold, profile):
     # The maintained verifier's existing negative control disables native and
     # subprocess creation, and restores all process-local doubles afterwards.
-    need(profile.name in PROPOSALS and len(profile.arms) == 1, "Exact facing-four shield role required")
+    need(profile.name in PROPOSALS and len(profile.arms) == 1, "Exact fixed shield role required")
 
     def authorize(*, depth_arm):
         need(depth_arm == profile.arms[0], "Exact selected phase-1 film required")
