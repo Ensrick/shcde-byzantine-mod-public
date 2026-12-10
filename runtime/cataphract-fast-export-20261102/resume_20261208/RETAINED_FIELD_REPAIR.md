@@ -63,3 +63,21 @@ It checks the TEAM and alpha words against the existing encoder before
 reporting a sample. Two CPU controls passed using the actual packet
 encoder, including wrong-frame, wrong-crop and wrong-word refusals.
 Native worker integration and qualification remain pending.
+### Original renderer observation
+
+The [original scalar adapter](../phase1_original_observer.py) is ready for
+a separately owned diagnostic worker. It verifies the frozen
+`TiledCapture.batch` source hash and loaded code. It compiles a private
+copy of that method with a check immediately before its original render
+call and a read-only scalar observation after the original EXR decode.
+It uses the original encoder and returns one packet and scalar receipt
+from the selected 30-context film. The original export files and shared
+renderer methods are untouched. The worker still needs to verify its
+source inputs and process retirement.
+
+Twenty-four CPU checks passed, including the actual frozen batch and
+packet encoder with mocked Blender and EXR fields at both target
+coordinates. The adapter refuses an altered loaded batch, film extent
+changes and an out-of-crop sample. Current and original native samples
+are still unavailable. The active hold and previous comparisons are
+preserved.
