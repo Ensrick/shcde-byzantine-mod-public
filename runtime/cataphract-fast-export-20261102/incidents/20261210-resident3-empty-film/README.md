@@ -165,8 +165,14 @@ check refused the incomplete census. Following independent review, a
 restrictive-only recovery restored the prior exact HOLD bytes under the
 shared lock. Receipt SHA-256 is
 `32edb491a5bee916bff3841fc8da08cc38934b2ccf5aeda273f3f5e474f7dc4b`.
-The native stage remains `INTERRUPTED_CLOSURE_PENDING`. Preserve the
-original logs and use no further native authority from this attempt.
+The stage initially remained `INTERRUPTED_CLOSURE_PENDING`. A separate
+independent review established that all five named owners were absent under
+four fresh census pairs, linked the saved terminal and Job-close proof,
+and retired only the coordination slot with the original HOLD still active.
+Receipt `bb0295d3aa40492d27661a9d928ef0aaa7fc34d20adbf70e8ed3abde8303567c`
+preserves the interrupted marker byte for byte and retains
+`closureVerified:false` for the failed run. Preserve the original logs
+and use no further native authority from this attempt.
 
 The census candidate keeps all three attempts, adds a 10 ms pause only
 between discarded observations, and checks the same watchdog before the
@@ -174,8 +180,34 @@ next observation. It still requires a complete list with bound process
 identities and leaves the final-empty check strict. The controlled replay
 using a captured incomplete Win32 list failed before the change and passed
 after it. All 22 census tests passed and an independent source review
-confirmed that no new observation grants credit. The next owned native
-run must establish whether the pause resolves startup churn on this host.
+confirmed that no new observation grants credit.
+
+## Closed 11-film retry
+
+The reviewed successor ran source `9908595d9a` at 09:34 UTC. Blender
+PID 29732, creation FILETIME 134413688839960138, completed all 11 films
+and both pose transitions. Actual sampling took 6.192 seconds. The
+ordinary owner took 221.297 seconds from start to closure. Root completed
+with a verified empty Job and restored the exact original HOLD. It saw
+one exited-open race and zero incomplete lists. This run demonstrates a
+closed path with the updated code. It does not show which startup change
+contributed most or that the 10 ms wait cures every race.
+
+An independent readback of the full native log and detached fields
+confirmed bit-identical alpha, TEAM and weight across all 14 tiles against
+the fresh direct control. The original affected tile had 24,150 covered
+pixels in both, and 7,931 positive TEAM pixels. The float depth numerator
+matched in four tiles and differed in ten. The diagnostic had no packet
+encoder output for the complete frame, so there is no new production
+quality or bank credit. The shorter history did not reproduce the blank.
+That leaves the omitted 44 render calls, encoder/stream stages and their
+interactions to test before choosing a production correction.
+
+The closed report is `PHASE2_WARM_CLOSED.json` under
+`_work/cataphract-warm-prefix-retry-20261210`, SHA-256
+`8f0273f0a0e2c5fdd81d9733e982567d6ae40607f4954527f0ec8ff70c2bb164`.
+The Root receipt begins `ffc88a947559` and verified restore begins
+`a5bc8c332670`. The second one-use diagnostic is consumed.
 
 The native path has 24 render calls per approved source frame. The two
 completed walking frames in the failed window spent 8.503 and 8.685 seconds
@@ -203,4 +235,19 @@ Focused tests also verify rejection of a changed worktree file. The render
 schedule, texture transfers and pose preparation still need separate measured
 improvements to reach that target. The CPU comparison does not measure
 end-to-end export speed or clear the native stage.
+
+An additional read-only pass over the 55-film native log linked the two
+complete provisional frames to their exact 24-call production receipts.
+The first eight calls prepare 112 core and horse views per frame. They
+accounted for 4.602 and 4.732 seconds of sampling, 2.790 and 2.676 seconds
+of scene synchronization, and 14.609 and 10.732 seconds of Blender call
+wall time. The other 16 calls produced 480 shield views and took 9.643
+and 9.610 seconds of Blender call wall time. The sampling and synchronization
+values sit inside call wall time. Removing every shield film would leave
+the core and horse work alone above 0.708 seconds per frame. Faster
+startup and shield reuse alone cannot reach fifteen minutes on this path.
+This evidence points to material/film workload and native synchronization.
+The profile does not support simplifying approved model geometry by itself.
+The measured source reads and the separate prior compact-scene evidence
+give us bounded baselines for testing ways to reduce that work.
 The full variant install remains pending.
