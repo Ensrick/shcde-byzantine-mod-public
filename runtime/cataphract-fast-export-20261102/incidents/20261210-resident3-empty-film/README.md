@@ -218,7 +218,30 @@ receipts and the first seven frame-2 layouts. Source readiness closed
 on all 178 files using the same resource bounds. This isolates the
 omitted film history from packet encoding and shadow dispatch. The
 reader compares the native result to both the fresh direct control and
-the 11-film retry. Nothing in this proposal completes a production bank.
+the 11-film retry.
+
+The reviewed run closed on 2026-12-10 with Blender PID 22416,
+creation FILETIME 134413696625860929. All 55 native render and finish
+events replayed from the retained log. GPU sampling took 20.928 seconds
+and the owner took 264.117 seconds through closure. Target coverage was
+24,150 pixels, matching both controls. Across all 14 tiles, alpha, TEAM
+and weight match both controls bit for bit. Float depth matches four
+tiles and differs in ten. The restrictive HOLD was restored byte for
+byte, and the original failed output remains archived.
+
+The full 55-film order alone did not reproduce the missing coverage.
+Prioritize differences that remain in the failed production path,
+including shadow dispatch, streaming, phase publication and their
+interactions. Trace those stages against the saved actual receipts and
+check the first differing observable. Use original decoded packets and
+the compositor for equivalent output checks. This run publishes no
+packet, bank, or installation credit.
+
+The exact readback report is
+`_work/cataphract-film-history-20261210/PHASE2_FILM_HISTORY_CLOSED.json`,
+SHA-256 `e77a642af0fa4eee1863a8c94106fe06f3d007fb39ef5a4f51100875529d2442`.
+Root receipt starts `664a9b9fca84` and HOLD restoration receipt starts
+`9c69a9448084`. The 55-film one-use proposal is consumed.
 
 The native path has 24 render calls per approved source frame. The two
 completed walking frames in the failed window spent 8.503 and 8.685 seconds

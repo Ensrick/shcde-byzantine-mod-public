@@ -80,13 +80,17 @@ and stream-only stages under a fresh reviewed scope before adopting a
 correction. Preserve the original and warm readbacks, and do not repeat
 the closed fresh controls or reuse consumed authority.
 
-The exact 55-film renderer-history diagnostic is source-qualified at
+The exact 55-film renderer-history diagnostic ran at
 `d5c861d8ce`. The independently reviewed operational package is
 `_work/cataphract-film-history-20261210/binding/PROPOSAL.json` SHA
 `0f75df1eb8a715ed0b867abad722feb6c0a108059f8274912172c54c658802af`.
-Read actual owned process and closure receipts before use. The package
-keeps the encoder and shadow stages out of scope so those can be tested
-separately if the entire renderer sequence stays covered.
+It closed and independently verified all 55 native render/finish events.
+The original target stayed covered, with alpha/TEAM/weight matching the
+fresh and 11-film controls across all 14 tiles. Float depth differs in
+ten tiles. Receipt `e77a642af0fa` under
+`_work/cataphract-film-history-20261210`. Keep this proof and original
+HOLD. Do not replay the consumed proposal. Investigate the remaining
+production-only stages with preserved evidence first.
 Preserve the 233 existing frames. The hash audit found no byte-identical
 whole-frame duplicates among them. Fifteen minutes allows only 0.708 seconds
 per remaining frame before startup and verification.
