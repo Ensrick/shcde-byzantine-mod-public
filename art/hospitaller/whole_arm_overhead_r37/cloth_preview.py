@@ -1,4 +1,4 @@
-"""First equipped cloth pass on the approved R37 overhead motion."""
+"""First equipped cloth passes on the approved overhead and diagonal cuts."""
 import argparse
 import json
 import sys
@@ -13,6 +13,7 @@ import bake
 from join import fade
 
 SOURCE = 'f596a2ea81711d9c3f8cdf9972c49b54d89f7b0ccc5bb0aac01edd44261debb1'
+DIAGONAL_SOURCE = 'fda32e65547a3b69327f6c12bd613b89113cbb459484da395f2cef5a999ddb63'
 START, END = 121, 197
 
 
@@ -64,15 +65,15 @@ def actor_state():
     return armature.animation_data.action.name, np.asarray(poses)
 
 
-def verify():
+def verify(source_sha):
     p = argparse.ArgumentParser()
     p.add_argument('--source', type=Path, required=True)
     p.add_argument('--verify', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args(sys.argv[sys.argv.index('--')+1:])
-    assert bake.sha(a.source) == SOURCE
+    assert bake.sha(a.source) == source_sha
     baked = json.loads(a.verify.with_name('bake.json').read_text(encoding='utf-8'))
-    assert bake.sha(a.verify) == baked['candidate_sha256'] and baked['source_sha256'] == SOURCE
+    assert bake.sha(a.verify) == baked['candidate_sha256'] and baked['source_sha256'] == source_sha
     bpy.ops.wm.open_mainfile(filepath=str(a.source), load_ui=False, use_scripts=False)
     name, poses = actor_state()
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -107,14 +108,18 @@ def verify():
                 key.data.foreach_get('co', values.ravel())
                 assert np.array_equal(values, sample)
     a.out.mkdir(parents=True, exist_ok=False)
-    bake.dump(a.out/'readback.json', dict(source_sha256=SOURCE, candidate_sha256=baked['candidate_sha256'],
+    bake.dump(a.out/'readback.json', dict(source_sha256=source_sha, candidate_sha256=baked['candidate_sha256'],
               checked_body_equipment_poses=len(poses), body_equipment_exact=True, live_physics=False,
               garment_keys_match=True, sewn_points_match_rest=True, cloth_loop_match=True))
 
 
 if __name__ == '__main__':
+    source_sha = SOURCE
+    if '--opposite-diagonal' in sys.argv:
+        sys.argv.remove('--opposite-diagonal')
+        source_sha = DIAGONAL_SOURCE
     if '--verify' in sys.argv:
-        verify()
+        verify(source_sha)
     else:
-        bake.SOURCE_SHA, bake.START, bake.END = SOURCE, START, END
+        bake.SOURCE_SHA, bake.START, bake.END = source_sha, START, END
         bake.main(shape=shape, headwind=3)

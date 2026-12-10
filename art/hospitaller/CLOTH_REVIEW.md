@@ -14,8 +14,8 @@ speed on each side of a comparison.
 | Walk | R19 motion approved in the 3D review, with residual left/back contacts and loop cleanup still open. | Check that the two garment layers hang cleanly from the side and rear and settle to the correct loop. |
 | Run | R26 preview accepted for now. Existing dense contact checks passed. Its visual record describes large moving folds and billow, and the raw cloth endpoints differ. | Check the visual amount of movement against the walk and make the loop continuous. Retain the accepted run as a comparison. |
 | Rising cut | R17 has a clothed preview and documented contact failures. | Check both mantle edges and cape follow-through after the thrust drape is reviewed. |
-| Overhead cut | R37 body and equipment are approved. The first baked mantle and cape pass includes a matched ready return and two equipped views. | Refine the shoulder, cape and hilt clearances during recovery. Check the join to other actions. |
-| Opposite diagonal cut | R38 has body and equipment approval. | Fit both cloth layers and inspect the shoulder and gear at maximum reach and on return to ready. |
+| Overhead cut | R37 body and equipment are approved. The author accepted the first baked mantle and cape pass as sufficient to continue. | Refine the shoulder, cape and hilt clearances during recovery. Check the join to other actions. |
+| Opposite diagonal cut | R38 body and equipment are approved. R47 is the first baked cloth preview with a matched ready return. | Review the drape and refine the mantle around the shoulder, helmet and shield straps. Check joins to other attacks. |
 | Reactions, deaths and victory | No finished one-handed cloth clips to review in the current action bank. | Review with their body motions when available. |
 
 The contact audit and the visual drape are separate checks. The previous

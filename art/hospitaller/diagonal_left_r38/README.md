@@ -35,3 +35,14 @@ were checked separately, not claimed as full-speed human playback. Disposable
 full-frame render/composite/reference trees were removed after verification.
 The new diagonal is body-only: fresh cloak/mantle, other shield/cosmetic fits,
 joins/full bank/export/game remain OPEN. Nothing installed or launched.
+
+## First Cloth Preview
+
+The approved R38 motion now has a sequential mantle and cape bake. It uses
+the same gentle headwind, delayed hem and sewn collar setup as the overhead
+preview. Both garments return to their own starting shape. The reopened
+scene matches the approved body and equipment at all 153 half-frame poses.
+
+The sampled cape cleared the sword and scabbard. Body, mantle, helmet and
+shield-strap intersections remain in the cloth audit. The sword-side and
+rear three-quarter GIF and verification are linked in `cloth_checkpoint.json`.

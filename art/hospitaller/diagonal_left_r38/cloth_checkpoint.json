@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-09",
+  "issue": "X-ORDERS-03",
+  "state": "First cloth preview",
+  "scene": "_work/hospitaller-diagonal-cloth-r47/bake/inspection_frozen.blend",
+  "sha256": "352cbce99306574168d0274237c845b4462371d2ab1c79bf447bfee6d53bbd26",
+  "body_source_sha256": "fda32e65547a3b69327f6c12bd613b89113cbb459484da395f2cef5a999ddb63",
+  "native_simulation_sha256": "83c2bc63b04a91858f99796ebe11479c0bd06bf3936dc890c5734fc01d2b2175",
+  "frozen_shapes_sha256": "848a6181e15b57df654ac96ab2a101a48ead5c03bafeb7c19be96111eaec1c10",
+  "readback": {
+    "source_sha256": "fda32e65547a3b69327f6c12bd613b89113cbb459484da395f2cef5a999ddb63",
+    "candidate_sha256": "352cbce99306574168d0274237c845b4462371d2ab1c79bf447bfee6d53bbd26",
+    "checked_body_equipment_poses": 153,
+    "body_equipment_exact": true,
+    "live_physics": false,
+    "garment_keys_match": true,
+    "sewn_points_match_rest": true,
+    "cloth_loop_match": true
+  },
+  "contact_report_sha256": "e85f1d063fb60208cc5b90741a8cf297886bab9ede7a28d1419b1137e57f3063",
+  "contacts": {
+    "layer_pairs": 10332,
+    "mantle": {
+      "intersections": {
+        "Foot R1 | body": 18175,
+        "R6 shield | templar_heater | Strap": 1039,
+        "R9 support | templar_heater | Strap 0": 274,
+        "Helmet": 194
+      },
+      "self_pairs": 736
+    },
+    "cloak": {
+      "intersections": {
+        "Foot R1 | body": 3024
+      },
+      "self_pairs": 148
+    }
+  },
+  "preview": {
+    "candidate_sha256": "352cbce99306574168d0274237c845b4462371d2ab1c79bf447bfee6d53bbd26",
+    "gif": "C:\\CodexArtReviews\\hospitaller-diagonal-cloth-r47\\diagonal_cloth.gif",
+    "gif_sha256": "81bc1920e72a2a89e82f2193fbd7335af1a1deb9511d33a2caf5b43ea183dc7d",
+    "frames": [
+      121.0,
+      125.0,
+      129.0,
+      133.0,
+      137.0,
+      141.0,
+      145.0,
+      149.0,
+      153.0,
+      157.0,
+      161.0,
+      165.0,
+      169.0,
+      173.0,
+      177.0,
+      181.0,
+      185.0,
+      189.0,
+      193.0,
+      197.0
+    ],
+    "frame_durations_ms": [
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      140,
+      130,
+      130,
+      130
+    ],
+    "views": [
+      "right",
+      "rear_quarter"
+    ],
+    "states": [
+      "clothed"
+    ],
+    "crops": {
+      "right": [
+        85,
+        55,
+        293,
+        325
+      ],
+      "rear_quarter": [
+        84,
+        60,
+        317,
+        330
+      ]
+    },
+    "sheets": {
+      "right": {
+        "path": "C:\\CodexArtReviews\\hospitaller-diagonal-cloth-r47\\sheets\\right.png",
+        "sha256": "221fec9f27e314cfe351c2106961db77b1d88e31622d9e4f6d57f67f18e3f35c"
+      },
+      "rear_quarter": {
+        "path": "C:\\CodexArtReviews\\hospitaller-diagonal-cloth-r47\\sheets\\rear_quarter.png",
+        "sha256": "d80df24d725d86c675912e08f02fd022e6871e7fc40ff53fd24db6733cf7d433"
+      }
+    },
+    "native_team_palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321"
+  },
+  "scope": "Equipped Heater1 opposite diagonal cut and return to ready.",
+  "remaining": [
+    "Garment and gear clearances",
+    "Author cloth review and action joins",
+    "Game export"
+  ]
+}
