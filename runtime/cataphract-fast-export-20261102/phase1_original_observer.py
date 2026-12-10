@@ -6,14 +6,12 @@ from pathlib import Path
 from types import CodeType, FunctionType, SimpleNamespace
 
 from original_facing_group import GROUPS
-from phase1_team_observer import FILM_GROUPS, PhaseOneTeamObserver
+from phase1_team_observer import FILM_EXTENTS, FILM_GROUPS, PhaseOneTeamObserver
 
 
 ROOT = Path(__file__).resolve().parents[2]
 FROZEN_TILE = ROOT / "art/cataphract/production/full_variants_20261028/tiled_capture.py"
 FROZEN_SHA256 = "2a6df2e503c6e8fe7c597d13c66eaea940e28cc01cdd811b53a492cd1d919d72"
-EXTENTS = {"shield_10_black__face_4": (1536, 243),
-           "shield_15_black__face_5": (1536, 328)}
 
 
 def original_method_code(module_code):
@@ -61,7 +59,7 @@ def capture_original_film(cap, np, entry, *, before_sampling):
     frozen = staged.efficient.speed_capture.cache.frozen
     original = frozen.TiledCapture.batch
     cycles = cap.s.cycles
-    if (entry not in EXTENTS or not callable(before_sampling)
+    if (entry not in FILM_EXTENTS or not callable(before_sampling)
             or type(cap.phase) is not int or cap.phase != 1 or cap.item["action"] != "lance_walk"
             or type(cap).batch is not original or cap.mask_mode != "native"
             or cap.s.render.engine != "CYCLES" or cap.s.render.threads_mode != "FIXED"
@@ -78,7 +76,7 @@ def capture_original_film(cap, np, entry, *, before_sampling):
     target = entry.removesuffix(f"__face_{face}")
     if len(keys) != 30 or target not in keys:
         raise ValueError("Target is outside its exact 30-context original group")
-    size = EXTENTS[entry]
+    size = FILM_EXTENTS[entry]
     observer = None
     observed = False
 

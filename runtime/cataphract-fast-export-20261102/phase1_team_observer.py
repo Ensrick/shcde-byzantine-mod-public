@@ -11,6 +11,8 @@ SITES = {
     "shield_15_black__face_5": (332, 316),
 }
 FILM_GROUPS = {"shield_10_black__face_4": 1, "shield_15_black__face_5": 2}
+FILM_EXTENTS = {"shield_10_black__face_4": (1536, 243),
+                "shield_15_black__face_5": (1536, 328)}
 
 
 def _bits(value):
@@ -78,13 +80,20 @@ class PhaseOneTeamObserver:
         if not (np.isfinite(ratio[0]) and -.0001 <= ratio[0] <= 1.001):
             raise ValueError("Observed TEAM ratio outside the renderer contract")
         normalized = np.clip(ratio, 0, 1) * alpha
+        depth = np.divide(np.asarray([aid]), np.asarray([weight]))
+        if not (np.isfinite(depth[0]) and 0 < depth[0] < 65.534):
+            raise ValueError("Observed depth numerator and weight outside the renderer contract")
+        expected_depth = int(np.rint(depth * 1000).clip(0, 65534)[0])
         expected_alpha, expected_team = np.asarray(
             [alpha, np.minimum(normalized[0], alpha)], dtype="<f2").view("<u2")
-        if stored_alpha != expected_alpha or stored_team != expected_team or stored_depth == 65535:
+        if stored_alpha != expected_alpha or stored_team != expected_team:
             raise ValueError("Observed TEAM/weight does not reproduce the actual encoded word")
+        if stored_depth != expected_depth:
+            raise ValueError("Observed depth numerator/weight does not reproduce the actual encoded word")
         return dict(entry=self.entry, source_frame=1, native_xy=[site_x, site_y],
             alpha_bits=_bits(alpha), depth_aid_bits=_bits(aid), weight_bits=_bits(weight),
             raw_team_bits=_bits(raw_team), normalized_team_bits=_bits(normalized[0]),
+            normalized_depth_bits=_bits(depth[0]),
             stored_alpha=stored_alpha, stored_team=stored_team, stored_depth_mm=stored_depth)
 
 
@@ -97,7 +106,7 @@ def select_original_film(schedule, entry):
     if len(matching) != 1:
         raise ValueError("One unchanged original film containing the site required")
     film = matching[0]
-    if (film.plan.width != 1536 or not 0 < film.plan.pixels <= 2**20
+    if ((film.plan.width, film.plan.height) != FILM_EXTENTS[entry] or not 0 < film.plan.pixels <= 2**20
             or len(film.cases) != 30 or film.facing != int(entry[-1])
             or film.group != FILM_GROUPS[entry]):
         raise ValueError("Diagnosed original 30-context film exceeds the one-film scope")

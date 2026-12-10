@@ -81,3 +81,8 @@ coordinates. The adapter refuses an altered loaded batch, film extent
 changes and an out-of-crop sample. Current and original native samples
 are still unavailable. The active hold and previous comparisons are
 preserved.
+Both sample adapters now require the measured film extents and validate
+that the captured TEAM and depth numerators and weight reproduce the
+actual encoded sample. This uses the original float32 normalization and
+millimeter rounding. The 24 focused CPU tests passed, including refusal
+of a packet carrying a different depth word and mismatched extents.

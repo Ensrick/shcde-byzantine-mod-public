@@ -9,7 +9,7 @@ import numpy as np
 
 from native_packet import encode
 from original_facing_group import OriginalFacingGroupPlanner
-from phase1_team_observer import PhaseOneTeamObserver, capture_one_film
+from phase1_team_observer import FILM_EXTENTS, PhaseOneTeamObserver, capture_one_film
 from render_catalog import SourceRenderCatalog
 from test_original_facing_group import frozen_packer
 
@@ -39,6 +39,10 @@ class PhaseOneTeamObserverChecks(unittest.TestCase):
         other, _ = encode(fields.rgba, fields.aid / fields.weight, fields.team, (382, 321))
         with self.assertRaisesRegex(ValueError, "actual encoded word"):
             observer.finish(other)
+        other_depth, _ = encode(fields.rgba, fields.aid / fields.weight + .001,
+                                fields.team / fields.weight, (382, 321), original_facing_groups=True)
+        with self.assertRaisesRegex(ValueError, "Observed depth"):
+            observer.finish(other_depth)
         with self.assertRaisesRegex(ValueError, "One observation"):
             observer.observe(fields)
 
@@ -103,7 +107,17 @@ class PhaseOneTeamObserverChecks(unittest.TestCase):
             original_depth14_control=SimpleNamespace(
                 _restore_current=lambda _, saved, *_args: events.append(("restore", saved))),
             view_batch=SimpleNamespace(plan_batches=frozen_packer()))
+        # The source planner and packer are real. These small synthetic crops
+        # have their own extent, unlike the two pinned native frame layouts.
+        schedule = OriginalFacingGroupPlanner(cases, views, boxes, frozen_packer(),
+            full_source=True, mode="pbr2x", max_contexts=30, max_pixels=2**21)
+        film = next(row for row in schedule.films if row.facing == face and row.group == group)
         with patch.dict(sys.modules, modules):
+            with self.assertRaisesRegex(ValueError, "one-film scope"):
+                capture_one_film(cap, np, key, action="lance_walk",
+                                 before_sampling=lambda: self.fail("Unreviewed film admitted"))
+        events.clear()
+        with patch.dict(sys.modules, modules), patch.dict(FILM_EXTENTS, {key: (film.plan.width, film.plan.height)}):
             receipt, _packet = capture_one_film(cap, np, key, action="lance_walk",
                                                before_sampling=lambda: events.append("admit"))
             self.assertEqual(events, ["reset", 2, staged, "admit", "render", "hide", ("restore", "layout")])

@@ -13,8 +13,8 @@ from unittest.mock import patch
 import numpy as np
 
 from original_facing_group import GROUPS
-from phase1_original_observer import EXTENTS, FROZEN_TILE, capture_original_film, original_method_code
-from phase1_team_observer import FILM_GROUPS, SITES
+from phase1_original_observer import FROZEN_TILE, capture_original_film, original_method_code
+from phase1_team_observer import FILM_EXTENTS, FILM_GROUPS, SITES
 
 
 class Matrix:
@@ -32,7 +32,7 @@ class OriginalObserverChecks(unittest.TestCase):
         face = int(entry[-1])
         group = FILM_GROUPS[entry]
         target = entry.removesuffix(f"__face_{face}")
-        width, height = EXTENTS[entry]
+        width, height = FILM_EXTENTS[entry]
         cases = [f"case_{index:02}" for index in range(74)]
         first, last = GROUPS[group]
         cases[last - 1] = target
@@ -123,7 +123,7 @@ class OriginalObserverChecks(unittest.TestCase):
             render=SimpleNamespace(engine="CYCLES", threads_mode="FIXED", threads=2))
 
         with patch.dict(sys.modules, {"bpy": bpy, "hybrid_batch": hybrid}), patch.dict(
-                EXTENTS, {} if recorded_extent is None else {entry: recorded_extent}):
+                FILM_EXTENTS, {} if recorded_extent is None else {entry: recorded_extent}):
             if wrong_site:
                 with self.assertRaisesRegex(ValueError, "outside"):
                     capture_original_film(capture, np, entry, before_sampling=lambda: events.append("admit"))
@@ -145,7 +145,7 @@ class OriginalObserverChecks(unittest.TestCase):
         self.assertFalse(report["bank_credit"])
 
     def test_original_film_for_each_site(self):
-        for entry in EXTENTS:
+        for entry in FILM_EXTENTS:
             with self.subTest(entry=entry):
                 self.exercise(entry)
 
