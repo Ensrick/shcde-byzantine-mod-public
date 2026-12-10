@@ -440,7 +440,7 @@ class GpuWorkEnvelopeTests(unittest.TestCase):
         self.assertTrue(envelope.validate_native_job(4*subject.GIB, pilot_verified=True))
         self.assertEqual((subject.MAX_JOB_BYTES, subject.MAX_RESIDENT_BYTES, subject.MAX_TIMEOUT_SECONDS),
             (subject.GIB//2, subject.GIB//4, 30.))
-        self.assertEqual(len(subject.ALLOWED_WORKERS), 5)
+        self.assertEqual(len(subject.ALLOWED_WORKERS), 6)
 
     def test_stage_and_schema_pair_keys_and_required_logging_cannot_be_inferred(self):
         records = [dict(gpu_authority(), schema=authority()["schema"]),
@@ -514,6 +514,7 @@ class ActorWorkEnvelopeTests(unittest.TestCase):
              "runtime/cataphract-fast-export-20261102/aov_split_probe.py"})
         self.assertEqual(subject.ALLOWED_WORKERS, {
             "runtime/cataphract-fast-export-20261102/bounded_mesh_cleanup_probe.py",
+            "runtime/cataphract-fast-export-20261102/builtin_depth_fixture.py",
             "runtime/cataphract-fast-export-20261102/context_update_probe.py",
             "runtime/cataphract-fast-export-20261102/exact_tile_materials_probe.py",
             "runtime/cataphract-fast-export-20261102/pose_mesh_probe.py",
