@@ -86,3 +86,10 @@ that the captured TEAM and depth numerators and weight reproduce the
 actual encoded sample. This uses the original float32 normalization and
 millimeter rounding. The 24 focused CPU tests passed, including refusal
 of a packet carrying a different depth word and mismatched extents.
+Independent source review identified that the current observer could use
+the stock EXR fallback and leave a changed compositor mute flag. It now
+requires the entered direct readback owner and verifies direct transport.
+The original mute flag is restored even if the film fails. The focused
+CPU suite passed all 24 checks after these changes. A native owner still
+has to supply positive process closure, both source/image bookends and
+fresh owned scratch for the original EXR capture.

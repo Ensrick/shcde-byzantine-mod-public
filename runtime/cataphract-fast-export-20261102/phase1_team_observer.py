@@ -132,10 +132,15 @@ def capture_one_film(cap, np, entry, *, action, before_sampling):
     import bpy
     from native_scale_probe import PixelScale
     from original_depth14_control import _restore_current
+    from pool_readback import DirectPoolReadback
     from view_batch import plan_batches
 
+    backend = cap.render_backend
+    if type(backend) is not DirectPoolReadback or backend.cap is not cap or not backend.entered or backend.closed:
+        raise ValueError("Current TEAM observation requires its entered direct readback owner")
     camera = PixelScale(cap)
     saved = None
+    muted = cap.fields.mute
     report = dict(cleanup_errors=[])
     try:
         cap.restore_single()
@@ -152,8 +157,9 @@ def capture_one_film(cap, np, entry, *, action, before_sampling):
         with bpy.context.temp_override(scene=cap.s, view_layer=cap.s.view_layers[0]):
             records, timing = cap._render_arm(film.plan, boxes, "pbr2x", active,
                                              field_observer=observer.observe)
-        if records.keys() != active.keys():
-            raise ValueError("Original film did not return each staged context")
+        if (records.keys() != active.keys() or timing["transport"] != "direct"
+                or timing["entries"] != len(active)):
+            raise ValueError("Current direct film did not return each staged context")
         target = records[entry]
         packet, _ = cap.encode(target["rgba"], target["depth"], target["team"], target["origin"])
         return dict(sample=observer.finish(packet), facing=film.facing, group=film.group,
@@ -161,6 +167,9 @@ def capture_one_film(cap, np, entry, *, action, before_sampling):
                     quality_credit=False, bank_credit=False), packet
     finally:
         try:
-            cap._set_pool_visibility()
+            try:
+                cap._set_pool_visibility()
+            finally:
+                cap.fields.mute = muted
         finally:
             _restore_current(cap, saved, camera, report)

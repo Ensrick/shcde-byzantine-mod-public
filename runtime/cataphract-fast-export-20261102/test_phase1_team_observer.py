@@ -82,12 +82,19 @@ class PhaseOneTeamObserverChecks(unittest.TestCase):
         cap._stage_pool = lambda entries: events.append(entries)
         cap._set_pool_visibility = lambda: events.append("hide")
         cap._field_layout = lambda: "layout"
+        cap.fields = SimpleNamespace(mute=True)
         cap.encode = lambda *args: encode(*args, original_facing_groups=True)
+        class DirectPoolReadback:
+            def __init__(self):
+                self.cap, self.entered, self.closed = cap, True, False
+
+        cap.render_backend = DirectPoolReadback()
 
         def render(plan, crop_boxes, arm, active, *, field_observer):
             self.assertIs(crop_boxes, boxes)
             self.assertEqual(arm, "pbr2x")
             self.assertEqual(tuple(active), staged)
+            cap.fields.mute = False
             values = {}
             _, px, py = plan.placements[case_index - first]
             for name, scalar in vars(fields).items():
@@ -99,13 +106,14 @@ class PhaseOneTeamObserverChecks(unittest.TestCase):
             events.append("render")
             record = dict(rgba=fields.rgba, depth=fields.aid / fields.weight,
                           team=fields.team / fields.weight, origin=(x, y))
-            return dict.fromkeys(active, record), {"arm": arm}
+            return dict.fromkeys(active, record), dict(arm=arm, transport="direct", entries=len(active))
 
         cap._render_arm = render
         modules = dict(bpy=SimpleNamespace(context=SimpleNamespace(temp_override=lambda **_: nullcontext())),
             native_scale_probe=SimpleNamespace(PixelScale=lambda _: SimpleNamespace(set=events.append)),
             original_depth14_control=SimpleNamespace(
                 _restore_current=lambda _, saved, *_args: events.append(("restore", saved))),
+            pool_readback=SimpleNamespace(DirectPoolReadback=DirectPoolReadback),
             view_batch=SimpleNamespace(plan_batches=frozen_packer()))
         # The source planner and packer are real. These small synthetic crops
         # have their own extent, unlike the two pinned native frame layouts.
@@ -118,9 +126,16 @@ class PhaseOneTeamObserverChecks(unittest.TestCase):
                                  before_sampling=lambda: self.fail("Unreviewed film admitted"))
         events.clear()
         with patch.dict(sys.modules, modules), patch.dict(FILM_EXTENTS, {key: (film.plan.width, film.plan.height)}):
+            backend, cap.render_backend = cap.render_backend, None
+            with self.assertRaisesRegex(ValueError, "entered direct"):
+                capture_one_film(cap, np, key, action="lance_walk",
+                                 before_sampling=lambda: self.fail("Stock EXR fallback admitted"))
+            self.assertEqual(events, [])
+            cap.render_backend = backend
             receipt, _packet = capture_one_film(cap, np, key, action="lance_walk",
                                                before_sampling=lambda: events.append("admit"))
             self.assertEqual(events, ["reset", 2, staged, "admit", "render", "hide", ("restore", "layout")])
+            self.assertTrue(cap.fields.mute)
             events.clear()
 
             def refuse():
