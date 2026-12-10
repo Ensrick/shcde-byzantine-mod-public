@@ -14,6 +14,8 @@ from render_postprocess_probe import MAX_JOB_BYTES, MAX_SECONDS, RESIDENT_BYTES,
 def fixture(bpy, cycles, np):
     from unittest.mock import patch
     import cycles_readback
+    from pool_readback import compositor_signature
+    from types import SimpleNamespace
 
     scene = bpy.context.scene
     layer = bpy.context.view_layer
@@ -49,6 +51,33 @@ def fixture(bpy, cycles, np):
         else:
             output.inputs["Value"].default_value = value
 
+    # Recreate the frozen sprite I/O links so the normal socket verifier runs
+    # during the omitted pass and again after the stock engine is restored.
+    scene.use_nodes = True
+    scene.render.use_compositing = True
+    tree = scene.node_tree
+    tree.nodes.clear()
+    render_layers = tree.nodes.new("CompositorNodeRLayers")
+    render_layers.scene = scene
+    render_layers.layer = layer.name
+    layer.update_render_passes()
+
+    def file_output(color, channels):
+        node = tree.nodes.new("CompositorNodeOutputFile")
+        node.format.file_format = "OPEN_EXR"
+        node.format.color_mode = color
+        node.format.color_depth = "32"
+        node.file_slots.clear()
+        for name, source in channels:
+            node.file_slots.new(name)
+            tree.links.new(render_layers.outputs[source], node.inputs[name])
+        return node
+
+    cap = SimpleNamespace(s=scene, out=file_output("RGBA", (("rgba", "Image"),)),
+        fields=file_output("BW", (("z", "Depth"), ("zaid", "CAT_NATIVE_Z"),
+                                 ("team", "CAT_NATIVE_TEAM"), ("weight", "CAT_NATIVE_WEIGHT"))))
+    before = compositor_signature(cap)
+    need(before["z_present"] is True, "Original compositor Depth link required")
     reports, all_fields, pass_presence = [], [], []
     read_native_passes = cycles_readback.read_native_passes
 
@@ -61,12 +90,15 @@ def fixture(bpy, cycles, np):
             with cycles_readback.CyclesReadback(bpy, np, cycles, scene, layer,
                     omit_builtin_depth=omit, fixed_threads=1) as owner:
                 need(layer.use_pass_z is not omit, "Actual live built-in Depth flag differs")
+                need(compositor_signature(cap) == before, "Changing Depth invalidated an existing compositor route")
                 fields, render = owner.render()
                 need(render["render_calls"] == render["finish_calls"] == 1
                      and render.get("builtin_depth_omitted", False) is omit, "Exact live native calls required")
                 all_fields.append(fields)
         need(layer.use_pass_z is True and owner.stats()["closed"] is True
              and owner.stats()["live_outer_session_handles"] == [], "Actual Depth and owner restoration required")
+        need(scene.render.use_compositing is True and compositor_signature(cap) == before,
+             "Original sprite compositor routes did not restore")
         reports.append(dict(omitted=omit, render=render, close=owner.close()))
 
     first, candidate, repeat = all_fields
@@ -82,7 +114,7 @@ def fixture(bpy, cycles, np):
                    for array in (original, changed, repeated)]
         fields[name] = dict(bytes=original.nbytes, sha256=digests, exact=len(set(digests)) == 1)
     return dict(complete=all(row["exact"] for row in fields.values()), controls=reports, fields=fields,
-                builtinDepthPresent=pass_presence,
+                builtinDepthPresent=pass_presence, originalCompositorRoutesRestored=True,
                 coverage=int(occupied.sum()), scope="Asset-free CPU depth-pass control only.")
 
 
@@ -106,7 +138,7 @@ def main():
     need(await_budget(args.start_token) == MAX_JOB_BYTES, "Exact 512 MiB START Job required")
     sample, startup = current_memory_sampler()
     need(sample()["job_limit_bytes"] == MAX_JOB_BYTES, "Actual 512 MiB Job required")
-    paths = [HERE / name for name in ("builtin_depth_fixture.py", "cycles_readback.py", "buffers.py",
+    paths = [HERE / name for name in ("builtin_depth_fixture.py", "cycles_readback.py", "pool_readback.py", "buffers.py",
         "render_postprocess_probe.py", "assembly_probe.py", "hybrid_batch_probe.py", "git_batch_reader.py",
         "resource_safety.py", "work_envelope.py", "material_probe.py")]
     pins = pin_sources(args.source_ref, paths=paths)
