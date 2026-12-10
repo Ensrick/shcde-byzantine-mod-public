@@ -107,9 +107,15 @@ seconds to 46.63. Sealed inputs, camera plan and captured canonical state
 match the retained run apart from per-launch identity. All 11 packet
 headers, alpha, TEAM and coverage matched. The strict comparison still
 fails on 96 RGB words and 702 one-millimeter depth differences. This
-preserves a reproducible exact film for the next matched repeat and does
-not qualify the larger phase 1 or the remaining banks. Do not rerun the
-optimized film alone to decide whether the cache caused the difference.
+preserved a reproducible exact film for the matched repeat.
+
+Both matched phase 96 arms at `fe06e79819` have now closed. Verification
+took 201.02 seconds uncached and 46.00 seconds cached, with 0.43 seconds
+of sampling in each. The comparator still finds one-millimeter depth and
+small RGB differences. Same-policy comparisons reproduce the same class
+of difference. See the [matched run report](../../cataphract-fast-export-20261102/resume_20261208/PACKED_TEXTURE_VERIFICATION.md#matched-native-results).
+Use these preserved results. The larger phase 1 and remaining banks
+need separate source and resource qualification.
 
 The phase 1 TEAM adapter now selects the unchanged original 30-context film for
 either affected facing and captures one sample before encoding. Ten offline
