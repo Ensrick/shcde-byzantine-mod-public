@@ -99,7 +99,9 @@ runs also exposed missing historical Git fixture objects and two stale
 test harnesses for the separate same-film stage. Their logs are retained
 under `_work/cataphract-fast-export-20261102/matched_film_20261209`.
 The failed December 9 render comparison and its original inputs are intact.
-The matched native arms await independent review and appropriate host
+The matched native arms await appropriate host conditions. No larger
+phase, bank, or installation is qualified here.
+
 Both independent one-film reviews are now committed. Run the unchanged
 launcher at `fe06e79819ea68f6bbe38d805da309a2015fa3b3` with
 `--payload-mode uncached` and
@@ -119,4 +121,3 @@ Each is one unchanged 30-context film. Timing observations in that closed
 resident window were 0.438 and 0.500 seconds for render plus direct
 readback. This supports fixing the exact diagnostic scope. It grants
 neither a fresh capture nor a memory/safety estimate for a cold worker.
-conditions. No larger phase, bank, or installation is qualified here.
