@@ -568,7 +568,8 @@ function Invoke-L3($suite) {
     # commit, a game or another runner running, the install lock) holds; any other refusal (for example the rig lacks
     # the plugin build the scenario needs) is BLOCKED at once. Then hold for the author's game and RAM. All L3 suites
     # share one hold budget, -L3HoldMinutes. The dry run repeats every 5 minutes while holding and right before a launch.
-    $transient = '^(Available physical RAM|Available system commitment|Game not running|No other self-test runner|Install lock free)'
+    # consequences of another live run (its lock, active-run record, installed harness, game process) clear when it ends
+    $transient = '^(Available physical RAM|Available system commitment|Game not running|No other self-test runner|Install lock free|No unfinished earlier run|No self-test plugin installed already)'
     $lastDry = [datetime]::MinValue; $dryOk = $false; $dryWhy = @(); $held = $false; $dryLog = $log
     :attempt while ($true) {
         while ($true) {

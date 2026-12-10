@@ -989,10 +989,11 @@ pwsh -NoProfile -File tools\selftest\run_all_suites.ps1 -Only lf,naval-n1   # su
 - **Game.** `-GamePath` defaults to `D:\SHCDE-rig\game` and refuses a Steam install. Every build gets
   `GameDir`/`SHCDE_GAME_DIR` set to it, because several projects default to the live game.
 - **L3 safety.** The runner's `-DryRun` with the claim decides first: any refusal other than RAM, commit, a running
-  game or runner, or the install lock (for example the rig lacks the plugin build a scenario needs) makes that suite
-  BLOCKED with the runner's reasons at once, and nothing launches. Otherwise it holds while the author's game runs,
-  available RAM is under `-L3MinAvailableGB` (9.8) or the dry run refuses on those grounds; all L3 suites share one
-  hold budget, `-L3HoldMinutes` (45). It closes nothing and never changes the runner's kill floors. With Bugfixes and QoL in the rig profile it sets
+  game, or another live run (its runner lock, install lock, active-run record or installed harness) makes that suite
+  BLOCKED with the runner's reasons at once, for example when the rig lacks the plugin build a scenario needs, and
+  nothing launches. Otherwise it holds while the author's game runs, available RAM is under `-L3MinAvailableGB`
+  (9.8) or the dry run or the detached child's own preflight refuses on those grounds; all L3 suites share one hold
+  budget, `-L3HoldMinutes` (45). It closes nothing and never changes the runner's kill floors. With Bugfixes and QoL in the rig profile it sets
   `SpriteSheetMergeMode` Off in its settings for the run and restores the file to its recorded hash. Each run is
   `-Detach`ed and the script waits for its `overall.txt`.
 - **Output.** `D:\SHCDE-rig\scorecards\<yyyyMMdd-HHmmss>\SCORECARD.md` (table: suite, layer, repository, commit,
