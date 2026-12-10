@@ -146,6 +146,26 @@ class OpenRaceTests(unittest.TestCase):
         self.assertEqual(b.members.first_incomplete_census['snapshot'],CAPTURED_PARTIAL)
         self.assertEqual(b.members.proofs,{});self.assertEqual(b.members._retired,[])
 
+    def test_allow_kernel_census_to_settle_between_discarded_attempts(self):
+        pids = CAPTURED_PARTIAL['decodedPids']
+        complete = complete_snapshot(pids)
+        b = ReplayBoundary([])
+        wait = []
+        snapshot = b.members_snapshot
+        def current(capacity=32):
+            b.rows = iter([complete if wait else CAPTURED_PARTIAL])
+            return snapshot(capacity)
+        real_time = CLASS.capture.__globals__['time']
+        clock = NS(sleep=wait.append, perf_counter=real_time.perf_counter)
+        with patch.object(b, 'members_snapshot', current), patch.dict(CLASS.capture.__globals__, time=clock):
+            proofs = b.members.capture()
+        self.assertEqual(len(wait), 1)
+        self.assertGreater(wait[0], 0)
+        self.assertLessEqual(wait[0], .02)
+        self.assertEqual(b.queries, 3)
+        self.assertEqual(b.open_calls, sorted(pids))
+        self.assertEqual([proof.identity['pid'] for proof in proofs], sorted(pids))
+
     def test_partial_after_binding_preserves_all_held_and_requires_positive_exit_for_omission(self):
         pids=CAPTURED_PARTIAL['decodedPids']+[61000]
         complete=complete_snapshot(pids);later=complete_snapshot(pids[:-1])

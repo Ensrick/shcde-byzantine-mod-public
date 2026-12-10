@@ -168,6 +168,15 @@ shared lock. Receipt SHA-256 is
 The native stage remains `INTERRUPTED_CLOSURE_PENDING`. Preserve the
 original logs and use no further native authority from this attempt.
 
+The census candidate keeps all three attempts, adds a 10 ms pause only
+between discarded observations, and checks the same watchdog before the
+next observation. It still requires a complete list with bound process
+identities and leaves the final-empty check strict. The controlled replay
+using a captured incomplete Win32 list failed before the change and passed
+after it. All 22 census tests passed and an independent source review
+confirmed that no new observation grants credit. The next owned native
+run must establish whether the pause resolves startup churn on this host.
+
 The native path has 24 render calls per approved source frame. The two
 completed walking frames in the failed window spent 8.503 and 8.685 seconds
 in GPU sampling, 24.252 and 20.342 seconds in render and readback, and

@@ -98,6 +98,7 @@ class RetainedOuterMembers:
 
     HISTORY_RECORD_LIMIT = 1024
     HISTORY_RECORD_BYTES = 64 * 1024
+    CENSUS_REOBSERVE_SECONDS = .01
 
     def __init__(self, native, api, job, watchdog):
         self.native, self.api, self.job = native, api, job
@@ -123,6 +124,11 @@ class RetainedOuterMembers:
 
     def capture(self):
         for attempt in range(3):
+            if attempt:
+                # Consecutive back-to-back queries can sample the same transient
+                # process exit. Leave a short gap only after discarding the
+                # prior observation. The attempt count and deadline stay fixed.
+                time.sleep(self.CENSUS_REOBSERVE_SECONDS)
             need(self.watchdog.heartbeat() is None, "Independent outer progress watchdog")
             try:
                 value = self._capture_once()
