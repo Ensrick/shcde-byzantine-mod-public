@@ -47,6 +47,7 @@ Only one of 17 production action banks is complete. The existing game
 installation still has the one-appearance test build. A complete full-variant
 bank, actual-packet verification and silent installation verification remain
 open.
+
 ## Native retry on December 9
 
 Run `actor_film_stage_20261210T005653Z` completed the approved 11-view
@@ -54,7 +55,7 @@ scope from source `ade777db91` and stopped after one render. The controller
 took 81.03 seconds. The six unchanged verification calls took 46.63 seconds
 versus 163.27 in the retained baseline. GPU sampling took 0.407 seconds
 versus 0.429. Peak owned Job commit was 4,463,001,600 bytes. Minimum
-available physical memory was 10,239,138,176 bytes. Job/process closure and
+available physical memory was 10,249,138,176 bytes. Job/process closure and
 exact original hold restoration passed. Two earlier entry checks deferred
 on GPU utilization before spawning Blender.
 
