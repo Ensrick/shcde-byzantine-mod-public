@@ -962,6 +962,45 @@ desktop or the install lock. Since Naval 0.2.9.4 it delegates here (`-Scenario N
 | `s5-stress-plan.json`, `s5-result.json`, `s5-saves/` | S5: the plan the run read; the machine-readable result (schema `byz-s5-stress/1`); the saves of its save/load cycles |
 | `summary.md` | written by `summarize.py` |
 
+## Every SHCDE suite in one command: `run_all_suites.ps1` (2026-12-10)
+
+TESTING_STANDARD.md (shcde-framework-plan) work item 4: one command on the rig runs every SHCDE repository's
+automated tests and writes a dated scorecard. The release gate cites that scorecard.
+
+```powershell
+pwsh -NoProfile -File tools\selftest\run_all_suites.ps1 -List          # the suites, their layer and repository
+pwsh -NoProfile -File tools\selftest\run_all_suites.ps1                # L1 + L2: no game launch, about 10-15 minutes
+pwsh -NoProfile -File tools\selftest\run_all_suites.ps1 -WithL3 -WorkLogClaim "<text of your WORK_LOG.md claim line>"
+pwsh -NoProfile -File tools\selftest\run_all_suites.ps1 -Only lf,naval-n1   # suite ids, repositories (apishared, handicap, tweaker,
+                                                                           # byzantine, lf, naval, themes) or layers (L1, L2, L3)
+```
+
+- **Layers.** L1: unit tests without game files (APIShared Core/Content/PopularityDisplay and its seven harnesses,
+  Handicap xunit, Tweaker `Tests/CrusaderDETweaker.UnitTests` when the tested commit has it, Byzantine GuardTests and a
+  headless subset of the Python tool tests, Landscape Framework's CI checks, Naval's offline suite and source checks,
+  Landscape Themes' Python tests). L2: against the rig's pinned game (APIShared runtime and LobbyModSettingsPreset
+  tests, the four native harnesses on `CrusaderDE.dll`, AbiCheck `--native`, AbiTests plugin-graph, Naval's Fish
+  Market contract). L3 (`-WithL3`): this runner, one scenario at a time: Byzantine `-ByzantineScenario` (default S1),
+  H1 (driver built from the tested Handicap commit), T1, L1 and N1.
+- **Committed sources only.** Each L1/L2 suite runs in a fresh detached `git worktree` of its ref (APIShared
+  `origin/develop`, fetched; the others `main`; `-Ref repo=ref` overrides) under `%USERPROFILE%\.claude\worktrees\sc-<stamp>`,
+  or, for this repository, a `git archive` export of the few paths its tests read. The trees are removed at the end.
+  L3 refuses (BLOCKED) when the runner's own files in this checkout are uncommitted.
+- **Game.** `-GamePath` defaults to `D:\SHCDE-rig\game` and refuses a Steam install. Every build gets
+  `GameDir`/`SHCDE_GAME_DIR` set to it, because several projects default to the live game.
+- **L3 safety.** First the runner's `-DryRun` with the claim: any preflight refusal (for example the rig lacks the
+  plugin build a scenario needs) makes that suite BLOCKED with the runner's reasons, and nothing launches. Then it
+  holds (up to `-L3HoldMinutes`, 45) while the author's game runs or available RAM is under `-L3MinAvailableGB`
+  (9.8), closes nothing and never changes the runner's kill floors. With Bugfixes and QoL in the rig profile it sets
+  `SpriteSheetMergeMode` Off in its settings for the run and restores the file to its recorded hash. Each run is
+  `-Detach`ed and the script waits for its `overall.txt`.
+- **Output.** `D:\SHCDE-rig\scorecards\<yyyyMMdd-HHmmss>\SCORECARD.md` (table: suite, layer, repository, commit,
+  result, passed/failed/skipped, duration, log), `scorecard.json`, `logs\<suite>.log`; L3 rows point at the run folder.
+  Exit 0 all PASS (SKIP with a reason allowed), 1 any FAIL, 2 something BLOCKED or INCOMPLETE, 3 refused.
+- **Not automated:** Naval's `runtime/test-fishing-candidate.ps1` (it builds the working tree and copies the DLL into
+  the live game, without this runner). Landscape Framework's `tests/Placement.Adapter.Tests` and
+  `tests/World.Load.Tests` are outside its documented checks and do not build at main 78a2267.
+
 ## How to run
 
 ```powershell
