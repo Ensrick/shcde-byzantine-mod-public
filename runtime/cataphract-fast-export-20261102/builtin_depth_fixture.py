@@ -12,7 +12,8 @@ from render_postprocess_probe import MAX_JOB_BYTES, MAX_SECONDS, RESIDENT_BYTES,
 
 
 def fixture(bpy, cycles, np):
-    from cycles_readback import CyclesReadback
+    from unittest.mock import patch
+    import cycles_readback
 
     scene = bpy.context.scene
     layer = bpy.context.view_layer
@@ -48,19 +49,27 @@ def fixture(bpy, cycles, np):
         else:
             output.inputs["Value"].default_value = value
 
-    reports, all_fields = [], []
+    reports, all_fields, pass_presence = [], [], []
+    read_native_passes = cycles_readback.read_native_passes
+
+    def record_passes(result, *args, **kwargs):
+        pass_presence.append(result.layers[0].passes.get("Depth") is not None)
+        return read_native_passes(result, *args, **kwargs)
+
     for omit in (False, True, False):
-        with CyclesReadback(bpy, np, cycles, scene, layer, omit_builtin_depth=omit) as owner:
-            need(layer.use_pass_z is not omit, "Actual live built-in Depth flag differs")
-            fields, render = owner.render()
-            need(render["render_calls"] == render["finish_calls"] == 1
-                 and render.get("builtin_depth_omitted", False) is omit, "Exact live native calls required")
-            all_fields.append(fields)
+        with patch.object(cycles_readback, "read_native_passes", record_passes):
+            with cycles_readback.CyclesReadback(bpy, np, cycles, scene, layer, omit_builtin_depth=omit) as owner:
+                need(layer.use_pass_z is not omit, "Actual live built-in Depth flag differs")
+                fields, render = owner.render()
+                need(render["render_calls"] == render["finish_calls"] == 1
+                     and render.get("builtin_depth_omitted", False) is omit, "Exact live native calls required")
+                all_fields.append(fields)
         need(layer.use_pass_z is True and owner.stats()["closed"] is True
              and owner.stats()["live_outer_session_handles"] == [], "Actual Depth and owner restoration required")
         reports.append(dict(omitted=omit, render=render, close=owner.close()))
 
     first, candidate, repeat = all_fields
+    need(pass_presence == [True, False, True], "Actual native Depth pass must be present, absent, present")
     occupied = first.rgba[:, :, 3] > 0
     need(bool(occupied.any()) and bool(np.all(first.aid[occupied] > 0))
          and bool(np.all(first.weight[occupied] > 0)) and bool(np.all(first.team[occupied] > 0)),
@@ -72,6 +81,7 @@ def fixture(bpy, cycles, np):
                    for array in (original, changed, repeated)]
         fields[name] = dict(bytes=original.nbytes, sha256=digests, exact=len(set(digests)) == 1)
     return dict(complete=all(row["exact"] for row in fields.values()), controls=reports, fields=fields,
+                builtinDepthPresent=pass_presence,
                 coverage=int(occupied.sum()), scope="Asset-free CPU depth-pass control only.")
 
 
