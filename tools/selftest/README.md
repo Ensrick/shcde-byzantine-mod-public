@@ -988,6 +988,15 @@ pwsh -NoProfile -File tools\selftest\run_all_suites.ps1 -Only lf,naval-n1   # su
   L3 refuses (BLOCKED) when the runner's own files in this checkout are uncommitted.
 - **Game.** `-GamePath` defaults to `D:\SHCDE-rig\game` and refuses a Steam install. Every build gets
   `GameDir`/`SHCDE_GAME_DIR` set to it, because several projects default to the live game.
+- **Another session's temporary rig state blocks L3** (2026-12-10: S1, T1 and H1 ran on a Tweaker test build that
+  another session had installed by receipt, with both locks already released). Before each L3 suite and again right
+  before its launch, `rig_foreign_state.py` reads the rig's `BepInEx\byzantine-install-journal.jsonl` (an install
+  after the rig's profile composition, `D:\SHCDE-rig\state\active-profile.json` `composedAt`, whose receipt no
+  later rollback restored) and `WORK_LOG.md` (an open claim naming `SHCDE-rig` that is not `-WorkLogClaim`: not
+  struck through and no `DONE`/`RESULT`/`RELEASED`/`CLOSED`/"closes the claim" row for its ID). Either makes the
+  suite BLOCKED with the install's receipt or the claim's ID; nothing waits for it. Open rig claims older than
+  `-RigClaimMaxAgeDays` (1) are noted as stale, not blocking. `-AcceptForeignRigState` runs anyway and writes the
+  state into every L3 row. Tests: `test_rig_foreign_state.py`.
 - **L3 safety.** The runner's `-DryRun` with the claim decides first: any refusal other than RAM, commit, a running
   game, or another live run (its runner lock, install lock, active-run record or installed harness) makes that suite
   BLOCKED with the runner's reasons at once, for example when the rig lacks the plugin build a scenario needs, and

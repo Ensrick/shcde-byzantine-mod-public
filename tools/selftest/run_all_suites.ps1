@@ -47,6 +47,8 @@ param(
     [string]$WorkLogClaim = '',         # -WithL3: passed to run_headless.ps1 (CONVENTIONS.md section 10)
     [double]$L3MinAvailableGB = 9.8,    # RAM admission before each L3 launch (the runner applies its own profile too)
     [int]$L3HoldMinutes = 45,           # how long to hold for the author's game / RAM before BLOCKED
+    [int]$RigClaimMaxAgeDays = 1,       # open foreign rig claims in WORK_LOG.md older than this many days are stale (noted, not blocking)
+    [switch]$AcceptForeignRigState,     # run L3 although the rig holds another session's open install or claim (recorded in each row)
     [ValidateSet('S0', 'S1', 'S2')][string]$ByzantineScenario = 'S1',
     [switch]$NoFetch,
     [switch]$KeepWorktrees,
@@ -199,7 +201,7 @@ $ByzPython = @('runtime/stats/tests/test_hoplite_damage_tables.py', 'runtime/sta
     'runtime/units/checks/test_fire_release_receipts.py', 'runtime/units/checks/test_fire_session_gate.py',
     'tools/git/test_rowcommit.py', 'tools/git/test_rowcommit_cleanup.py', 'tools/selftest/test_s3cargo_archive.py',
     'tools/selftest/tests/test_art_frame_occupancy.py', 'tools/test_review_storage_guard.py',
-    'tools/test_gitlab_mirror_preflight.py')
+    'tools/test_gitlab_mirror_preflight.py', 'tools/selftest/test_rig_foreign_state.py')
 $NavalChecks = @('runtime/tests/check_headless_fixture.py', 'runtime/tests/check_pcl_broker_route.py',
     'runtime/tests/check_ship_arrow_guard.py', 'runtime/tests/check_ship_spawn_owner.py')
 $ThemesPython = @('tests/animals_r2/test_boar_native_audit.py', 'tests/boar_r6/test_log_gate.py', 'tests/greek_landscape/test_catalogue.py',
@@ -519,9 +521,31 @@ function Invoke-Suite($suite) {
 # ------------------------------------------------------------------ L3
 function Get-RunnerFileState {
     $paths = @('tools/selftest/run_headless.ps1', 'tools/selftest/RunnerLib.ps1', 'tools/selftest/HiddenDesktopProcess.cs', 'tools/selftest/collect_memory.ps1',
-        'tools/selftest/known_issues.json', 'tools/selftest/h1_handicap', 'tools/selftest/s2_speed_targets.json', 'tools/selftest/BindingCheck', 'runtime/selftest')
+        'tools/selftest/known_issues.json', 'tools/selftest/h1_handicap', 'tools/selftest/s2_speed_targets.json', 'tools/selftest/BindingCheck', 'runtime/selftest',
+        'tools/selftest/rig_foreign_state.py')
     $dirty = @(& git --no-optional-locks -C $ByzRepo status --porcelain -- @paths 2>$null)
     [pscustomobject]@{ Head = (& git --no-optional-locks -C $ByzRepo rev-parse HEAD).Trim(); Dirty = $dirty }
+}
+
+<#
+  Another session's temporary rig state, which the runner's lock checks cannot see once that session released its
+  locks (2026-12-10: S1/T1/H1 ran on a Tweaker test build installed by receipt). rig_foreign_state.py reads the rig's
+  install journal (an install after the rig's profile composition with no rollback of its receipt) and WORK_LOG.md
+  (an open claim naming SHCDE-rig that is not -WorkLogClaim). Returns $null when clear, else the BLOCKED reason.
+#>
+function Get-RigForeignState {
+    $tool = Join-Path $ByzRepo 'tools\selftest\rig_foreign_state.py'
+    $out = & $py -3 -I $tool --game $gameFull --worklog (Join-Path $ByzRepo 'WORK_LOG.md') --own-claim $WorkLogClaim --claim-max-age-days $RigClaimMaxAgeDays 2>&1
+    $code = $LASTEXITCODE
+    $j = try { ($out | Where-Object { $_ -is [string] }) -join "`n" | ConvertFrom-Json } catch { $null }
+    if (-not $j) { return [pscustomobject]@{ Block = "rig state check gave no verdict (exit $code): $(($out | Select-Object -Last 3) -join ' ')"; Stale = @() } }
+    $stale = @($j.staleClaims | ForEach-Object { "stale open rig claim $($_.id) (WORK_LOG line $($_.line), $($_.date)): close or strike it" })
+    $block = switch ($j.verdict) {
+        'CLEAR' { $null }
+        'FOREIGN' { 'the rig holds another session''s temporary state: ' + (@($j.reasons) -join ' | ') }
+        default { 'rig state unknown: ' + (@($j.errors) -join ' | ') }
+    }
+    [pscustomobject]@{ Block = $block; Stale = $stale }
 }
 
 function Set-BqolSpriteMerge([string]$File, [byte]$Mode) {
@@ -544,6 +568,12 @@ function Invoke-L3($suite) {
     if ($suite.PSObject.Properties['NotAutomated']) { Add-Result $suite 'SKIP' $counts 0 '' '' '' "not automated: $($suite.NotAutomated)"; return }
     $state = Get-RunnerFileState
     if ($state.Dirty.Count) { Add-Result $suite 'BLOCKED' $counts 0 '' $state.Head '' "runner files in the shared checkout are uncommitted: $($state.Dirty -join ', ')"; return }
+    $rig = Get-RigForeignState
+    $rigNote = @($rig.Stale)
+    if ($rig.Block) {
+        if (-not $AcceptForeignRigState) { Add-Result $suite 'BLOCKED' $counts 0 '' $state.Head '' (@($rig.Block) + $rigNote -join '; '); return }
+        $rigNote += "ACCEPTED (-AcceptForeignRigState): $($rig.Block)"
+    }
     $pwshExe = Resolve-Exe 'pwsh'
     $rargs = @('-NoProfile', '-File', $RunnerPath, '-Scenario', $suite.Scenario, '-GamePath', $gameFull, '-WorkLogClaim', $WorkLogClaim) + @($suite.RunnerArgs)
     $commit = "runner $($state.Head.Substring(0, 12))"
@@ -607,6 +637,9 @@ function Invoke-L3($suite) {
             Start-Sleep -Seconds 60
             $script:L3HeldSeconds += 60; $secs += 60
         }
+        # the rig again right before the launch: a session may have installed while this one held
+        $rig = Get-RigForeignState
+        if ($rig.Block -and -not $AcceptForeignRigState) { Add-Result $suite 'BLOCKED' $counts $secs $log $commit $cmd "right before the launch: $($rig.Block)"; return }
         $admitted = 'admitted at {0:N2} GiB available' -f [ScRun]::AvailablePhysGiB()
         # Bugfixes and QoL sprite-sheet merge Off for the run (rig memory workaround), restored by hash afterwards
         $bqolFile = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'SHCDE\APIShared\BugfixesAndQoL_Serp\settings.msgpack'
@@ -655,7 +688,7 @@ function Invoke-L3($suite) {
             $counts.Passed = @($ov | Where-Object { $_ -match '^PASS\b' }).Count
             $counts.Failed = @($ov | Where-Object { $_ -match '^FAIL\b' }).Count
             $counts.Skipped = @($ov | Where-Object { $_ -match '^SKIP\b' }).Count
-            $note = @($admitted, $bqolNote) + @($ov | Where-Object { $_ -match '^END ' } | Select-Object -Last 1) | Where-Object { $_ }
+            $note = @($admitted, $bqolNote) + $rigNote + @($ov | Where-Object { $_ -match '^END ' } | Select-Object -Last 1) | Where-Object { $_ }
             $res = switch ($verdict) { 'PASS' { 'PASS' } 'FAIL' { 'FAIL' } 'INCOMPLETE' { 'INCOMPLETE' } default { 'FAIL' } }
             Add-Result $suite $res $counts $secs $runDir $commit $cmd ($note -join '; ')
             return
