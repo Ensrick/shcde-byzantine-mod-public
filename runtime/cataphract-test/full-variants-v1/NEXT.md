@@ -140,10 +140,15 @@ alpha and depth. Each film took 0.185–0.441 seconds of GPU sampling
 within 191.72–215.13 seconds of guarded wall time. Preserve these pairs.
 They qualify the measured samples and do not authorize broad export.
 
-The two saved walking frames contain 14,597 one-millimeter depth
-changes. Five of those affect the relative depth or equality of a pair
-of overlapping components that can appear together. The unchanged
-production compositor remains the criterion for visual equivalence.
+In the two saved walking frames, only five of 14,597 one-millimeter
+depth differences affect the relative order or equality of two overlapping
+components that can appear together. Restoring those five depth words and
+five TEAM words from the exact matching reference passed the unchanged
+compositor across 1,280 packet pairs and 26,496 compositions. Final masks,
+alpha, shadows and bounds match. Maximum RGB difference is one byte.
+The diagnostic relies on exact reference packets for those frames.
+A new action window still needs a source-backed method for finding and
+validating its overlapping depth and TEAM cases.
 
 The [committed offline runtime qualification](../../../_work/cataphract-full-variants-20261028/runtime_checks_8/qualification.json)
 used source `479339d864214f61016be9ed7412b1c9dbd2250f`, exported 71
