@@ -128,8 +128,19 @@ The four one-film roles are wired into the retained owner at `b1551af3bd`
 and independently reviewed for source integration. The [output reader](../../cataphract-fast-export-20261102/phase1_film_receipt.py)
 requires actual completion, renderer retirement, native log replay and the
 decoded target packet. Offline tests cover both facings and both renderer
-paths. A new root readiness packet and independently admitted launch are
-still pending. The restrictive hold remains active.
+paths.
+
+The verified original render of phase 1 facing 4 produced TEAM `14272`,
+the same value as the retained current packet. The historical original
+packet contains `14271`. Sampling took 0.197 seconds within 191.72 seconds
+of guarded setup, sampling, readback and cleanup. The retained Jobs closed
+and the restrictive hold was restored. The matching current run and the
+two facing-5 runs remain separate checks.
+
+The two saved walking frames contain 14,597 one-millimeter depth
+changes. Five of those affect the relative depth or equality of a pair
+of overlapping components that can appear together. The unchanged
+production compositor remains the criterion for visual equivalence.
 
 The [committed offline runtime qualification](../../../_work/cataphract-full-variants-20261028/runtime_checks_8/qualification.json)
 used source `479339d864214f61016be9ed7412b1c9dbd2250f`, exported 71
