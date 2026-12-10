@@ -829,14 +829,15 @@ class _Pool:
         return self._stream(consume, mode=mode, requested=requested, encoded=True,
                             plan_indices=plan_indices, field_observer=field_observer, plan_validator=plan_validator)
 
-    def stream_fields(self, consume, *, mode="pbr2x", requested=None):
+    def stream_fields(self, consume, *, mode="pbr2x", requested=None, field_observer=None):
         """Deliver ((case, source_phase, face), rgba, depth, team, origin, metadata).
 
         Float32 views are read-only and borrowed only until the callback returns.
         A bounded queue must copy them before returning; do not retain the views.
         This path never calls the packet encoder. Pool close remains caller-owned.
         """
-        return self._stream(consume, mode=mode, requested=requested, encoded=False)
+        return self._stream(consume, mode=mode, requested=requested, encoded=False,
+                            field_observer=field_observer)
 
     def _stream(self, consume, *, mode, requested, encoded, plan_indices=None, field_observer=None, plan_validator=None):
         plan_policy = getattr(self, "plan_policy", None)

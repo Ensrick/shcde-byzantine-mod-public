@@ -876,6 +876,21 @@ def main(argv=None):
         own.extend(HERE/name for name in ('action_export_readback.py','action_readback.py','pool_readback.py',
             'cycles_readback.py','image_residency.py','view_probe.py'))
     if args.original_facing_groups:own.append(HERE/'original_facing_group.py')
+    handoff_name = 'ordinary_production_handoff_20261210'
+    trace_handoff = args.bank.resolve() == NATIVE/'fast_pilot_banks'/handoff_name
+    if trace_handoff:
+        import resource_safety
+        hold = resource_safety.require_released_hold()
+        owner = hold.get('ordinaryResidentOwner')
+        need(args.action == 'lance_walk' and args.max_phases == 3 and raw_mode is None
+             and args.original_facing_groups and args.action_readback and args.resident_phase_commits
+             and resident_authority == resident_window('lance_walk', 3)
+             and args.out.resolve() == WORK/HERE.name/handoff_name/'supervisor'/'worker'
+             and args.scratch.resolve() == NATIVE/'fast_pilot_scratch'/handoff_name
+             and type(owner) is dict and owner.get('schema') == 'cat-ordinary-resident-owner/1'
+             and hold.get('authoritySource') == args.source_ref,
+             'Exact isolated ordinary resident production handoff scope required')
+        own.extend(HERE/name for name in ('production_handoff.py','phase2_coverage.py'))
     if raw_mode is not None:own.extend(HERE/name for name in ('raw_float_mode.py','raw_depth_probe.py'))
     if raw_a0 is not None:own.extend(HERE/name for name in ('raw_a0_authority.py','raw_a0_executable_lease.py'))
     if args.cooperative_memory:
@@ -1055,6 +1070,11 @@ def main(argv=None):
     metadata_finish=None if metadata_option is None else MetadataFinalizer(metadata_option,
         Path(args.start_token).parent/'QUALIFIED_METADATA.json',images_factory=metadata_images)
     selected_phase_factory=partial(PhaseExporter,encoder=encode) if args.original_facing_groups else PhaseExporter
+    handoff = None
+    if trace_handoff:
+        from production_handoff import ProductionHandoff
+        handoff = ProductionHandoff()
+        selected_phase_factory = partial(selected_phase_factory, production_handoff=handoff)
     driver=ActionExporter(catalog,args.action,args.bank,args.out,recipe,provenance,
         (*inventory_cases(),*shadows),capture_factory=Capture,writer_factory=original.Writer,
         shadow_factory=lambda:ShadowClient(args.python,args.dll,args.build_manifest,args.out/'shadow',**shadow_options),
@@ -1080,11 +1100,20 @@ def main(argv=None):
         if raw_mode is not None and raw_mode.recorded(error):raw_recorded=error
         else:raise
     finally:
-        if metadata_finish is not None:
-            try:metadata_finish()
-            except BaseException as cleanup:
-                if failure is not None:raise BaseExceptionGroup('Action and metadata cleanup failed',[failure,cleanup])
-                raise
+        try:
+            if handoff is not None:
+                try:
+                    save(args.out/'PRODUCTION_HANDOFF.json',handoff.report(),exclusive=True)
+                except BaseException as trace_error:
+                    if failure is None:
+                        raise
+                    failure.add_note('Production handoff report could not be saved: '+repr(trace_error))
+        finally:
+            if metadata_finish is not None:
+                try:metadata_finish()
+                except BaseException as cleanup:
+                    if failure is not None:raise BaseExceptionGroup('Action and metadata cleanup failed',[failure,cleanup])
+                    raise
     if raw_recorded is not None:
         certificate=raw_mode.finish_worker(raw_recorded,driver,args.start_token,prefix_state)
         print('## RAW diagnostic worker cleaned; parent process/Job closure pending',certificate,flush=True)

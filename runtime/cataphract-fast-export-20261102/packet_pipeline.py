@@ -31,9 +31,11 @@ class _Pending:
 
 class PacketEncodePipeline:
     def __init__(self, *, encoder, sink, compression_level=6, max_pending=8,
-                 max_owned_input_bytes=32*MIB, max_workers=2):
+                 max_owned_input_bytes=32*MIB, max_workers=2, observe_copied=None):
         if not callable(encoder) or not callable(sink):
             raise TypeError("An explicit encoder and sink are required")
+        if observe_copied is not None and not callable(observe_copied):
+            raise TypeError("The optional immutable input observer must be callable")
         for name, value, maximum in (("max_pending", max_pending, 8),
                 ("max_owned_input_bytes", max_owned_input_bytes, 128*MIB),
                 ("max_workers", max_workers, 2)):
@@ -42,6 +44,7 @@ class PacketEncodePipeline:
         if type(compression_level) is not int or compression_level not in (1, 3, 6):
             raise ValueError("compression_level must be a Python integer: 1, 3 or 6")
         self._encoder, self._sink = encoder, sink
+        self._observe_copied = observe_copied
         self._level, self._max_pending = compression_level, max_pending
         self._budget, self._workers = max_owned_input_bytes, max_workers
         self._owner = threading.get_ident()
@@ -112,6 +115,8 @@ class PacketEncodePipeline:
         arrays, job, appended = None, None, False
         try:
             arrays = self._copy_inputs((rgba, depth, team))
+            if self._observe_copied is not None:
+                self._observe_copied(order_key, arrays)
             if self._executor is None:
                 self._executor = ThreadPoolExecutor(max_workers=self._workers, thread_name_prefix=self.thread_name_prefix)
             job = _Pending(order_key, arrays, origin, size, Future())

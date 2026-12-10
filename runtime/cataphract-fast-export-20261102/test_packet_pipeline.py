@@ -44,6 +44,38 @@ def flattened(error):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_actual_queue_observer_sees_immutable_bytes_before_encoding(self):
+        order = []
+        owner = threading.get_ident()
+        source = fields(5.)
+        def observe(key, arrays):
+            self.assertEqual((key, threading.get_ident()), ("target", owner))
+            self.assertEqual([array.tobytes() for array in arrays],
+                             [array.tobytes() for array in source])
+            for array in arrays:
+                with self.assertRaises(ValueError):
+                    array.setflags(write=True)
+            order.append("copied")
+        def encode(*args, **kwargs):
+            order.append("encoder")
+            return fake_encode(*args, **kwargs)
+        queue = pipeline.PacketEncodePipeline(encoder=encode, sink=lambda *_: order.append("spool"),
+                                               observe_copied=observe)
+        with queue:
+            queue.submit("target", *source)
+        self.assertEqual(order, ["copied", "encoder", "spool"])
+        self.assert_released(queue)
+
+    def test_observer_failure_retires_admission_without_encoding(self):
+        def refuse(*_):
+            raise ValueError("different coverage")
+        queue = pipeline.PacketEncodePipeline(encoder=lambda *_: self.fail("Unexpected encoding"),
+                                               sink=lambda *_: self.fail("Unexpected spool write"),
+                                               observe_copied=refuse)
+        with self.assertRaisesRegex(ValueError, "different coverage"), queue:
+            queue.submit("target", *fields())
+        self.assert_released(queue)
+
     def assert_released(self, queue):
         self.assertEqual(queue.stats["owned_input_bytes"], 0)
         self.assertEqual(queue.stats["pending"], 0)

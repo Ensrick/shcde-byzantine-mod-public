@@ -22,7 +22,7 @@ PROJECTION = HERE.parent/"cataphract-export-speed-20261029/shadow_union.py"
 
 class PhaseExporter:
     def __init__(self, capture, writers, shadow_client, spool_directory, *, compression_level=1,
-                 after_snapshot=None, check=None, encoder=None):
+                 after_snapshot=None, check=None, encoder=None, production_handoff=None):
         from hybrid_batch import inventory_cases
         from assembly_probe import shadow_catalog
         if type(compression_level) is not int or compression_level not in (1, 3, 6):
@@ -66,6 +66,7 @@ class PhaseExporter:
         self.after_snapshot = after_snapshot
         self.check = check
         self.encoder = encoder
+        self.production_handoff = production_handoff
 
     def export_phase(self, export_phase, source_frame):
         if threading.get_ident() != self._owner or self._busy:
@@ -75,6 +76,7 @@ class PhaseExporter:
             raise ValueError("Bounded integer export phase and native source frame required")
         self._busy = True
         spool = None
+        trace = self.production_handoff if (export_phase, source_frame) == (2, 2) else None
         try:
             path = self.directory/("phase_"+str(export_phase).zfill(6)+"_"+uuid.uuid4().hex+".spool")
             # Existing writer prefix counts are checked before file creation or snapshot.
@@ -87,8 +89,9 @@ class PhaseExporter:
                 if self.after_snapshot is not None:
                     self.after_snapshot()
                 seen, shadow_stats = set(), []
+                trace_options = {} if trace is None else dict(observe_copied=trace.queue_copy)
                 with PacketEncodePipeline(encoder=encode if self.encoder is None else self.encoder, sink=spool.accept, compression_level=self.level,
-                        max_workers=2, max_pending=8, max_owned_input_bytes=32*1024**2) as queue:
+                        max_workers=2, max_pending=8, max_owned_input_bytes=32*1024**2, **trace_options) as queue:
                     def consume(identity, rgba, depth, team, origin, metadata):
                         if (type(identity) is not tuple or len(identity) != 3
                                 or type(identity[0]) is not str or identity[0] not in self.render_keys
@@ -100,8 +103,14 @@ class PhaseExporter:
                                 or metadata.get("representation") != "pbr2x" or tuple(metadata.get("origin", ())) != origin):
                             raise RuntimeError("Raw view identity, source frame or metadata mismatch")
                         seen.add((identity[0],identity[2]))
-                        queue.submit((identity[0],export_phase,identity[2]), rgba, depth, team, origin)
-                    fields = self.capture.stream_fields(consume, mode="pbr2x")
+                        key = (identity[0],export_phase,identity[2])
+                        if trace is not None:
+                            trace.callback(key, (rgba, depth, team), origin)
+                        queue.submit(key, rgba, depth, team, origin)
+                    stream_options = {} if trace is None else dict(field_observer=trace.native_film)
+                    fields = self.capture.stream_fields(consume, mode="pbr2x", **stream_options)
+                    if trace is not None:
+                        trace.verify_complete_stream()
                     if seen != {(key,face) for key in self.render_keys for face in range(8)} or fields["views"] != 592:
                         raise RuntimeError("Complete native592-view field coverage required")
                     # Existing pool reports are primitive and bounded by the
@@ -139,6 +148,8 @@ class PhaseExporter:
                     render_packets=592, shadow_packets=48, queue=stats, shadow_geometry=shadow_stats,
                     projection_sha256=self.projection_sha256, caller_resources_closed=False)
                 if timing is not None: receipt["stream_timings"] = timing
+                if trace is not None:
+                    trace.phase_complete = True
                 return receipt
         except BaseException as error:
             if spool is not None and not spool.finished and hasattr(error, "add_note"):
