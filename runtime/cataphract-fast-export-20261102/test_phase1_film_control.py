@@ -2,6 +2,8 @@
 
 from copy import deepcopy
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -11,6 +13,23 @@ from phase1_film_control import _observe
 
 
 class PhaseOneNativeControlChecks(unittest.TestCase):
+    def test_root_can_load_absolute_profile_without_renderer_on_sys_path(self):
+        code = """
+import importlib.util
+import sys
+spec = importlib.util.spec_from_file_location("root_profile", sys.argv[1])
+module = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = module
+spec.loader.exec_module(module)
+assert len(module.PHASE1_TEAM_ROLES) == 4
+assert "phase1_team_observer" not in sys.modules
+assert "bpy" not in sys.modules
+"""
+        result = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", code,
+            str(Path(__file__).with_name("ordinary_profiles.py").resolve())],
+            capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def records(self, role):
         hold = dict(phase1Team=role.name, qualificationScope=role.qualification,
                     sameFilmScope=role.films, cyclesConcurrentStatesFactor="0.25",

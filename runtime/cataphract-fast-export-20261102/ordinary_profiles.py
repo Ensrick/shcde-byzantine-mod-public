@@ -289,11 +289,16 @@ ORIGINAL_DEPTH14_ORIGINAL_ONLY = _single_depth_arm('original')
 ORIGINAL_DEPTH14_CURRENT_ONLY = _single_depth_arm('current')
 
 
-def _phase1_team_roles():
-    from phase1_team_observer import FILM_EXTENTS, FILM_GROUPS, SITES
+# The root verifier loads this file by its absolute pin under Python -I.
+# Keep its scope data independent of the renderer's import search path.
+PHASE1_TEAM_FILMS = (
+    ('shield_10_black__face_4', 4, 1, (1536, 243), (382, 321)),
+    ('shield_15_black__face_5', 5, 2, (1536, 328), (332, 316)),
+)
 
-    for entry, (width, height) in FILM_EXTENTS.items():
-        facing, group = int(entry[-1]), FILM_GROUPS[entry]
+
+def _phase1_team_roles():
+    for entry, facing, group, (width, height), site in PHASE1_TEAM_FILMS:
         for arm in ('original', 'current'):
             name = f'phase1-team-{facing}-{arm}'
             film = dict(action='lance_walk', phase=1, target=entry, maximumContexts=30,
@@ -301,7 +306,7 @@ def _phase1_team_roles():
             yield _frozen(name, dict(workload='phase1-team', renderJobs=1, arms=[arm], target=entry),
                 dict(schema='cat-phase1-team-film/1', action='lance_walk', sourceFrame=1,
                      facing=facing, groupIndex=group, contexts=30, width=width, height=height,
-                     target=entry, targetNativeXY=list(SITES[entry]), samples=64, seed=0, scale=2,
+                     target=entry, targetNativeXY=list(site), samples=64, seed=0, scale=2,
                      renderJobs=1, arm=arm, fullPhase=False, qualityCredit=False), film)
 
 

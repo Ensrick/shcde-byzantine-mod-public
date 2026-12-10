@@ -4,15 +4,12 @@ import struct
 
 from native_packet_read import decode
 from original_facing_group import OriginalFacingGroupPlanner
+from ordinary_profiles import PHASE1_TEAM_FILMS
 from render_catalog import SourceRenderCatalog
 
-SITES = {
-    "shield_10_black__face_4": (382, 321),
-    "shield_15_black__face_5": (332, 316),
-}
-FILM_GROUPS = {"shield_10_black__face_4": 1, "shield_15_black__face_5": 2}
-FILM_EXTENTS = {"shield_10_black__face_4": (1536, 243),
-                "shield_15_black__face_5": (1536, 328)}
+SITES = {entry: site for entry, _, _, _, site in PHASE1_TEAM_FILMS}
+FILM_GROUPS = {entry: group for entry, _, group, _, _ in PHASE1_TEAM_FILMS}
+FILM_EXTENTS = {entry: extent for entry, _, _, extent, _ in PHASE1_TEAM_FILMS}
 
 
 def _bits(value):
