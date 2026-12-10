@@ -3,6 +3,8 @@
 Only committed heads/tags are mirrored. Native object metadata plus LFS blob
 mapping makes the original commit IDs recoverable in a separate clone.
 Publishing uses ordinary fast-forward pushes, never force or --mirror deletion.
+One prepared mirror feeds both private hosts (GitLab and GitHub), so their
+commit IDs are identical; --refresh appends once and publishes to each host.
 """
 import argparse
 from datetime import datetime, timezone
@@ -17,6 +19,20 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = 'ensrick7/shcde-byzantine-mod'
 URL = 'https://gitlab.com/' + PROJECT + '.git'
+GITHUB_REPOSITORY = 'Ensrick/shcde-byzantine-mod'
+# Push chunks are bounded by uncompressed object bytes, an upper bound of the
+# pack size: below GitLab's 5 GiB request limit and GitHub's enforced 2 GB push.
+PUSH_RAW_LIMIT = 1536 * 1024**2
+HOSTS = {
+    'gitlab': {'remote': 'gitlab', 'url': URL, 'credential': 'https://gitlab.com',
+               'helper': '!glab auth git-credential'},
+    'github': {'remote': 'github', 'url': 'https://github.com/' + GITHUB_REPOSITORY + '.git',
+               'credential': 'https://github.com', 'helper': '!gh auth git-credential',
+               # GitHub Free: 10 GiB LFS storage/bandwidth per month (account-wide);
+               # 10 GB recommended maximum on-disk repository size (not enforced).
+               'lfs_free_bytes': 10 * 1024**3, 'recommended_disk_bytes': 10 * 1000**3},
+}
+AGENT = 'Sol (ChatGPT Codex)'
 ENV = os.environ.copy()
 ENV.update({'GIT_TERMINAL_PROMPT': '0', 'GCM_INTERACTIVE': 'never', 'GIT_LFS_SKIP_SMUDGE': '1'})
 for key in ('GIT_TRACE_CURL', 'GIT_CURL_VERBOSE', 'GIT_TRACE', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE'):
@@ -61,12 +77,22 @@ def lfs_storage(repository):
     return Path(next(line.split('=', 1)[1] for line in env.splitlines() if line.startswith('LocalMediaDir=')))
 
 
-def configure_credentials(mirror):
-    git(mirror, 'config', '--local', '--replace-all', 'credential.https://gitlab.com.helper', '')
-    git(mirror, 'config', '--add', 'credential.https://gitlab.com.helper', '!glab auth git-credential')
-    git(mirror, 'config', 'remote.gitlab.url', URL)
+def configure_remote(mirror, host='gitlab'):
+    """Configure one host remote only inside the isolated prepared mirror."""
+    spec = HOSTS[host]
+    key = 'credential.' + spec['credential'] + '.helper'
+    git(mirror, 'config', '--local', '--replace-all', key, '')
+    git(mirror, 'config', '--add', key, spec['helper'])
+    git(mirror, 'config', 'remote.' + spec['remote'] + '.url', spec['url'])
     git(mirror, 'config', 'lfs.concurrenttransfers', '4')
-    git(mirror, 'config', 'lfs.' + URL + '/info/lfs.locksverify', 'true')
+    git(mirror, 'config', 'lfs.' + spec['url'] + '/info/lfs.locksverify', 'true')
+    # Packing reuses stored deltas; keep a push from competing with desktop work.
+    git(mirror, 'config', 'pack.threads', '2')
+    git(mirror, 'config', 'pack.windowMemory', '256m')
+
+
+def configure_credentials(mirror):
+    configure_remote(mirror, 'gitlab')
 
 
 def prepare(work, adopt=False):
@@ -202,15 +228,18 @@ class IncrementalMirror:
     changing attribute policy or requiring an unheld payload refuses this mode.
     Only a complete, checked result receives refs and a publishable plan.
     """
-    def __init__(self, work, baseline):
-        self.source, self.work, self.baseline = ROOT.resolve(), work.resolve(), baseline.resolve()
+    def __init__(self, work, baseline, source=None):
+        # source: this repository, or a frozen ref-only snapshot of it under _work
+        # (snapshot_source), so concurrent commits cannot change refs mid-append.
+        self.root, self.work, self.baseline = ROOT.resolve(), work.resolve(), baseline.resolve()
+        self.source = Path(source).resolve() if source else self.root
         self.mirror, self.base = self.work / 'mirror.git', self.baseline / 'mirror.git'
         self.env = ENV | {'GIT_OPTIONAL_LOCKS': '0', 'GIT_ATTR_NOSYSTEM': '1'}
         for key in ('GIT_COMMON_DIR', 'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES',
                     'GIT_NAMESPACE', 'GIT_SHALLOW_FILE', 'GIT_REPLACE_REF_BASE'):
             self.env.pop(key, None)
         self.index_env = {'GIT_INDEX_FILE': str(self.work / 'append.index')}
-        self.blobs, self.tags = {}, {}
+        self.blobs, self.tags, self.nested_attributes = {}, {}, {}
 
     @staticmethod
     def need(ok, message):
@@ -294,16 +323,31 @@ class IncrementalMirror:
             path = fields[at+1]
             self.need(len(modes) == 5 and modes[0].startswith(b':') and modes[4] in (b'A', b'D', b'M', b'T'),
                       'Unsupported append diff')
-            self.need(path.rsplit(b'/', 1)[-1] not in (b'.gitattributes', b'.lfsconfig'),
+            name = path.rsplit(b'/', 1)[-1]
+            # LFS migration generated only the root attributes; .lfsconfig and the
+            # root file stay refused. A nested attributes file is replayed byte-exact
+            # when it carries no LFS directive and the converted parent still holds
+            # the native entry; the per-commit attribute audit then rechecks every
+            # held pointer and changed raw path under the resulting tree.
+            self.need(name != b'.lfsconfig' and path != b'.gitattributes',
                       'Append refuses changed attribute/LFS policy')
+            if name == b'.gitattributes':
+                self.need(modes[1] in (b'000000', b'100644', b'100755'), 'Unsupported nested attributes mode')
+                if modes[1] != b'000000':
+                    raw = self.batch(self.source, [modes[3].decode()], 'blob')[modes[3].decode()]
+                    self.need(b'lfs' not in raw.lower(), 'Append refuses a nested LFS attribute policy')
+                self.nested_attributes.setdefault(commit, []).append(path)
             result.append((modes[1], modes[3].decode(), path))
         return result
 
     def preflight(self):
-        self.need(self.work.is_relative_to(self.source / '_work') and not self.work.exists(),
+        self.need(self.work.is_relative_to(self.root / '_work') and not self.work.exists(),
                   'Fresh ignored append destination required')
-        self.need(self.baseline.is_relative_to(self.source / '_work') and not self.work.is_relative_to(self.baseline),
+        self.need(self.baseline.is_relative_to(self.root / '_work') and not self.work.is_relative_to(self.baseline),
                   'Append must preserve the separate baseline store')
+        self.need(self.source == self.root or (self.source.is_relative_to(self.root / '_work')
+                                               and not self.source.is_relative_to(self.work)),
+                  'Append source must be this repository or its frozen ref snapshot')
         self.old = json.loads((self.baseline / 'plan.json').read_bytes())
         self.need(self.old['project'] == PROJECT and set(self.old['source_refs']) == set(self.old['converted_refs']),
                   'Wrong/incomplete append baseline')
@@ -472,6 +516,10 @@ class IncrementalMirror:
         raw = self.new_raw[oid]
         tree, parents = self.parts(raw)
         self.need(all(parent in self.mapping for parent in parents), 'Append parent is not mapped')
+        for path in self.nested_attributes.get(oid, ()):
+            native = self.run(self.source, 'ls-tree', '-z', parents[0], '--', path.decode())
+            converted = self.run(self.mirror, 'ls-tree', '-z', self.mapping[parents[0]], '--', path.decode())
+            self.need(native == converted, 'Converted parent diverges at a nested attributes path')
         self.run(self.mirror, 'read-tree', self.mapping[parents[0]], extra_env=self.index_env)
         removals, additions = [], []
         for mode, blob, path in self.diffs[oid]:
@@ -538,8 +586,8 @@ class IncrementalMirror:
         (self.work / 'empty-hooks').mkdir()
         (self.work / 'empty-attributes').write_bytes(b'')
         self.run(self.source, 'init', '--bare', '--template=' + str(self.work / 'empty-template'), str(self.mirror))
-        common = Path(self.run(self.source, 'rev-parse', '--git-common-dir').decode().strip())
-        common = common if common.is_absolute() else self.source / common
+        common = Path(self.run(self.root, 'rev-parse', '--git-common-dir').decode().strip())
+        common = common if common.is_absolute() else self.root / common
         stores = [(self.base / 'objects').resolve(), (common / 'objects').resolve()]
         self.need(all(path.is_dir() for path in stores), 'Append dependency store missing')
         (self.mirror / 'objects/info/alternates').write_bytes(
@@ -606,7 +654,7 @@ class IncrementalMirror:
         identity = {'GIT_AUTHOR_NAME': 'Byzantine source mirror', 'GIT_COMMITTER_NAME': 'Byzantine source mirror',
                     'GIT_AUTHOR_EMAIL': 'mirror@localhost', 'GIT_COMMITTER_EMAIL': 'mirror@localhost'}
         document['provenance_commit'] = self.run(self.mirror, 'commit-tree', tree, '-p', self.old['provenance_commit'],
-            data=b'Append committed source metadata without changing the converted prefix\n\nAgent: Sol (ChatGPT Codex)\n',
+            data=b'Append committed source metadata without changing the converted prefix\n\nAgent: ' + AGENT.encode() + b'\n',
             extra_env=identity).decode().strip()
         all_refs = converted | {'refs/heads/mirror-provenance': document['provenance_commit']}
         self.bookend()
@@ -621,8 +669,76 @@ class IncrementalMirror:
         return document
 
 
-def append(work, baseline):
-    return IncrementalMirror(work, baseline).execute()
+def append(work, baseline, source=None):
+    return IncrementalMirror(work, baseline, source).execute()
+
+
+def native_objects():
+    common = Path(git(ROOT, 'rev-parse', '--git-common-dir').decode().strip())
+    common = common if common.is_absolute() else ROOT / common
+    return (common / 'objects').resolve()
+
+
+def snapshot_source(path):
+    """Freeze this repository's committed heads/tags in a bare ref-only repository.
+
+    Several sessions commit and stage here continuously. The snapshot borrows the
+    native object store and only reads refs, so the shared checkout, index and
+    refs are untouched; an append over it cannot see a mid-run ref change.
+    """
+    root, path = ROOT.resolve(), path.resolve()
+    if not path.is_relative_to(root / '_work') or path.exists():
+        raise RuntimeError('Fresh ignored snapshot directory required.')
+    captured = refs(root)
+    git(root, 'init', '--bare', '--quiet', str(path))
+    (path / 'objects/info/alternates').write_bytes((str(native_objects()).replace('\\', '/') + '\n').encode())
+    transaction = ('start\n' + ''.join(f'create {ref} {oid}\n' for ref, oid in sorted(captured.items()))
+                   + 'prepare\ncommit\n')
+    git(path, 'update-ref', '--stdin', input=transaction.encode())
+    git(path, 'symbolic-ref', 'HEAD', 'refs/heads/main')
+    if refs(path) != captured:
+        raise RuntimeError('Snapshot ref readback differs from the captured source refs.')
+    log('source refs frozen', snapshot=str(path), refs=len(captured), native_head=captured['refs/heads/main'])
+    return path
+
+
+def consolidate(work):
+    """Make a prepared mirror depend only on the native store (plus its LFS storage).
+
+    Each append borrows its baseline's objects through alternates, and Git stops
+    following alternates nested deeper than five levels. Pack every converted
+    object the native store lacks into this mirror, then link only the native
+    store, after a complete readback; restore the old link on any failure.
+    """
+    work, mirror, document = load(work)
+    expected = document['converted_refs'] | {'refs/heads/mirror-provenance': document['provenance_commit']}
+    if refs(mirror) != expected:
+        raise RuntimeError('Prepared mirror refs differ from its plan.')
+    ids = objects(mirror, list(expected.values()))
+    listing = ('\n'.join(sorted(ids)) + '\n').encode()
+    native = git(ROOT, 'cat-file', '--batch-check=%(objectname) %(objecttype)', input=listing).decode().splitlines()
+    own = sorted(row.split()[0] for row in native if row.endswith(' missing'))
+    alternates = mirror / 'objects/info/alternates'
+    previous = alternates.read_bytes()
+    pack = subprocess.run(['git', '-C', str(mirror), 'pack-objects', '--threads=1', '--window-memory=64m',
+                           str(mirror / 'objects/pack/pack')], input=('\n'.join(own) + '\n').encode(),
+                          stdout=subprocess.PIPE, env=ENV, check=True).stdout.decode().strip()
+    linked = (str(native_objects()).replace('\\', '/') + '\n').encode()
+    alternates.write_bytes(linked)
+    try:
+        check = git(mirror, 'cat-file', '--batch-check=%(objectname) %(objecttype)', input=listing)
+        if b' missing' in check or objects(mirror, list(expected.values())) != ids:
+            raise RuntimeError('Consolidated mirror cannot resolve its own history.')
+    except Exception:
+        alternates.write_bytes(previous)
+        raise
+    record = {'schema': 'byzantine_mirror_consolidation/1', 'consolidated_at_utc': stamp(),
+              'reachable_objects': len(ids), 'own_objects_packed': len(own), 'pack': 'pack-' + pack,
+              'pack_bytes': (mirror / 'objects/pack' / ('pack-' + pack + '.pack')).stat().st_size,
+              'alternates_before': previous.decode().splitlines(), 'alternates_after': linked.decode().splitlines()}
+    save(work / 'object-consolidation.json', record)
+    log('consolidated', own_objects=len(own), pack=record['pack'], pack_bytes=record['pack_bytes'])
+    return record
 
 
 def load(work):
@@ -633,7 +749,7 @@ def load(work):
     return work, work / 'mirror.git', document
 
 
-def preflight_publish_refs(mirror, document):
+def preflight_publish_refs(mirror, document, remote_name='gitlab'):
     """Refuse every intended ref conflict before uploading any LFS bytes.
 
     Preparation captured complete target histories. A remote branch tip absent
@@ -657,9 +773,11 @@ def preflight_publish_refs(mirror, document):
         if ref.startswith('refs/heads/') and kind != b'commit':
             raise RuntimeError(f'Branch target is not a commit: {ref}')
 
-    rows = git(mirror, 'ls-remote', '--refs', 'gitlab', *sorted(expected)).decode().splitlines()
+    rows = git(mirror, 'ls-remote', '--refs', remote_name, *sorted(expected)).decode().splitlines()
     remote = {}
     for row in rows:
+        if not row.strip():
+            continue
         oid, ref = row.split()
         if ref not in expected or ref in remote:
             raise RuntimeError('Unexpected or duplicate ref in publication preflight.')
@@ -682,73 +800,222 @@ def preflight_publish_refs(mirror, document):
     return expected, remote
 
 
-def publish(work):
-    work, mirror, document = load(work)
-    data = json.loads(subprocess.check_output(['glab', 'api', 'projects/ensrick7%2Fshcde-byzantine-mod',
-                                              '--hostname', 'gitlab.com', '--method', 'GET'], env=ENV))
-    if data['visibility'] != 'private' or data['path_with_namespace'] != PROJECT or not data['lfs_enabled']:
-        raise RuntimeError('Expected private LFS-enabled project was not found.')
-    configure_credentials(mirror)
-    expected, remote = preflight_publish_refs(mirror, document)
-    subprocess.run(['git', '-C', str(mirror), 'lfs', 'push', '--all', 'gitlab'], env=ENV, check=True)
-    log('LFS uploaded')
-    head = expected['refs/heads/main']
-    previous = remote.get('refs/heads/main')
-    chain = git(mirror, 'rev-list', '--first-parent', '--reverse', head).decode().splitlines()
-    ids = objects(mirror, [head])
-    sizes = object_metadata(mirror, ids)
+class CapacityError(RuntimeError):
+    """A host's free storage cannot hold the publication; nothing was uploaded."""
 
-    def incremental_size(candidate):
-        revisions = [candidate] + (['^' + previous] if previous else [])
+
+def first_parent_chain(mirror, target):
+    return git(mirror, 'rev-list', '--first-parent', '--reverse', target).decode().splitlines()
+
+
+def preflight_first_parent(mirror, expected, remote):
+    """Milestone pushes walk first-parent history; refuse other remote tips before upload."""
+    for ref, target in expected.items():
+        previous = remote.get(ref)
+        if ref.startswith('refs/heads/') and previous and previous != target:
+            if previous not in first_parent_chain(mirror, target):
+                raise RuntimeError(f'Remote branch tip is not on the target first-parent chain: {ref}')
+
+
+def remote_project(host):
+    """Check the destination is the expected private project before any upload."""
+    if host == 'gitlab':
+        data = json.loads(subprocess.check_output(['glab', 'api', 'projects/ensrick7%2Fshcde-byzantine-mod',
+                                                  '--hostname', 'gitlab.com', '--method', 'GET'], env=ENV))
+        if data['visibility'] != 'private' or data['path_with_namespace'] != PROJECT or not data['lfs_enabled']:
+            raise RuntimeError('Expected private LFS-enabled project was not found.')
+        return data
+    data = json.loads(subprocess.check_output(['gh', 'api', 'repos/' + GITHUB_REPOSITORY], env=ENV))
+    if data.get('private') is not True or data.get('full_name') != GITHUB_REPOSITORY:
+        raise RuntimeError('Expected private GitHub repository was not found.')
+    return data
+
+
+def present(mirror, oid):
+    try:
+        git(mirror, 'cat-file', '-e', oid, stderr=subprocess.DEVNULL)
+        return True
+    except subprocess.CalledProcessError:
+        return False
+
+
+def capacity_preflight(host, mirror, document, expected, remote):
+    """Refuse a host whose free storage cannot hold this publication.
+
+    Git bytes use the uncompressed size of every object the host lacks, an upper
+    bound of what the push can add. GitLab Free makes a project read-only when it
+    passes its limit, so exceeding it is refused, not attempted. GitHub's Git
+    size is a recommendation (logged); its account-wide LFS allowance is enforced.
+    """
+    tips = sorted({oid for oid in remote.values() if present(mirror, oid)})
+    send = objects(mirror, list(expected.values()) + ['^' + oid for oid in tips])
+    meta = object_metadata(mirror, send) if send else {}
+    git_raw = sum(size for kind, size in meta.values())
+    git_bound = int(git_raw * 1.01) + 1024**2
+    lfs_total = sum(item['size'] for item in document['lfs_objects'])
+    result = {'host': host, 'objects_to_send': len(send), 'git_raw_increment_bytes': git_raw,
+              'git_upper_bound_bytes': git_bound, 'lfs_total_bytes': lfs_total}
+    if host == 'gitlab':
+        query = ('query { project(fullPath: "%s") { actualRepositorySizeLimit statistics { repositorySize '
+                 'lfsObjectsSize } } namespace(fullPath: "%s") { additionalPurchasedStorageSize '
+                 'totalRepositorySizeExcess } }' % (PROJECT, PROJECT.split('/')[0]))
+        data = json.loads(subprocess.check_output(['glab', 'api', 'graphql', '--hostname', 'gitlab.com',
+                                                  '-f', 'query=' + query], env=ENV))['data']
+        stats, namespace = data['project']['statistics'], data['namespace']
+        purchased = int(namespace['additionalPurchasedStorageSize'] or 0)
+        spare = max(0, purchased - int(namespace['totalRepositorySizeExcess'] or 0))
+        limit = int(data['project']['actualRepositorySizeLimit']) + spare
+        used = int(stats['repositorySize']) + int(stats['lfsObjectsSize'])
+        new_lfs = max(0, lfs_total - int(stats['lfsObjectsSize']))
+        planned = used + git_bound + new_lfs
+        result.update(limit_bytes=limit, purchased_spare_bytes=spare, used_bytes=used,
+                      new_lfs_bytes=new_lfs, planned_upper_bound_bytes=planned,
+                      headroom_after_bytes=limit - planned)
+        if planned > limit:
+            log('capacity refused', **result)
+            raise CapacityError(result)
+    else:
+        allowance = HOSTS['github']['lfs_free_bytes']
+        result.update(lfs_free_allowance_bytes=allowance,
+                      recommended_disk_bytes=HOSTS['github']['recommended_disk_bytes'])
+        if lfs_total > allowance:
+            log('capacity refused', **result)
+            raise CapacityError(result)
+    log('capacity preflight', **result)
+    return result
+
+
+def push_all(host, mirror, expected, remote, limit=None):
+    """Send every intended ref as ordinary fast-forward pushes below the host limit.
+
+    main goes first in first-parent milestones; other heads follow in batches
+    whose combined new objects fit, or in their own milestones; tags last.
+    """
+    name = HOSTS[host]['remote']
+    limit = PUSH_RAW_LIMIT if limit is None else limit
+    known = {oid for oid in remote.values() if present(mirror, oid)}
+    sizes = object_metadata(mirror, objects(mirror, list(expected.values())))
+
+    def increment(candidates):
+        revisions = list(candidates) + ['^' + oid for oid in sorted(known)]
         return sum(sizes[oid][1] for oid in objects(mirror, revisions))
 
-    index = chain.index(previous) + 1 if previous in chain else 0
-    while previous != head:
-        low, high = index, len(chain) - 1
-        best = index
-        while low <= high:
-            middle = (low + high) // 2
-            if incremental_size(chain[middle]) <= 1536 * 1024 * 1024:
-                best, low = middle, middle + 1
-            else:
-                high = middle - 1
-        destination = chain[best]
-        raw_bytes = incremental_size(destination)
-        if raw_bytes >= 4 * 1024**3:
-            raise RuntimeError('One source commit exceeds safe push chunk size.')
-        log('push starts', milestone=destination, incremental_raw_bytes=raw_bytes)
-        subprocess.run(['git', '-C', str(mirror), 'push', '--progress', 'gitlab', destination + ':refs/heads/main'], env=ENV, check=True)
-        previous, index = destination, best + 1
-        log('push milestone verified', head=previous)
-    other = [f'{oid}:{ref}' for ref, oid in expected.items() if ref != 'refs/heads/main']
-    subprocess.run(['git', '-C', str(mirror), 'push', '--progress', 'gitlab', *other], env=ENV, check=True)
-    verify(work)
+    def push(refspecs, raw_bytes):
+        log('push starts', host=host, refs=len(refspecs), first=refspecs[0], incremental_raw_bytes=raw_bytes)
+        subprocess.run(['git', '-C', str(mirror), 'push', '--progress', name,
+                        *[oid + ':' + ref for oid, ref in refspecs]], env=ENV, check=True)
+        known.update(oid for oid, ref in refspecs)
+        log('push milestone verified', host=host, head=refspecs[-1][0], ref=refspecs[-1][1])
+
+    def milestones(ref, target):
+        previous = remote.get(ref)
+        chain = first_parent_chain(mirror, target)
+        index = chain.index(previous) + 1 if previous in chain else 0
+        while previous != target:
+            low, high, best = index, len(chain) - 1, None
+            while low <= high:
+                middle = (low + high) // 2
+                if increment([chain[middle]]) <= limit:
+                    best, low = middle, middle + 1
+                else:
+                    high = middle - 1
+            if best is None:
+                best = index
+                if increment([chain[best]]) >= 4 * 1024**3:
+                    raise RuntimeError('One source commit exceeds safe push chunk size.')
+            push([(chain[best], ref)], increment([chain[best]]))
+            previous, index = chain[best], best + 1
+
+    heads = sorted(ref for ref in expected if ref.startswith('refs/heads/') and ref != 'refs/heads/main')
+    if remote.get('refs/heads/main') != expected['refs/heads/main']:
+        milestones('refs/heads/main', expected['refs/heads/main'])
+    pending = []
+    for ref in heads:
+        target = expected[ref]
+        if remote.get(ref) == target:
+            continue
+        if increment([oid for oid, _ in pending] + [target]) <= limit:
+            pending.append((target, ref))
+            continue
+        if pending:
+            push(pending, increment([oid for oid, _ in pending]))
+            pending = []
+        if increment([target]) <= limit:
+            pending.append((target, ref))
+        else:
+            milestones(ref, target)
+    if pending:
+        push(pending, increment([oid for oid, _ in pending]))
+    tags = [(oid, ref) for ref, oid in sorted(expected.items())
+            if ref.startswith('refs/tags/') and remote.get(ref) != oid]
+    if tags:
+        raw_bytes = increment([oid for oid, _ in tags])
+        if raw_bytes > limit:
+            raise RuntimeError('Remaining tag objects exceed one push chunk.')
+        push(tags, raw_bytes)
 
 
-def verify(work):
+def publish(work, host='gitlab'):
     work, mirror, document = load(work)
-    remote = dict((ref, oid) for oid, ref in (line.split() for line in git(mirror, 'ls-remote', 'gitlab').decode().splitlines()))
+    remote_project(host)
+    configure_remote(mirror, host)
+    expected, remote = preflight_publish_refs(mirror, document, HOSTS[host]['remote'])
+    preflight_first_parent(mirror, expected, remote)
+    capacity_preflight(host, mirror, document, expected, remote)
+    subprocess.run(['git', '-C', str(mirror), 'lfs', 'push', '--all', HOSTS[host]['remote']], env=ENV, check=True)
+    log('LFS uploaded', host=host)
+    push_all(host, mirror, expected, remote)
+    verify(work, host)
+
+
+def verify(work, host='gitlab'):
+    work, mirror, document = load(work)
+    name = HOSTS[host]['remote']
+    try:
+        git(mirror, 'config', '--get', 'remote.' + name + '.url', stderr=subprocess.DEVNULL)
+    except subprocess.CalledProcessError:
+        configure_remote(mirror, host)
+    remote = dict((ref, oid) for oid, ref in (line.split() for line in git(mirror, 'ls-remote', name).decode().splitlines()
+                                              if line.strip()))
     expected = document['converted_refs'] | {'refs/heads/mirror-provenance': document['provenance_commit']}
     for ref, oid in expected.items():
         if remote.get(ref) != oid:
             raise RuntimeError(f'Remote ref mismatch: {ref}')
-    log('remote refs verified', count=len(expected), native_source_head=document['source_refs']['refs/heads/main'])
+    log('remote refs verified', host=host, count=len(expected),
+        native_source_head=document['source_refs']['refs/heads/main'])
+    return remote
 
 
-def verify_content(work):
-    """Read actual GitLab files and download LFS into a fresh verification cache."""
+def verify_content(work, host='gitlab'):
+    """Read actual host files and download LFS into a fresh verification cache."""
     work, mirror, document = load(work)
-    verify(work)
-    configure_credentials(mirror)
+    verify(work, host)
+    configure_remote(mirror, host)
+    if host == 'gitlab':
+        def api(endpoint):
+            return subprocess.check_output(['glab', 'api', endpoint, '--hostname', 'gitlab.com',
+                                            '--method', 'GET'], env=ENV)
 
-    def api(endpoint):
-        return subprocess.check_output(['glab', 'api', endpoint, '--hostname', 'gitlab.com',
-                                        '--method', 'GET'], env=ENV)
+        project = json.loads(api('projects/' + quote(PROJECT, safe='')))
+        if project['visibility'] != 'private' or not project['lfs_enabled']:
+            raise RuntimeError('Remote project no longer satisfies the private LFS contract.')
+        prefix = f"projects/{project['id']}/repository/files/"
 
-    project = json.loads(api('projects/' + quote(PROJECT, safe='')))
-    if project['visibility'] != 'private' or not project['lfs_enabled']:
-        raise RuntimeError('Remote project no longer satisfies the private LFS contract.')
-    prefix = f"projects/{project['id']}/repository/files/"
+        def remote_file(path, ref):
+            return api(prefix + quote(path, safe='') + '/raw?ref=' + ref)
+        identity = {'project': PROJECT, 'project_id': project['id'], 'visibility': project['visibility'],
+                    'default_branch': project['default_branch']}
+        storage, receipt_file = work / 'remote-lfs-verification', work / 'remote-verification.json'
+    else:
+        project = remote_project('github')
+
+        def remote_file(path, ref):
+            return subprocess.check_output(['gh', 'api', '-H', 'Accept: application/vnd.github.raw',
+                                            f'repos/{GITHUB_REPOSITORY}/contents/{quote(path)}?ref={ref}'], env=ENV)
+        identity = {'project': GITHUB_REPOSITORY, 'project_id': project['id'],
+                    'visibility': 'private' if project['private'] else project.get('visibility'),
+                    'default_branch': project['default_branch']}
+        storage, receipt_file = work / 'remote-lfs-verification-github', work / 'remote-verification-github.json'
     checks = []
     head = document['converted_refs']['refs/heads/main']
     for ref, paths in ((head, ['README.md', 'PROJECT_WORK_ITEMS.json']),
@@ -756,16 +1023,15 @@ def verify_content(work):
                                                        for x in (work / 'provenance').iterdir()])):
         for path in paths:
             expected = git(mirror, 'show', ref + ':' + path)
-            actual = api(prefix + quote(path, safe='') + '/raw?ref=' + ref)
+            actual = remote_file(path, ref)
             if actual != expected:
                 raise RuntimeError('Remote file bytes differ: ' + path)
             checks.append({'path': path, 'ref': ref, 'sha256': hashlib.sha256(actual).hexdigest()})
-    storage = work / 'remote-lfs-verification'
     if storage.exists():
         raise RuntimeError('Remote LFS verification cache already exists; preserve it and choose a fresh directory.')
     # This cache cannot reuse the prepared mirror's local LFS objects.
     subprocess.run(['git', '-C', str(mirror), '-c', 'lfs.storage=' + str(storage),
-                    'lfs', 'fetch', '--all', 'gitlab'], env=ENV, check=True)
+                    'lfs', 'fetch', '--all', HOSTS[host]['remote']], env=ENV, check=True)
     for item in document['lfs_objects']:
         oid = item['oid']
         file = storage / 'objects' / oid[:2] / oid[2:4] / oid
@@ -774,9 +1040,8 @@ def verify_content(work):
         with file.open('rb') as stream:
             if hashlib.file_digest(stream, 'sha256').hexdigest() != oid:
                 raise RuntimeError('Remote LFS object hash mismatch: ' + oid)
-    receipt = {'schema': 'byzantine_gitlab_verification/1', 'verified_at_utc': stamp(),
-               'project': PROJECT, 'project_id': project['id'], 'visibility': project['visibility'],
-               'default_branch': project['default_branch'],
+    receipt = {'schema': 'byzantine_gitlab_verification/1', 'verified_at_utc': stamp(), 'host': host,
+               **identity,
                'native_source_head': document['source_refs']['refs/heads/main'],
                'converted_head': head, 'source_refs': document['source_refs'],
                'converted_refs': document['converted_refs'], 'provenance_commit': document['provenance_commit'],
@@ -785,9 +1050,41 @@ def verify_content(work):
                'remote_file_checks': checks, 'remote_lfs_objects': document['lfs_objects'],
                'remote_lfs_bytes': sum(x['size'] for x in document['lfs_objects']),
                'remote_lfs_fresh_cache_sha256_check': 'PASS'}
-    save(work / 'remote-verification.json', receipt)
-    log('remote content verified', files=len(checks), lfs_objects=len(document['lfs_objects']),
+    save(receipt_file, receipt)
+    log('remote content verified', host=host, files=len(checks), lfs_objects=len(document['lfs_objects']),
         lfs_bytes=receipt['remote_lfs_bytes'])
+
+
+def refresh(work, baseline, hosts, content=False):
+    """One command for both hosts: append once, then publish and verify each host.
+
+    A host refused for capacity is recorded and the others still publish; the
+    command then exits non-zero so an incomplete backup is never silent.
+    """
+    baseline, work = baseline.resolve(), work.resolve()
+    old = json.loads((baseline / 'plan.json').read_bytes())
+    snapshot = snapshot_source(work.with_name(work.name + '-source.git'))
+    if refs(snapshot) == old['source_refs']:
+        log('source refs unchanged; republishing the baseline', baseline=str(baseline))
+        target = baseline
+    else:
+        append(work, baseline, snapshot)
+        consolidate(work)
+        target = work
+    refused = {}
+    for host in hosts:
+        try:
+            publish(target, host)
+        except CapacityError as error:
+            refused[host] = error.args[0]
+            continue
+        if content:
+            verify_content(target, host)
+    log('refresh finished', prepared=str(target), published=[h for h in hosts if h not in refused],
+        refused=sorted(refused))
+    if refused:
+        raise SystemExit('Not published for capacity: ' + json.dumps(refused))
+    return target
 
 
 if __name__ == '__main__':
@@ -799,19 +1096,43 @@ if __name__ == '__main__':
     modes.add_argument('--publish', type=Path)
     modes.add_argument('--verify', type=Path)
     modes.add_argument('--verify-content', type=Path)
+    modes.add_argument('--refresh', type=Path, help='fresh directory: append once, then publish/verify each host')
+    modes.add_argument('--consolidate', type=Path, help='prepared mirror: own its converted objects, link only native')
+    parser.add_argument('--snapshot', action='store_true',
+                        help='--append reads a frozen ref snapshot (<dir>-source.git) instead of the live checkout')
     parser.add_argument('--baseline', type=Path)
+    parser.add_argument('--host', choices=sorted(HOSTS), default='gitlab',
+                        help='host for --publish/--verify/--verify-content (default gitlab)')
+    parser.add_argument('--hosts', default='gitlab,github', help='comma-separated hosts for --refresh')
+    parser.add_argument('--with-content', action='store_true',
+                        help='--refresh also runs --verify-content (downloads every LFS object per host)')
+    parser.add_argument('--agent', help='session named in the provenance commit trailer')
     args = parser.parse_args()
-    if args.append:
+    if args.agent:
+        AGENT = args.agent
+    if os.name == 'nt':
+        import ctypes  # Below-normal priority is inherited by git/LFS children.
+        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
+    if args.append or args.refresh:
         if args.baseline is None:
-            parser.error('--append requires --baseline pointing to the verified prepared prefix')
-        append(args.append, args.baseline)
+            parser.error('--append/--refresh require --baseline pointing to the verified prepared prefix')
+        if args.append:
+            source = snapshot_source(args.append.resolve().with_name(args.append.name + '-source.git')) if args.snapshot else None
+            append(args.append, args.baseline, source)
+        else:
+            hosts = [host.strip() for host in args.hosts.split(',') if host.strip()]
+            if not hosts or any(host not in HOSTS for host in hosts):
+                parser.error('--hosts must name ' + ' and/or '.join(sorted(HOSTS)))
+            refresh(args.refresh, args.baseline, hosts, content=args.with_content)
     elif args.baseline is not None:
-        parser.error('--baseline is only valid with --append')
+        parser.error('--baseline is only valid with --append or --refresh')
     elif args.prepare or args.adopt_prepared:
         prepare(args.prepare or args.adopt_prepared, adopt=bool(args.adopt_prepared))
+    elif args.consolidate:
+        consolidate(args.consolidate)
     elif args.publish:
-        publish(args.publish)
+        publish(args.publish, args.host)
     elif args.verify_content:
-        verify_content(args.verify_content)
+        verify_content(args.verify_content, args.host)
     else:
-        verify(args.verify)
+        verify(args.verify, args.host)

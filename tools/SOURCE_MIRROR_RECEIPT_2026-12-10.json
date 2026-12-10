@@ -1,0 +1,669 @@
+{
+  "schema": "byzantine_source_mirror_receipt/1",
+  "date": "2026-12-10",
+  "authorization": "Author via team lead, 2026-12-10: every project on both hosts so that if we lose one we have the other; private GitHub copy identical to the GitLab backup, no cost, no collaborator invited yet.",
+  "prepared_directory": "_work/gitlab-mirror/2026-12-10-append5",
+  "baseline_directory": "_work/gitlab-mirror/2026-12-10-f56cd77e-append3-packed (content-identical packed copy of the locally recovery-verified _work/gitlab-mirror/2026-11-30-f56cd77e-append3; source store untouched; see its PACKED_COPY_OF.json)",
+  "captured_native_head": "51192f1d5ce0cea7f5c16b8c0a5373550fc1ec6b",
+  "converted_head": "5911f524c613f40166f58b405f0860f88e8d061c",
+  "provenance_commit": "2fc6b50e21404f98a908fe780066be401285601d",
+  "source_main_commits": 5313,
+  "original_object_count": 80131,
+  "refs_captured": 109,
+  "incremental_append": {
+    "baseline_provenance": "35784274eb4e64c330e8238c9bea9de2c26d28a1",
+    "baseline_source_refs": {
+      "refs/heads/art/mameluke-design": "190f0ce318c735e326ec3ac313657755f85129cc",
+      "refs/heads/claude/cataphract-01111-units-binding-20261127": "f5c59e5f2c0900805e2de08dde513456a79e445a",
+      "refs/heads/claude/cataphract-01112-units-binding-20261127": "4069f81515b5b612ec8ae2b7a79eb037dba54972",
+      "refs/heads/claude/cataphract-01113-units-binding-20261127": "d5d505bdf4af83ac5d7007f4ea79f9aaa347b5d2",
+      "refs/heads/claude/cataphract-01114-units-binding-20261127": "ebb72a5db883b474058b8d49e98ea9adab3773bd",
+      "refs/heads/claude/cataphract-01115-units-binding-20261127": "f613ade6aec5f6ebaa11c735c88ba292a7860840",
+      "refs/heads/claude/cataphract-01116-units-binding-20261127": "696897f8da1a20f39d43f233b23fef99479ff91e",
+      "refs/heads/claude/cataphract-01117-units-binding-20261127": "635ab2ac7405701a96057c76ee3a100eb43dd1a0",
+      "refs/heads/claude/heraldry-01072-standing-warm-20261127": "e329a695f2a51b8e2ad2fac2a46970029c05d351",
+      "refs/heads/claude/hoplite-balance-0.3.1.1-info-json": "c3964e5dd22cfe6a5c28110bbb1211ce1fef0a87",
+      "refs/heads/claude/hospitaller-0133-deferred-art-20261126": "d101d78d05052659402137cdeebb3fbf74b44af0",
+      "refs/heads/claude/preview-01181-apishared-voice-20261126": "0cb3051df4d42cbf865f7e3c6a8b091c70f61a13",
+      "refs/heads/claude/preview-01182-perf02-prefetch-20261127": "0f52e3e4ee4d446a8983f6bf57390648cedbfd89",
+      "refs/heads/claude/preview-01183-apishared-identities-20261127": "6c81fc5bc33b189b31ac96eee5c725ae7659301f",
+      "refs/heads/claude/preview-01184-perf02b-first-use-20261127": "897e3210fbc5427e1053c308460fd40dd8b857fe",
+      "refs/heads/claude/preview-01185-perf02c-20261127": "9f9da0259ef3d678d8465d131113aad6572d0a9e",
+      "refs/heads/claude/preview-01186-perf02d-20261127": "d70b11d60bbd275c32326f83cf1eeaae3f69d639",
+      "refs/heads/claude/preview-01187-perf02e-20261127": "49c650513046ee25a4c9fffed124238cdc013eb4",
+      "refs/heads/claude/preview-01188-prv05-20261128": "d6115c35217d368ffa7c525f3a025ed8f13e3d09",
+      "refs/heads/claude/s5-fix": "4ccaae7b4d5196d2804210fac1195eb70872707c",
+      "refs/heads/claude/team-heraldry-0.1.7.1-info-json": "4dc56a85dae5e3da998dced489bd23f128ffe3cc",
+      "refs/heads/claude/units-01771-perf02-prefetch-20261127": "bcd53564b5bfacabaebf311aee25333579845a78",
+      "refs/heads/claude/units-01772-apishared-identities-20261127": "01775edffd7b8ef5c414a4e1246eea72bbc82d3d",
+      "refs/heads/claude/units-01773-perf02b-first-use-20261127": "a42568ad5186d166847ca51489f0ca73f831bf4e",
+      "refs/heads/claude/units-01774-perf02c-20261127": "2b266fc9d7db96276ea8f4b176f1c828dd884d98",
+      "refs/heads/claude/units-01775-perf02d-20261127": "cafbb68e230ae9b4089c4db0b9864547d2c072a2",
+      "refs/heads/claude/units-01776-perf02e-20261127": "531e14a97e90e6e3d6e7b7fb868e24a94b3986ae",
+      "refs/heads/claude/units-01777-tabclick-20261127": "b423a36ec0889756764d6b1fff5fd97db3df0bec",
+      "refs/heads/claude/vanguard-balance-0.1.0.1-info-json": "e05bd642cb093f7aff532234a97dfa5282c316cf",
+      "refs/heads/codex/apishared-transaction-20261130": "7bc4ea24898aaece50f6f7d1255d402413bc6f80",
+      "refs/heads/codex/cataphract-first-use-20261130": "ffd5f61caff5cce61b3ca074c706403b072cb444",
+      "refs/heads/codex/garrison-unit-history-codecs-20261126": "4bdd3e2cdb3d47c610707d4524e87e08ee0be674",
+      "refs/heads/codex/medium-shared-storage-migration": "5bfa62b7e6e10c6b3940e5ebcb769ef085d3f437",
+      "refs/heads/codex/ruins-history-codec-20261126": "6ea46360e40227000a3f7fd99b5e3581bb1a1b70",
+      "refs/heads/main": "f56cd77ee594525a77d12045131e656005e654e4",
+      "refs/heads/preserve/wt-20261012": "001f8516dd29cdc8e73a2c062f7b3130eebc17cb",
+      "refs/heads/varangian-rerender": "221d44f583fda12df20532b51a82dcc0c27b5c1e",
+      "refs/tags/byzantine-base-before-equipment-2026-09-25": "d970e505ccadab5d1219cbf880b29469cc17d32c",
+      "refs/tags/byzantine-spearman-idle-2026-09-25": "414828b1a5766b81a82bd28028259f8c03112b1b",
+      "refs/tags/byzantine-spearman-mail-2026-09-25": "4921d2e61b20bd5509f6249df29538de97a223cb",
+      "refs/tags/byzantine-spearman-motion-reviews-2026-09-25": "7f2378244dc2148b5ec195022ae41a7ea1acdfb0",
+      "refs/tags/byzantine-spearman-overnight-2026-09-25": "2a2f472bdce8157afa758667045def97fb626d88",
+      "refs/tags/byzantine-spearman-preview-2026-09-25": "22e900b9eb054d8c538d749244cf0c8bbc04dee5",
+      "refs/tags/byzantine-spearman-thrust-2026-09-25": "dc865d6319950419349822b61cbbed030b687151",
+      "refs/tags/byzantine-spearman-walk-2026-09-25": "ab15ab055f0eb9f59647a192cf67f2257e534b57",
+      "refs/tags/hoplite-dig-primed-v14": "ee04568a6faa3dddeed905c3aad7e4f80209f62f",
+      "refs/tags/shared-base-before-tunic-2026-09-25": "b576c4cce3be35e860220fd681597ba53d364ce3"
+    },
+    "retained_commits": 4904,
+    "appended_commits": 646,
+    "lfs_conversion": false,
+    "lfs_payload_copies": 0,
+    "lfs_payload_rehashed": false,
+    "source_index_unchanged": true,
+    "attribute_policy_unchanged": true
+  },
+  "lfs_objects": 75,
+  "lfs_bytes": 1743406830,
+  "native_blobs_over_100_mib_restorable_from_lfs": [
+    {
+      "original_git_oid": "316b0dbcda4e2e54f3c39f3ee4949c8286ee8ed8",
+      "lfs_oid": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
+      "size": 111778422
+    },
+    {
+      "original_git_oid": "489a605b7c733e5525dac7433903429dd6d0590b",
+      "lfs_oid": "5e35451635666a09f38b6683c10bc7c6f1991aad23f26143875a5ee1fd6e63e4",
+      "size": 111741093
+    },
+    {
+      "original_git_oid": "e25a016f572745200a222c7cacfcc668d2311c65",
+      "lfs_oid": "66bbd6b6d80aa39bc02ae2671594fd5ebd007f41eb8371872353d06ced97d6a6",
+      "size": 116596335
+    },
+    {
+      "original_git_oid": "f39ca620475de8d3a5e02c490aff4b4326c8b8a9",
+      "lfs_oid": "7cd07d97269c2180e4d7a58915683b28af4a730605a82447c2dc6d27a77f4a8b",
+      "size": 116541087
+    },
+    {
+      "original_git_oid": "3449e19a4a9e274376ca620f37895383cccb2a69",
+      "lfs_oid": "89d617350ae44f727e25e2073e0ac713623c0b2266aa9bdf6ddc94140a1da9ef",
+      "size": 111575563
+    },
+    {
+      "original_git_oid": "c0088bb94b70805263e53e7257ecca8625cd5021",
+      "lfs_oid": "8c6af397f996f073544917ed8efdd436598845d54d3d15beb6f9411dde1c9f3e",
+      "size": 114714019
+    },
+    {
+      "original_git_oid": "070ddf18025f92963d7adc9fd85009ae63b24624",
+      "lfs_oid": "ad18fc24513cb9a968412605e9830171a0b5796e5a06f4079158aea1ed7bf014",
+      "size": 116539274
+    },
+    {
+      "original_git_oid": "edbbc7ff812e2b2e88bdc0d278b8642c9607444b",
+      "lfs_oid": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
+      "size": 116707934
+    }
+  ],
+  "consolidation": {
+    "reachable_objects": 80196,
+    "own_objects_packed": 13239,
+    "pack": "pack-f8cb51652cc299bbf4f34a291b1d024d4129da8d",
+    "pack_bytes": 8079256,
+    "alternates_after": [
+      ".git/objects"
+    ]
+  },
+  "hosts": {
+    "github": {
+      "repository": "https://github.com/Ensrick/shcde-byzantine-mod",
+      "visibility": "private",
+      "default_branch": "main",
+      "state": "PUBLISHED_VERIFIED",
+      "refs_equal_to_prepared_mirror": {
+        "prepared_refs": 110,
+        "github_refs": 110,
+        "differences": 0
+      },
+      "remote_file_checks": [
+        {
+          "path": "README.md",
+          "ref": "5911f524c613f40166f58b405f0860f88e8d061c",
+          "sha256": "3563c7f5976253b4bf3eb1d7768c901e57503676e67dfeab40923a183e85f6da"
+        },
+        {
+          "path": "PROJECT_WORK_ITEMS.json",
+          "ref": "5911f524c613f40166f58b405f0860f88e8d061c",
+          "sha256": "a94b5fdabca41214dc117c46f8b37dfac2bba9c7a7ecf395e52b6652da0bd639"
+        },
+        {
+          "path": ".gitlab-mirror/commit-map.csv",
+          "ref": "2fc6b50e21404f98a908fe780066be401285601d",
+          "sha256": "07e0e161da4670957fbccefe0524938182e387e13291ed14c6e1cf0dc304cdc4"
+        },
+        {
+          "path": ".gitlab-mirror/manifest.json",
+          "ref": "2fc6b50e21404f98a908fe780066be401285601d",
+          "sha256": "f186ca727cc39f62f773f661e8f5c40f68853eb67440a9c33ef5256a923954e1"
+        },
+        {
+          "path": ".gitlab-mirror/original-object-ids.txt",
+          "ref": "2fc6b50e21404f98a908fe780066be401285601d",
+          "sha256": "38f56c5ccbcaf1bca03cfa2603c00b9086ae26ac3b368eee4fa97378d340b109"
+        },
+        {
+          "path": ".gitlab-mirror/original-objects.pack",
+          "ref": "2fc6b50e21404f98a908fe780066be401285601d",
+          "sha256": "ccd9d020d15a377380eec0489957357192018191d443a5e238033ca8b315dacb"
+        },
+        {
+          "path": ".gitlab-mirror/restore_gitlab_history.py",
+          "ref": "2fc6b50e21404f98a908fe780066be401285601d",
+          "sha256": "8c3fae1c4b635ef9a6a8ba2d15945a4ca8b5d4e28f996d5c518c8b900d57b379"
+        }
+      ],
+      "fresh_lfs_download": {
+        "objects": 75,
+        "bytes": 1743406830,
+        "sha256_and_size_check": "PASS"
+      },
+      "october_seed_identical_to_gitlab": {
+        "state": "PUBLISHED_VERIFIED",
+        "at_utc": "2026-12-10T20:45:41+00:00",
+        "refs": 14,
+        "ls_remote_rows_identical_to_gitlab_including_peeled_tags": 21,
+        "note": "October refs pushed first from _work/gitlab-mirror/2026-12-10-github-seed while the append ran; GitHub then equalled GitLab exactly."
+      },
+      "capacity_preflight": {
+        "git_raw_bytes_total": 19183041347,
+        "git_compressed_pushed_gib": {
+          "october_prefix": 4.45,
+          "increment": 5.212,
+          "total": 9.662
+        },
+        "recommended_disk_bytes": 10000000000,
+        "push_limit_enforced": "2 GB per push; largest pushed chunk 1.37 GiB",
+        "lfs_bytes": 1743406830,
+        "lfs_free_allowance_bytes": 10737418240,
+        "lfs_account_usage_elsewhere": "unknown: gh token lacks the user scope for billing endpoints",
+        "cost": "none",
+        "git_objects_total": 80196
+      }
+    },
+    "gitlab": {
+      "project": "https://gitlab.com/ensrick7/shcde-byzantine-mod",
+      "state": "UNCHANGED_OCTOBER_SNAPSHOT_CAPACITY_REFUSED",
+      "refs_equal_to": "_work/gitlab-mirror/2026-10-07-final (14 refs, native head e2fb1e0c31f50bbdf1d1a5740a5fbb9bd20ba8af, converted main 8399f854b7d499b1d275842b45c57b9a39cd3c4b)",
+      "relation_to_github": "every GitLab tag identical on GitHub; main, art/mameluke-design and mirror-provenance on GitLab are ancestors of the GitHub tips; varangian-rerender equal",
+      "capacity_refusal": {
+        "limit_bytes": 10737418240,
+        "used_bytes": 5779825868,
+        "git_raw_increment_bytes": 12502340144,
+        "git_compressed_increment_measured_on_github_gib": 5.212,
+        "new_lfs_bytes": 750971498,
+        "planned_upper_bound_bytes": 19159209487,
+        "measured_estimate_after_bytes": 12127139753,
+        "over_limit_by_measured_estimate_bytes": 1389721513,
+        "consequence_if_exceeded": "GitLab Free makes the project read-only until storage is purchased",
+        "git_compressed_increment_measured_on_github_bytes_approx": 5596342387
+      },
+      "namespace_storage_limit_bytes": 5242880000,
+      "namespace_storage_bytes": 6041960091,
+      "namespace_limit_enforced": false
+    }
+  },
+  "tests": {
+    "command": "py -3 -I -B tools/test_gitlab_mirror_preflight.py",
+    "result": "25 tests OK (18 existing + 7 new: GitLab capacity refusal, GitHub host, chunked first-parent milestones, off-first-parent refusal, nested attributes replay, nested pointer-stranding refusal, frozen snapshot + consolidation)"
+  },
+  "shared_source_history_rewritten": false,
+  "source_main_upstream_to_converted_branch_set": false,
+  "github_remote_in_shared_checkout": false,
+  "refs": {
+    "refs/heads/art/mameluke-design": {
+      "native": "190f0ce318c735e326ec3ac313657755f85129cc",
+      "converted": "1fe9f0cdf04abf50ffece43244258abd53cda187"
+    },
+    "refs/heads/claude/cataphract-01111-units-binding-20261127": {
+      "native": "f5c59e5f2c0900805e2de08dde513456a79e445a",
+      "converted": "9b24e6b461d88d5b8b9785c54e3e299c9d1de55b"
+    },
+    "refs/heads/claude/cataphract-011110-units-binding-20261203": {
+      "native": "44bdd559cef345e2ddf35e55a4b4f9fccb0b8c52",
+      "converted": "1bc4f0a63312f8f1a8e9e915a5d3a7967f79a3df"
+    },
+    "refs/heads/claude/cataphract-011111-codex-fold-20261203": {
+      "native": "d86ac3c22b4b22d171be39c88bd5630c263d16dc",
+      "converted": "b5c14b10df6f0c7b33f51bc001f9b49c66455105"
+    },
+    "refs/heads/claude/cataphract-01112-units-binding-20261127": {
+      "native": "4069f81515b5b612ec8ae2b7a79eb037dba54972",
+      "converted": "821db2a06ad0d7df46bb2adb350c3ae934c1bdee"
+    },
+    "refs/heads/claude/cataphract-01113-units-binding-20261127": {
+      "native": "d5d505bdf4af83ac5d7007f4ea79f9aaa347b5d2",
+      "converted": "f7555a42aedebd0f5350716b2e2b45aba1af54cf"
+    },
+    "refs/heads/claude/cataphract-01114-units-binding-20261127": {
+      "native": "ebb72a5db883b474058b8d49e98ea9adab3773bd",
+      "converted": "1bda07ba3365a6f1d86f654e57deb8ef1ed08b57"
+    },
+    "refs/heads/claude/cataphract-01115-units-binding-20261127": {
+      "native": "f613ade6aec5f6ebaa11c735c88ba292a7860840",
+      "converted": "f128964e60a137d3630687037994e3e20c83960f"
+    },
+    "refs/heads/claude/cataphract-01116-units-binding-20261127": {
+      "native": "696897f8da1a20f39d43f233b23fef99479ff91e",
+      "converted": "5dfdb8916deeae09878cd8a308d13585adb5ae01"
+    },
+    "refs/heads/claude/cataphract-01117-units-binding-20261127": {
+      "native": "635ab2ac7405701a96057c76ee3a100eb43dd1a0",
+      "converted": "52197a9003379d773573f04040dd0d8d901dbdcb"
+    },
+    "refs/heads/claude/cataphract-01119-units-binding-20261203": {
+      "native": "c61935e5ac3835aad7fc88b2b326e6edf4828ea6",
+      "converted": "a2efa132b6c7239475462a2fa36ed08d1ab88050"
+    },
+    "refs/heads/claude/combat-audio-0203-bow-20261203": {
+      "native": "caece6b1c097aad6b7e5f65d856b126cd3e7f8c1",
+      "converted": "71271a5e3e941b11712dcb0c8158b174082f6136"
+    },
+    "refs/heads/claude/garrison-observer-hover-20261203": {
+      "native": "82a61fb16dc567d7342587a9fbc5680d1eb30a77",
+      "converted": "59cb28da2012e7c6a68b771cc2e3fc01efcfdcb4"
+    },
+    "refs/heads/claude/garrison-paid-path-20261203": {
+      "native": "83953abef00d2856f008b0f0ea3d3b78f973942a",
+      "converted": "d75f2b22ace8257666b3ea18cdd8cd139996240d"
+    },
+    "refs/heads/claude/garrison-rally-save-20261203": {
+      "native": "d7f40b15b5b3e179b6056e27bbcc99d4cfc17a7e",
+      "converted": "dfd5395b6a46f6e8bdb0ea361d38d6d06ab5a9be"
+    },
+    "refs/heads/claude/heraldry-01072-standing-warm-20261127": {
+      "native": "e329a695f2a51b8e2ad2fac2a46970029c05d351",
+      "converted": "4c8bd9d341bc435459d0484a831a66fb72c60c66"
+    },
+    "refs/heads/claude/hoplite-balance-0.3.1.1-info-json": {
+      "native": "c3964e5dd22cfe6a5c28110bbb1211ce1fef0a87",
+      "converted": "09368209257237117b79725ff73a9c4d1a63ca30"
+    },
+    "refs/heads/claude/hospitaller-0133-deferred-art-20261126": {
+      "native": "d101d78d05052659402137cdeebb3fbf74b44af0",
+      "converted": "fe90e62e569ed0681b647c3a9a3b2b6379aeadbd"
+    },
+    "refs/heads/claude/hospitaller-0141-deferred-art-20261207": {
+      "native": "aac772591f7e1d171cd828d97ecc319f6b12d051",
+      "converted": "5b3187f72a837a603b7ad6af9b626b0c23115f08"
+    },
+    "refs/heads/claude/m1-flag-controls": {
+      "native": "d92ac4a931d9143aa1b17726320a2d358792cd66",
+      "converted": "dec7bea6796d8350ed8ea89a0f5b5f4601b861a4"
+    },
+    "refs/heads/claude/medium-drain-carrier-preserve": {
+      "native": "f7c4d2e800f677e96b829f1de8e09046621f737c",
+      "converted": "35e53b0b4f51069001de7bbdbd124f95c5fbe8e9"
+    },
+    "refs/heads/claude/preview-01181-apishared-voice-20261126": {
+      "native": "0cb3051df4d42cbf865f7e3c6a8b091c70f61a13",
+      "converted": "f9aa3b0eb6f0211bcc8255816d01bf7d5ff11ef0"
+    },
+    "refs/heads/claude/preview-011810-engine-reads-20261203": {
+      "native": "7c3cde96603fa9a99216d216c9b1224150ef7f00",
+      "converted": "10f00a022fad15d5fe70da74ad6a3bca6628381c"
+    },
+    "refs/heads/claude/preview-011811-engine-reads-20261203": {
+      "native": "693de15f5bb3f882cb6e93ff0dfb53e39f07c4a1",
+      "converted": "9d5a46b52e3c6d2f1e217bf3cc5b8047afa6d4b7"
+    },
+    "refs/heads/claude/preview-011812-codex-fold-20261203": {
+      "native": "1de5abb0ab9aefc08d4bbbf2946fb7475e0b905c",
+      "converted": "d54d889aca3ceefe03ea67de4f16799d02bf5271"
+    },
+    "refs/heads/claude/preview-01182-perf02-prefetch-20261127": {
+      "native": "0f52e3e4ee4d446a8983f6bf57390648cedbfd89",
+      "converted": "23773604d7c459478477ee549e8e247ded3e1ace"
+    },
+    "refs/heads/claude/preview-01183-apishared-identities-20261127": {
+      "native": "6c81fc5bc33b189b31ac96eee5c725ae7659301f",
+      "converted": "30ff30b04add45c4e49b06c8063d67a258af6c54"
+    },
+    "refs/heads/claude/preview-01184-perf02b-first-use-20261127": {
+      "native": "897e3210fbc5427e1053c308460fd40dd8b857fe",
+      "converted": "ae2f91cc38c67a52d412edca88de70b1f58f91c8"
+    },
+    "refs/heads/claude/preview-01185-perf02c-20261127": {
+      "native": "9f9da0259ef3d678d8465d131113aad6572d0a9e",
+      "converted": "39104c1248dc41d0d7a8fa621fa7e9dfce595d74"
+    },
+    "refs/heads/claude/preview-01186-perf02d-20261127": {
+      "native": "d70b11d60bbd275c32326f83cf1eeaae3f69d639",
+      "converted": "3a54bc87b107d2dfd807bc058197b2fa98d3526e"
+    },
+    "refs/heads/claude/preview-01187-perf02e-20261127": {
+      "native": "49c650513046ee25a4c9fffed124238cdc013eb4",
+      "converted": "d2cc7c1f7252fe4155b79e2c6169c9bb00945f39"
+    },
+    "refs/heads/claude/preview-01188-cold-20261203": {
+      "native": "28869000237dd64a06a17871eb308d03c77ab518",
+      "converted": "21ed8330593c3f47357fef5334f8a9fe73389267"
+    },
+    "refs/heads/claude/preview-01188-prv05-20261128": {
+      "native": "d6115c35217d368ffa7c525f3a025ed8f13e3d09",
+      "converted": "458f598a7e46b23ac3e2a8c97cd70559a45ec2c8"
+    },
+    "refs/heads/claude/preview-01189-cold-20261203": {
+      "native": "1f75953b758f845bd50d5b759cf694766fd54146",
+      "converted": "46c281bfb034c7aad879ae7c4f0668c7c0b71e9e"
+    },
+    "refs/heads/claude/preview-framespec-picks-for-011813": {
+      "native": "7a5f58416982242b51bcce76e79ec760ecec5f06",
+      "converted": "567b19b3f12b1abeb0302d2bc60ae753d6a41238"
+    },
+    "refs/heads/claude/s5-fix": {
+      "native": "ba22744894b316ce1ed8dbcd81760162d06a5608",
+      "converted": "20c02f32c104e658b70f150d20e766492908c476"
+    },
+    "refs/heads/claude/sdk-building-panel-events-20261203": {
+      "native": "eb309647d0b850f9c27cdb3acf8efab946a4d36b",
+      "converted": "9a368717e3aa32cc4d5f21502ffcade96b13ceaf"
+    },
+    "refs/heads/claude/sdk-mapper-start-events": {
+      "native": "87dc889a385949bc51f74648153c777e6237855a",
+      "converted": "59a6d9b0857e82aadfc84149ab5e6bbfcb5475c4"
+    },
+    "refs/heads/claude/selftest-n1": {
+      "native": "ce7d4485635c5b065ae2bb83142c167b9a07d48d",
+      "converted": "68f7805fdaddefaf061a1870ff3cea467178716d"
+    },
+    "refs/heads/claude/team-heraldry-0.1.7.1-info-json": {
+      "native": "4dc56a85dae5e3da998dced489bd23f128ffe3cc",
+      "converted": "498f4fb4812041a58800d4db6637340cca162d87"
+    },
+    "refs/heads/claude/units-01771-perf02-prefetch-20261127": {
+      "native": "bcd53564b5bfacabaebf311aee25333579845a78",
+      "converted": "2756af9319ec30cdb2bd8671c65cf56d871a0026"
+    },
+    "refs/heads/claude/units-017710-codex-fold-20261203": {
+      "native": "a647ec09d747350cd6239283e8442ee944b92801",
+      "converted": "63209cbda7f8b1bb9c6ce7b9ab5223b3db41cd32"
+    },
+    "refs/heads/claude/units-01772-apishared-identities-20261127": {
+      "native": "01775edffd7b8ef5c414a4e1246eea72bbc82d3d",
+      "converted": "65d8cbd47828eecb03e1f9007ecdc8ffd7f4d8a5"
+    },
+    "refs/heads/claude/units-01773-perf02b-first-use-20261127": {
+      "native": "a42568ad5186d166847ca51489f0ca73f831bf4e",
+      "converted": "94f09cb8c1a473eabed2ff943a59b249dc919a6a"
+    },
+    "refs/heads/claude/units-01774-perf02c-20261127": {
+      "native": "2b266fc9d7db96276ea8f4b176f1c828dd884d98",
+      "converted": "2d047dac25d0187df93141374ec98c30e0a5145a"
+    },
+    "refs/heads/claude/units-01775-perf02d-20261127": {
+      "native": "cafbb68e230ae9b4089c4db0b9864547d2c072a2",
+      "converted": "9ba8466a7f0687c8dde19fee1b495165a64ff45f"
+    },
+    "refs/heads/claude/units-01776-perf02e-20261127": {
+      "native": "531e14a97e90e6e3d6e7b7fb868e24a94b3986ae",
+      "converted": "c0f1cad2c77867b670dafc791191a4af1af6e761"
+    },
+    "refs/heads/claude/units-01777-tabclick-20261127": {
+      "native": "b423a36ec0889756764d6b1fff5fd97db3df0bec",
+      "converted": "fb50443a4ffc51f0dec8d469ef4fcbb9bfb62549"
+    },
+    "refs/heads/claude/units-01778-cold-20261203": {
+      "native": "d0a52a55afe1fd31cf47d9d052bf1b5e902a1a5a",
+      "converted": "7c56c31bfe08e7e2c1517f803554a3df04e6f41d"
+    },
+    "refs/heads/claude/units-01779-engine-reads-20261203": {
+      "native": "289770dbc8ca56667d197a78e7d99d07ab5d5d17",
+      "converted": "5b392a644b62cae28078a7a7b83767f8e8d64410"
+    },
+    "refs/heads/claude/units-history-codec-20261203": {
+      "native": "b8e5daa518626ead2a4bc04adca4eba917156f47",
+      "converted": "05fabca33bc9c929677b98b26ccb1dd7f0f6d2b3"
+    },
+    "refs/heads/claude/vanguard-balance-0.1.0.1-info-json": {
+      "native": "e05bd642cb093f7aff532234a97dfa5282c316cf",
+      "converted": "87cac71da79e877e67a962880afdbbbf7251a6a3"
+    },
+    "refs/heads/codex/abi-exact-replacement-dry-run-20261202": {
+      "native": "30f58e602e72f9e345a96a70cb260d98e54e9e1a",
+      "converted": "47c0bf749ab5db24efef8dd2e18841e1f547b0fb"
+    },
+    "refs/heads/codex/apishared-transaction-20261130": {
+      "native": "7bc4ea24898aaece50f6f7d1255d402413bc6f80",
+      "converted": "0ec9c32cf1010da23e2290e700a247f7bb7c56af"
+    },
+    "refs/heads/codex/byzantine-preview-shared-hud-20261203": {
+      "native": "0a035b217b830abe327774a29a9d39af0fa0e79c",
+      "converted": "5513f2a3a784e02807d311ca598b603a277240db"
+    },
+    "refs/heads/codex/cataphract-adjacent-prefix-20261203": {
+      "native": "ec94b2ad6181c24892cd3ac098b96700d4240372",
+      "converted": "942046ecfe6f16fdf45e23820e03458477d5858a"
+    },
+    "refs/heads/codex/cataphract-cpu-export-20261203": {
+      "native": "e2cc4c99a9ab07d8d52990045a531b197cad0f03",
+      "converted": "c460d703adc90c3a4e4231bb0d204d6e38f4ad1a"
+    },
+    "refs/heads/codex/cataphract-first-use-20261130": {
+      "native": "ffd5f61caff5cce61b3ca074c706403b072cb444",
+      "converted": "a8ebae0e78efa2508603420ab8c397a8679ce2da"
+    },
+    "refs/heads/codex/cataphract-installed-base-trim-20261203": {
+      "native": "737bf99a7284624e6b205ad99394d7a8da3a486f",
+      "converted": "1ab90dd031dd2c6861021c52b423a3d7a70b2bd8"
+    },
+    "refs/heads/codex/cataphract-installed-hud-allowance-20261203": {
+      "native": "6413fca0986395c9398578360765ee07c6e0897f",
+      "converted": "6bf7922795ba28cb297305898715b2eadd116957"
+    },
+    "refs/heads/codex/cataphract-offline-verify-streams-20261202": {
+      "native": "b8f2a8ddf77c6c161d137bf36944705a813a0eef",
+      "converted": "07a638c59851ec713bf7f8cc7c3e09180dbb43e6"
+    },
+    "refs/heads/codex/cataphract-prefix-folder-resolve-20261202": {
+      "native": "85a6eb6c1c85533db5c3370c5f876b2c881ce9c8",
+      "converted": "0cab7ae423df35297305ba074a4c297fb0814e7e"
+    },
+    "refs/heads/codex/cataphract-share-shadow-decode-20261203": {
+      "native": "165297d4f89edcac71b22040170925debcb2002b",
+      "converted": "43cf86170167a8b617692c8e3c4922641706f481"
+    },
+    "refs/heads/codex/cataphract-startup-readback-20261202": {
+      "native": "d852b1acb6d0f73f2ab58c4c645920d7fc7d6c74",
+      "converted": "0d6b28cf2a8a68fdc232af3b3add338ae0944b02"
+    },
+    "refs/heads/codex/cataphract-trim-demand-20261203": {
+      "native": "398ce04772160ba907fa3ad1e9297a97121570a6",
+      "converted": "384b21a35114d138e34d4ae84ce1a396bbb18e0d"
+    },
+    "refs/heads/codex/combat-shared-pain-20261202": {
+      "native": "b17b77b594ced0f6b51c46f938d6b967e2ef1233",
+      "converted": "90d6517976c4c2a86f64436b7d8ec3e8af0a3550"
+    },
+    "refs/heads/codex/garrison-hover-only-20261203": {
+      "native": "ba97590d74b6d2b5018005e02c935308d94f01b3",
+      "converted": "571fb6d67925430ca19074bc6edabd68c45c4086"
+    },
+    "refs/heads/codex/garrison-observer-ruin-20261203": {
+      "native": "da063ae6a74c21b4edb055de0c73648382725948",
+      "converted": "79bef5d48a0532833dcbf2f8f1041656b4df3e30"
+    },
+    "refs/heads/codex/garrison-unit-history-codecs-20261126": {
+      "native": "4bdd3e2cdb3d47c610707d4524e87e08ee0be674",
+      "converted": "c35ff1e2a46f0a54db0bcb2307fb6865bcdd98e5"
+    },
+    "refs/heads/codex/issue71-d-extras-runner-20261202": {
+      "native": "603834c22c7900988e1c92ac33a6422d526ff20f",
+      "converted": "40ae27500efce2c26ece056e7bb6baf03da34180"
+    },
+    "refs/heads/codex/medium-goods-reader-compat-20261202": {
+      "native": "bb490a75a73d406261aa2c2a49bca6a17ed8f414",
+      "converted": "17a32bc905576f4edadd8c6c8f13d42b3fba35ee"
+    },
+    "refs/heads/codex/medium-goods-result-session-20261202": {
+      "native": "af80a3ec3ec6f395f50ec19c536444ca143a7a45",
+      "converted": "33845b6e45c6193a0834e385a31664d9d923b28e"
+    },
+    "refs/heads/codex/medium-prepare-shared-handoff-20261203": {
+      "native": "e754e745ff07a56c9e0b9ec90a881281b87a5f7b",
+      "converted": "23514c632fc25366c10e651c7bc6b7b1f0665ded"
+    },
+    "refs/heads/codex/medium-protected-armory-20261202": {
+      "native": "09edd35f491bd1598f075a2504e6b97f4c209f2a",
+      "converted": "4ba8729a68cb6db84e3cca244e29fbdb229054e3"
+    },
+    "refs/heads/codex/medium-reader-rollout-20261202": {
+      "native": "a53823a5fa6a4e682523c869350e3f789d67cb67",
+      "converted": "f03b9ab0cb1fabc956300560d901417089bf9a8c"
+    },
+    "refs/heads/codex/medium-reader-save-floor-20261202": {
+      "native": "ba79cb7720786e1f461594bf6118e6926c5da7be",
+      "converted": "1e4edf34c0bf488f21a9d32e2fc730f65576daa9"
+    },
+    "refs/heads/codex/medium-shared-storage-migration": {
+      "native": "5bfa62b7e6e10c6b3940e5ebcb769ef085d3f437",
+      "converted": "f4a13635371bac9d039da0a4591a5544474d707f"
+    },
+    "refs/heads/codex/paired-apishared-combataudio-update-20261202": {
+      "native": "6db6314077d5c793a1efe6cb9f92be7d43163f2b",
+      "converted": "6c68112f92db4a01c64172ff322af3aab9570bee"
+    },
+    "refs/heads/codex/preview-prv05-hoplite-performance-20261202": {
+      "native": "3f512cacc85be462f2a9f9d6848fca82600808d7",
+      "converted": "4a2e6618c7828769de82ad9149196a4c882708ac"
+    },
+    "refs/heads/codex/ruins-history-codec-20261126": {
+      "native": "6ea46360e40227000a3f7fd99b5e3581bb1a1b70",
+      "converted": "feadc82acec41354efddf140ffb9e3773baf8bed"
+    },
+    "refs/heads/codex/s5-0129-plan-admission-20261203": {
+      "native": "2659ef1b85bbcff8535456c1cb32db48fba7e474",
+      "converted": "e95d1475c9643c7e9f0cc0268f5d58474eea2204"
+    },
+    "refs/heads/codex/s5-conservation-capacity-20261202": {
+      "native": "30b29df521fc69812de76ba256e6c48d88712034",
+      "converted": "8c658306211a59b4a995b2268788abdae284d3d8"
+    },
+    "refs/heads/codex/s5-order-preparation-20261202": {
+      "native": "fde65674d87e8c9af6c3be5320710e42ed94eb31",
+      "converted": "4af870b78ffa23402b054e97cda73fef8a636be9"
+    },
+    "refs/heads/codex/s5-paid-recruitment-20261202": {
+      "native": "ec9cfb4e65c667f932f320920891d9e47760e1c5",
+      "converted": "66e922628e6e9fac47691332c2910a50721bef7f"
+    },
+    "refs/heads/codex/s5-paid-recruitment-se215-20261202": {
+      "native": "b4d3cad429eda3018c042a2ce289437cb384100e",
+      "converted": "23099ec6e17def34b555f0f4debe3a00566bfca4"
+    },
+    "refs/heads/codex/s5-plan-admission-20261203": {
+      "native": "9d8701be0c6786de64d3cd9b24f61bb95db071ad",
+      "converted": "c3b20d736b2e9f1c0f2adef8e09949d12e31537b"
+    },
+    "refs/heads/codex/s5-save-identity-0129-release-prep-20261203": {
+      "native": "fe0e5db187bbebcb36b7b63f878a7c5cdf15a44a",
+      "converted": "9cb87d43b079fc0a81f2458f9d8ad997272ebb91"
+    },
+    "refs/heads/codex/s5-save-identity-ambiguity-20261203": {
+      "native": "fe8e2830d2f18475e2fd900004ca7d81818ec8a8",
+      "converted": "b7067cccd46ee0ef419dcce32d9e5844093e5126"
+    },
+    "refs/heads/codex/sdk-building-panel-events-20261203": {
+      "native": "ac8baf6f6de332ce2e1b65bc0d2a8052cd3f769a",
+      "converted": "ece44261a8c03c4e4a1c81eed8fa612050fb0973"
+    },
+    "refs/heads/codex/shared-combataudio-cohort-20261202": {
+      "native": "a7a06cf9d8331f27eb405deaaf60e16de34acdf6",
+      "converted": "861488ba9f911195a151ca2ab4702a88beebd9bb"
+    },
+    "refs/heads/codex/units-shared-hud-20261203": {
+      "native": "fb39feac49c4ae255b1337f03f3267c9c7d120a9",
+      "converted": "2454f20d64cc38ededa613837702d9357703ad55"
+    },
+    "refs/heads/codex/units-shared-hud-map-cleanup-20261203": {
+      "native": "492e3124521379def1e2b8010dcd7a5bd61f6c94",
+      "converted": "ed51469596b9e1c7363ada941413d76609079170"
+    },
+    "refs/heads/codex/units-shared-hud-opt-in-20261203": {
+      "native": "b7d6fe321c76459390f382a692c242f35128c581",
+      "converted": "d4bb2bf3f5eee91557363b8bf840319c6ae2c89d"
+    },
+    "refs/heads/l1-wip": {
+      "native": "5939101ff391a2c0e4fe50d98231f6983bf38c7f",
+      "converted": "6946bf813e5a59f75516f2594f65d95cf039a34e"
+    },
+    "refs/heads/main": {
+      "native": "51192f1d5ce0cea7f5c16b8c0a5373550fc1ec6b",
+      "converted": "5911f524c613f40166f58b405f0860f88e8d061c"
+    },
+    "refs/heads/preserve/wt-20261012": {
+      "native": "001f8516dd29cdc8e73a2c062f7b3130eebc17cb",
+      "converted": "c513a07b98eada32c99d30f9d5016afcc098ce56"
+    },
+    "refs/heads/stress-harness-0168": {
+      "native": "f3bc01121d560c4bd8249186e2e799bbd0bbda34",
+      "converted": "75a9a9a22d3c473e316564ce705f382ddd5ba599"
+    },
+    "refs/heads/stress-harness-docs": {
+      "native": "e223de0c17196f88718edc29c0b382f7184af95c",
+      "converted": "83c3bdd3cf837db9e24845fde93fac826a1811f8"
+    },
+    "refs/heads/varangian-rerender": {
+      "native": "221d44f583fda12df20532b51a82dcc0c27b5c1e",
+      "converted": "ace0f6b606cd3a227f12d64509d752ea6820fb1f"
+    },
+    "refs/tags/byzantine-base-before-equipment-2026-09-25": {
+      "native": "d970e505ccadab5d1219cbf880b29469cc17d32c",
+      "converted": "8daca3872599df27adb50db32d149ce5a25b41a3"
+    },
+    "refs/tags/byzantine-spearman-idle-2026-09-25": {
+      "native": "414828b1a5766b81a82bd28028259f8c03112b1b",
+      "converted": "e243d1b9bf75dca4763a1138616b7bb3fa70980d"
+    },
+    "refs/tags/byzantine-spearman-mail-2026-09-25": {
+      "native": "4921d2e61b20bd5509f6249df29538de97a223cb",
+      "converted": "21b36e9d3a9f299e16f827e7f954394a98f14226"
+    },
+    "refs/tags/byzantine-spearman-motion-reviews-2026-09-25": {
+      "native": "7f2378244dc2148b5ec195022ae41a7ea1acdfb0",
+      "converted": "7f2378244dc2148b5ec195022ae41a7ea1acdfb0"
+    },
+    "refs/tags/byzantine-spearman-overnight-2026-09-25": {
+      "native": "2a2f472bdce8157afa758667045def97fb626d88",
+      "converted": "2d86045455b9e3babffe98871152d7887a2b6630"
+    },
+    "refs/tags/byzantine-spearman-preview-2026-09-25": {
+      "native": "22e900b9eb054d8c538d749244cf0c8bbc04dee5",
+      "converted": "22e900b9eb054d8c538d749244cf0c8bbc04dee5"
+    },
+    "refs/tags/byzantine-spearman-thrust-2026-09-25": {
+      "native": "dc865d6319950419349822b61cbbed030b687151",
+      "converted": "dc865d6319950419349822b61cbbed030b687151"
+    },
+    "refs/tags/byzantine-spearman-walk-2026-09-25": {
+      "native": "ab15ab055f0eb9f59647a192cf67f2257e534b57",
+      "converted": "dc79de2c7676deca4b8a01639d1fd74ae36800eb"
+    },
+    "refs/tags/hoplite-dig-primed-v14": {
+      "native": "ee04568a6faa3dddeed905c3aad7e4f80209f62f",
+      "converted": "0682769fa2b0795e97a22cf95942a715b41ee1bb"
+    },
+    "refs/tags/shared-base-before-tunic-2026-09-25": {
+      "native": "b576c4cce3be35e860220fd681597ba53d364ce3",
+      "converted": "bc30bc1ff4fd625f01f074b2e7c44df24dc8300b"
+    }
+  },
+  "agent": "Claude (Opus 5.5)"
+}

@@ -1,6 +1,10 @@
-# Private GitLab source mirror
+# Private source mirror: GitLab and GitHub
 
 Private project: [ensrick7/shcde-byzantine-mod](https://gitlab.com/ensrick7/shcde-byzantine-mod).
+Private second copy (since 2026-12-10): [Ensrick/shcde-byzantine-mod](https://github.com/Ensrick/shcde-byzantine-mod),
+fed from the same prepared mirror so every commit, tag and provenance ID is identical on both
+hosts; see [Two hosts](#two-hosts-from-one-prepared-mirror). If one host is lost, the other holds
+the same history and the recovery tool works against either.
 The source checkout has a `gitlab` remote pointing there. GitHub's public builds
 repository remains the home for tester releases and the
 [published scope/work-item index](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/5).
@@ -41,7 +45,9 @@ the clone's branches or working files.
 ## Update the committed source backup
 
 Run from the source repository root, with `git`, `git lfs`, Python and the
-already authenticated `glab` available. Choose a fresh preparation directory:
+already authenticated `glab` (and `gh` for the GitHub copy) available. For a
+routine update of both hosts use `--refresh` ([Two hosts](#two-hosts-from-one-prepared-mirror)).
+A first conversion uses a fresh preparation directory:
 
 ```powershell
 python tools/gitlab_mirror.py --prepare _work/gitlab-mirror/next-backup
@@ -117,6 +123,79 @@ the command refuses to reuse cached bytes as evidence of a fresh download.
 Rerun the same publish command after an interrupted upload. Commit unfinished
 work through its owners before a later backup; the mirror does not sweep up
 other sessions' uncommitted or ignored files.
+
+Nested `.gitattributes` changes (2026-12-10): many review folders pin their
+own line endings. Append replays a nested attributes file byte-exact when its
+content carries no LFS directive and the converted parent still holds the native
+entry at that path; the per-commit audit then rechecks every held pointer.
+The root `.gitattributes` and any `.lfsconfig` still refuse.
+
+## Two hosts from one prepared mirror
+
+The private GitHub repository receives exactly the refs and LFS objects GitLab
+receives, from the same prepared directory, so commit IDs match. Its remote and
+credential helper (`gh auth git-credential`) are configured only inside the
+prepared mirror. The shared checkout keeps only its `gitlab` remote, and the
+native main branch keeps no upstream.
+
+One command refreshes both hosts:
+
+```powershell
+py -3 tools/gitlab_mirror.py --refresh _work/gitlab-mirror/<date>-refresh --baseline _work/gitlab-mirror/<last published directory> --agent "<session>"
+```
+
+1. Freezes the committed heads and tags in `<dir>-source.git`, a bare ref-only
+   snapshot that borrows the native objects. Other sessions keep committing and
+   staging; the append bookends the snapshot, not the live refs and index.
+2. Appends onto the baseline (same rules as above), then consolidates: packs
+   every converted object the native store lacks into the new mirror and links
+   only the native store. Each append used to borrow its baseline, and Git stops
+   following alternates nested deeper than five levels; the 2026-11-30 chain had
+   reached that depth. A consolidated directory depends only on the native
+   object store and the LFS storage named by its `lfs.storage`.
+3. For each host in `--hosts` (default `gitlab,github`): private-project check,
+   ref preflight, first-parent check, capacity preflight, LFS upload, ordinary
+   fast-forward pushes chunked at 1.5 GiB of uncompressed objects (main first,
+   along first-parent history; other heads batched; tags last), then ref readback.
+   `--with-content` adds `--verify-content` per host, which downloads every LFS
+   object again (GitHub counts that against its monthly LFS bandwidth).
+
+A host refused for capacity is skipped, the others still publish, and the
+command exits non-zero naming the host and its numbers. Single steps take
+`--host github|gitlab`: `--publish`, `--verify`, `--verify-content`; manual
+appends take `--snapshot`, and `--consolidate <dir>` consolidates one directory.
+The next baseline is the newest directory that published and verified.
+
+Capacity rules the preflight applies before any upload:
+
+- GitLab Free: 10 GiB per project for repository plus LFS; above it the project
+  turns read-only until storage is bought. The preflight adds the uncompressed
+  size of every object GitLab lacks (an upper bound of the push) and the new LFS
+  bytes to current usage, and refuses above the limit plus spare purchased storage.
+- GitHub Free: repository size is not enforced (10 GB recommended on-disk
+  maximum); each push is limited to 2 GB; LFS has 10 GiB storage and 10 GiB
+  download bandwidth per month for the whole account. Over the LFS quota without
+  a payment method, uploads are blocked rather than billed.
+
+Status 2026-12-10 ([receipt](SOURCE_MIRROR_RECEIPT_2026-12-10.json)): GitHub holds
+the full converted history of native `51192f1d` (110 refs, converted main
+`5911f524`, provenance `2fc6b50e`), all refs equal to the prepared mirror, seven
+files byte-exact and all 75 LFS objects (1,743,406,830 bytes, including the
+eight former over-100 MiB models) freshly downloaded and hashed. Pushed Git data
+measured 9.66 GiB compressed, just under GitHub's 10 GB recommendation and
+growing. GitLab is unchanged at the 2026-10-07 snapshot: every GitLab tag is
+identical on GitHub and its branch tips are ancestors of GitHub's. Bringing
+GitLab current needs about 12.1 GB against its 10 GiB Free limit (5.78 GB used +
+5.21 GiB compressed increment + 0.75 GB new LFS), so the capacity preflight
+refuses it; a purchased storage pack is the author's decision.
+
+Current baseline: `_work/gitlab-mirror/2026-12-10-append5` (consolidated; needs
+only the native object store and the LFS payloads under
+`2026-11-12-e99e1af9-prepare1/mirror.git/lfs`). It was appended from
+`2026-12-10-f56cd77e-append3-packed`, a content-identical packed copy of the
+verified `2026-11-30-f56cd77e-append3` made because lookups through the six-level
+alternates chain timed out (`2026-12-10-append4` keeps that failed attempt).
+Older directories stay as recorded above; nothing was deleted.
 
 For each successful backup, keep a dated receipt with its captured native head,
 converted remote head, branch/tag mappings, LFS counts and verification results.

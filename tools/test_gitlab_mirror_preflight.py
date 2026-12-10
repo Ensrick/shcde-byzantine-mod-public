@@ -50,7 +50,7 @@ class MirrorPreflightTests(unittest.TestCase):
             'refs/tags/release': self.tag,
         }
         self.document = dict(project=mirror.PROJECT, converted_refs=dict(self.expected),
-            source_refs={'refs/heads/main': self.head}, provenance_commit=self.provenance)
+            source_refs={'refs/heads/main': self.head}, provenance_commit=self.provenance, lfs_objects=[])
         self.remote = {
             'refs/heads/main': self.base,
             'refs/heads/feature': self.base,
@@ -60,6 +60,8 @@ class MirrorPreflightTests(unittest.TestCase):
         }
         self.events = []
         self.after_lfs = None
+        self.remote_name = 'gitlab'
+        self.gitlab_limit, self.gitlab_used = 10 * 1024**3, 0
         self.real_check_output = subprocess.check_output
         shim = SimpleNamespace(check_output=self.check_output, run=self.fake_run,
             CalledProcessError=subprocess.CalledProcessError, DEVNULL=subprocess.DEVNULL)
@@ -92,16 +94,25 @@ class MirrorPreflightTests(unittest.TestCase):
     def check_output(self, args, **kwargs):
         command = tuple(str(arg) for arg in args)
         self.events.append(('read', command))
+        if command[0] == 'glab' and command[1:3] == ('api', 'graphql'):
+            self.events.append(('capacity', command))
+            return json.dumps({'data': {
+                'project': {'actualRepositorySizeLimit': self.gitlab_limit,
+                            'statistics': {'repositorySize': self.gitlab_used, 'lfsObjectsSize': 0}},
+                'namespace': {'additionalPurchasedStorageSize': 0, 'totalRepositorySizeExcess': 0}}}).encode()
         if command[0] == 'glab':
             self.assertEqual(command[1:3], ('api', 'projects/ensrick7%2Fshcde-byzantine-mod'))
             return json.dumps(dict(visibility='private', path_with_namespace=mirror.PROJECT,
                                    lfs_enabled=True)).encode()
+        if command[0] == 'gh':
+            self.assertEqual(command[1:3], ('api', 'repos/' + mirror.GITHUB_REPOSITORY))
+            return json.dumps(dict(private=True, full_name=mirror.GITHUB_REPOSITORY)).encode()
         self.assertEqual(command[:3], ('git', '-C', str(self.repo)))
         operation = command[3]
         self.assertNotIn(operation, ('fetch', 'push', 'clone', 'remote'))
         if operation == 'ls-remote':
-            self.assertIn('gitlab', command)
-            patterns = command[command.index('gitlab') + 1:]
+            self.assertIn(self.remote_name, command)
+            patterns = command[command.index(self.remote_name) + 1:]
             selected = {ref: oid for ref, oid in self.remote.items() if not patterns or ref in patterns}
             rows = [f'{oid}\t{ref}' for ref, oid in sorted(selected.items())]
             if '--refs' not in command and 'refs/tags/release' in selected:
@@ -113,13 +124,13 @@ class MirrorPreflightTests(unittest.TestCase):
         command = tuple(str(arg) for arg in args)
         self.assertEqual(command[:3], ('git', '-C', str(self.repo)))
         self.assertEqual(kwargs.get('check'), True)
-        if command[3:7] == ('lfs', 'push', '--all', 'gitlab'):
+        if command[3:7] == ('lfs', 'push', '--all', self.remote_name):
             self.assertEqual(len(command), 7)
             self.events.append(('lfs', command))
             if self.after_lfs is not None:
                 self.after_lfs()
             return SimpleNamespace(returncode=0)
-        self.assertEqual(command[3:6], ('push', '--progress', 'gitlab'))
+        self.assertEqual(command[3:6], ('push', '--progress', self.remote_name))
         self.events.append(('push', command))
         for refspec in command[6:]:
             self.assertFalse(refspec.startswith(('+', '-')))
@@ -136,9 +147,9 @@ class MirrorPreflightTests(unittest.TestCase):
             self.remote[ref] = oid
         return SimpleNamespace(returncode=0)
 
-    def assert_refused_before_upload(self, message):
+    def assert_refused_before_upload(self, message, host='gitlab'):
         with self.assertRaisesRegex(RuntimeError, message):
-            mirror.publish(self.work)
+            mirror.publish(self.work, host)
         self.assertFalse(any(event[0] in ('lfs', 'push') for event in self.events))
         self.assertFalse(any(event[0] == 'read' and 'fetch' in event[1] for event in self.events))
 
@@ -200,6 +211,53 @@ class MirrorPreflightTests(unittest.TestCase):
         self.assertFalse(any(refspec.endswith(':refs/heads/unrelated') for refspec in pushed))
         self.assertFalse(any(event[0] == 'push' and any(arg in ('--force', '--mirror', '--delete')
                              or arg.startswith('+') for arg in event[1]) for event in self.events))
+
+    def test_gitlab_capacity_refuses_before_lfs_with_numbers(self):
+        self.gitlab_limit, self.gitlab_used = 4096, 4000
+        with self.assertRaises(mirror.CapacityError) as caught:
+            mirror.publish(self.work)
+        numbers = caught.exception.args[0]
+        self.assertEqual(numbers['limit_bytes'], 4096)
+        self.assertGreater(numbers['planned_upper_bound_bytes'], numbers['limit_bytes'])
+        self.assertFalse(any(event[0] in ('lfs', 'push') for event in self.events))
+
+    def test_github_host_uses_its_own_remote_and_same_refs(self):
+        self.remote_name = 'github'
+        self.remote = {}
+        mirror.publish(self.work, 'github')
+        expected = self.document['converted_refs'] | {'refs/heads/mirror-provenance': self.provenance}
+        self.assertEqual(self.remote, expected)
+        self.assertFalse(any(event[0] == 'capacity' for event in self.events), 'GitHub has no GitLab quota query')
+        self.assertTrue(any(event[0] == 'lfs' for event in self.events))
+        config = self.git('config', '--get', 'remote.github.url').decode().strip()
+        self.assertEqual(config, mirror.HOSTS['github']['url'])
+        self.assertEqual(self.git('config', '--get', 'credential.https://github.com.helper').decode().strip(),
+                         '!gh auth git-credential')
+
+    def test_chunked_first_parent_milestones_and_batched_heads_stay_fast_forward(self):
+        self.remote_name = 'github'
+        self.remote = {}
+        blobs = [self.git('hash-object', '-w', '--stdin', input=bytes([65 + i]) * 500).decode().strip()
+                 for i in range(4)]
+        parent, chain = self.base, []
+        for index, blob in enumerate(blobs):
+            tree = self.git('mktree', input=f'100644 blob {blob}\tpayload{index}.bin\n'.encode()).decode().strip()
+            parent = self.git('commit-tree', tree, '-p', parent, input=f'chunk {index}\n'.encode()).decode().strip()
+            chain.append(parent)
+        self.document['converted_refs']['refs/heads/main'] = chain[-1]
+        with mock.patch.object(mirror, 'PUSH_RAW_LIMIT', 1100):
+            mirror.publish(self.work, 'github')
+        main_pushes = [refspec.split(':')[0] for event in self.events if event[0] == 'push'
+                       for refspec in event[1][6:] if refspec.endswith(':refs/heads/main')]
+        self.assertEqual(main_pushes, chain, 'Each oversized step is its own fast-forward milestone')
+        self.assertEqual(self.remote['refs/heads/main'], chain[-1])
+        self.assertEqual(self.remote['refs/heads/feature'], self.feature)
+
+    def test_remote_tip_off_first_parent_chain_refuses_before_lfs(self):
+        merge = self.commit('merge feature into main', self.head, self.feature)
+        self.document['converted_refs']['refs/heads/main'] = merge
+        self.remote['refs/heads/main'] = self.feature
+        self.assert_refused_before_upload('not on the target first-parent chain: refs/heads/main')
 
 
 class MirrorAppendTests(unittest.TestCase):
@@ -543,10 +601,35 @@ class MirrorAppendTests(unittest.TestCase):
         self.assert_refused('raw-lfs')
         self.advance(self.native_files | {'.gitattributes': b'*.txt text\n*.dat filter=lfs\n'})
         self.assert_refused('changed-attributes')
-        self.advance(self.native_files | {'nested/.gitattributes': b'*.bin -filter\n'})
-        self.assert_refused('new-nested-attributes')
+        self.advance(self.native_files | {'nested/.gitattributes': b'*.dat filter=lfs diff=lfs merge=lfs -text\n'})
+        self.assert_refused('new-nested-lfs-attributes')
+        self.advance(self.native_files | {'nested/.lfsconfig': b'[lfs]\nurl = https://invalid.example/\n'})
+        self.assert_refused('new-nested-lfsconfig')
         self.advance(self.native_files | {'.lfsconfig': b'[lfs]\nurl = https://invalid.example/\n'})
         self.assert_refused('new-lfsconfig')
+
+    def test_append_replays_nested_non_lfs_attributes_exactly(self):
+        nested = b'# Exact bytes.\n* -text\n*.map binary\n'
+        files = self.native_files | {'nested/.gitattributes': nested, 'nested/fixture.map': b'\x00map\r\n'}
+        merge = self.advance(files)
+        changed = dict(files)
+        changed['nested/.gitattributes'] = nested + b'*.json -text whitespace=cr-at-eol\n'
+        head = self.advance(changed, merge)
+        work, document = self.append('nested-attributes')
+        converted = document['converted_refs']['refs/heads/main']
+        self.assertEqual(self.git(work / 'mirror.git', 'show', converted + ':nested/.gitattributes'),
+                         changed['nested/.gitattributes'])
+        self.assertEqual(self.git(work / 'mirror.git', 'show', converted + ':.gitattributes'), self.converted_attrs)
+        self.assertEqual(self.git(work / 'mirror.git', 'show', converted + ':large.bin'), self.pointer)
+        self.assertEqual(document['incremental_append']['appended_commits'], 2)
+        self.assertEqual(document['source_refs']['refs/heads/main'], head)
+
+    def test_append_rejects_nested_attributes_that_strand_a_held_pointer(self):
+        files = dict(self.native_files)
+        files['sub/large.bin'] = files.pop('large.bin')
+        files['sub/.gitattributes'] = b'* -text -filter\n'
+        self.advance(files)
+        self.assert_refused('nested-strands-pointer')
 
     def test_append_rejects_changed_old_tag_removed_ref_and_rewound_branch(self):
         other = self.tag_object(self.source, self.native, 'release', b'Changed annotation on the same commit.\n')
@@ -602,6 +685,32 @@ class MirrorAppendTests(unittest.TestCase):
             self.assert_refused('grafted-source')
         finally:
             grafts.unlink()
+
+    def test_append_over_frozen_snapshot_then_consolidate_drops_baseline_link(self):
+        captured = self.advance(self.native_files | {'base.txt': b'Snapshot source.\n'})
+        snapshot = mirror.snapshot_source(self.source / '_work' / 'append-source.git')
+        # A later commit in the live checkout must not reach this append or its bookend.
+        self.advance(self.native_files | {'base.txt': b'Committed after the snapshot.\n'}, captured)
+        work = self.source / '_work' / 'append'
+        document = mirror.append(work, self.baseline, snapshot)
+        self.assertEqual(document['source_refs']['refs/heads/main'], captured)
+        self.assertEqual(self.baseline_snapshot(), self.base_snapshot)
+        record = mirror.consolidate(work)
+        self.assertGreater(record['own_objects_packed'], 0)
+        repository = work / 'mirror.git'
+        alternates = (repository / 'objects/info/alternates').read_bytes().decode().splitlines()
+        self.assertEqual(alternates, [str((self.source / '.git/objects').resolve()).replace('\\', '/')])
+        expected = document['converted_refs'] | {'refs/heads/mirror-provenance': document['provenance_commit']}
+        moved = self.baseline.with_name('baseline-moved')
+        self.baseline.rename(moved)
+        try:
+            self.assertEqual(mirror.refs(repository), expected)
+            ids = mirror.objects(repository, list(expected.values()))
+            checked = self.git(repository, 'cat-file', '--batch-check=%(objectname) %(objecttype)',
+                               input=('\n'.join(sorted(ids)) + '\n').encode())
+            self.assertNotIn(b' missing', checked)
+        finally:
+            moved.rename(self.baseline)
 
     def test_append_late_transaction_failure_publishes_no_partial_refs(self):
         self.advance(self.native_files | {'base.txt': b'Late transaction refusal.\n'})
