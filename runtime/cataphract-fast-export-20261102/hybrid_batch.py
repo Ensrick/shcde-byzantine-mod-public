@@ -773,14 +773,20 @@ class _Pool:
             left, top, w, h = boxes[entry]
             rgba = (fields if arm == "color1x" else fields.rgba)[py:py+h, px:px+w].copy()
             alpha = rgba[:, :, 3]
+            covered = alpha > 0
             if (not np.isfinite(rgba).all() or np.any(alpha[[0, -1], :] > 0)
                     or np.any(alpha[:, [0, -1]] > 0)):
                 raise RuntimeError("Actual finite pooled color must fit inside measured crop")
+            if arm == "pbr2x" and not covered.any():
+                raise RuntimeError(f"Empty native pbr2x component: frame {self.phase}, {entry}, "
+                    f"film {width}x{height}, tile {(px, py, w, h)}, "
+                    f"film alpha peak {float(fields.rgba[:, :, 3].max())}, "
+                    f"tile AOV weight peak {float(fields.weight[py:py+h, px:px+w].max())}, "
+                    f"transport {'direct' if backend is not None else 'exr'}")
             record = dict(rgba=rgba, origin=(left, top))
             if arm != "color1x":
                 weight = fields.weight[py:py+h, px:px+w]
                 aid = fields.aid[py:py+h, px:px+w]
-                covered = alpha > 0
                 if not np.all(weight[covered] > 0):
                     raise RuntimeError("Native pooled AOV coverage missing")
                 depth = np.divide(aid, weight, out=np.full_like(alpha, np.inf), where=weight > 0)

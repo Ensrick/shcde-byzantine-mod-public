@@ -1008,6 +1008,17 @@ class PoolTests(unittest.TestCase):
             self.assertEqual(direct_report["transport"],"direct")
             self.assertTrue(direct_report["render_includes_field_readback"])
 
+            # A native call may finish successfully with no coverage in this
+            # tile. Refuse it before dispatch to an anonymous encoder thread.
+            rgba.fill(0)
+            weight.fill(0)
+            values.aid.fill(0)
+            values.team.fill(0)
+            cap.s.render.engine = "OWNED_DIRECT"
+            with patch.object(pool, "bpy", runtime):
+                with self.assertRaisesRegex(RuntimeError, "Empty native pbr2x component: frame 96, " + entry):
+                    cap._render_arm(plan, boxes, "pbr2x", {entry:0})
+
 
 class DormantParkingTests(unittest.TestCase):
     def fixture(self):
