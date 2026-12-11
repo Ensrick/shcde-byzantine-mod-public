@@ -472,11 +472,16 @@ queue preserved the traced fields. Ten raw depth tiles still differed.
 Peak inner Job commit was 6,465,581,056 bytes, so this window supplies no
 margin for a larger run. The two earlier native failures remain preserved.
 
-| Source frame | Whole phase | Render and direct readback | Films | Color views |
-| --- | ---: | ---: | ---: | ---: |
-| 0 | 34.438 s | 17.968 s | 24 | 592 |
-| 1 | 27.906 s | 19.548 s | 24 | 592 |
-| 2 | 28.516 s | 18.611 s | 24 | 592 |
+| Source frame | Whole phase | Render and direct readback | Cycles synchronization | Path tracing | Films | Color views |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 34.438 s | 17.968 s | 7.086 s | 7.373 s | 24 | 592 |
+| 1 | 27.906 s | 19.548 s | 7.560 s | 7.581 s | 24 | 592 |
+| 2 | 28.516 s | 18.611 s | 5.998 s | 8.902 s | 24 | 592 |
+
+Synchronization is Cycles session total minus its reported time without
+synchronization. Synchronization and path tracing are inside the render
+column. All 72 records of each kind came from the stopped worker's stderr
+SHA-256 `5671741e52d630eed915582dfa6c9257126c392a7522ca50697a1a6188a3b3d7`.
 
 Cold construction took 66.078 seconds, including 23.16 seconds in hashing,
 8.18 seconds in world-mesh extraction and 7.48 seconds in JSON serialization.
@@ -536,6 +541,26 @@ across streams. Shadows are already produced separately from the 592 color
 views. This rules out exact packet reuse as a substantial speedup for the
 measured color workload. Constructor and render-submission improvements
 need separate measurements against the original production path.
+
+### Source-backed next tests
+
+The checked-in actor split-depth diagnostic can test whether the existing
+depth numerator changes during 64-sample accumulation. Verify an exact
+current source and one affected film within the same resource limits
+before admitting it. A synthetic fixture measured stable split outputs.
+The actor diagnostic is still source-only and does not instrument TEAM.
+If split reconstruction still changes across repeated identical samples,
+inspect the producer's geometry-coordinate and sample-coverage fields
+before moving the codec. A stable result must still reproduce the existing
+packet/composition contract on real overlaps.
+
+At the current film layout, cutting startup alone leaves more than
+seven seconds of measured path tracing per source frame. The 30-context
+reviewed cap also bounds how many full-size views one call can combine.
+Existing evidence rejects exact color reuse, earlier coordinate repacking
+and blanket recoloring as immediate production changes. The next throughput
+work should reduce whole-scene submission or sampling work and compare a
+bounded actual result, with construction hashing measured independently.
 ### Coverage reuse across appearances
 
 A second file-only check tested 288 color-variant pairs on the same frame
