@@ -570,3 +570,21 @@ appearance would change the stored data, including for horse coats. Shader
 recoloring alone cannot remove those renders under the current gates.
 Receipt `SHARED_RASTER_AUDIT.json` SHA-256
 `9cfb65d02a91794f879961dab9b206e06a8ca28ff89a0199aa8651e21b64aeaf`.
+
+### Split-depth observer and original film width
+
+The existing actor observer passed each complete row to a numeric analyzer
+limited to 1,024 pixels. The earlier catalogue-repeat film was 1,024 pixels
+wide. The original walking films are 1,536 pixels wide. Sending one of those
+rows caused the analyzer to reject even valid synthetic input before it
+evaluated the depth sums.
+
+The actor observer now passes at most 1,024 pixels at a time, in raster
+order. It retains the same mean digest on valid input and records the row
+and horizontal span where a check fails. A test covers a boundary between
+two depth values at column 1,024 and verifies the full-frame digest. A
+second test places an invalid value at column 1,210 and verifies that the
+second span is rejected. Both failed on the prior observer. The existing
+arithmetic, coverage and out-of-range checks, depth and TEAM encoding,
+runtime, and render limits are unchanged. This tests the numeric reader
+using fake EXR inputs. It gives no native qualification or export credit.

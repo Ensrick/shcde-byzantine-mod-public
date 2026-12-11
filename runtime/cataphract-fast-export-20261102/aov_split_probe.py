@@ -20,6 +20,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 MAX_JOB_BYTES, RESIDENT_BYTES, MAX_SECONDS = 4*2**30, 5*2**28, 45
 MAX_OUTPUT_BYTES, MAX_REPORT_BYTES, MAX_LOG_BYTES = 8*2**20, 512*2**10, 2*2**20
+MAX_ANALYSIS_PIXELS = 1024
 FIELDS = ("aid", "hi", "lo", "weight", "count", "bad")
 PASSES = {name:"CAT_SPLIT_"+name.upper() for name in FIELDS}
 SEQUENCE = (("constant",29,0.), ("constant",29,0.), ("gradient",29,.125),
@@ -34,7 +35,7 @@ def need(value, message):
 def analyze(np, fields, *, expected_constant=None, expect_out_of_range=False):
     need(set(fields) == set(FIELDS), "Exactly six matching split fields required")
     shape = fields["weight"].shape
-    need(len(shape) == 2 and 0 < math.prod(shape) <= 1024
+    need(len(shape) == 2 and 0 < math.prod(shape) <= MAX_ANALYSIS_PIXELS
          and all(type(a) is np.ndarray and a.dtype == np.float32 and a.shape == shape
                  and np.isfinite(a).all() for a in fields.values()), "Bounded finite float32 scalar films required")
     w, count = fields["weight"].astype(np.float64), fields["count"]

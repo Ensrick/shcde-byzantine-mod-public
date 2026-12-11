@@ -4,6 +4,7 @@ Only the graph ownership/routing transaction and pure numerical guards are
 tested. Shader execution, actual EXR decoding and native cleanup are not faked
 as evidence; Root owns that independent qualification and source review.
 """
+import hashlib
 from pathlib import Path
 import sys
 import struct
@@ -226,10 +227,10 @@ def scalar_fields(z=29.2765, n=64):
     return {key:(value.astype(np.float64)*writes/64.).astype(np.float32) for key,value in values.items()}
 
 
-def fake_scalar_header():
+def fake_scalar_header(width=2, height=2):
     """Valid header metadata only; not an EXR payload or decoder oracle."""
     def attr(name,kind,value):return name+b'\0'+kind+b'\0'+struct.pack('<I',len(value))+value
-    box=struct.pack('<4i',0,0,1,1)
+    box=struct.pack('<4i',0,0,width-1,height-1)
     channel=b'Value\0'+struct.pack('<iB3xii',2,0,1,1)+b'\0'
     return (b'\x76\x2f\x31\x01\x02\x00\x00\x00'+attr(b'dataWindow',b'box2i',box)
             +attr(b'displayWindow',b'box2i',box)+attr(b'channels',b'chlist',channel)
@@ -345,14 +346,15 @@ class ScalarFlowTests(unittest.TestCase):
 
     def read(self, values, *, direct=None):
         lookup={}
+        extent = (self.plan.width, self.plan.height)
         for name in ('rgba','zaid','team','weight','split_hi','split_lo','split_count','split_bad'):
-            p=self.cap._owned_field(name);p.write_bytes(fake_scalar_header())
+            p=self.cap._owned_field(name);p.write_bytes(fake_scalar_header(*extent))
             key={'zaid':'aid','split_hi':'hi','split_lo':'lo','split_count':'count','split_bad':'bad'}.get(name,name)
             if key in values:lookup[str(p)]=values[key]
         class FakeReader:
             def __init__(self,*args,**kwargs):pass
-            def read_scalar(self,path,extent):
-                assert extent==(2,2)
+            def read_scalar(self,path,actual_extent):
+                assert actual_extent == extent
                 value=lookup.pop(str(path));path.unlink();return value
         direct=direct or NS(aid=values['aid'],weight=values['weight'])
         with patch.dict(sys.modules,{'buffers':NS(NativeFieldReader=FakeReader)}):
@@ -371,6 +373,35 @@ class ScalarFlowTests(unittest.TestCase):
         self.assertFalse(row['arithmetic_valid']);self.assertIsNone(row['mean_sha256'])
         self.assertEqual(len(row['refused_rows']),2)
         self.assertTrue((self.root/row['archive']['file']).is_file())
+
+    def wide_fields(self):
+        self.plan = NS(width=1536, height=2, pixels=3072)
+        first, second = scalar_fields(29.2765), scalar_fields(30.8125)
+        return {name: np.concatenate((np.tile(value, (1, 512)),
+                                      np.tile(second[name], (1, 256))), axis=1)
+                for name, value in first.items()}
+
+    def test_original_film_width_preserves_full_mean_digest(self):
+        values = self.wide_fields()
+        row = self.read(values)
+        expected = np.concatenate((np.full((2, 1024), np.float32(29.2765), np.float64),
+                                   np.full((2, 512), np.float32(30.8125), np.float64)), axis=1)
+        self.assertTrue(row['arithmetic_valid'])
+        self.assertEqual(row['covered_pixels'], self.plan.pixels)
+        self.assertEqual(row['uncovered_pixels'], 0)
+        self.assertEqual(row['analysis_chunk_pixels'], 1024)
+        self.assertEqual(row['mean_sha256'], hashlib.sha256(expected.tobytes()).hexdigest())
+
+    def test_invalid_second_chunk_of_wide_row_is_detected(self):
+        values = self.wide_fields()
+        values['bad'][1, 1210] = 1.
+        row = self.read(values)
+        self.assertFalse(row['arithmetic_valid'])
+        self.assertIsNone(row['mean_sha256'])
+        self.assertEqual(len(row['refused_rows']), 1)
+        refusal, = row['refused_rows']
+        self.assertEqual((refusal['row'], refusal['column'], refusal['width']), (1, 1024, 512))
+        self.assertIn('range witness', refusal['error'])
 
     def test_count_mismatch_is_archived_before_refusal(self):
         values=scalar_fields();values['count']=np.zeros((2,2),np.float32)

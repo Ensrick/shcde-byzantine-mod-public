@@ -225,7 +225,7 @@ class ActorSplitAOVScope:
         """No RGBA decode/copy: verify original scalar transport, retain bounded NPZ."""
         from assembly_probe import write_arrays, sha_file
         from buffers import NativeFieldReader
-        from aov_split_probe import analyze
+        from aov_split_probe import MAX_ANALYSIS_PIXELS, analyze
         self.verify(); self.check()
         np, cap = self.np, self.cap
         paths={name:cap._owned_field(name) for name in ("rgba","zaid","team","weight")}
@@ -260,16 +260,23 @@ class ActorSplitAOVScope:
         need(count_same, "Count/W mismatch; Count retained as failure evidence")
         fields["aid"],fields["weight"]=direct.aid,direct.weight
         mean_hash=hashlib.sha256(); covered=uncovered=0; maximum=0; invalid=[]
+        chunk_width = min(plan.width, MAX_ANALYSIS_PIXELS)
         for y in range(plan.height):
-            chunk={name:a[y:y+1] for name,a in fields.items()}
-            try: proof,mean=analyze(np,chunk)
-            except RuntimeError as error:
-                if len(invalid)<16: invalid.append(dict(row=y,error=str(error)))
-                continue
-            covered+=proof["covered_pixels"]; uncovered+=proof["uncovered_pixels"]
-            maximum=max(maximum,proof["maximum_writes"]);mean_hash.update(mean.tobytes(order="C"))
+            for x in range(0, plan.width, chunk_width):
+                stop = min(x + chunk_width, plan.width)
+                chunk = {name: a[y:y+1, x:stop] for name, a in fields.items()}
+                try:
+                    proof, mean = analyze(np, chunk)
+                except RuntimeError as error:
+                    if len(invalid) < 16:
+                        invalid.append(dict(row=y, column=x, width=stop-x, error=str(error)))
+                    continue
+                covered += proof["covered_pixels"]
+                uncovered += proof["uncovered_pixels"]
+                maximum = max(maximum, proof["maximum_writes"])
+                mean_hash.update(mean.tobytes(order="C"))
         row.update(arithmetic_valid=not invalid,refused_rows=invalid,covered_pixels=covered,
-            uncovered_pixels=uncovered,maximum_writes=maximum,analysis_chunk_pixels=plan.width)
+            uncovered_pixels=uncovered,maximum_writes=maximum,analysis_chunk_pixels=chunk_width)
         if not invalid: row["mean_sha256"]=mean_hash.hexdigest()
         split={name:fields[name] for name in ("hi","lo")}
         if self.first_split is None:self.first_split=split
