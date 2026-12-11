@@ -9,7 +9,7 @@ import math
 import re
 import time
 
-from pool_readback import DirectPoolReadback,compositor_signature
+from pool_readback import DirectPoolReadback
 from cycles_readback import pointer,require
 
 
@@ -46,8 +46,8 @@ def validate_entry(proof,cap,main):
 class ActionPoolReadback(DirectPoolReadback):
     allows_pose_transition=True
 
-    def __init__(self,cap,mode,pre_close,entry_policy):
-        super().__init__(cap,mode,pre_close)
+    def __init__(self,cap,mode,pre_close,entry_policy,*,omit_builtin_depth=False):
+        super().__init__(cap,mode,pre_close,omit_builtin_depth=omit_builtin_depth)
         validate_entry(entry_policy,cap,self.main)
         self.entry_policy=entry_policy;self.parked=False;self.pending_frame=None;self.transitions=0
         self.source_ids=self._source_ids();self.action_started=None
@@ -87,7 +87,7 @@ class ActionPoolReadback(DirectPoolReadback):
         require(self.parked and self.pending_frame==frame and self.cap.phase==frame,
                 "Expected completed owned pose transition")
         self._current()
-        require(compositor_signature(self.cap)==self.signature,"Compositor changed during pose transition")
+        require(self._live_compositor()==self.signature,"Compositor changed during pose transition")
         self.phase=self.cap.phase;self.parked=False;self.pending_frame=None;self.transitions+=1
         row=dict(frame=frame,outer_handles=self.manager.stats()["live_outer_session_handles"],
                  source_ids_preserved=True)

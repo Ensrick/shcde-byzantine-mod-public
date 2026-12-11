@@ -34,8 +34,6 @@ def compositor_signature(cap, *, detached_builtin_depth=False):
         fields=node==cap.fields
         allowed=set(mapping)|({"z"} if fields else set())
         require(set(mapping)<=names<=allowed and len(names)==len(node.inputs),"Unexpected native compositor inputs")
-        if fields and detached_builtin_depth:
-            require("z" in names,"Detached original Depth slot is missing")
         for socket in node.inputs:
             if socket.name=="z" and detached_builtin_depth:
                 require(len(socket.links)==0,"Detached original Depth slot has an unexpected link")
@@ -81,9 +79,12 @@ def detached_depth_route(cap):
 class DirectPoolReadback:
     engine_id=ENGINE_ID
 
-    def __init__(self,cap,mode,pre_close,*,diagnostic_compositor=False,postprocess_capability=None):
+    def __init__(self,cap,mode,pre_close,*,diagnostic_compositor=False,postprocess_capability=None,
+                 omit_builtin_depth=False):
         began=time.monotonic()
         require(type(diagnostic_compositor) is bool,"diagnostic_compositor must be an exact bool")
+        require(type(omit_builtin_depth) is bool and not (omit_builtin_depth and diagnostic_compositor),
+                "Depth omission requires owned direct readback with no compositor execution")
         require(postprocess_capability is None or diagnostic_compositor,
                 "Postprocess capability requires explicit diagnostic compositor mode")
         require(mode=="pbr2x" and callable(pre_close),"PBR2x with existing source/image pre-close guard required")
@@ -108,10 +109,13 @@ class DirectPoolReadback:
         self.bpy,self.np=bpy,np
         self.main=(bpy.data.filepath,tuple((s.name,pointer(s)) for s in bpy.data.scenes))
         self.signature=compositor_signature(cap)
+        self._detach_depth=omit_builtin_depth
+        self._depth_route=None
         manager_started=time.monotonic()
         options={} if not diagnostic_compositor else {"diagnostic_compositor":True}
         if postprocess_capability is not None:options["postprocess_capability"]=postprocess_capability
         if original_facing_groups:options["original_facing_groups"]=True
+        if omit_builtin_depth:options["omit_builtin_depth"]=True
         self.manager=CyclesReadback(bpy,np,cycles,cap.s,cap.s.view_layers[0],max_pixels=cap.max_pixels,
             pre_close=self._pre_close,**options)
         manager_constructor_seconds=time.monotonic()-manager_started
@@ -128,7 +132,7 @@ class DirectPoolReadback:
     def _pre_close(self):
         began=time.monotonic()
         self._current()
-        require(compositor_signature(self.cap)==self.signature,"Native compositor identity/routes changed")
+        require(self._live_compositor()==self.signature,"Native compositor identity/routes changed")
         self.cap._preflight_parking()
         self.cap._preflight_meshes([v[0] for v in self.cap.tile_geometry.values()],allow_slots=True)
         proof=self.guard()  # Existing source, image/node/payload, execution and owner policy.
@@ -139,16 +143,37 @@ class DirectPoolReadback:
     def __enter__(self):
         self._current();require(not self.entered,"Direct pool scope cannot re-enter")
         require(compositor_signature(self.cap)==self.signature,"Native compositor changed before backend entry")
-        began=time.monotonic();self.manager.__enter__();self.open_seconds=time.monotonic()-began
+        began=time.monotonic()
+        if self._detach_depth:
+            route=detached_depth_route(self.cap)
+            route.__enter__()
+            self._depth_route=route
+        try:
+            self.manager.__enter__()
+        except BaseException as primary:
+            try:self._restore_depth_route()
+            except BaseException as cleanup:
+                raise BaseExceptionGroup("Direct readback entry and Depth restoration failed",[primary,cleanup])
+            raise
+        self.open_seconds=time.monotonic()-began
         self.cap.render_backend=self;self.entered=True
         self.record["open_seconds"]=self.open_seconds
         return self
+
+    def _live_compositor(self):
+        return compositor_signature(self.cap,detached_builtin_depth=self._depth_route is not None)
+
+    def _restore_depth_route(self):
+        if self._depth_route is not None:
+            route,self._depth_route=self._depth_route,None
+            route.__exit__(None,None,None)
+            self.record["builtin_depth_route_restored"]=True
 
     def validate(self,arm):
         self._current()
         require(self.entered and not self.closed and self.cap.render_backend is self and arm=="pbr2x",
                 "Exact active PBR2x readback backend required")
-        current=compositor_signature(self.cap);before=dict(self.signature)
+        current=self._live_compositor();before=dict(self.signature)
         current.pop("z_present");before.pop("z_present")
         require(current==before,"Native mandatory compositor routes changed during stream")
 
@@ -163,6 +188,9 @@ class DirectPoolReadback:
         if self.closed:return self.record
         require(not self.entered or self.cap.render_backend is self,"Refuse replacing a foreign pool backend")
         began=time.monotonic();cleanup=self.manager.close();self.close_seconds=time.monotonic()-began
+        self._restore_depth_route()
+        require(not (self.entered and self._detach_depth) or self.record.get("builtin_depth_route_restored") is True,
+                "Original Depth route restoration is required before closing readback")
         if self.entered:self.cap.render_backend=None
         self.closed=True
         self.record.update(complete=True,calls=self.calls,render_read_seconds=self.seconds,

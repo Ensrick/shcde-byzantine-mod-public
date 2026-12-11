@@ -876,7 +876,7 @@ def main(argv=None):
         own.extend(HERE/name for name in ('action_export_readback.py','action_readback.py','pool_readback.py',
             'cycles_readback.py','image_residency.py','view_probe.py'))
     if args.original_facing_groups:own.append(HERE/'original_facing_group.py')
-    handoff_name = 'ordinary_production_handoff_20261210'
+    handoff_name = 'ordinary_production_no_builtin_depth_20261211'
     trace_handoff = args.bank.resolve() == NATIVE/'fast_pilot_banks'/handoff_name
     if trace_handoff:
         import resource_safety
@@ -1060,6 +1060,8 @@ def main(argv=None):
         return witness
     _,shadows=shadow_catalog()
     readback_options={} if cleanup_progress is None else dict(cleanup_progress=cleanup_progress)
+    if trace_handoff:
+        readback_options['omit_builtin_depth']=True
     options={} if not args.action_readback else dict(readback_factory=lambda capture,guard:action_scope(
         capture,guard,bpy=bpy,execution=execution,source_ref=args.source_ref,identity=identity,verify_inputs=verify,**readback_options))
     def metadata_images(capture):

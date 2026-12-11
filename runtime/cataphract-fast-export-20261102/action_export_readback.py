@@ -6,7 +6,8 @@ adapter does not evict images or change source/prepared-cache inputs.
 """
 
 
-def action_scope(capture, source_guard, *, bpy, execution, source_ref, identity, verify_inputs,cleanup_progress=None):
+def action_scope(capture, source_guard, *, bpy, execution, source_ref, identity, verify_inputs,
+                 cleanup_progress=None, omit_builtin_depth=False):
     from action_readback import ActionPoolReadback, validate_entry
     from image_residency import ImageResidency
     cap = capture.readback_capture
@@ -46,4 +47,4 @@ def action_scope(capture, source_guard, *, bpy, execution, source_ref, identity,
         return dict(source_guard=source, execution_inputs=verified, execution_bookend=execution_bookend,
                     image_bookend=image)
 
-    return ActionPoolReadback(cap, "pbr2x", pre_close, entry)
+    return ActionPoolReadback(cap, "pbr2x", pre_close, entry, omit_builtin_depth=omit_builtin_depth)
