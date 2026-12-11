@@ -428,3 +428,35 @@ Depth socket and stock restore boundary, which the factory scene lacks.
 Qualify the candidate with a fresh matched Cataphract film, exact packet
 comparison and memory measurements. The factory result supplies no
 production quality, memory-savings or installation credit.
+
+### Original compositor route control
+
+The December 10 factory test on `362e6453da` rendered its baseline
+and failed the compositor signature before the second render. Blender
+had disabled the built-in Depth pass while its compositor output was
+still connected. The receipt identifies the route guard and does not
+identify the failed link. The failed stderr `49da4fc65713` and closed
+outcome `253d48a9e8dc` remain in `builtin_depth_api_20261210T105014Z`
+and its Root control leaf.
+
+The December 11 factory test on `4f85d13b88` temporarily disconnected
+only the built-in Depth output link, kept its slot and checked the four
+used routes before and after each render. It verified the original
+routes after re-enabling Depth and reconnecting the output. Actual
+Depth presence was yes, no, yes. All four float32 fields were
+bit-identical across all three renders. The bounded owner closed in
+5.027 seconds and restored the exact restrictive HOLD. Evidence
+`98a9f8204ad6` and `b1ea065d669f` is in
+`builtin_depth_api_20261211T143827Z` and its Root control leaf.
+
+A fresh production diagnostic on `4b5e3e6069` uses the same route
+guard during the action, the original renderer and cap, and the same
+phase-2 field observer. It selects the omission only for the exact
+isolated three-frame bank, scratch and worker paths under the ordinary
+resident owner. All 125 focused controls passed. The regular sandbox
+could not read a required host input during the CPU readiness check.
+The fresh bounded host read authenticated 107 sources, exited cleanly
+and kept all inputs unchanged in receipt `cab366b544e0`. The factory
+checks prove the reversible compositor setup. Real sprite memory,
+both prior production failures and packet equivalence still require
+the actual guarded run.
