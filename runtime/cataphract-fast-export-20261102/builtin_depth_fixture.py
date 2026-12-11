@@ -14,7 +14,8 @@ from render_postprocess_probe import MAX_JOB_BYTES, MAX_SECONDS, RESIDENT_BYTES,
 def fixture(bpy, cycles, np):
     from unittest.mock import patch
     import cycles_readback
-    from pool_readback import compositor_signature
+    from contextlib import nullcontext
+    from pool_readback import compositor_signature, detached_depth_route
     from types import SimpleNamespace
 
     scene = bpy.context.scene
@@ -86,12 +87,16 @@ def fixture(bpy, cycles, np):
         return read_native_passes(result, *args, **kwargs)
 
     for omit in (False, True, False):
-        with patch.object(cycles_readback, "read_native_passes", record_passes):
+        route = detached_depth_route(cap) if omit else nullcontext()
+        with route, patch.object(cycles_readback, "read_native_passes", record_passes):
             with cycles_readback.CyclesReadback(bpy, np, cycles, scene, layer,
                     omit_builtin_depth=omit, fixed_threads=1) as owner:
                 need(layer.use_pass_z is not omit, "Actual live built-in Depth flag differs")
-                need(compositor_signature(cap) == before, "Changing Depth invalidated an existing compositor route")
+                need(compositor_signature(cap, detached_builtin_depth=omit) == before,
+                     "Changing Depth invalidated a required compositor route")
                 fields, render = owner.render()
+                need(compositor_signature(cap, detached_builtin_depth=omit) == before,
+                     "Native render changed a required compositor route")
                 need(render["render_calls"] == render["finish_calls"] == 1
                      and render.get("builtin_depth_omitted", False) is omit, "Exact live native calls required")
                 all_fields.append(fields)

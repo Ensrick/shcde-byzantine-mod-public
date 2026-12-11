@@ -4,6 +4,7 @@ Staging, lighting, cropping, normalization and encoding remain in _render_arm.
 The caller supplies its existing source/image pre-close guard. No Main IDs are
 allocated here; the scoped manager owns only an official-Cycles delegate class.
 """
+from contextlib import contextmanager
 import time
 
 from cycles_readback import CyclesReadback,ENGINE_ID,pointer,require
@@ -11,7 +12,7 @@ from cycles_readback import CyclesReadback,ENGINE_ID,pointer,require
 AOVS=("CAT_NATIVE_Z","CAT_NATIVE_TEAM","CAT_NATIVE_WEIGHT")
 
 
-def compositor_signature(cap):
+def compositor_signature(cap, *, detached_builtin_depth=False):
     """Qualify the actual identity transport, never socket names alone."""
     tree=cap.s.node_tree
     require(cap.s.use_nodes and tree is not None,"Native compositor required")
@@ -30,9 +31,15 @@ def compositor_signature(cap):
         require(node.format.file_format=="OPEN_EXR" and node.format.color_depth=="32" and node.format.color_mode==color,
                 "Unchanged native32-bit field transport required")
         names={socket.name for socket in node.inputs}
-        allowed=set(mapping)|({"z"} if node==cap.fields else set())
+        fields=node==cap.fields
+        allowed=set(mapping)|({"z"} if fields else set())
         require(set(mapping)<=names<=allowed and len(names)==len(node.inputs),"Unexpected native compositor inputs")
+        if fields and detached_builtin_depth:
+            require("z" in names,"Detached original Depth slot is missing")
         for socket in node.inputs:
+            if socket.name=="z" and detached_builtin_depth:
+                require(len(socket.links)==0,"Detached original Depth slot has an unexpected link")
+                continue
             target=mapping.get(socket.name,"Depth")
             require(len(socket.links)==1,"One identity compositor link required")
             link=socket.links[0];source=link.from_node
@@ -45,6 +52,30 @@ def compositor_signature(cap):
     return dict(tree=pointer(tree),out=pointer(cap.out),fields=pointer(cap.fields),
                 render_layer=next(iter(sources)),routes=sorted(routes),
                 z_present=any(s.name=="z" for s in cap.fields.inputs))
+
+
+@contextmanager
+def detached_depth_route(cap):
+    """Keep the original z slot but detach its link while the pass is disabled."""
+    original=compositor_signature(cap)
+    layer=cap.s.view_layers[0]
+    require(original["z_present"] and layer.use_pass_z is True,"Original linked and enabled Depth required")
+    tree=cap.s.node_tree
+    tree.links.remove(cap.fields.inputs["z"].links[0])
+    try:
+        require(compositor_signature(cap,detached_builtin_depth=True)==original,
+                "Detaching built-in Depth changed another compositor route")
+        yield original
+    finally:
+        require(layer.use_pass_z is True,"Restore the built-in Depth pass before reconnecting its original link")
+        require(compositor_signature(cap,detached_builtin_depth=True)==original,
+                "Detached compositor changed before Depth route restoration")
+        # Blender may replace its output socket when the pass flag changes.
+        render_layers=next(node for node in tree.nodes if pointer(node)==original["render_layer"])
+        depth=render_layers.outputs.get("Depth")
+        require(depth is not None,"Restored Render Layers node has no built-in Depth output")
+        tree.links.new(depth,cap.fields.inputs["z"])
+        require(compositor_signature(cap)==original,"Original compositor Depth link did not restore")
 
 
 class DirectPoolReadback:
