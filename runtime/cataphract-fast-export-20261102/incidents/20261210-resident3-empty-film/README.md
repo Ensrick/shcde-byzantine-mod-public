@@ -536,3 +536,12 @@ across streams. Shadows are already produced separately from the 592 color
 views. This rules out exact packet reuse as a substantial speedup for the
 measured color workload. Constructor and render-submission improvements
 need separate measurements against the original production path.
+### Coverage reuse across appearances
+
+A second file-only check tested 288 color-variant pairs on the same frame
+in both the frozen and current arms. In each arm every pair differed in
+bounds, alpha or depth. Copying one coverage/depth raster to the other
+appearance would change the stored data, including for horse coats. Shader
+recoloring alone cannot remove those renders under the current gates.
+Receipt `SHARED_RASTER_AUDIT.json` SHA-256
+`9cfb65d02a91794f879961dab9b206e06a8ca28ff89a0199aa8651e21b64aeaf`.
