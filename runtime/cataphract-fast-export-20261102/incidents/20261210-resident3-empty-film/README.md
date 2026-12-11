@@ -460,3 +460,79 @@ and kept all inputs unchanged in receipt `cab366b544e0`. The factory
 checks prove the reversible compositor setup. Real sprite memory,
 both prior production failures and packet equivalence still require
 the actual guarded run.
+
+### Three-frame production result, December 11
+
+The production run on `4b5e3e6069`, proposal `f497eb0aba99`, finished all
+three provisional walking frames. Its renderer and owner closed cleanly in
+249.525 seconds of worker supervision, and the exact restrictive HOLD was
+restored. The formerly blank part had 24,150 covered pixels. All 14 traced
+components matched isolated raw alpha, TEAM and weight. The callback and
+queue preserved the traced fields. Ten raw depth tiles still differed.
+Peak inner Job commit was 6,465,581,056 bytes, so this window supplies no
+margin for a larger run. The two earlier native failures remain preserved.
+
+| Source frame | Whole phase | Render and direct readback | Films | Color views |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 34.438 s | 17.968 s | 24 | 592 |
+| 1 | 27.906 s | 19.548 s | 24 | 592 |
+| 2 | 28.516 s | 18.611 s | 24 | 592 |
+
+Cold construction took 66.078 seconds, including 23.16 seconds in hashing,
+8.18 seconds in world-mesh extraction and 7.48 seconds in JSON serialization.
+Even removing cold construction entirely would leave about 19 seconds of
+render and readback per measured frame. Completing 1,271 remaining source
+frames in 15 minutes requires an average of 0.708 seconds per frame including
+all processing. Measure a change in number of submissions or native work
+per submission before offering a whole-run estimate.
+
+The unchanged C# compositor rejected frame 2 against the frozen reference.
+Across 640 packet pairs and 13,248 compositions, alpha, bounds and decoded
+shadows matched exactly. There were 7,369 one-millimeter depth differences,
+one raw TEAM word difference, 66 final mask byte differences and up to
+seven final RGB byte levels of difference. The decoded overlap audit found
+four changed depth words that can alter ordering and the single TEAM word.
+These are locations for a file-only causal control. The frozen comparison
+remains authoritative and a copied reference value cannot be used to
+qualify the exporter.
+
+Evidence is retained in `_work/cataphract-depth-omission-20261211`.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Exact root/worker closure and coverage | `746796d77cb2b5b6c3d2d4f75941f2d11fc0c60ae4555ad857713ea397839b5f` |
+| Failed actual packet comparison | `59b7d543cc9194f7170e7f02181e6fe326ea9ce116b48cffaecee2075295d0ba` |
+| Decoded depth/TEAM location audit | `10f08dd7156e728bd87c8547a6745e1f7dd5e7285e23831bd716c35a54ad6194` |
+
+The omission scope is consumed. The saved production bank and installed
+single-appearance test were untouched. This is verified completion of a
+short native worker window with failed packet quality. No full action
+or installation credit follows.
+
+### Five-word causal control
+
+The untouched failed result is retained. On a fresh diagnostic copy,
+restoring just the four order-sensitive depth words and one TEAM word from
+the matching historical frame cleared all 66 mask differences. The same
+C# comparator checked 640 packet pairs and 13,248 compositions. The maximum
+RGB difference fell from seven to one, TEAM matched and 7,365 other depth
+differences remained. This reproduces which stored fields caused the
+failure. It supplies no values for frames without a frozen packet.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Diagnostic changes and source pins | `092dbb7c3b92c6ee88c2bb39994947d788f6a1ab8ddfd515aab1f0c98f4567d9` |
+| C# comparison of separate control packets | `a6a56a7fdf954242cc663e7224508cc7178b41aeea8e87276197405bf999c5eb` |
+
+Depth and TEAM products must remain source-backed. Production source replay
+has previously crossed both quantization boundaries. Check source-backed
+sampling and overlap stability before modifying the packet encoder or
+planner. The old global depth tie rule changed 4,098 masks and is excluded.
+
+The saved-bank audit also counts exact compressed component matches.
+Across all 233 retained frames it found no duplicate core or horse packet.
+There was one duplicate shield packet and 1,602 duplicate shadow packets
+across streams. Shadows are already produced separately from the 592 color
+views. This rules out exact packet reuse as a substantial speedup for the
+measured color workload. Constructor and render-submission improvements
+need separate measurements against the original production path.

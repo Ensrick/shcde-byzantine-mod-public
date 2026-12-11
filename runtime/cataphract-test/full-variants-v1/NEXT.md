@@ -1,6 +1,6 @@
 # Cataphract full-variant continuation — current entry point
 
-Updated 2026-12-10. The objective remains all approved variants in game, with
+Updated 2026-12-11. The objective remains all approved variants in game, with
 approved animations unchanged. **The full-variant upgrade is not installed.**
 Do not use the October continuation command or its historical PIDs as a resume
 plan. The previous contents of this file remain available in Git history.
@@ -47,6 +47,24 @@ not evidence of bank corruption. Preserve the refusal and receipt unchanged.
 Evidence and limits: [resume review](../../cataphract-fast-export-20261102/resume_20261208/README.md).
 
 ## Next work, in order
+
+The December 11 three-frame run on `4b5e3e6069` completed the previously
+blank third walking frame with all 14 observed components covered. It
+omitted only the unused built-in Depth pass. Exact HOLD restored, with
+249.525 seconds of supervised wall time. Closure SHA `746796d77cb2` in
+`_work/cataphract-depth-omission-20261211`. Both comparison controls and
+the production omission scope are consumed. No bank or install credit.
+
+Actual frame-2 packet quality failed on 66 mask bytes, one raw TEAM half
+word and maximum RGB difference of seven. All 640 packets and 13,248
+compositions were compared, with exact alpha, shadows and bounds.
+The decoded audit (`10f08dd7156e7`) isolates four depth-order words and one
+TEAM word. A separate same-frame counterfactual (`a6a56a7fdf95`) restores
+only those five words, clears all masks and TEAM differences and brings
+maximum RGB back to one. It proves causality for this frame using the
+historical reference. Develop a source-based correction for new renders
+before production. Keep the current quality and resource gates. See the
+December 11 entry in the linked failure review.
 
 The independently reviewed `resident3` walking run is closed and its HOLD
 has been restored. Phase 2, facing 6 failed with missing color coverage for
