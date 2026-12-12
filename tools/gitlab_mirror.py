@@ -221,6 +221,23 @@ def prepare(work, adopt=False):
 APPEND_BLOB_LIMIT = 100 * 1024 * 1024
 
 
+# GitHub refuses new commits that expose the account's private address (GH007, first seen
+# 2026-12-12). Newly converted commits carry the account's no-reply address instead; commits
+# already published keep theirs, and the original objects stay in the provenance pack.
+NOREPLY = b'65567354+Ensrick@users.noreply.github.com'
+PUBLIC_DOMAINS = (b'@users.noreply.github.com', b'@noreply.github.com', b'@anthropic.com', b'@localhost')
+
+
+def public_identity(line):
+    """Replace a personal author/committer address in one commit header line."""
+    if not line.startswith((b'author ', b'committer ')):
+        return line
+    start, end = line.rfind(b'<'), line.rfind(b'>')
+    if start < 0 or end < start or line[start + 1:end].endswith(PUBLIC_DOMAINS):
+        return line
+    return line[:start + 1] + NOREPLY + line[end:]
+
+
 class IncrementalMirror:
     """Append committed metadata to a verified prefix; never convert or copy LFS.
 
@@ -544,6 +561,7 @@ class IncrementalMirror:
         lines = [b'tree ' + target_tree.encode() if line.startswith(b'tree ') else
                  b'parent ' + next(remaining).encode() if line.startswith(b'parent ') else line
                  for line in header.split(b'\n')]
+        lines = [public_identity(line) for line in lines]
         rewritten = b'\n'.join(lines) + sep + message
         self.need(rewritten == raw or not any(line.startswith((b'gpgsig ', b'gpgsig-sha256 ', b'mergetag '))
                                              for line in header.split(b'\n')),
