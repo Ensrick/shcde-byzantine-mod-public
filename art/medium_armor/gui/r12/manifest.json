@@ -1,0 +1,122 @@
+{
+  "status": "author-requested Heavy selection correction; pending in-game verdict",
+  "date": "2026-10-03",
+  "author_verdict": "36.9 is good, let's use that and those look good. We'll see it in-game",
+  "selection_interpretation": "The selected comparison column is the 50mm normal lens labeled 39.6 degrees; 36.9 is treated as a transposition, not a new render request.",
+  "revision": "GUI R12",
+  "selected_view": "normal_50mm",
+  "camera": {
+    "name": "normal_50mm",
+    "projection": "PERSP",
+    "lens_mm": 50,
+    "horizontal_fov_degrees": 39.59775301379627,
+    "vertical_fov_degrees": 39.59775519055634,
+    "bounds": [
+      0.136053204536438,
+      0.124750055372715,
+      0.8639467358589172,
+      0.875249981880188
+    ],
+    "yaw_degrees": 30,
+    "elevation_degrees": 5.999997488477342,
+    "projected_extent": 0.7505
+  },
+  "source_scene": "local_blends/medium_gui_r10_normal_50mm.blend",
+  "source_scene_sha256": "ece8f8d824632c6fb4c65e40bf5a17ac542866370cd55cfc3da0b8e94ac35cb4",
+  "render_receipt_sha256": "dee300ceeb1de18cfbb7a44ffe2398521f4562aadf96533e2a9df68792ec24c5",
+  "icon_receipt_sha256": "512b39fbdc384e5b6b70b2004aaae8341531bd72276c25d24d7cfb2135413c67",
+  "scope": "Restore the stronger R10 Heavy checked image. Keep all eight other R11 asset choices, including the softer Medium highlight, unchanged.",
+  "production_hover": "Identical to normal, matching native production radio controls",
+  "inventory_hover": "Existing inventory convention: model RGB 1.16x + 2, same alpha and unchanged shadow",
+  "assets": [
+    {
+      "path": "assets/medium_armor_normal.png",
+      "source": "gui/r10/medium_armor_normal.png",
+      "sha256": "edc6b0d5ddf520c1a0043b2a1c320513e2d2444e9433dc7dd12bd35b563c5150",
+      "dimensions": [
+        100,
+        100
+      ]
+    },
+    {
+      "path": "assets/medium_armor_hover.png",
+      "source": "gui/r10/medium_armor_hover.png",
+      "sha256": "21324158e31a1ff1ad2eaa99201bac49e89b1ca16445ac7c792779590ff9a2b7",
+      "dimensions": [
+        100,
+        100
+      ]
+    },
+    {
+      "path": "assets/medium_armor_selected.png",
+      "source": "gui/r11/medium_armor_selected.png",
+      "sha256": "b140af659ed5f19e99895ab883fe9dc41a1663070601f6da6bc396083192d45a",
+      "dimensions": [
+        100,
+        100
+      ]
+    },
+    {
+      "path": "assets/medium_button_normal.png",
+      "source": "_native/gui_r10/approved/medium_button_normal.png",
+      "review_source": "_native/gui_r10/normal_50mm_button_normal.png",
+      "sha256": "0c79206f98da054bc150b678926eb4dd0d0f0c4be0565e3a289b725d4ebcc23f",
+      "dimensions": [
+        114,
+        114
+      ]
+    },
+    {
+      "path": "assets/medium_button_hover.png",
+      "source": "_native/gui_r10/approved/medium_button_hover.png",
+      "review_source": "_native/gui_r10/normal_50mm_button_hover.png",
+      "sha256": "0c79206f98da054bc150b678926eb4dd0d0f0c4be0565e3a289b725d4ebcc23f",
+      "dimensions": [
+        114,
+        114
+      ]
+    },
+    {
+      "path": "assets/medium_button_selected.png",
+      "source": "_native/gui_r11/medium_button_selected.png",
+      "sha256": "81d09d1da11ee2b93cac7d3ec2dd0b93c4d35e127dfced54b5591eef72a9fbcf",
+      "dimensions": [
+        114,
+        114
+      ]
+    },
+    {
+      "path": "assets/heavy_button_normal.png",
+      "source": "_native/gui_r10/approved/heavy_button_normal.png",
+      "review_source": "_native/gui_r9/heavy_button_normal.png",
+      "sha256": "0c10aaba3bc9237270e0b6b62e649f7875479abbaadb6d3d4bd6a6681cdba246",
+      "dimensions": [
+        114,
+        114
+      ]
+    },
+    {
+      "path": "assets/heavy_button_hover.png",
+      "source": "_native/gui_r10/approved/heavy_button_hover.png",
+      "review_source": "_native/gui_r9/heavy_button_hover.png",
+      "sha256": "0c10aaba3bc9237270e0b6b62e649f7875479abbaadb6d3d4bd6a6681cdba246",
+      "dimensions": [
+        114,
+        114
+      ]
+    },
+    {
+      "path": "assets/heavy_button_selected.png",
+      "source": "_native/gui_r10/approved/heavy_button_selected.png",
+      "sha256": "219d84d46b49584601ba4dba0b96c96f640c380b35abbc2521abf1673c2e5dd6",
+      "dimensions": [
+        114,
+        114
+      ]
+    }
+  ],
+  "installation_receipt": "runtime/economy/armorer_ui_installed.json",
+  "live_game_verdict": "pending",
+  "author_direction": "Heavy armor does not highlight when selected; Medium does",
+  "baseline_manifest_sha256": "8529a854a55af5bc9d0cf95abbb0d1566388e8387ea163228353311f2070b4f8"
+}

@@ -1,0 +1,134 @@
+{
+  "updated": "2026-10-03",
+  "market_and_rack_fix_r13": {
+    "status": "installed in 0.2.3; in-game author review pending",
+    "author_direction": "The placement and size of the medium armor icon in the market is a bit off, likely fix the size, and the position will be fine. Leather armor in the armory is now looking exactly the same as lamellar. Fix",
+    "market": "Lossless 81x84 crop of approved R10 armor, displayed at 70x73 in native trade bounds and 35x36 for neighbors. Existing native margins and all nine previous GUI images preserved.",
+    "rack": "Leather retains native frames 129..144. Medium occupies separate native display piles with frame identities 161..176, replaced only within a validated Armory animation. Existing R4 lamellar images preserved.",
+    "manifest": "gui/r13/manifest.json",
+    "review_image": "_native/market_r13/size_comparison.png",
+    "coverage": "Native-size comparison visually inspected; zero-warning build; 4989 visual-plan and 17474 market assertions; pinned native rack/file/object-ID and market contracts verified. No game launch or live rendering observation.",
+    "installation_receipt": "runtime/economy/armorer_ui_installed.json",
+    "installation": "Installed 2026-10-03T20:59:08.8271808-05:00; all 31 file hashes independently verified; prior 0.2.2 backed up at runtime/economy/backups/upgrade-20261003-205907-191. All 28 prior artwork/credit files unchanged. Game not launched."
+  },
+  "workbench": {
+    "status": "keep native, approved",
+    "decision": "Author says existing chest-work/shield-carry inconsistency does not warrant a workbench change."
+  },
+  "carry_look": {
+    "revision": "R3",
+    "status": "approved static look",
+    "author_verdict": "Excellent! Now let's do the in-armory appearance on the rack",
+    "scope": "Shoulder style, sideways and flatter shape, shinier steel, corrected front static arm fit."
+  },
+  "carry_walking": {
+    "revision": "R4 full native walk composite",
+    "status": "256 frames installed in 0.2.1; agent contact-sheet review complete; author in-game review pending",
+    "coverage": "All eight directions, 16 primary and 16 intermediate frames per direction reviewed; repaired lower shield-removal gaps. All atlas cells/masks/pivots and clear canvas margins checked. No live rendering test.",
+    "shadow": "Coherent original native carry shadow retained; no additional ground shadow pasted",
+    "source_prop": "Approved R3 look retained",
+    "review": "_native/carry_walk_r4/"
+  },
+  "rack": {
+    "revision": "R4 posts-through-armor using approved R2 garment",
+    "status": "approved appearance, all 16 stock stages",
+    "final_author_verdict": "Great, that's all the art assets, for in-game. Let's do the GUI next.",
+    "author_verdict": "Excellent. Let's use that. The ones on the outer rack are not on the wooden post?",
+    "author_clarification": "We need to fix the other end of the rack it's not approved for that part of the animatoin",
+    "latest_correction": "They look like they're below the rack, not on it, the post has to be through the armor, not on top of it",
+    "rejected_revision": "R3 mounting: garments lowered too far and post drawn over the armor. Preservation checks did not establish correct contact.",
+    "approved_scope": "R2 garment clarity/length plus R4 far-row mounting. First section preserved; all 16 stock appearances accepted.",
+    "pending_scope": "Native four-rack stock display integration installed in 0.2.1; live validation pending.",
+    "protected_scope": "First eight R2 stock appearances, armor model/material/length/clarity, native rack, carried R3 and workbench.",
+    "target": "Native leather rack, anim_goods 129 through 144",
+    "coverage": "R4: all 16 appearances checked; first eight pixel-identical to R2/R3. Eight central peg cross-sections correctly hidden by the armor. Author accepts the revised appearance.",
+    "review": "_native/rack_r4/index.html"
+  },
+  "gui": {
+    "revision": "R3 matching shoulder geometry",
+    "status": "approved GUI icon appearance",
+    "author_verdict": "Excellent, use that",
+    "approved_assets": "gui/manifest.json",
+    "approved_scope": "R3 torso and matching shoulders, uncropped; 18-degree normal/hover icons at 100px and 50px.",
+    "author_direction": "There's a loose bit hanging from the left arm, right side of image. Can we keep it nice and symemetric",
+    "prior_constraint": "GUI render contains torso and shoulders only, with nothing cropped.",
+    "scope": "100px normal/hover icon shown at native 50px size, 57px Heavy/Medium production buttons, and a separate Medium stock slot between Leather and Heavy.",
+    "coverage": "R3: image-right shoulder replaced by mirrored image-left shoulder, 181 vertices/323 faces each, exact reflected vertex correspondence (error 0). Chest and all other mesh/UV hashes preserved. Front and quarter cameras match R2; front/quarter/side/back inspected. Full-canvas 100px/50px exports retain clear alpha borders and identical normal/hover alpha. Static GUI panels inspected. Browser behavior unchanged and not re-tested this round; earlier checks remain in R1/R2 notes.",
+    "protected_scope": "Accepted GUI layout, rack R4, carry R3 and workbench. This correction affects only the GUI icon.",
+    "review": "_native/gui_r3/index.html",
+    "integration": "R10 camera/model approved. R11 softer outline implements latest author correction and is installed in 0.2.1."
+  },
+  "gui_camera_r4": {
+    "status": "requested camera/button update installed; author verdict pending",
+    "direction": "Turn farther to the side, 135 degree FOV, selection outline and native button reactions",
+    "scope": "Camera only: 30-degree turn and literal 135-degree perspective FOV; R3 geometry/materials retained; full-canvas exports. Native N001 normal/hover and N002 pressed/checked framing plus gold silhouette outline.",
+    "review": "review/gui_r4/button_states.png",
+    "coverage": "Source hash and protected geometry checked; projected render bounds and native-size alpha margins checked; button states visually inspected and shown to author. Game not launched.",
+    "author_verdict": "135-degree FOV too strong; reduce to 115 degrees."
+  },
+  "installation": "0.2.1 installed after the other worker closed the game; all 30 hashes independently verified; previous version backed up. Includes R11 softer outline, Medium market availability, full carry R4 and approved rack R4 art. No new live validation or full-walk author verdict yet.",
+  "gui_camera_r5": {
+    "status": "preview ready; awaiting author verdict; not installed",
+    "direction": "Reduce FOV from 135 to 115 degrees",
+    "scope": "115-degree perspective FOV with the same 30-degree turn, geometry, materials, normal/hover/selected treatment and gold outline. Camera refitted to preserve full-canvas margins.",
+    "review": "review/gui_r5/button_states.png",
+    "coverage": "Source scene hash unchanged, protected geometry hashes equal, full-canvas alpha margins checked at 100px and 50px, enlarged and native 57px button states visually inspected.",
+    "author_verdict": "Lower the camera angle and try 105-degree FOV."
+  },
+  "gui_camera_r6": {
+    "status": "preview ready; awaiting author verdict; not installed",
+    "direction": "Lower the camera and use 105-degree FOV",
+    "scope": "Camera elevation reduced from 14.7083 to 6 degrees; FOV 115 to 105 degrees; 30-degree side turn, torso/shoulder geometry, materials and selected outline preserved.",
+    "review": "review/gui_r6/button_states.png",
+    "coverage": "Source preserved; mesh hashes equal to R5. FOV/elevation/turn and full-canvas alpha margins verified. Normal, hover and selected states visually inspected enlarged and at 57px.",
+    "author_verdict": "Try 90-degree FOV."
+  },
+  "gui_camera_r7": {
+    "status": "preview ready; awaiting author verdict; not installed",
+    "direction": "Try 90-degree FOV",
+    "scope": "FOV 105 to 90 degrees; 6-degree camera elevation and 30-degree side turn preserved, with the same geometry, materials, native button states and gold selection outline.",
+    "review": "review/gui_r7/button_states.png",
+    "coverage": "Source preserved; geometry hashes equal to R6. FOV/elevation/turn and full-canvas alpha margins checked. Normal/hover/selected states inspected enlarged and at native 57px.",
+    "author_verdict": "Try without the shoulders, 5% smaller, centered."
+  },
+  "gui_camera_r8": {
+    "status": "preview ready; awaiting author verdict; not installed",
+    "direction": "Remove shoulders from GUI icon, make it 5% smaller and center it",
+    "scope": "Hide the two separate shoulder meshes in the GUI scene, retain original chest, pull camera back for 95% of previous chest projected extent and recenter its projected bounds. FOV 90, camera elevation 6 and turn 30 degrees preserved. Selection outline retained.",
+    "review": "review/gui_r8/button_states.png",
+    "coverage": "Both hidden shoulders identified as 181 vertices / 323 faces each. Chest 627 vertices. Geometry/UV and source hashes preserved. Projected extent ratio .95 and centered bounds verified, clear alpha borders at 100/50px verified, normal/hover/selected states inspected at enlarged and 57px size.",
+    "author_verdict": "Questions fidelity of native selected state; then requests shoulders restored, normal FOV and possibly a vertical-only 90-degree test."
+  },
+  "gui_native_buttons_r9": {
+    "status": "corrected native style approved through R10; installed with R10",
+    "direction": "Verify actual native production-button normal/hover/selected artwork and behavior",
+    "finding": "Prior pasted parchment and flat gold outline were custom approximations. Native normal/hover are identical. Native N017/N018 are actual empty raised/selected buttons; selected icons use a pale contour with soft gold glow.",
+    "scope": "Unmodified N017/N018 backgrounds, matching production hover, authored contour matched to native sword/mace. Standalone inventory hover unchanged.",
+    "review": "_native/gui_r9/native_comparison.png",
+    "coverage": "Current installed asset/XAML and extracted crop hashes verified. Native style/control sources inspected. R8 normal armor pixels equal; original source images untouched. Native comparison visually inspected."
+  },
+  "gui_camera_r10": {
+    "status": "author-approved normal_50mm appearance; installed; live game verdict pending",
+    "direction": "Put the shoulders back on and return it to normal FOV, maybe try using just vertical FOV increase to 90",
+    "scope": "Restore original symmetric shoulder meshes. Show original orthographic projection, normal 50mm perspective and 90-degree vertical perspective. Preserve low 6-degree elevation, 30-degree turn, centered full silhouette and 5% reduction. Apply corrected R9 native button framing/selection treatment.",
+    "clarification": "Orthographic original has no perspective FOV. Square output with square pixels makes the 90-degree vertical test also 90 degrees horizontal; no anisotropic stretch introduced.",
+    "review": "_native/gui_r10/camera_comparison.png",
+    "coverage": "Source scene and geometry/UV hashes preserved. Actual scene frustum confirms both perspective FOVs. Projected extent .7505 centered, alpha margins and uncropped full-canvas exports verified. Three normal/selected variants and original native sword comparison visually inspected enlarged and at 57px.",
+    "author_verdict": "36.9 is good, let's use that and those look good. We'll see it in-game",
+    "selected_variant": "normal_50mm: 50mm lens, actual 39.598-degree horizontal/vertical FOV. Author referred to 36.9; treated as transposition of the shown 39.6 label, retaining exact preview.",
+    "approved_assets": "gui/r10/manifest.json",
+    "installation": "Nine art images and CREDITS updated; original plugin backed up; all 12 file hashes verified; runtime DLL and info.json identical. Game not launched."
+  },
+  "latest_live_feedback": {
+    "gui": "Medium market icon placement/size off; author expects size correction to resolve position.",
+    "world": "Leather in Armory looks identical to lamellar; restore separate appearances.",
+    "production": "Three per trip observed. Log confirms base two plus native productivity bonus, retained."
+  },
+  "gui_selection_r12": {
+    "status": "installed with 0.2.2; live verdict pending",
+    "scope": "Restore existing R10 Heavy production checked image. Other eight R11 choices including Medium softer outline unchanged. No geometry/render edits.",
+    "manifest": "gui/r12/manifest.json",
+    "coverage": "R10 and R11 Heavy checked images inspected; exact source hash restored; runtime radio checked-state diagnostics added. Armory hover vs Armorer selection clarification pending.",
+    "installation": "30 file hashes independently verified; 27 files unchanged from 0.2.1. Previous version backed up at C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\economy\\backups\\upgrade-20261003-110625-116. Game not launched."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "status": "GUI R3 symmetry correction; pending author review",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\medium_armor\\local_blends\\medium_gui_r2.blend",
+  "source_sha256_unchanged": "600c7fd1e86dc48959f12f2ccc5bf3a2c2ec126b77bb36852f8d11d25805c365",
+  "changed_part": "Medium_Armour_Shoulder_Left",
+  "vertices_before": 186,
+  "vertices_after": 181,
+  "operation": "Replace image-right shoulder with X-mirrored image-left shoulder in garment-local space; reverse winding, retain mapped UVs/materials",
+  "symmetry_error": 0.0,
+  "shoulder_faces_each": 323,
+  "total_visible_vertices": 989,
+  "left_geometry_hash_before": "0fa089d7838f4b769e1a40ef314ad52422794e0b3e3d96f84386c9580f41024a",
+  "left_geometry_hash_after": "745fcf0a23ac99fe1cdc205b5f58a284927e2de4ecf21cf237476beada026c6a",
+  "protected_mesh_uv_hashes": {
+    "Medium_Armour_Nordwar_Chest_Only": "1e02f0841c9af5de3f0c167c05ecb6a1dddf48451302054f3bb01bfd6b98d7f6",
+    "Medium_Armour_Shoulder_Right": "11f266d6544f9579bfe7a164a2574e2705c523581a0531ffaac482bce64c0a52",
+    "Medium_Rack_Full_Chest_And_Skirt": "42b99091abfad715eddc47a3fa2ecf884aced38dce73325fe42adfe618e0826a",
+    "Medium_Rack_Skirt_Inner": "67d8e7313ed281420e8a1f1e42b0ae7ecd051e25e12566c369ba7dff939b1a61"
+  },
+  "protected": "Chest, image-left shoulder, lights, materials, matched front/quarter cameras, approved world assets",
+  "views": [
+    {
+      "view": "front",
+      "projected_bounds": [
+        0.10000003129243851,
+        0.16529899835586548,
+        0.8664016723632812,
+        0.8347011208534241
+      ],
+      "matched_R2_camera": true
+    },
+    {
+      "view": "quarter",
+      "projected_bounds": [
+        0.10000000149011612,
+        0.1561124175786972,
+        0.8513385653495789,
+        0.8475885391235352
+      ],
+      "matched_R2_camera": true
+    },
+    {
+      "view": "side",
+      "projected_bounds": [
+        0.29605183005332947,
+        0.09999986737966537,
+        0.7039481401443481,
+        0.8999998569488525
+      ],
+      "matched_R2_camera": false
+    },
+    {
+      "view": "back",
+      "projected_bounds": [
+        0.10000000149011612,
+        0.16483889520168304,
+        0.8999999761581421,
+        0.8351613879203796
+      ],
+      "matched_R2_camera": false
+    }
+  ],
+  "image_crop": false,
+  "installed": false
+}

@@ -1,0 +1,44 @@
+{
+  "status": "GUI R2 torso/shoulder correction; pending author review",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\medium_armor\\local_blends\\medium_gui_r1.blend",
+  "source_sha256_unchanged": "bf5e328fff79adb1cd72cd5a731d49bfdf04e4bf0888dfe4795078d435c85751",
+  "selected_parts": [
+    "Medium_Armour_Nordwar_Chest_Only",
+    "Medium_Armour_Shoulder_Left",
+    "Medium_Armour_Shoulder_Right"
+  ],
+  "vertices": 994,
+  "geometry_uv_hashes_unchanged": {
+    "Medium_Armour_Nordwar_Chest_Only": "1e02f0841c9af5de3f0c167c05ecb6a1dddf48451302054f3bb01bfd6b98d7f6",
+    "Medium_Armour_Shoulder_Left": "0fa089d7838f4b769e1a40ef314ad52422794e0b3e3d96f84386c9580f41024a",
+    "Medium_Armour_Shoulder_Right": "11f266d6544f9579bfe7a164a2574e2705c523581a0531ffaac482bce64c0a52"
+  },
+  "operation": "Show original approved chest-only piece and complete shoulders; hide rack skirt parts; recenter/frame camera",
+  "protected": "GUI R1 lights/materials, accepted UI layout, approved carry/rack/world assets",
+  "views": [
+    {
+      "view": "front",
+      "evaluated_vertices": 994,
+      "projected_model_bounds": [
+        0.10000003129243851,
+        0.16529899835586548,
+        0.9000000357627869,
+        0.8347011208534241
+      ],
+      "ortho_scale": 0.7140437364578247
+    },
+    {
+      "view": "quarter",
+      "evaluated_vertices": 994,
+      "projected_model_bounds": [
+        0.10000000149011612,
+        0.1561124175786972,
+        0.8999999761581421,
+        0.843887448310852
+      ],
+      "ortho_scale": 0.7050797343254089
+    }
+  ],
+  "image_crop": false,
+  "installed": false
+}

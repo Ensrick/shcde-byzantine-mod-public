@@ -1,0 +1,40 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\medium_armor\\local_blends\\medium_gui_r6.blend",
+  "source_sha256": "21e4cecb0598e129948c13618143c3eeafe0bc2d140351d092f1d300d5414ce0",
+  "scope": "Camera only: FOV 105 to 90 degrees; 6-degree camera elevation and 30-degree turn preserved",
+  "camera_elevation_before": 5.999997488477342,
+  "camera_elevation_after": 6.0,
+  "protected_geometry": {
+    "Medium_Armour_Nordwar_Chest_Only": "f008b78af233b2a8c0def9e33dd30e3e3be582c6ae5f24bc605f37f9aa1b53ce",
+    "Medium_Armour_Shoulder_Left": "e5cf5918a7d689a9d83daf2809554c5eea2853a1086ecd16e47e57eced5e85ac",
+    "Medium_Armour_Shoulder_Right": "de5efbd4bbe967ad2134702e21137722e620f2bf346346e8d6bda833d3b6d46d"
+  },
+  "views": [
+    {
+      "view": "front",
+      "yaw_degrees": 0,
+      "fov_degrees": 90.00000250447816,
+      "bounds": [
+        0.1180320680141449,
+        0.10500002652406693,
+        0.8819679617881775,
+        0.8949999809265137
+      ],
+      "camera_elevation_degrees": 6.0
+    },
+    {
+      "view": "quarter",
+      "yaw_degrees": 30,
+      "fov_degrees": 90.00000250447816,
+      "bounds": [
+        0.14579954743385315,
+        0.1050000786781311,
+        0.854200541973114,
+        0.8949999809265137
+      ],
+      "camera_elevation_degrees": 6.0
+    }
+  ],
+  "image_crop": false,
+  "author_review": "pending"
+}

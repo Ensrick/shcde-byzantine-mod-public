@@ -1,0 +1,7 @@
+<!-- Candidate resources, not installed. Integrating asset provider must
+     resolve the relative PNGs in this directory. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <BitmapImage x:Key="Byzantine.MediumArmor.Normal" UriSource="medium_armor_normal.png" />
+  <BitmapImage x:Key="Byzantine.MediumArmor.Hover" UriSource="medium_armor_hover.png" />
+</ResourceDictionary>

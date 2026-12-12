@@ -1,0 +1,66 @@
+{
+  "status": "R9 native button correction; awaiting author review; not installed",
+  "model_source": "review/gui_r8/quarter_raw.png",
+  "model_source_sha256": "d77057722fcd3ad02b322fd5744786be119c9be034352a40c1090c0080f8ad53",
+  "protected_model": "R8 chest only, 95% projected extent, centered; FOV 90, elevation 6, turn 30",
+  "source_render_preserved": true,
+  "normal_armor_pixels_equal_r8": true,
+  "native_background": "Unmodified N017 raised and N018 selected/pressed blank images from current UI-MasterAtlas",
+  "native_source_hashes_verified": true,
+  "production_hover": "Identical to normal, matching native production radio controls",
+  "selection": "Custom thin warm-white silhouette with soft gold glow, visually matched to N002/N004; body RGB unchanged",
+  "standalone_inventory_hover": "Preserved R8 inventory hover; a separate native control convention",
+  "reference_art": "Comparison sword N001/N002 and mace N003/N004 are unmodified game crops",
+  "preview": "_native/gui_r9/native_comparison.png",
+  "outputs": [
+    {
+      "file": "_native\\gui_r9\\medium_button_normal.png",
+      "sha256": "afe39856f0635913c023df773b27b608d1d2ea0b5c5d0ec5911c83b04fe93441",
+      "size": [
+        114,
+        114
+      ]
+    },
+    {
+      "file": "_native\\gui_r9\\medium_button_hover.png",
+      "sha256": "afe39856f0635913c023df773b27b608d1d2ea0b5c5d0ec5911c83b04fe93441",
+      "size": [
+        114,
+        114
+      ]
+    },
+    {
+      "file": "_native\\gui_r9\\medium_button_selected.png",
+      "sha256": "2b8dae3600dc4179724728de2603947aeb5fa219456e9910a99fd63fa6f46be5",
+      "size": [
+        114,
+        114
+      ]
+    },
+    {
+      "file": "_native\\gui_r9\\heavy_button_normal.png",
+      "sha256": "0c10aaba3bc9237270e0b6b62e649f7875479abbaadb6d3d4bd6a6681cdba246",
+      "size": [
+        114,
+        114
+      ]
+    },
+    {
+      "file": "_native\\gui_r9\\heavy_button_hover.png",
+      "sha256": "0c10aaba3bc9237270e0b6b62e649f7875479abbaadb6d3d4bd6a6681cdba246",
+      "size": [
+        114,
+        114
+      ]
+    },
+    {
+      "file": "_native\\gui_r9\\heavy_button_selected.png",
+      "sha256": "219d84d46b49584601ba4dba0b96c96f640c380b35abbc2521abf1673c2e5dd6",
+      "size": [
+        114,
+        114
+      ]
+    }
+  ],
+  "installed": false
+}

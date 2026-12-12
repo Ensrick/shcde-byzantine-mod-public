@@ -1,0 +1,70 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\medium_armor\\local_blends\\medium_gui_r7.blend",
+  "source_sha256": "725a7b765016c3814e7e63201884bec37766e76ddfb13cc1046d2a0b6664a246",
+  "scope": "GUI preview only: shoulders hidden, chest projected extent reduced 5%, centered; 90-degree FOV, 6-degree elevation, 30-degree turn retained",
+  "hidden_shoulders": [
+    {
+      "name": "Medium_Armour_Shoulder_Left",
+      "vertices": 181,
+      "faces": 323
+    },
+    {
+      "name": "Medium_Armour_Shoulder_Right",
+      "vertices": 181,
+      "faces": 323
+    }
+  ],
+  "visible_chest_vertices": 627,
+  "protected_geometry_uv_hashes": {
+    "Medium_Armour_Nordwar_Chest_Only": "1e02f0841c9af5de3f0c167c05ecb6a1dddf48451302054f3bb01bfd6b98d7f6",
+    "Medium_Armour_Shoulder_Left": "745fcf0a23ac99fe1cdc205b5f58a284927e2de4ecf21cf237476beada026c6a",
+    "Medium_Armour_Shoulder_Right": "11f266d6544f9579bfe7a164a2574e2705c523581a0531ffaac482bce64c0a52"
+  },
+  "views": [
+    {
+      "view": "front",
+      "yaw_degrees": 0,
+      "fov_degrees": 90.00000250447816,
+      "camera_elevation_degrees": 5.999997488477342,
+      "chest_bounds_before": [
+        0.3542109429836273,
+        0.1331092268228531,
+        0.8925909399986267,
+        0.8016332983970642
+      ],
+      "bounds": [
+        0.2441740185022354,
+        0.1824510544538498,
+        0.755825936794281,
+        0.817548930644989
+      ],
+      "projected_extent_ratio": 0.9500000122593023,
+      "projected_width_ratio": 0.9503546215105589,
+      "projected_height_ratio": 0.9500000122593023
+    },
+    {
+      "view": "quarter",
+      "yaw_degrees": 30,
+      "fov_degrees": 90.00000250447816,
+      "camera_elevation_degrees": 5.999997488477342,
+      "chest_bounds_before": [
+        0.3608487546443939,
+        0.1050000786781311,
+        0.8535877466201782,
+        0.8311267495155334
+      ],
+      "bounds": [
+        0.2636413276195526,
+        0.1550898253917694,
+        0.7363587021827698,
+        0.844910204410553
+      ],
+      "projected_extent_ratio": 0.9500000574600177,
+      "projected_width_ratio": 0.9593666875595039,
+      "projected_height_ratio": 0.9500000574600177
+    }
+  ],
+  "image_crop": false,
+  "installed": false,
+  "author_review": "pending"
+}

@@ -1,0 +1,55 @@
+{
+  "status": "author-approved GUI icon appearance",
+  "date": "2026-10-02",
+  "author_verdict": "Excellent, use that",
+  "revision": "GUI R3",
+  "display_name": "Medium armor",
+  "selected_view": "18-degree slight turn",
+  "source_scene": "local_blends/medium_gui_r3.blend",
+  "source_scene_sha256": "1d69d78499d48ffd1b62e751114af12a1e3dbe17ac2fa2ace316e61cfb15fc79",
+  "render_receipt_sha256": "32fbc72bb59e09b90517e6957fda4153c09f942bde54a114d4815a3bec31c2a4",
+  "icons": [
+    {
+      "file": "medium_armor_normal.png",
+      "source": "review/gui_r3/medium_armor_normal.png",
+      "sha256": "21c7a3cdf9128dae7bbc3079e13a436bb503fcc3fb6fd2839c2608c4efe2535c",
+      "dimensions": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "medium_armor_normal_50.png",
+      "source": "review/gui_r3/medium_armor_normal_50.png",
+      "sha256": "51167f38d7a027c100acd6838f95da4c50912a015de6af58e531cd15f91d9ea6",
+      "dimensions": [
+        50,
+        50
+      ]
+    },
+    {
+      "file": "medium_armor_hover.png",
+      "source": "review/gui_r3/medium_armor_hover.png",
+      "sha256": "1c5a27fdcf6928ea7cf0c1836e0f1529ce6b92aa70e3c4705e8a6a2b90d7d4f7",
+      "dimensions": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "medium_armor_hover_50.png",
+      "source": "review/gui_r3/medium_armor_hover_50.png",
+      "sha256": "28229bbe681bd0cd5fbcf565c6f658271108b32db61c66af505c559b44f7426d",
+      "dimensions": [
+        50,
+        50
+      ]
+    }
+  ],
+  "resource_dictionary": {
+    "file": "MediumArmor.Resources.xaml",
+    "sha256": "6cc751a436bf9f6e7c1c581962c0fbed14e6ff18b9c575ab4a365ec89754c83f"
+  },
+  "scope": "Torso and matching shoulders, full image canvas, normal/hover; exact copies of reviewed assets",
+  "installed": false
+}

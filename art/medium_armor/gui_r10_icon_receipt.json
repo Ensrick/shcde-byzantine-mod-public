@@ -1,0 +1,60 @@
+{
+  "status": "Shoulders restored and native button corrected; awaiting author review; not installed",
+  "camera_variants": [
+    {
+      "view": "orthographic",
+      "raw_sha256": "b9b120d0c772839b4d71236b8a1aa46bda234889bf9df6a004d515ed3f3ef902",
+      "raw_alpha_bounds": [
+        50,
+        55,
+        351,
+        346
+      ],
+      "full_canvas": true
+    },
+    {
+      "view": "normal_50mm",
+      "raw_sha256": "29d532ce8302aeeb7e65840b2dfa568f533610ea3b5c5dd23c196bceb4f9f80d",
+      "raw_alpha_bounds": [
+        54,
+        49,
+        346,
+        350
+      ],
+      "full_canvas": true
+    },
+    {
+      "view": "vertical_90",
+      "raw_sha256": "9e124c95fa4d80547dce00bf7be9f57677c9a921d6c125b1c6c62f8c8639bbcd",
+      "raw_alpha_bounds": [
+        65,
+        49,
+        335,
+        350
+      ],
+      "full_canvas": true
+    }
+  ],
+  "native_frames": [
+    "UI-Buttons N017",
+    "UI-Buttons N018"
+  ],
+  "native_reference": "Unmodified UI-Buttons N001/N002 sword normal/selected",
+  "normal_equals_hover": true,
+  "outline": "R9 thin warm-white contour with soft gold glow",
+  "model_canvas": [
+    100,
+    100
+  ],
+  "button_canvas": [
+    114,
+    114
+  ],
+  "native_display": [
+    57,
+    57
+  ],
+  "image_crop": false,
+  "preview": "_native/gui_r10/camera_comparison.png",
+  "installed": false
+}

@@ -1,0 +1,38 @@
+{
+  "status": "R2 rack correction, review pending",
+  "protected_source_hashes": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\medium_armor\\local_blends\\medium_rack_r1.blend": "3e0cb93de9e2ee632ff0a9c19b7bb463623e0412422a9200b45e1031d56f54bb",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour.blend": "cd989efeaa02505c8d46a3909f7a2f85dfe4257814af3900a295b18d99b92c96",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\medium_armor\\local_blends\\medium_carry_r3.blend": "9ab6b67bba0011e4312c84acf159d26fbabca035852cbdb12af4fb6d0ebfde9a"
+  },
+  "restored_source_components": [
+    0,
+    1,
+    2
+  ],
+  "new_parts": [
+    {
+      "name": "Medium_Rack_Full_Chest_And_Skirt",
+      "vertices": 899,
+      "faces": 1637
+    },
+    {
+      "name": "Medium_Rack_Skirt_Inner",
+      "vertices": 166,
+      "faces": 279
+    }
+  ],
+  "operation": "Replace waist-trimmed chest with original uncut front/back shells and original lower lining; retain matching shoulder caps",
+  "source_hem_z_before_after": [
+    0.975,
+    0.6662198901176453
+  ],
+  "added_original_length_m": 0.3087801098823547,
+  "protected": "Rack alignment/scale, R3 shader, shoulder meshes, carry model, workbench and native assets",
+  "blur_cause": "R1 set scene.render.filter_size but Cycles uses scene.cycles.filter_width, which remained at default 1.5px",
+  "render_test": "Direct native Cycles Gaussian 0.45px; original actual Cycles Gaussian 1.5px; 3x Gaussian 1.5px downsample comparison",
+  "samples": 128,
+  "denoise": false,
+  "rack_pixels_per_m": 46,
+  "direction_and_lights": "Same 45-degree upright root and native-v7 fixed lights as R1"
+}

@@ -1,0 +1,40 @@
+{
+  "source_sha256_unchanged": "2b4158b45f33457e6db7f0a2eebb12bf8cb186d6cbd23fab630a54606d80f7fb",
+  "rod_radius": 0.065,
+  "rod_direction": "garment shoulder axis",
+  "probes": [
+    {
+      "name": "calibrated",
+      "peg_local_z": 0.05,
+      "peg_projected_center": [
+        32.0,
+        30.008052825927734
+      ]
+    },
+    {
+      "name": "original_height",
+      "peg_local_z": 0.025,
+      "peg_projected_center": [
+        32.0,
+        31.003982543945312
+      ]
+    },
+    {
+      "name": "raised_2px",
+      "peg_local_z": -0.025,
+      "peg_projected_center": [
+        32.0,
+        32.99584197998047
+      ]
+    },
+    {
+      "name": "raised_4px",
+      "peg_local_z": -0.075,
+      "peg_projected_center": [
+        32.0,
+        34.98769950866699
+      ]
+    }
+  ],
+  "purpose": "Occlusion diagnostic, native wood remains final artwork; no saved mesh/material edits"
+}

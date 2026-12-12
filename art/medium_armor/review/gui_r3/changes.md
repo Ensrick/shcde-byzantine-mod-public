@@ -1,0 +1,5 @@
+- Replace the loose image-right shoulder with a mirrored copy of the tidier side.
+- Both shoulders: 181 vertices/323 faces; reflected vertex error 0; mapped UVs retained.
+- Chest, materials and matched front/quarter cameras preserved; no image cropping.
+- Four render angles, before/after, 100px/50px states and static GUI panels inspected.
+- Author approved: "Excellent, use that"; exact icons frozen in `../../gui/`; no install.

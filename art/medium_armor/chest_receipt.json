@@ -1,0 +1,38 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour.blend",
+  "sha256": "cd989efeaa02505c8d46a3909f7a2f85dfe4257814af3900a295b18d99b92c96",
+  "object": "Varangian_Armour_Torso",
+  "retained_components": [
+    0,
+    1
+  ],
+  "waist_cut_z": 0.975,
+  "removed": "All other components: limbs, shoulders, collar, belts, buckles and straps; shell below waist",
+  "material_policy": "Original steel material, images and UVs; no recolor",
+  "vertices": 627,
+  "faces": 1039,
+  "source_component_count": 40,
+  "status": "Review candidate; not approved or installed",
+  "image_nodes": [
+    {
+      "name": "varangian_armour_torso_albedo_1024",
+      "packed": true,
+      "path": "//..\\..\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_albedo_1024.png"
+    },
+    {
+      "name": "varangian_armour_torso_metallic_1024",
+      "packed": true,
+      "path": "//..\\..\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png"
+    },
+    {
+      "name": "varangian_armour_torso_roughness_1024",
+      "packed": true,
+      "path": "//..\\..\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png"
+    },
+    {
+      "name": "varangian_armour_torso_normal_1024",
+      "packed": true,
+      "path": "//..\\..\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png"
+    }
+  ]
+}

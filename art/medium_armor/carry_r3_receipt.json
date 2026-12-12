@@ -1,0 +1,30 @@
+{
+  "baseline": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\medium_armor\\local_blends\\medium_chest_shoulders_r2.blend",
+  "baseline_sha256": "354b372154ea244d1fcb8a1641b763b0c55e4743344cd8824f754d2d5290226e",
+  "status": "R3 static review candidate; not installed",
+  "author_verdict_on_r2": "Generally good; requests shinier steel, slight flattening and front arm outside the garment",
+  "operation": "Carry-only parent scale (1,0.70,1) in original garment coordinates; 30 percent less front/back depth",
+  "protected_mesh_uv_digests": {
+    "Medium_Armour_Nordwar_Chest_Only": "1e02f0841c9af5de3f0c167c05ecb6a1dddf48451302054f3bb01bfd6b98d7f6",
+    "Medium_Armour_Shoulder_Left": "0fa089d7838f4b769e1a40ef314ad52422794e0b3e3d96f84386c9580f41024a",
+    "Medium_Armour_Shoulder_Right": "11f266d6544f9579bfe7a164a2574e2705c523581a0531ffaac482bce64c0a52"
+  },
+  "vertices": 994,
+  "mesh_and_uvs_unchanged": true,
+  "material_delta": {
+    "steel_albedo_linear_gain": 1.5,
+    "metallic_map_multiplier": [
+      0.6,
+      0.68
+    ],
+    "steel_roughness": [
+      0.45,
+      0.34
+    ],
+    "leather": "Same base color and roughness inputs; metallic map controls steel-only brightness"
+  },
+  "lighting_camera": "Exact R2 saved scene, native-v7; 30 degrees; fixed lights; 57.37 native px/m",
+  "render_coverage": "8 detail + 8 native-size views; matched old-material flat f3/f5 comparison",
+  "composite_scope": "Front fitting translation and foreground mask handled in preview_carry_r3.py",
+  "limits": "No 3D worker/arm collision claim: worker is native 2D pixels. Static phase 0 only; full walk and shadow pending."
+}

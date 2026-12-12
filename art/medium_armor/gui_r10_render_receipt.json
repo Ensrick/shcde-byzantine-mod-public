@@ -1,0 +1,65 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\medium_armor\\local_blends\\medium_gui_r8.blend",
+  "source_sha256": "0d6ed4093303a843168be9e02d6ea7fe8784f182ca10dc8938f0b4b3f65f1b85",
+  "source_preserved": true,
+  "protected_geometry_uv_hashes": {
+    "Medium_Armour_Nordwar_Chest_Only": "1e02f0841c9af5de3f0c167c05ecb6a1dddf48451302054f3bb01bfd6b98d7f6",
+    "Medium_Armour_Shoulder_Left": "745fcf0a23ac99fe1cdc205b5f58a284927e2de4ecf21cf237476beada026c6a",
+    "Medium_Armour_Shoulder_Right": "11f266d6544f9579bfe7a164a2574e2705c523581a0531ffaac482bce64c0a52"
+  },
+  "shoulders": "Both original symmetric shoulder meshes visible again",
+  "scope": "Projection comparison with restored shoulders; retain low 6-degree camera, 30-degree turn, centered framing and 5% reduced full silhouette",
+  "views": [
+    {
+      "name": "orthographic",
+      "projection": "ORTHO",
+      "lens_mm": null,
+      "horizontal_fov_degrees": null,
+      "vertical_fov_degrees": null,
+      "bounds": [
+        0.12475002557039261,
+        0.13696376979351044,
+        0.875249981880188,
+        0.8630361557006836
+      ],
+      "yaw_degrees": 30,
+      "elevation_degrees": 5.999997488477342,
+      "projected_extent": 0.7505
+    },
+    {
+      "name": "normal_50mm",
+      "projection": "PERSP",
+      "lens_mm": 50,
+      "horizontal_fov_degrees": 39.59775301379627,
+      "vertical_fov_degrees": 39.59775519055634,
+      "bounds": [
+        0.136053204536438,
+        0.124750055372715,
+        0.8639467358589172,
+        0.875249981880188
+      ],
+      "yaw_degrees": 30,
+      "elevation_degrees": 5.999997488477342,
+      "projected_extent": 0.7505
+    },
+    {
+      "name": "vertical_90",
+      "projection": "PERSP",
+      "lens_mm": 18,
+      "horizontal_fov_degrees": 90.0,
+      "vertical_fov_degrees": 90.0,
+      "bounds": [
+        0.16244669258594513,
+        0.12474999576807022,
+        0.8375533223152161,
+        0.875249981880188
+      ],
+      "yaw_degrees": 30,
+      "elevation_degrees": 5.999997488477342,
+      "projected_extent": 0.7505
+    }
+  ],
+  "image_crop": false,
+  "installed": false,
+  "author_review": "pending"
+}

@@ -1,0 +1,86 @@
+{
+  "binary": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\Stronghold Crusader Definitive Edition_Data\\Plugins\\x86_64\\CrusaderDE.dll",
+  "sha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+  "functions": {
+    "armorer_update": {
+      "start_rva": "0x13cf30",
+      "end_rva": "0x13e0a5",
+      "sha256": "93e24b03bb49481240f1a0368f658de67d27ed25b4baaf2210e835b6fbcded0e"
+    },
+    "building_work_control": {
+      "start_rva": "0xb6240",
+      "unwind_entry": null,
+      "first_16_bytes": "4863c24869d02c0300004803d133c941"
+    },
+    "output_quantity": {
+      "start_rva": "0x18d940",
+      "unwind_entry": null,
+      "first_16_bytes": "4863c14c8d1db626e7ff4c69c8900400"
+    },
+    "deposit_event": {
+      "start_rva": "0x19d030",
+      "unwind_entry": null,
+      "first_16_bytes": "4c8bd183fa07740944390d316d740875"
+    },
+    "armory_finder": {
+      "start_rva": "0xb9aa0",
+      "end_rva": "0xb9ac3",
+      "sha256": "d88f1e522016c39218b26d45b091095986d82fca22252815ea8da0b5d655ecb2"
+    },
+    "armory_capacity": {
+      "start_rva": "0xc6ea0",
+      "unwind_entry": null,
+      "first_16_bytes": "4c8bc14863ca4869c12c030000664283"
+    },
+    "armory_free_space": {
+      "start_rva": "0xc6fc0",
+      "unwind_entry": null,
+      "first_16_bytes": "4c63c24969c02c0300006683bc082c01"
+    }
+  },
+  "speed_table": {
+    "rva": "0x3230c0",
+    "armorer_type": 20,
+    "armorer_base_speed": 3,
+    "pikeman_control_speed": 2
+  },
+  "verified_deposit_call": {
+    "call_rva": "0x13da12",
+    "target_rva": "0xb6100",
+    "opcode": "e8e986f7ff",
+    "later_context_hook_rva": "0x13da1e",
+    "later_context_bytes": "448bc64869c8900400004a0fbf9429ee"
+  },
+  "extender_context_hooks": {
+    "pickup_iron": {
+      "signature": "48 69 C8 ?? ?? ?? ?? B8 ?? ?? ?? ?? 89 74 24 ?? C7 44 24",
+      "matches": 1,
+      "rva": "0x13d1d5"
+    },
+    "dropoff_iron": {
+      "signature": "48 69 C8 ?? ?? ?? ?? 66 42 89 AC 29 ?? ?? ?? ?? 66 42 89 AC 29",
+      "matches": 1,
+      "rva": "0x13d457"
+    },
+    "store_produce": {
+      "signature": "41 BA ?? ?? ?? ?? 48 69 C8 ?? ?? ?? ?? 66 46 89 94 29",
+      "matches": 1,
+      "rva": "0x13d619"
+    },
+    "produce": {
+      "signature": "45 8B C7 48 69 C8 ?? ?? ?? ?? 42 0F BF 94 29 ?? ?? ?? ?? 48 8B CB",
+      "matches": 1,
+      "rva": "0x13d6d3"
+    },
+    "dropoff_produce": {
+      "signature": "44 8B C6 48 69 C8 ?? ?? ?? ?? 4A 0F BF 94 29",
+      "matches": 1,
+      "rva": "0x13da1e"
+    },
+    "pickup_produce": {
+      "signature": "45 33 C0 48 69 C8 ?? ?? ?? ?? 42 0F BF 94 29 ?? ?? ?? ?? 48 8B CB",
+      "matches": 1,
+      "rva": "0x13d72c"
+    }
+  }
+}

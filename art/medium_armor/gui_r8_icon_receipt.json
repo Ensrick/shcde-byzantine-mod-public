@@ -1,0 +1,199 @@
+{
+  "status": "GUI R8 icon pending author review",
+  "icons": [
+    {
+      "view": "front",
+      "state": "normal",
+      "size": [
+        100,
+        100
+      ],
+      "alpha_bounds": [
+        22,
+        16,
+        81,
+        88
+      ],
+      "clear_margin_ltrb": [
+        22,
+        16,
+        19,
+        12
+      ],
+      "raw": {
+        "alpha_bounds": [
+          97,
+          73,
+          303,
+          327
+        ],
+        "clear_margin_ltrb": [
+          97,
+          73,
+          97,
+          73
+        ]
+      },
+      "sha256": "9d20c739b8c1a371fdc44bc258c821b806a0d557ce46fd788da435d87fba4fb0"
+    },
+    {
+      "view": "front",
+      "state": "hover",
+      "size": [
+        100,
+        100
+      ],
+      "alpha_bounds": [
+        22,
+        16,
+        81,
+        88
+      ],
+      "clear_margin_ltrb": [
+        22,
+        16,
+        19,
+        12
+      ],
+      "raw": {
+        "alpha_bounds": [
+          97,
+          73,
+          303,
+          327
+        ],
+        "clear_margin_ltrb": [
+          97,
+          73,
+          97,
+          73
+        ]
+      },
+      "sha256": "5775c90ff83abdd5113502eeea347653a261be6ef636a0f27b67082d822ac3d2"
+    },
+    {
+      "view": "quarter",
+      "state": "normal",
+      "size": [
+        100,
+        100
+      ],
+      "alpha_bounds": [
+        24,
+        13,
+        79,
+        91
+      ],
+      "clear_margin_ltrb": [
+        24,
+        13,
+        21,
+        9
+      ],
+      "raw": {
+        "alpha_bounds": [
+          105,
+          62,
+          295,
+          338
+        ],
+        "clear_margin_ltrb": [
+          105,
+          62,
+          105,
+          62
+        ]
+      },
+      "sha256": "9b1f6f9cdf552fa7a4d2ff4d10d630959c6be1eb7e040f511a5b5581463f3ba3"
+    },
+    {
+      "view": "quarter",
+      "state": "hover",
+      "size": [
+        100,
+        100
+      ],
+      "alpha_bounds": [
+        24,
+        13,
+        79,
+        91
+      ],
+      "clear_margin_ltrb": [
+        24,
+        13,
+        21,
+        9
+      ],
+      "raw": {
+        "alpha_bounds": [
+          105,
+          62,
+          295,
+          338
+        ],
+        "clear_margin_ltrb": [
+          105,
+          62,
+          105,
+          62
+        ]
+      },
+      "sha256": "e4fc43b84a0a08a382bf90f3d6a0abc0be94a6b5dd8ada6264bbb2073c6ffce5"
+    },
+    {
+      "view": "quarter",
+      "state": "normal",
+      "size": [
+        50,
+        50
+      ],
+      "alpha_bounds": [
+        11,
+        5,
+        39,
+        45
+      ],
+      "clear_margin_ltrb": [
+        11,
+        5,
+        11,
+        5
+      ]
+    },
+    {
+      "view": "quarter",
+      "state": "hover",
+      "size": [
+        50,
+        50
+      ],
+      "alpha_bounds": [
+        11,
+        5,
+        39,
+        45
+      ],
+      "clear_margin_ltrb": [
+        11,
+        5,
+        11,
+        5
+      ]
+    }
+  ],
+  "selected_view": "Chest only, 5% smaller and centered; 30-degree turn, FOV 90 degrees, camera elevation 6 degrees",
+  "display_name": "Medium armor",
+  "canvas": [
+    100,
+    100
+  ],
+  "native_display": [
+    50,
+    50
+  ],
+  "image_crop": false,
+  "finishing": "Full 400px canvas downsampled to 100px; alpha-preserving interior sharp_amount 0.65",
+  "hover": "1.16x + 2 RGB, identical silhouette and unchanged shadow",
+  "installed": false
+}

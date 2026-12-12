@@ -1,0 +1,36 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\medium_armor\\local_blends\\medium_gui_r3.blend",
+  "source_sha256": "1d69d78499d48ffd1b62e751114af12a1e3dbe17ac2fa2ace316e61cfb15fc79",
+  "scope": "Camera only, yaw 18 to 30 degrees; literal requested perspective FOV 135 degrees",
+  "protected_geometry": {
+    "Medium_Armour_Nordwar_Chest_Only": "f008b78af233b2a8c0def9e33dd30e3e3be582c6ae5f24bc605f37f9aa1b53ce",
+    "Medium_Armour_Shoulder_Left": "e5cf5918a7d689a9d83daf2809554c5eea2853a1086ecd16e47e57eced5e85ac",
+    "Medium_Armour_Shoulder_Right": "de5efbd4bbe967ad2134702e21137722e620f2bf346346e8d6bda833d3b6d46d"
+  },
+  "views": [
+    {
+      "view": "front",
+      "yaw_degrees": 0,
+      "fov_degrees": 135.00000034162267,
+      "bounds": [
+        0.12570510804653168,
+        0.1050000861287117,
+        0.8742948770523071,
+        0.8949999213218689
+      ]
+    },
+    {
+      "view": "quarter",
+      "yaw_degrees": 30,
+      "fov_degrees": 135.00000034162267,
+      "bounds": [
+        0.1050000935792923,
+        0.12180541455745697,
+        0.8949999809265137,
+        0.8781945705413818
+      ]
+    }
+  ],
+  "image_crop": false,
+  "author_review": "pending"
+}

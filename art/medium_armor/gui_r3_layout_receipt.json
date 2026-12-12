@@ -1,0 +1,73 @@
+{
+  "status": "GUI preview; not installed",
+  "panels": {
+    "native_canvas": [
+      800,
+      170
+    ],
+    "inventory_icon": [
+      50,
+      50
+    ],
+    "production_button": [
+      57,
+      57
+    ]
+  },
+  "inventory_left": 20,
+  "inventory_step": 52,
+  "inventory_slots": [
+    {
+      "name": "Bows",
+      "x": 20
+    },
+    {
+      "name": "Spears",
+      "x": 72
+    },
+    {
+      "name": "Maces",
+      "x": 124
+    },
+    {
+      "name": "Crossbows",
+      "x": 176
+    },
+    {
+      "name": "Pikes",
+      "x": 228
+    },
+    {
+      "name": "Swords",
+      "x": 280
+    },
+    {
+      "name": "Leather",
+      "x": 332
+    },
+    {
+      "name": "Medium",
+      "x": 384
+    },
+    {
+      "name": "Heavy",
+      "x": 436
+    }
+  ],
+  "medium_after": "Leather",
+  "medium_before": "Heavy",
+  "market_rect": [
+    494,
+    29,
+    50,
+    50
+  ],
+  "production_modes": [
+    "Heavy",
+    "Medium"
+  ],
+  "production_preview": "Separate current and next choice; sample completion commits queued choice",
+  "counts": "Illustrative only, editable 0..9999 in review controls",
+  "native_assets_hashes_verified": true,
+  "notes": "Panel layout based on installed XAML. Fonts rendered with Arial/Segoe UI approximation; browser is not the game renderer."
+}

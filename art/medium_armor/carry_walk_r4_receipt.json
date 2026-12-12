@@ -1,0 +1,4380 @@
+{
+  "status": "256 frames visually inspected on four contact sheets; author in-game walk review pending; staged, not installed",
+  "frames": [
+    {
+      "slot": 128,
+      "alternate": false,
+      "atlas_index": 0,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 0.0,
+      "sha256": "ed4f3d2908c2aa941a7fc2c8fbe909fd0b32167fa311bfbfafda7bf58df550a3",
+      "alpha_bounds": [
+        12,
+        27,
+        70,
+        120
+      ]
+    },
+    {
+      "slot": 129,
+      "alternate": false,
+      "atlas_index": 1,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 0.0,
+      "sha256": "c4ff3813e79573588b8209b7eff4f27f03f900e9191886740d63fe050afb201d",
+      "alpha_bounds": [
+        22,
+        33,
+        69,
+        121
+      ]
+    },
+    {
+      "slot": 130,
+      "alternate": false,
+      "atlas_index": 2,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 0.0,
+      "sha256": "947c80d72d9743b5b3e6f0f27d9e8e93d23a0d3bd603af1f49c28577317c1f55",
+      "alpha_bounds": [
+        17,
+        33,
+        71,
+        119
+      ]
+    },
+    {
+      "slot": 131,
+      "alternate": false,
+      "atlas_index": 3,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 0.0,
+      "sha256": "652a1fbfabd404f0d6dca5d42acba2d7b85e557bf9d0350f38f396503de013a8",
+      "alpha_bounds": [
+        16,
+        32,
+        72,
+        119
+      ]
+    },
+    {
+      "slot": 132,
+      "alternate": false,
+      "atlas_index": 4,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 0.0,
+      "sha256": "757825865f2fc2b9c8500d2270aa1838d7f3e9f821e069e613c7648343bef02d",
+      "alpha_bounds": [
+        21,
+        32,
+        98,
+        119
+      ]
+    },
+    {
+      "slot": 133,
+      "alternate": false,
+      "atlas_index": 5,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 0.0,
+      "sha256": "c8267fdf5fa162a86f36f58492e601812fd24bfa9875630d2e6e030c541d4c16",
+      "alpha_bounds": [
+        23,
+        24,
+        70,
+        120
+      ]
+    },
+    {
+      "slot": 134,
+      "alternate": false,
+      "atlas_index": 6,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 0.0,
+      "sha256": "183a25bb172d7249bc509c742e7d0a41647b8808dd544b2edd99e23ff2055c4a",
+      "alpha_bounds": [
+        21,
+        31,
+        73,
+        125
+      ]
+    },
+    {
+      "slot": 135,
+      "alternate": false,
+      "atlas_index": 7,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 0.0,
+      "sha256": "150942defdfdf3e0be3310d597a676a1c643112bdfe2a5d9c3e19721119aebd4",
+      "alpha_bounds": [
+        20,
+        31,
+        77,
+        119
+      ]
+    },
+    {
+      "slot": 128,
+      "alternate": true,
+      "atlas_index": 8,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 13.869,
+      "sha256": "d9dedb1f1a8c358a0d3d95e4e47204ecebcddc144766ca68215d7e3902a62d0f",
+      "alpha_bounds": [
+        11,
+        33,
+        72,
+        120
+      ]
+    },
+    {
+      "slot": 129,
+      "alternate": true,
+      "atlas_index": 9,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 12.943,
+      "sha256": "3c7ed550e86c8a2615ba9809cf9f20eb150534dac6e480f3eb054ec963fc511c",
+      "alpha_bounds": [
+        22,
+        34,
+        69,
+        122
+      ]
+    },
+    {
+      "slot": 130,
+      "alternate": true,
+      "atlas_index": 10,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 14.899,
+      "sha256": "95494ace1a7c0929a84e513da116dc997651e5fd84dbc7967175bdfd629a605a",
+      "alpha_bounds": [
+        19,
+        34,
+        71,
+        119
+      ]
+    },
+    {
+      "slot": 131,
+      "alternate": true,
+      "atlas_index": 11,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 13.634,
+      "sha256": "b064119d151bf3e0f6dbdb1edbda05f8061cafcdd28db228ca3cc1b75b3ce185",
+      "alpha_bounds": [
+        16,
+        32,
+        71,
+        118
+      ]
+    },
+    {
+      "slot": 132,
+      "alternate": true,
+      "atlas_index": 12,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 10.604,
+      "sha256": "a2633a8967dc53fe18d1e9c1627d7ce2be6b723794edd2efe342a92281221c0e",
+      "alpha_bounds": [
+        22,
+        32,
+        80,
+        120
+      ]
+    },
+    {
+      "slot": 133,
+      "alternate": true,
+      "atlas_index": 13,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 11.376,
+      "sha256": "ed8be7c9d0f1de52551b2a9ab312ab1e0510b70be4908e5bc695f367d3c0f481",
+      "alpha_bounds": [
+        24,
+        31,
+        71,
+        119
+      ]
+    },
+    {
+      "slot": 134,
+      "alternate": true,
+      "atlas_index": 14,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 15.207,
+      "sha256": "15875d4da021999298ecc8e720cc2da88d0e3680ed1b1864752955f90880c2eb",
+      "alpha_bounds": [
+        21,
+        31,
+        74,
+        128
+      ]
+    },
+    {
+      "slot": 135,
+      "alternate": true,
+      "atlas_index": 15,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 16.68,
+      "sha256": "bb437335bee81e1e053667c1d17927dc538d08979bab448a462cee5d1dfd69aa",
+      "alpha_bounds": [
+        21,
+        31,
+        76,
+        119
+      ]
+    },
+    {
+      "slot": 136,
+      "alternate": false,
+      "atlas_index": 16,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 17.328,
+      "sha256": "9e7293baf5fc8d3a07f1e32a21758a4b046045cde14824b4e8fb70c8dd53edfd",
+      "alpha_bounds": [
+        12,
+        33,
+        71,
+        121
+      ]
+    },
+    {
+      "slot": 137,
+      "alternate": false,
+      "atlas_index": 17,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 13.303,
+      "sha256": "d060f549e8854fbb914d407c733a02c6ee38b9432458d761c351e05d4179cfdd",
+      "alpha_bounds": [
+        21,
+        31,
+        74,
+        122
+      ]
+    },
+    {
+      "slot": 138,
+      "alternate": false,
+      "atlas_index": 18,
+      "translation": [
+        -1,
+        1
+      ],
+      "matching_error": 15.915,
+      "sha256": "ae358699ae17cb735da7dcabeed9fa0fb3479085cbdccc9d3680acc64d65b518",
+      "alpha_bounds": [
+        18,
+        34,
+        73,
+        118
+      ]
+    },
+    {
+      "slot": 139,
+      "alternate": false,
+      "atlas_index": 19,
+      "translation": [
+        -1,
+        1
+      ],
+      "matching_error": 16.124,
+      "sha256": "d962d2503bf602f08be0c0080ac5b8e9ec569ecd53910966d9d8aaee3f7ec6cc",
+      "alpha_bounds": [
+        13,
+        28,
+        71,
+        118
+      ]
+    },
+    {
+      "slot": 140,
+      "alternate": false,
+      "atlas_index": 20,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 16.306,
+      "sha256": "552df410d51bbca21908c60f78ad9f0568517b2e8b7d4361dd7d11eb7f2be89e",
+      "alpha_bounds": [
+        21,
+        32,
+        81,
+        119
+      ]
+    },
+    {
+      "slot": 141,
+      "alternate": false,
+      "atlas_index": 21,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 16.175,
+      "sha256": "25401e03afcc7c04975693ab66868dcb92324adbd6d9177bca9bffdc006a54fd",
+      "alpha_bounds": [
+        24,
+        31,
+        70,
+        119
+      ]
+    },
+    {
+      "slot": 142,
+      "alternate": false,
+      "atlas_index": 22,
+      "translation": [
+        1,
+        0
+      ],
+      "matching_error": 18.822,
+      "sha256": "37f4463f22477559d13e40d702deb029c17b884c87b6e81bbf53033b1b33e47b",
+      "alpha_bounds": [
+        20,
+        31,
+        74,
+        124
+      ]
+    },
+    {
+      "slot": 143,
+      "alternate": false,
+      "atlas_index": 23,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 16.08,
+      "sha256": "77e6acb8403d1452194380c95bdf6754ee6077eb6eae3357fa10b7d619d4c056",
+      "alpha_bounds": [
+        21,
+        32,
+        77,
+        119
+      ]
+    },
+    {
+      "slot": 136,
+      "alternate": true,
+      "atlas_index": 24,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 18.692,
+      "sha256": "779cfe8be9eb13f88cc1f84b855017b978f59817a0b7ac7758d7509cb38f9cf1",
+      "alpha_bounds": [
+        11,
+        34,
+        69,
+        121
+      ]
+    },
+    {
+      "slot": 137,
+      "alternate": true,
+      "atlas_index": 25,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 18.808,
+      "sha256": "82153c9ea34314b723b646e0d665090932915c22c2fc614e7559b63b5133e4a0",
+      "alpha_bounds": [
+        20,
+        33,
+        73,
+        122
+      ]
+    },
+    {
+      "slot": 138,
+      "alternate": true,
+      "atlas_index": 26,
+      "translation": [
+        -1,
+        1
+      ],
+      "matching_error": 16.938,
+      "sha256": "a3d81a08500381c4bcbd770bb41e5e8573553490ea7b985997895c7679037c5f",
+      "alpha_bounds": [
+        15,
+        35,
+        72,
+        118
+      ]
+    },
+    {
+      "slot": 139,
+      "alternate": true,
+      "atlas_index": 27,
+      "translation": [
+        -1,
+        1
+      ],
+      "matching_error": 13.535,
+      "sha256": "f692860c63a2dfd399b3bd36e5d682c30bb2c59629b1e87455bc9c30b0cfd169",
+      "alpha_bounds": [
+        14,
+        30,
+        71,
+        118
+      ]
+    },
+    {
+      "slot": 140,
+      "alternate": true,
+      "atlas_index": 28,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 21.392,
+      "sha256": "0b91dd80a91d8841a48bfb937b85aa5260e6dc0150fb527b23302df74b65d2fa",
+      "alpha_bounds": [
+        22,
+        33,
+        81,
+        119
+      ]
+    },
+    {
+      "slot": 141,
+      "alternate": true,
+      "atlas_index": 29,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 20.761,
+      "sha256": "376e9e107438f281c447f755108f8e629addae063d9e0a3ff564f1ecd8885ded",
+      "alpha_bounds": [
+        21,
+        32,
+        70,
+        119
+      ]
+    },
+    {
+      "slot": 142,
+      "alternate": true,
+      "atlas_index": 30,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 17.351,
+      "sha256": "ebdb7e3c8c043825905b0ff13f013ff950c835e1895ebbcea4cd90756b251364",
+      "alpha_bounds": [
+        21,
+        31,
+        75,
+        124
+      ]
+    },
+    {
+      "slot": 143,
+      "alternate": true,
+      "atlas_index": 31,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 16.953,
+      "sha256": "2ee4e6f51b17e0f0bd73d8c675787b31cee25d997153d2949602054f45e4a346",
+      "alpha_bounds": [
+        21,
+        32,
+        78,
+        119
+      ]
+    },
+    {
+      "slot": 144,
+      "alternate": false,
+      "atlas_index": 32,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 21.685,
+      "sha256": "e08ca56e9a1c7847c7ee58a1bbe5b4bf8447c0080e5b00de9effa6f1b5d8ded8",
+      "alpha_bounds": [
+        11,
+        32,
+        70,
+        121
+      ]
+    },
+    {
+      "slot": 145,
+      "alternate": false,
+      "atlas_index": 33,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 20.407,
+      "sha256": "fa9099a692f16cc9260c250895ea5108d0ae261d13e1d2e5ff2eb67482a64220",
+      "alpha_bounds": [
+        22,
+        29,
+        69,
+        122
+      ]
+    },
+    {
+      "slot": 146,
+      "alternate": false,
+      "atlas_index": 34,
+      "translation": [
+        -1,
+        2
+      ],
+      "matching_error": 19.57,
+      "sha256": "2a70a562d182864b1b2b37fe624b2dc8fde1fc7f7c2abd1192f03daf04f3d3a2",
+      "alpha_bounds": [
+        15,
+        35,
+        70,
+        118
+      ]
+    },
+    {
+      "slot": 147,
+      "alternate": false,
+      "atlas_index": 35,
+      "translation": [
+        -1,
+        1
+      ],
+      "matching_error": 17.741,
+      "sha256": "2a9c5657e95c562c87342f168491f4f1b8733a74e336bea139d865325e6a6b3b",
+      "alpha_bounds": [
+        15,
+        34,
+        70,
+        118
+      ]
+    },
+    {
+      "slot": 148,
+      "alternate": false,
+      "atlas_index": 36,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 25.239,
+      "sha256": "327e88c7ef7ea2a5191d010f56909feb44e8a11b2041d6d2d20e21c5a130b9aa",
+      "alpha_bounds": [
+        23,
+        33,
+        81,
+        119
+      ]
+    },
+    {
+      "slot": 149,
+      "alternate": false,
+      "atlas_index": 37,
+      "translation": [
+        1,
+        0
+      ],
+      "matching_error": 23.944,
+      "sha256": "6258f0de2cab33755a515f38ca43619d5ab24b0a86d1899b4653e423ce2a714d",
+      "alpha_bounds": [
+        24,
+        27,
+        71,
+        119
+      ]
+    },
+    {
+      "slot": 150,
+      "alternate": false,
+      "atlas_index": 38,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 18.875,
+      "sha256": "eea3ca75751db874edaa4ef0423d890b115e9055b95c236ef45e45ffd0a4c2e8",
+      "alpha_bounds": [
+        20,
+        32,
+        75,
+        124
+      ]
+    },
+    {
+      "slot": 151,
+      "alternate": false,
+      "atlas_index": 39,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 22.201,
+      "sha256": "35ebdd533acc8bb54aaf1fc591ae87e0f01bc54de1373c9d27e4aaa52983e91d",
+      "alpha_bounds": [
+        21,
+        32,
+        77,
+        119
+      ]
+    },
+    {
+      "slot": 144,
+      "alternate": true,
+      "atlas_index": 40,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 24.593,
+      "sha256": "dd502738e349c9d72ed655adccd9e1333a911e8341388bfeae9473441bf05db6",
+      "alpha_bounds": [
+        12,
+        31,
+        70,
+        121
+      ]
+    },
+    {
+      "slot": 145,
+      "alternate": true,
+      "atlas_index": 41,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 23.22,
+      "sha256": "fded8f16dba5badaffb03b97e76ebc408e14d0b5f745d91a7bc6a98a8267f61f",
+      "alpha_bounds": [
+        21,
+        28,
+        68,
+        122
+      ]
+    },
+    {
+      "slot": 146,
+      "alternate": true,
+      "atlas_index": 42,
+      "translation": [
+        -1,
+        2
+      ],
+      "matching_error": 22.755,
+      "sha256": "a9c336fb17625ca69ee761db955d148671056870510d85230801426feb267aa1",
+      "alpha_bounds": [
+        18,
+        36,
+        71,
+        118
+      ]
+    },
+    {
+      "slot": 147,
+      "alternate": true,
+      "atlas_index": 43,
+      "translation": [
+        -2,
+        2
+      ],
+      "matching_error": 22.329,
+      "sha256": "d5fac45a82df7364bcc7fd7789d70393a29ac9d8ae174785ec65de24312f6b07",
+      "alpha_bounds": [
+        13,
+        34,
+        70,
+        118
+      ]
+    },
+    {
+      "slot": 148,
+      "alternate": true,
+      "atlas_index": 44,
+      "translation": [
+        -1,
+        1
+      ],
+      "matching_error": 25.146,
+      "sha256": "cb7ff4f85df0d08f7560577be765e526a15325ac34fd1f50cf958ce2eb704755",
+      "alpha_bounds": [
+        23,
+        33,
+        81,
+        120
+      ]
+    },
+    {
+      "slot": 149,
+      "alternate": true,
+      "atlas_index": 45,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 20.081,
+      "sha256": "876cc0fa5095fc009a82c41cc263ffd2caded97504687d44e825769af48f9049",
+      "alpha_bounds": [
+        24,
+        22,
+        73,
+        125
+      ]
+    },
+    {
+      "slot": 150,
+      "alternate": true,
+      "atlas_index": 46,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 19.673,
+      "sha256": "02fb4d493a2933b28cd4f5c98403ba082dd8a8ae351d90e01db3e2fd826b458a",
+      "alpha_bounds": [
+        16,
+        32,
+        75,
+        124
+      ]
+    },
+    {
+      "slot": 151,
+      "alternate": true,
+      "atlas_index": 47,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 23.46,
+      "sha256": "5baa7ada0325e33b18d4be36f80d808c0cc3694882cc8b71329ce8127966dd86",
+      "alpha_bounds": [
+        22,
+        33,
+        78,
+        119
+      ]
+    },
+    {
+      "slot": 152,
+      "alternate": false,
+      "atlas_index": 48,
+      "translation": [
+        2,
+        2
+      ],
+      "matching_error": 28.244,
+      "sha256": "cbc5cafaabac1fbd13bf320afd719ad5f4b171df07cbf44fb8a39e6aa7662b39",
+      "alpha_bounds": [
+        12,
+        35,
+        69,
+        121
+      ]
+    },
+    {
+      "slot": 153,
+      "alternate": false,
+      "atlas_index": 49,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 23.5,
+      "sha256": "d26100d6c55eedec3606557d25af5a8520c171d13b2c590415cbe77a37d9e071",
+      "alpha_bounds": [
+        20,
+        36,
+        69,
+        123
+      ]
+    },
+    {
+      "slot": 154,
+      "alternate": false,
+      "atlas_index": 50,
+      "translation": [
+        -2,
+        2
+      ],
+      "matching_error": 25.679,
+      "sha256": "0c26d07c9a9df2564c9bcf2fe5d65b701f02e9f6f68fcabfdba1836d0e13ed4c",
+      "alpha_bounds": [
+        17,
+        35,
+        74,
+        118
+      ]
+    },
+    {
+      "slot": 155,
+      "alternate": false,
+      "atlas_index": 51,
+      "translation": [
+        -2,
+        2
+      ],
+      "matching_error": 21.583,
+      "sha256": "7cdf29f31525d1687af149580c1b0532f5a9b250c5fc74f4739105dc01cc1319",
+      "alpha_bounds": [
+        13,
+        35,
+        70,
+        120
+      ]
+    },
+    {
+      "slot": 156,
+      "alternate": false,
+      "atlas_index": 52,
+      "translation": [
+        -1,
+        1
+      ],
+      "matching_error": 26.355,
+      "sha256": "53592d991b07525759bc58bb964ffd509aadcec0a0d9be0ab6203b41e301babb",
+      "alpha_bounds": [
+        24,
+        28,
+        81,
+        120
+      ]
+    },
+    {
+      "slot": 157,
+      "alternate": false,
+      "atlas_index": 53,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 18.531,
+      "sha256": "b2cfb16342a4a8cfa3b111d6a83db7d4d92ab578604b0ad79db09da87fd393e9",
+      "alpha_bounds": [
+        24,
+        32,
+        73,
+        119
+      ]
+    },
+    {
+      "slot": 158,
+      "alternate": false,
+      "atlas_index": 54,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 18.463,
+      "sha256": "55d94e764025f7e6cf853b0945f22e47ff422ec1dc93a07de3300ace0a57503c",
+      "alpha_bounds": [
+        21,
+        32,
+        74,
+        124
+      ]
+    },
+    {
+      "slot": 159,
+      "alternate": false,
+      "atlas_index": 55,
+      "translation": [
+        2,
+        2
+      ],
+      "matching_error": 26.152,
+      "sha256": "7f29b25d32f8852f55d746ee7d8e5fb650f9d2ddeeaf8c927c71544cb69fd32d",
+      "alpha_bounds": [
+        22,
+        33,
+        78,
+        119
+      ]
+    },
+    {
+      "slot": 152,
+      "alternate": true,
+      "atlas_index": 56,
+      "translation": [
+        2,
+        3
+      ],
+      "matching_error": 27.17,
+      "sha256": "56d0d85a517c46ca880cecaece4bcac3377c5a37fce1ebf8c148857be6678d92",
+      "alpha_bounds": [
+        12,
+        35,
+        70,
+        121
+      ]
+    },
+    {
+      "slot": 153,
+      "alternate": true,
+      "atlas_index": 57,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 23.904,
+      "sha256": "47172879e5b16bd91560ddc145e91897ebd2601f3fb1f6314739fc7635ed541b",
+      "alpha_bounds": [
+        19,
+        35,
+        69,
+        124
+      ]
+    },
+    {
+      "slot": 154,
+      "alternate": true,
+      "atlas_index": 58,
+      "translation": [
+        -2,
+        3
+      ],
+      "matching_error": 25.01,
+      "sha256": "a523fde00b61f4afa4f4b7999e622fe910e606d5dcfdac64db6b90dbdb9f05d6",
+      "alpha_bounds": [
+        17,
+        34,
+        71,
+        119
+      ]
+    },
+    {
+      "slot": 155,
+      "alternate": true,
+      "atlas_index": 59,
+      "translation": [
+        -2,
+        2
+      ],
+      "matching_error": 22.47,
+      "sha256": "2348f4f8287eda814dcd6a75b89ab478c4cd7a61eca8f16595283ffa811a7938",
+      "alpha_bounds": [
+        13,
+        35,
+        70,
+        118
+      ]
+    },
+    {
+      "slot": 156,
+      "alternate": true,
+      "atlas_index": 60,
+      "translation": [
+        -1,
+        1
+      ],
+      "matching_error": 27.381,
+      "sha256": "7944e54dfdaa34b06db753c6ce59f74772497aed9346e466203fcdd0411a0b98",
+      "alpha_bounds": [
+        23,
+        31,
+        81,
+        119
+      ]
+    },
+    {
+      "slot": 157,
+      "alternate": true,
+      "atlas_index": 61,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 18.568,
+      "sha256": "a296a9dfa333ad66e4341bb55382b631dd032b5ba50f4416bbeeec2ec4c71732",
+      "alpha_bounds": [
+        22,
+        26,
+        74,
+        119
+      ]
+    },
+    {
+      "slot": 158,
+      "alternate": true,
+      "atlas_index": 62,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 20.275,
+      "sha256": "3d8e933c811abd6a5b12675663e7380b64ce1df32e0db523285abb37cf475275",
+      "alpha_bounds": [
+        21,
+        30,
+        75,
+        124
+      ]
+    },
+    {
+      "slot": 159,
+      "alternate": true,
+      "atlas_index": 63,
+      "translation": [
+        3,
+        2
+      ],
+      "matching_error": 25.848,
+      "sha256": "63a9a943f9a236753c0643473ff949f16ec0b668aeb79ec469283a147a7e18f2",
+      "alpha_bounds": [
+        21,
+        33,
+        78,
+        120
+      ]
+    },
+    {
+      "slot": 160,
+      "alternate": false,
+      "atlas_index": 64,
+      "translation": [
+        2,
+        3
+      ],
+      "matching_error": 25.998,
+      "sha256": "10dba780f987faf3552bd05d0536dab2d3ac01fe81babde3b02dbcfa0da33de0",
+      "alpha_bounds": [
+        11,
+        28,
+        71,
+        121
+      ]
+    },
+    {
+      "slot": 161,
+      "alternate": false,
+      "atlas_index": 65,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 24.733,
+      "sha256": "aed9414ada3675824169ad5ed6b5863a587b770af09e29fd58bdb61a08e5d530",
+      "alpha_bounds": [
+        17,
+        35,
+        68,
+        123
+      ]
+    },
+    {
+      "slot": 162,
+      "alternate": false,
+      "atlas_index": 66,
+      "translation": [
+        -2,
+        3
+      ],
+      "matching_error": 24.756,
+      "sha256": "f6df604545b50b8d150bd0a2246df24efe342b1d9339f031c679dc7fa48b65d1",
+      "alpha_bounds": [
+        18,
+        33,
+        71,
+        118
+      ]
+    },
+    {
+      "slot": 163,
+      "alternate": false,
+      "atlas_index": 67,
+      "translation": [
+        -2,
+        2
+      ],
+      "matching_error": 23.527,
+      "sha256": "34f874f86c1e4ca7d76c7566bef98c786dd6a8b68043ddfe62a875089ab60d9e",
+      "alpha_bounds": [
+        13,
+        35,
+        71,
+        118
+      ]
+    },
+    {
+      "slot": 164,
+      "alternate": false,
+      "atlas_index": 68,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 27.758,
+      "sha256": "7faf04273ffb4d9581e1dde2d291141db998e6a36cdc932e7ad2e47e0b9861f9",
+      "alpha_bounds": [
+        23,
+        33,
+        80,
+        119
+      ]
+    },
+    {
+      "slot": 165,
+      "alternate": false,
+      "atlas_index": 69,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 20.391,
+      "sha256": "a30a07ddd7802b3a3aea24b1f3b72814870efa5ef4d6bea32b90a4e90eecd940",
+      "alpha_bounds": [
+        24,
+        28,
+        74,
+        119
+      ]
+    },
+    {
+      "slot": 166,
+      "alternate": false,
+      "atlas_index": 70,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 22.915,
+      "sha256": "b47c30f9ad688b4dec67fffb43063d64cadaa6f6b93c850e8171a7714dafc84a",
+      "alpha_bounds": [
+        19,
+        30,
+        75,
+        124
+      ]
+    },
+    {
+      "slot": 167,
+      "alternate": false,
+      "atlas_index": 71,
+      "translation": [
+        3,
+        2
+      ],
+      "matching_error": 24.784,
+      "sha256": "ba9d85017d9cb56d37225c5809c49e4a270c953c957e75cef7643ec337195a36",
+      "alpha_bounds": [
+        21,
+        33,
+        78,
+        121
+      ]
+    },
+    {
+      "slot": 160,
+      "alternate": true,
+      "atlas_index": 72,
+      "translation": [
+        2,
+        3
+      ],
+      "matching_error": 24.641,
+      "sha256": "38fad1770017b1a6421647c657cd37c466739a1c786471bf9972de0401bda97b",
+      "alpha_bounds": [
+        11,
+        35,
+        77,
+        121
+      ]
+    },
+    {
+      "slot": 161,
+      "alternate": true,
+      "atlas_index": 73,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 23.789,
+      "sha256": "c33fb900b302af7055446e3ec415b8810afd4704cfce1940a7b2ee17ba854b96",
+      "alpha_bounds": [
+        17,
+        36,
+        68,
+        123
+      ]
+    },
+    {
+      "slot": 162,
+      "alternate": true,
+      "atlas_index": 74,
+      "translation": [
+        -2,
+        3
+      ],
+      "matching_error": 24.002,
+      "sha256": "f2b798025a0dd4b834ae03c3f53dbebfcf8b9c6e2155414166bad49376502a86",
+      "alpha_bounds": [
+        13,
+        35,
+        71,
+        121
+      ]
+    },
+    {
+      "slot": 163,
+      "alternate": true,
+      "atlas_index": 75,
+      "translation": [
+        -2,
+        2
+      ],
+      "matching_error": 23.079,
+      "sha256": "ab44c36aceb4bf5288f77f3b05ec13fbd44374ec08437785986501e10fe36287",
+      "alpha_bounds": [
+        14,
+        35,
+        71,
+        117
+      ]
+    },
+    {
+      "slot": 164,
+      "alternate": true,
+      "atlas_index": 76,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 27.456,
+      "sha256": "7ec84a9f1d287e7955c09343aa490d00579652701476e9ad4f25fe48448361c6",
+      "alpha_bounds": [
+        22,
+        32,
+        80,
+        119
+      ]
+    },
+    {
+      "slot": 165,
+      "alternate": true,
+      "atlas_index": 77,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 23.571,
+      "sha256": "edea99e94b3b8891ba653ed4f1d0b3e7b84097ca142cf43ec4f6789480c465d1",
+      "alpha_bounds": [
+        24,
+        32,
+        73,
+        118
+      ]
+    },
+    {
+      "slot": 166,
+      "alternate": true,
+      "atlas_index": 78,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 23.265,
+      "sha256": "46623793e419102ea245237c00d74a6bbfeb3d586a07a90d1e7ee39129a493da",
+      "alpha_bounds": [
+        22,
+        32,
+        76,
+        124
+      ]
+    },
+    {
+      "slot": 167,
+      "alternate": true,
+      "atlas_index": 79,
+      "translation": [
+        3,
+        2
+      ],
+      "matching_error": 23.961,
+      "sha256": "9e9ed1724560006959d26fe657d65c6f3d286a4920f754d0f030a04c93571759",
+      "alpha_bounds": [
+        21,
+        33,
+        78,
+        120
+      ]
+    },
+    {
+      "slot": 168,
+      "alternate": false,
+      "atlas_index": 80,
+      "translation": [
+        2,
+        2
+      ],
+      "matching_error": 24.02,
+      "sha256": "cee2e3f5ab7c99a13d2a49b5e22f39e22b983af5c8c6632855628596f3624df1",
+      "alpha_bounds": [
+        10,
+        32,
+        70,
+        121
+      ]
+    },
+    {
+      "slot": 169,
+      "alternate": false,
+      "atlas_index": 81,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 22.887,
+      "sha256": "8d89e6ffc529d549bfb6b54105fc593edb7d35cb6f9f277e96bbb1d72cded587",
+      "alpha_bounds": [
+        20,
+        35,
+        68,
+        123
+      ]
+    },
+    {
+      "slot": 170,
+      "alternate": false,
+      "atlas_index": 82,
+      "translation": [
+        -2,
+        3
+      ],
+      "matching_error": 24.517,
+      "sha256": "7641df658ff326a0e11601ca7b6c742b4e613ea55509401404815736d416b8f0",
+      "alpha_bounds": [
+        14,
+        36,
+        71,
+        119
+      ]
+    },
+    {
+      "slot": 171,
+      "alternate": false,
+      "atlas_index": 83,
+      "translation": [
+        -2,
+        2
+      ],
+      "matching_error": 22.333,
+      "sha256": "7e6cb842215dae91c6e6e8e94fa0d98a089cbad80235428731afb86304ba11ad",
+      "alpha_bounds": [
+        11,
+        35,
+        69,
+        118
+      ]
+    },
+    {
+      "slot": 172,
+      "alternate": false,
+      "atlas_index": 84,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 27.836,
+      "sha256": "4f258604e2d21cbb756dd5408f2f8f7db012d8ac4f3574dd981f97343992edfd",
+      "alpha_bounds": [
+        21,
+        33,
+        81,
+        119
+      ]
+    },
+    {
+      "slot": 173,
+      "alternate": false,
+      "atlas_index": 85,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 26.363,
+      "sha256": "645f1f5ba0cd4a532cec4bef541ad493891ab53715b2c1eecf1c7b8af912e504",
+      "alpha_bounds": [
+        24,
+        32,
+        73,
+        118
+      ]
+    },
+    {
+      "slot": 174,
+      "alternate": false,
+      "atlas_index": 86,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 22.614,
+      "sha256": "5aa20dc50434bf449e28cade84ad3225203a00d76bdf08038e7d24f90c6fd768",
+      "alpha_bounds": [
+        11,
+        26,
+        77,
+        125
+      ]
+    },
+    {
+      "slot": 175,
+      "alternate": false,
+      "atlas_index": 87,
+      "translation": [
+        3,
+        2
+      ],
+      "matching_error": 24.359,
+      "sha256": "7a2b376ec2d42c267af64d3eca049d42004e0d36fb45041831a81849d3ec45fb",
+      "alpha_bounds": [
+        22,
+        33,
+        79,
+        121
+      ]
+    },
+    {
+      "slot": 168,
+      "alternate": true,
+      "atlas_index": 88,
+      "translation": [
+        2,
+        2
+      ],
+      "matching_error": 20.466,
+      "sha256": "a59f13e3c72361474ee02450e177c8b636aea4d3b0a57c26830491b38f471a0e",
+      "alpha_bounds": [
+        11,
+        30,
+        72,
+        127
+      ]
+    },
+    {
+      "slot": 169,
+      "alternate": true,
+      "atlas_index": 89,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 21.812,
+      "sha256": "3e04c9b76f2e54a04c7eb4ae3771bedcf74f979785dd20510d7fd24ea159eceb",
+      "alpha_bounds": [
+        19,
+        36,
+        67,
+        122
+      ]
+    },
+    {
+      "slot": 170,
+      "alternate": true,
+      "atlas_index": 90,
+      "translation": [
+        -1,
+        2
+      ],
+      "matching_error": 21.456,
+      "sha256": "6c063b4c79b9e5a316cc262bb54311d04c1df2dcc7d3568c84324937a3cb0d96",
+      "alpha_bounds": [
+        17,
+        33,
+        72,
+        119
+      ]
+    },
+    {
+      "slot": 171,
+      "alternate": true,
+      "atlas_index": 91,
+      "translation": [
+        -2,
+        2
+      ],
+      "matching_error": 23.435,
+      "sha256": "ef2232c61d6d206faf8a6db31b7bfaf0582855d50081a81032abfd8430a2c429",
+      "alpha_bounds": [
+        13,
+        34,
+        70,
+        117
+      ]
+    },
+    {
+      "slot": 172,
+      "alternate": true,
+      "atlas_index": 92,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 29.264,
+      "sha256": "37f11f18494fc15971601ca899478f741b82d6fd5a49c1d2e6414cc4cfabc446",
+      "alpha_bounds": [
+        20,
+        31,
+        82,
+        120
+      ]
+    },
+    {
+      "slot": 173,
+      "alternate": true,
+      "atlas_index": 93,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 28.899,
+      "sha256": "e85d2090bde834f42d3bc02a42fc124e7019910bc6d05f6fb91b1067d6aac6d8",
+      "alpha_bounds": [
+        25,
+        32,
+        73,
+        119
+      ]
+    },
+    {
+      "slot": 174,
+      "alternate": true,
+      "atlas_index": 94,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 21.625,
+      "sha256": "339fbd8ee7383d45d8a03b0d5f1e0ccdeb1fa0a7e2d1306b9e50e63073127b16",
+      "alpha_bounds": [
+        15,
+        31,
+        76,
+        124
+      ]
+    },
+    {
+      "slot": 175,
+      "alternate": true,
+      "atlas_index": 95,
+      "translation": [
+        2,
+        2
+      ],
+      "matching_error": 24.907,
+      "sha256": "6f5339f951ebc8f4b5d830a159aeba1ec1e31b502a57e26888d85703248917a3",
+      "alpha_bounds": [
+        22,
+        33,
+        79,
+        120
+      ]
+    },
+    {
+      "slot": 176,
+      "alternate": false,
+      "atlas_index": 96,
+      "translation": [
+        2,
+        2
+      ],
+      "matching_error": 21.462,
+      "sha256": "279803366aff9ef4ca8a3977784c58f5a66271e36ffb95bcaf8111c7ef33304f",
+      "alpha_bounds": [
+        11,
+        32,
+        72,
+        120
+      ]
+    },
+    {
+      "slot": 177,
+      "alternate": false,
+      "atlas_index": 97,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 21.488,
+      "sha256": "3b09f06592fc8948942c48b5425cf902bfab208ab59e95ad3a25c41cb960b84e",
+      "alpha_bounds": [
+        19,
+        30,
+        68,
+        122
+      ]
+    },
+    {
+      "slot": 178,
+      "alternate": false,
+      "atlas_index": 98,
+      "translation": [
+        -1,
+        2
+      ],
+      "matching_error": 19.593,
+      "sha256": "286c865b368524ca9edcea71e2881e7a2695e208dcc167317eb13c712fa77be4",
+      "alpha_bounds": [
+        17,
+        30,
+        75,
+        120
+      ]
+    },
+    {
+      "slot": 179,
+      "alternate": false,
+      "atlas_index": 99,
+      "translation": [
+        -1,
+        1
+      ],
+      "matching_error": 25.107,
+      "sha256": "c86862f157dbf7dac373693ddbf8b196c3a8a45c574570151183177ec8499a8e",
+      "alpha_bounds": [
+        15,
+        34,
+        70,
+        117
+      ]
+    },
+    {
+      "slot": 180,
+      "alternate": false,
+      "atlas_index": 100,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 31.997,
+      "sha256": "ebed2951aa62e10cbac4059b795b81b2a30d432455017e133b42ef395cc7fbef",
+      "alpha_bounds": [
+        17,
+        33,
+        82,
+        119
+      ]
+    },
+    {
+      "slot": 181,
+      "alternate": false,
+      "atlas_index": 101,
+      "translation": [
+        2,
+        0
+      ],
+      "matching_error": 30.089,
+      "sha256": "de2c61f791519e2f2d931fa74be43cb34dc1a224408971a2b6756db5bda3d5ca",
+      "alpha_bounds": [
+        24,
+        32,
+        74,
+        119
+      ]
+    },
+    {
+      "slot": 182,
+      "alternate": false,
+      "atlas_index": 102,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 23.507,
+      "sha256": "5686221f202be5551a0685c34cfb845f2539335d1ffaf9b1f34dae04c1ccc273",
+      "alpha_bounds": [
+        20,
+        25,
+        85,
+        124
+      ]
+    },
+    {
+      "slot": 183,
+      "alternate": false,
+      "atlas_index": 103,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 21.843,
+      "sha256": "fc22fbcb1d9d3231d88e7a4dc160d271aa42d644203b5130bfde6b8ff15bbb06",
+      "alpha_bounds": [
+        22,
+        32,
+        77,
+        120
+      ]
+    },
+    {
+      "slot": 176,
+      "alternate": true,
+      "atlas_index": 104,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 25.108,
+      "sha256": "1e08d55b8f1380e67140fdbfc74d8360870417ad66a997fb276510476d53b7cc",
+      "alpha_bounds": [
+        10,
+        34,
+        74,
+        120
+      ]
+    },
+    {
+      "slot": 177,
+      "alternate": true,
+      "atlas_index": 105,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 28.766,
+      "sha256": "20b869cf6ce974f0ce956580d6324997fb9cfc5de80ee66410e58859e1ca9dfa",
+      "alpha_bounds": [
+        18,
+        35,
+        68,
+        122
+      ]
+    },
+    {
+      "slot": 178,
+      "alternate": true,
+      "atlas_index": 106,
+      "translation": [
+        -1,
+        2
+      ],
+      "matching_error": 26.018,
+      "sha256": "1a7792764d42477377be42d9c3918988755203255c6481312449be09e08ebf2e",
+      "alpha_bounds": [
+        19,
+        35,
+        77,
+        120
+      ]
+    },
+    {
+      "slot": 179,
+      "alternate": true,
+      "atlas_index": 107,
+      "translation": [
+        -1,
+        1
+      ],
+      "matching_error": 24.946,
+      "sha256": "0033f69c5fe285293b2e9eba2c9cca97d236a833caceeb60c4697dcbc903ff75",
+      "alpha_bounds": [
+        16,
+        32,
+        71,
+        117
+      ]
+    },
+    {
+      "slot": 180,
+      "alternate": true,
+      "atlas_index": 108,
+      "translation": [
+        1,
+        0
+      ],
+      "matching_error": 33.475,
+      "sha256": "9f8373899e95c602d78ff71567219e4019a752deeeeab81081af17d223bb2a14",
+      "alpha_bounds": [
+        18,
+        32,
+        83,
+        120
+      ]
+    },
+    {
+      "slot": 181,
+      "alternate": true,
+      "atlas_index": 109,
+      "translation": [
+        2,
+        0
+      ],
+      "matching_error": 30.768,
+      "sha256": "bd1a8d4c69e75c8aa03d7e30e6c79caada08c7317513d6818755e62cea538ebf",
+      "alpha_bounds": [
+        24,
+        32,
+        72,
+        120
+      ]
+    },
+    {
+      "slot": 182,
+      "alternate": true,
+      "atlas_index": 110,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 27.492,
+      "sha256": "b8cb9e89077ce68e2af27f04c228e9b047fa6fbf3f4c5eb6cc74859eb4c932e6",
+      "alpha_bounds": [
+        20,
+        31,
+        75,
+        125
+      ]
+    },
+    {
+      "slot": 183,
+      "alternate": true,
+      "atlas_index": 111,
+      "translation": [
+        2,
+        1
+      ],
+      "matching_error": 22.21,
+      "sha256": "c0b08770a1270d694b6d7a234165186f3455acb063cf67700d2b721783647341",
+      "alpha_bounds": [
+        21,
+        32,
+        77,
+        120
+      ]
+    },
+    {
+      "slot": 184,
+      "alternate": false,
+      "atlas_index": 112,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 28.422,
+      "sha256": "f8ac9c85d7e4c1f5f6e4e97fe31f70396246f875a8e27257c71bec2fd1039c3b",
+      "alpha_bounds": [
+        10,
+        33,
+        74,
+        119
+      ]
+    },
+    {
+      "slot": 185,
+      "alternate": false,
+      "atlas_index": 113,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 32.509,
+      "sha256": "b14f4a36904a3a614e95ddd03f28e00621df3019dad26bfdd010ba9f9868bb05",
+      "alpha_bounds": [
+        19,
+        34,
+        67,
+        122
+      ]
+    },
+    {
+      "slot": 186,
+      "alternate": false,
+      "atlas_index": 114,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 27.367,
+      "sha256": "f07960ee06aa5029ea4fbbd39b2b3d09582b77a092733a37675a78a84ff080c9",
+      "alpha_bounds": [
+        17,
+        29,
+        71,
+        120
+      ]
+    },
+    {
+      "slot": 187,
+      "alternate": false,
+      "atlas_index": 115,
+      "translation": [
+        -1,
+        1
+      ],
+      "matching_error": 26.472,
+      "sha256": "f468bd9c629045642885b4d0a51f688eb836a1184e953b15a6ce99a90a1454dd",
+      "alpha_bounds": [
+        16,
+        34,
+        70,
+        117
+      ]
+    },
+    {
+      "slot": 188,
+      "alternate": false,
+      "atlas_index": 116,
+      "translation": [
+        1,
+        0
+      ],
+      "matching_error": 35.601,
+      "sha256": "9f98607a50cb320ab068db7fb5edfb4f033caf88bcd41d0cc02a525f7fe9a230",
+      "alpha_bounds": [
+        19,
+        32,
+        84,
+        119
+      ]
+    },
+    {
+      "slot": 189,
+      "alternate": false,
+      "atlas_index": 117,
+      "translation": [
+        2,
+        0
+      ],
+      "matching_error": 32.095,
+      "sha256": "033976a91c8eac886574b76fca50c49ee489eede2ec5c8e6cfc35e9fd7b64e2e",
+      "alpha_bounds": [
+        26,
+        32,
+        74,
+        119
+      ]
+    },
+    {
+      "slot": 190,
+      "alternate": false,
+      "atlas_index": 118,
+      "translation": [
+        2,
+        0
+      ],
+      "matching_error": 28.038,
+      "sha256": "6466a1dbd61f8357a513152df736ee9be3f35be46b4b631502a134c26524f7d0",
+      "alpha_bounds": [
+        21,
+        31,
+        75,
+        125
+      ]
+    },
+    {
+      "slot": 191,
+      "alternate": false,
+      "atlas_index": 119,
+      "translation": [
+        2,
+        0
+      ],
+      "matching_error": 26.47,
+      "sha256": "ae207a3298fcac25204d61dd45a538abdab74dc8d360b5c7acf4955ae3d4925b",
+      "alpha_bounds": [
+        20,
+        31,
+        76,
+        120
+      ]
+    },
+    {
+      "slot": 184,
+      "alternate": true,
+      "atlas_index": 120,
+      "translation": [
+        1,
+        0
+      ],
+      "matching_error": 30.68,
+      "sha256": "dc2f8546f305063ef6d046c4ab76be7829263bb936ca40ff8f3d8d14decbeb9e",
+      "alpha_bounds": [
+        10,
+        33,
+        73,
+        119
+      ]
+    },
+    {
+      "slot": 185,
+      "alternate": true,
+      "atlas_index": 121,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 34.218,
+      "sha256": "e6ed29454444b78021fc93c8e640521010310851f1da0b3a5fc29f9ce24a7d30",
+      "alpha_bounds": [
+        19,
+        34,
+        67,
+        121
+      ]
+    },
+    {
+      "slot": 186,
+      "alternate": true,
+      "atlas_index": 122,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 29.825,
+      "sha256": "609364e0bb1e6104c41f941384e92e139228a394eab5b0f6595bcffcdeb648c0",
+      "alpha_bounds": [
+        8,
+        34,
+        73,
+        127
+      ]
+    },
+    {
+      "slot": 187,
+      "alternate": true,
+      "atlas_index": 123,
+      "translation": [
+        -1,
+        1
+      ],
+      "matching_error": 29.254,
+      "sha256": "a05c1d4b3102c4cb24332eee27d9764be075280c8b7d06f3b7d6cb2089443958",
+      "alpha_bounds": [
+        15,
+        33,
+        71,
+        118
+      ]
+    },
+    {
+      "slot": 188,
+      "alternate": true,
+      "atlas_index": 124,
+      "translation": [
+        2,
+        -1
+      ],
+      "matching_error": 36.219,
+      "sha256": "eef427d46f02a042ab1bd37e1dcb161537119473a4baff9f41438204f9c61408",
+      "alpha_bounds": [
+        18,
+        28,
+        83,
+        120
+      ]
+    },
+    {
+      "slot": 189,
+      "alternate": true,
+      "atlas_index": 125,
+      "translation": [
+        2,
+        0
+      ],
+      "matching_error": 33.82,
+      "sha256": "ea22f005a1b8263d54b9014026d7dc190125842981e7f77a635d1b3f3c878a2f",
+      "alpha_bounds": [
+        25,
+        30,
+        74,
+        119
+      ]
+    },
+    {
+      "slot": 190,
+      "alternate": true,
+      "atlas_index": 126,
+      "translation": [
+        2,
+        0
+      ],
+      "matching_error": 28.834,
+      "sha256": "cb43f82d998818db4b40660686ba33f580d5304d7d391fe2baa8d4279d17305d",
+      "alpha_bounds": [
+        20,
+        30,
+        71,
+        125
+      ]
+    },
+    {
+      "slot": 191,
+      "alternate": true,
+      "atlas_index": 127,
+      "translation": [
+        1,
+        0
+      ],
+      "matching_error": 28.794,
+      "sha256": "8d323d8f9ef11d758a7595d2af5583a4e41c05bad19f2882a2d91b9d7f4094c1",
+      "alpha_bounds": [
+        20,
+        32,
+        78,
+        120
+      ]
+    },
+    {
+      "slot": 192,
+      "alternate": false,
+      "atlas_index": 128,
+      "translation": [
+        1,
+        0
+      ],
+      "matching_error": 31.855,
+      "sha256": "24e16cbb1241fab2e5bfaa2417182bfa6bb2cc77f15436dc3195a356dfeb507a",
+      "alpha_bounds": [
+        10,
+        33,
+        74,
+        118
+      ]
+    },
+    {
+      "slot": 193,
+      "alternate": false,
+      "atlas_index": 129,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 34.495,
+      "sha256": "cd3e355f651e78fbd4fb03a59d768c24d8a222c6afd8a1b01d1d5092aa621295",
+      "alpha_bounds": [
+        18,
+        34,
+        66,
+        133
+      ]
+    },
+    {
+      "slot": 194,
+      "alternate": false,
+      "atlas_index": 130,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 32.731,
+      "sha256": "d73722b6833b0263cf3c2bdd190eccc38a371e01b83844c71c78a2fd2bc542fd",
+      "alpha_bounds": [
+        21,
+        34,
+        72,
+        121
+      ]
+    },
+    {
+      "slot": 195,
+      "alternate": false,
+      "atlas_index": 131,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 29.777,
+      "sha256": "1692ee8c0f6f90d195f1e0e8089c03f75f7bb5101112241c626c8f3de962c13f",
+      "alpha_bounds": [
+        17,
+        33,
+        71,
+        117
+      ]
+    },
+    {
+      "slot": 196,
+      "alternate": false,
+      "atlas_index": 132,
+      "translation": [
+        2,
+        -1
+      ],
+      "matching_error": 36.076,
+      "sha256": "77522ad14086a0ff9f5cbb686f91084187c4a23f6176f052778789aefcc749ff",
+      "alpha_bounds": [
+        17,
+        32,
+        83,
+        129
+      ]
+    },
+    {
+      "slot": 197,
+      "alternate": false,
+      "atlas_index": 133,
+      "translation": [
+        2,
+        0
+      ],
+      "matching_error": 32.833,
+      "sha256": "c27a99e0adc993b74a5fa443ae7099eb1131e57073b2c8d06f38b31d61826428",
+      "alpha_bounds": [
+        25,
+        32,
+        74,
+        119
+      ]
+    },
+    {
+      "slot": 198,
+      "alternate": false,
+      "atlas_index": 134,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 30.628,
+      "sha256": "2d162cbb11e391c3662bd7353e1070ebf37dcbb0fea6b7dfefce7c9c67368d34",
+      "alpha_bounds": [
+        20,
+        31,
+        70,
+        126
+      ]
+    },
+    {
+      "slot": 199,
+      "alternate": false,
+      "atlas_index": 135,
+      "translation": [
+        1,
+        0
+      ],
+      "matching_error": 28.001,
+      "sha256": "55d8c33dd400fcf1e8eceba9c9775b26c24a5e7f6234a3c8d00b2330fac48100",
+      "alpha_bounds": [
+        21,
+        32,
+        75,
+        120
+      ]
+    },
+    {
+      "slot": 192,
+      "alternate": true,
+      "atlas_index": 136,
+      "translation": [
+        1,
+        0
+      ],
+      "matching_error": 32.773,
+      "sha256": "5e1199deb1da6b0c3e8f42fa059be3a24200baa34c88f669ea912be38d617ca4",
+      "alpha_bounds": [
+        9,
+        33,
+        75,
+        118
+      ]
+    },
+    {
+      "slot": 193,
+      "alternate": true,
+      "atlas_index": 137,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 32.749,
+      "sha256": "e0aa002b68449b8a4deec37994c19cf2c6a461bf1d8ffdc7ed0e82677679fb8e",
+      "alpha_bounds": [
+        14,
+        34,
+        68,
+        121
+      ]
+    },
+    {
+      "slot": 194,
+      "alternate": true,
+      "atlas_index": 138,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 33.744,
+      "sha256": "f5b22667efe2b8583f8945e0ffb143a652414746b13f3067579fcab85b5ea096",
+      "alpha_bounds": [
+        21,
+        34,
+        73,
+        121
+      ]
+    },
+    {
+      "slot": 195,
+      "alternate": true,
+      "atlas_index": 139,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 29.727,
+      "sha256": "a00008c60e37e797154262d38ab89bdf7a3ebc13699e285d24ce2c34627c5893",
+      "alpha_bounds": [
+        17,
+        30,
+        71,
+        117
+      ]
+    },
+    {
+      "slot": 196,
+      "alternate": true,
+      "atlas_index": 140,
+      "translation": [
+        1,
+        0
+      ],
+      "matching_error": 35.449,
+      "sha256": "8f187e747fb5af12c91eeb3235ff8cfbc9dc47c456ad3d39cb72619ef7952fb5",
+      "alpha_bounds": [
+        17,
+        27,
+        82,
+        132
+      ]
+    },
+    {
+      "slot": 197,
+      "alternate": true,
+      "atlas_index": 141,
+      "translation": [
+        2,
+        0
+      ],
+      "matching_error": 31.734,
+      "sha256": "cb93f7b7a01bbe5666dab35b0ff9a01a2134a14b661e25081c6c499b06aea0d2",
+      "alpha_bounds": [
+        26,
+        30,
+        73,
+        119
+      ]
+    },
+    {
+      "slot": 198,
+      "alternate": true,
+      "atlas_index": 142,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 29.875,
+      "sha256": "3ac6327011c31f7b8ef8b73a39a0ea7e59b999869cfa80eb30354d432c98dbac",
+      "alpha_bounds": [
+        20,
+        26,
+        69,
+        125
+      ]
+    },
+    {
+      "slot": 199,
+      "alternate": true,
+      "atlas_index": 143,
+      "translation": [
+        1,
+        0
+      ],
+      "matching_error": 28.412,
+      "sha256": "fb2837306c3d6dd0af412747d994df491f162a74f13e0f1f35278fb81427bb83",
+      "alpha_bounds": [
+        20,
+        30,
+        74,
+        120
+      ]
+    },
+    {
+      "slot": 200,
+      "alternate": false,
+      "atlas_index": 144,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 31.655,
+      "sha256": "dfc32adcb5a4c7fa02bb6daec360cff38ac4b9dbe6e1e6d718b9c04025406d63",
+      "alpha_bounds": [
+        10,
+        33,
+        77,
+        118
+      ]
+    },
+    {
+      "slot": 201,
+      "alternate": false,
+      "atlas_index": 145,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 31.84,
+      "sha256": "7d55404ece8b405274c570e1c8074cd01e41be16ba1ca8e18b171e29890c7d0c",
+      "alpha_bounds": [
+        18,
+        35,
+        74,
+        123
+      ]
+    },
+    {
+      "slot": 202,
+      "alternate": false,
+      "atlas_index": 146,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 34.714,
+      "sha256": "b31d820cc32b61c6199d405380c9c51b06423bd05773e39381d3e533a223ba9c",
+      "alpha_bounds": [
+        24,
+        32,
+        74,
+        121
+      ]
+    },
+    {
+      "slot": 203,
+      "alternate": false,
+      "atlas_index": 147,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 28.797,
+      "sha256": "be632475614386fd231e3899fea0dd30a22c572a2b9fdbe4fe5ed05b754c36b8",
+      "alpha_bounds": [
+        18,
+        34,
+        70,
+        117
+      ]
+    },
+    {
+      "slot": 204,
+      "alternate": false,
+      "atlas_index": 148,
+      "translation": [
+        1,
+        0
+      ],
+      "matching_error": 32.318,
+      "sha256": "34f4e37c6a0382e7643ba88c404575ebc6e4d2139af77241b81f4f6a3d070917",
+      "alpha_bounds": [
+        16,
+        33,
+        82,
+        119
+      ]
+    },
+    {
+      "slot": 205,
+      "alternate": false,
+      "atlas_index": 149,
+      "translation": [
+        2,
+        0
+      ],
+      "matching_error": 30.746,
+      "sha256": "49e827ab74e2392ce63abd11b54749dd153cc98b8a850f2296291b53ff4df57f",
+      "alpha_bounds": [
+        24,
+        8,
+        72,
+        119
+      ]
+    },
+    {
+      "slot": 206,
+      "alternate": false,
+      "atlas_index": 150,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 28.765,
+      "sha256": "c1cce5e55ffe3480a85e238ea0a58dc951b662ec9bbd81158d0749e5048bf3bc",
+      "alpha_bounds": [
+        20,
+        27,
+        69,
+        125
+      ]
+    },
+    {
+      "slot": 207,
+      "alternate": false,
+      "atlas_index": 151,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 27.958,
+      "sha256": "810c95ff7b18476b2b8c83cc22d63767108778cea69cddff6bfbf934c65c7266",
+      "alpha_bounds": [
+        22,
+        32,
+        74,
+        120
+      ]
+    },
+    {
+      "slot": 200,
+      "alternate": true,
+      "atlas_index": 152,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 31.096,
+      "sha256": "485ef555272ef7569eb30f3aaf51b0fead3e556e51d583372958dd41e36f528e",
+      "alpha_bounds": [
+        11,
+        34,
+        80,
+        118
+      ]
+    },
+    {
+      "slot": 201,
+      "alternate": true,
+      "atlas_index": 153,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 31.0,
+      "sha256": "1ea7c06076cf4480fdcc98cc4bd145048b5373745751a0ace95863cd1df3fd83",
+      "alpha_bounds": [
+        20,
+        33,
+        70,
+        121
+      ]
+    },
+    {
+      "slot": 202,
+      "alternate": true,
+      "atlas_index": 154,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 34.922,
+      "sha256": "77c2eeef121b727f25c0b7ab5778a0ec93f4ed2de83e43790798cc4356b4d8c2",
+      "alpha_bounds": [
+        23,
+        34,
+        73,
+        121
+      ]
+    },
+    {
+      "slot": 203,
+      "alternate": true,
+      "atlas_index": 155,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 27.768,
+      "sha256": "fe0a8287f5ae2e60f746024a50196812a7369c996031856606a593a270d15c10",
+      "alpha_bounds": [
+        17,
+        34,
+        70,
+        118
+      ]
+    },
+    {
+      "slot": 204,
+      "alternate": true,
+      "atlas_index": 156,
+      "translation": [
+        1,
+        0
+      ],
+      "matching_error": 30.819,
+      "sha256": "fce08f56a9b64749ae72ab33ca27684d3693b7af4b994a63aaa773decf9c1d57",
+      "alpha_bounds": [
+        16,
+        33,
+        81,
+        119
+      ]
+    },
+    {
+      "slot": 205,
+      "alternate": true,
+      "atlas_index": 157,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 29.114,
+      "sha256": "d4dd5b36d4001debac87b23bf398c6c31c387e9da6205e7dc4e39dde059802f8",
+      "alpha_bounds": [
+        24,
+        25,
+        72,
+        119
+      ]
+    },
+    {
+      "slot": 206,
+      "alternate": true,
+      "atlas_index": 158,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 28.295,
+      "sha256": "fcfacb2646fffadc1e86a49377bed2cb1d4bdd4173601cf49da1d1da68a766fd",
+      "alpha_bounds": [
+        17,
+        32,
+        72,
+        124
+      ]
+    },
+    {
+      "slot": 207,
+      "alternate": true,
+      "atlas_index": 159,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 27.255,
+      "sha256": "f5f6550bc705cd5ca46a7a38cd0ac6fe3abcc57327d3e805d0807b5b8d72ddbe",
+      "alpha_bounds": [
+        22,
+        32,
+        75,
+        120
+      ]
+    },
+    {
+      "slot": 208,
+      "alternate": false,
+      "atlas_index": 160,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 30.831,
+      "sha256": "5f4565a2fb4fc8635388c619d4704b241d3df783f9e262cd949a38683deb14ac",
+      "alpha_bounds": [
+        11,
+        34,
+        76,
+        118
+      ]
+    },
+    {
+      "slot": 209,
+      "alternate": false,
+      "atlas_index": 161,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 28.931,
+      "sha256": "2d3a5121d76f611e6af83f111de5ae59b172a1d8e88c3dd6a53a6d0339967f4d",
+      "alpha_bounds": [
+        19,
+        35,
+        69,
+        121
+      ]
+    },
+    {
+      "slot": 210,
+      "alternate": false,
+      "atlas_index": 162,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 33.669,
+      "sha256": "14daf42d0cb442d1d861e4269fe295f763f01893d2ee0d81a306a17fcb1511b1",
+      "alpha_bounds": [
+        24,
+        35,
+        71,
+        121
+      ]
+    },
+    {
+      "slot": 211,
+      "alternate": false,
+      "atlas_index": 163,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 27.745,
+      "sha256": "120f78a650d754c49859ea031d049eb706e4e4fad7c36d419d5d86b09acc089d",
+      "alpha_bounds": [
+        17,
+        35,
+        70,
+        118
+      ]
+    },
+    {
+      "slot": 212,
+      "alternate": false,
+      "atlas_index": 164,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 30.175,
+      "sha256": "33fbd3a1653916100e73f24254c4a09a3fb0bab950b610aa0ec04b8d094a85de",
+      "alpha_bounds": [
+        17,
+        33,
+        80,
+        119
+      ]
+    },
+    {
+      "slot": 213,
+      "alternate": false,
+      "atlas_index": 165,
+      "translation": [
+        1,
+        1
+      ],
+      "matching_error": 25.946,
+      "sha256": "28850e1c25de773d7effec7ef5d8da7b1460494e28b38ab1d81be9f9009aa2f3",
+      "alpha_bounds": [
+        25,
+        33,
+        72,
+        119
+      ]
+    },
+    {
+      "slot": 214,
+      "alternate": false,
+      "atlas_index": 166,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 28.464,
+      "sha256": "910f6259c093c5ab120c56e2263fb12d264964868c7c4287dce41a3b5b15867b",
+      "alpha_bounds": [
+        21,
+        25,
+        75,
+        124
+      ]
+    },
+    {
+      "slot": 215,
+      "alternate": false,
+      "atlas_index": 167,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 28.007,
+      "sha256": "38d282e59899a51fee777d36ab21ea74d2b5462a4661a7baacd0aa515cc4f297",
+      "alpha_bounds": [
+        18,
+        33,
+        74,
+        131
+      ]
+    },
+    {
+      "slot": 208,
+      "alternate": true,
+      "atlas_index": 168,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 32.673,
+      "sha256": "3d3818cceb2a059c8f75adb5c9e65cdb2e797bdd7b7a88a12a27285e6b34bbc9",
+      "alpha_bounds": [
+        12,
+        34,
+        75,
+        118
+      ]
+    },
+    {
+      "slot": 209,
+      "alternate": true,
+      "atlas_index": 169,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 27.666,
+      "sha256": "5a99fadc668b9a0251a5586e10283d268034122785cef7f0bc890c27492e6ba4",
+      "alpha_bounds": [
+        20,
+        35,
+        72,
+        120
+      ]
+    },
+    {
+      "slot": 210,
+      "alternate": true,
+      "atlas_index": 170,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 33.62,
+      "sha256": "d75e43804a2bd9d36a48fe58b8a19a94688a7be1f20774932390f2998227d9f7",
+      "alpha_bounds": [
+        23,
+        34,
+        71,
+        121
+      ]
+    },
+    {
+      "slot": 211,
+      "alternate": true,
+      "atlas_index": 171,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 24.287,
+      "sha256": "feaabd8dee2d302ffa592f55d20a7bc2d20690622af66a1a8a5f641fb4bf9a5d",
+      "alpha_bounds": [
+        18,
+        35,
+        70,
+        118
+      ]
+    },
+    {
+      "slot": 212,
+      "alternate": true,
+      "atlas_index": 172,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 30.813,
+      "sha256": "310458a43d4b56bca0226a009e5892804e8877064ee6a5414e5adcc119d042fd",
+      "alpha_bounds": [
+        17,
+        34,
+        80,
+        119
+      ]
+    },
+    {
+      "slot": 213,
+      "alternate": true,
+      "atlas_index": 173,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 22.525,
+      "sha256": "bf3e7bdb371093e80a8bd816fe6043c450fec155358a8c3167ada6d7e0c1e9c6",
+      "alpha_bounds": [
+        23,
+        33,
+        82,
+        119
+      ]
+    },
+    {
+      "slot": 214,
+      "alternate": true,
+      "atlas_index": 174,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 25.949,
+      "sha256": "e62051957ea52ed4e0c1fb9e199939377455caa3de452acd2fc3df320a8627e8",
+      "alpha_bounds": [
+        20,
+        27,
+        72,
+        124
+      ]
+    },
+    {
+      "slot": 215,
+      "alternate": true,
+      "atlas_index": 175,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 26.974,
+      "sha256": "83d6d5ef221221ddecbe2b9aacdbc186c3bce33ae4a2008a743c9a1b06ceb59a",
+      "alpha_bounds": [
+        22,
+        29,
+        75,
+        119
+      ]
+    },
+    {
+      "slot": 216,
+      "alternate": false,
+      "atlas_index": 176,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 32.076,
+      "sha256": "75319134e5235277c85a0b89b94bfc9528140c5f3bcffacbfd8dc5035ddfdad8",
+      "alpha_bounds": [
+        11,
+        29,
+        76,
+        118
+      ]
+    },
+    {
+      "slot": 217,
+      "alternate": false,
+      "atlas_index": 177,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 27.148,
+      "sha256": "c07c524146da38b2275f1d7299b9940038e60319518b8816d42620a101b96886",
+      "alpha_bounds": [
+        16,
+        36,
+        74,
+        120
+      ]
+    },
+    {
+      "slot": 218,
+      "alternate": false,
+      "atlas_index": 178,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 34.219,
+      "sha256": "1db4cbb42682c7cd15211c5e2aa24bcbe5a7e3926ee7356bc09f89c174ce3a1d",
+      "alpha_bounds": [
+        23,
+        36,
+        71,
+        121
+      ]
+    },
+    {
+      "slot": 219,
+      "alternate": false,
+      "atlas_index": 179,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 24.436,
+      "sha256": "f21feb66358306a75aee4205dcff4bddb96cd383978cd39fd33226d58a8fddbf",
+      "alpha_bounds": [
+        19,
+        32,
+        71,
+        118
+      ]
+    },
+    {
+      "slot": 220,
+      "alternate": false,
+      "atlas_index": 180,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 27.779,
+      "sha256": "49a974fdf01ad550e67a93617617ab18a8d9dd3d1a9e92c131270b34938fd805",
+      "alpha_bounds": [
+        9,
+        34,
+        81,
+        119
+      ]
+    },
+    {
+      "slot": 221,
+      "alternate": false,
+      "atlas_index": 181,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 22.199,
+      "sha256": "0465f9ee34f4b87f0178c657814702a7d2bfc1efd66f7db261d68cba25263e30",
+      "alpha_bounds": [
+        23,
+        22,
+        71,
+        119
+      ]
+    },
+    {
+      "slot": 222,
+      "alternate": false,
+      "atlas_index": 182,
+      "translation": [
+        1,
+        3
+      ],
+      "matching_error": 29.066,
+      "sha256": "f205371e649fc4bf9c886ce2d035517ead09dd6a78847d748d417edf46a6c6cb",
+      "alpha_bounds": [
+        21,
+        33,
+        70,
+        124
+      ]
+    },
+    {
+      "slot": 223,
+      "alternate": false,
+      "atlas_index": 183,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 27.377,
+      "sha256": "1a7ab39ae5ee6abf2b0e141c1e0e61f7dbc630678fb830644e7631ef84d72b9a",
+      "alpha_bounds": [
+        21,
+        30,
+        73,
+        119
+      ]
+    },
+    {
+      "slot": 216,
+      "alternate": true,
+      "atlas_index": 184,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 30.323,
+      "sha256": "5cd61e962d915ef303111e5f3e5fd3e3059fdc7cee9ae38f23fd992d1ff654f7",
+      "alpha_bounds": [
+        11,
+        35,
+        76,
+        119
+      ]
+    },
+    {
+      "slot": 217,
+      "alternate": true,
+      "atlas_index": 185,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 26.629,
+      "sha256": "dea93e16682e9faec2a9ce72fd03ea6f2541c11a0aeeab86a5e51d3777f76b0d",
+      "alpha_bounds": [
+        18,
+        34,
+        71,
+        120
+      ]
+    },
+    {
+      "slot": 218,
+      "alternate": true,
+      "atlas_index": 186,
+      "translation": [
+        1,
+        3
+      ],
+      "matching_error": 33.265,
+      "sha256": "63b0d4cd7aff98c0a7cc5fb54463718a2f70220efc315e97b30f31bc3206c154",
+      "alpha_bounds": [
+        21,
+        36,
+        72,
+        121
+      ]
+    },
+    {
+      "slot": 219,
+      "alternate": true,
+      "atlas_index": 187,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 26.967,
+      "sha256": "d42b5b30057010beb2e1a6110af8106ad3c17969f959b84f49e07acad6d94aff",
+      "alpha_bounds": [
+        17,
+        33,
+        71,
+        118
+      ]
+    },
+    {
+      "slot": 220,
+      "alternate": true,
+      "atlas_index": 188,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 29.361,
+      "sha256": "ef94ccd9a83c0e36192c57d17297e83436f8ab0ee98b24841203f3a72fe099b3",
+      "alpha_bounds": [
+        18,
+        35,
+        81,
+        120
+      ]
+    },
+    {
+      "slot": 221,
+      "alternate": true,
+      "atlas_index": 189,
+      "translation": [
+        1,
+        3
+      ],
+      "matching_error": 25.654,
+      "sha256": "5b67e7633e5701bb0374c7f15d94025aad6341f7d0efd2b9275f588c8d33db9b",
+      "alpha_bounds": [
+        24,
+        21,
+        73,
+        119
+      ]
+    },
+    {
+      "slot": 222,
+      "alternate": true,
+      "atlas_index": 190,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 23.631,
+      "sha256": "331b893970d1755cecf99a50829bdbcdcea3621425014dc0f0642cdb6f3d18c5",
+      "alpha_bounds": [
+        20,
+        34,
+        71,
+        124
+      ]
+    },
+    {
+      "slot": 223,
+      "alternate": true,
+      "atlas_index": 191,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 26.716,
+      "sha256": "d18ef492aa7ffb6b85b9b28a4463c0a1737f55be26794311cb02a124871d3edf",
+      "alpha_bounds": [
+        20,
+        34,
+        73,
+        120
+      ]
+    },
+    {
+      "slot": 224,
+      "alternate": false,
+      "atlas_index": 192,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 30.343,
+      "sha256": "a759c7938cbeb6183515d6aac5874c8cc8403be77433fe918db37f99cff775fc",
+      "alpha_bounds": [
+        9,
+        35,
+        73,
+        120
+      ]
+    },
+    {
+      "slot": 225,
+      "alternate": false,
+      "atlas_index": 193,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 25.959,
+      "sha256": "b5f3ff0e004e348abe2d41c1b30c809b063dd45f6e7d25e95ea72243f3c26505",
+      "alpha_bounds": [
+        17,
+        35,
+        69,
+        120
+      ]
+    },
+    {
+      "slot": 226,
+      "alternate": false,
+      "atlas_index": 194,
+      "translation": [
+        1,
+        3
+      ],
+      "matching_error": 31.12,
+      "sha256": "b9abb716097f61da6b38ad1306eb534577f6b675afcc988d9b5226fa3cdccfc7",
+      "alpha_bounds": [
+        20,
+        30,
+        72,
+        120
+      ]
+    },
+    {
+      "slot": 227,
+      "alternate": false,
+      "atlas_index": 195,
+      "translation": [
+        1,
+        3
+      ],
+      "matching_error": 23.92,
+      "sha256": "c7325480c6fac6a8e9840684df9c7a719c820011703cb2b0db1ced62bd313ef7",
+      "alpha_bounds": [
+        17,
+        36,
+        71,
+        118
+      ]
+    },
+    {
+      "slot": 228,
+      "alternate": false,
+      "atlas_index": 196,
+      "translation": [
+        1,
+        3
+      ],
+      "matching_error": 27.685,
+      "sha256": "76ff5f11fd6723fadf3ac60b262e58192b3b3b9079688579516a5264176cfc78",
+      "alpha_bounds": [
+        18,
+        33,
+        80,
+        119
+      ]
+    },
+    {
+      "slot": 229,
+      "alternate": false,
+      "atlas_index": 197,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 20.825,
+      "sha256": "803891fa51f5a16ad49134c6fcf377192290b764b3785292a550d74cdb0134c6",
+      "alpha_bounds": [
+        22,
+        29,
+        75,
+        119
+      ]
+    },
+    {
+      "slot": 230,
+      "alternate": false,
+      "atlas_index": 198,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 20.82,
+      "sha256": "42a51bb3b7c5de2ff7ddb671920989acca70a61cf39890b8f417b7bd8d5d6745",
+      "alpha_bounds": [
+        21,
+        34,
+        72,
+        124
+      ]
+    },
+    {
+      "slot": 231,
+      "alternate": false,
+      "atlas_index": 199,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 27.111,
+      "sha256": "1e869f286a5d1e34bd5ad5ae3f4078530c13d20ce17c00fc5fc2b228ec627c39",
+      "alpha_bounds": [
+        19,
+        34,
+        73,
+        121
+      ]
+    },
+    {
+      "slot": 224,
+      "alternate": true,
+      "atlas_index": 200,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 29.542,
+      "sha256": "dfcee2d10592fd5beea7c3a486a7e6cb01c214e9884cf3f12a40b28ea3613fd0",
+      "alpha_bounds": [
+        11,
+        32,
+        75,
+        119
+      ]
+    },
+    {
+      "slot": 225,
+      "alternate": true,
+      "atlas_index": 201,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 25.071,
+      "sha256": "d5cdd6f3b5126ca15bc7673c1eac3e41ccd343bc393b6c6ca434d23c0dd8aaba",
+      "alpha_bounds": [
+        16,
+        35,
+        69,
+        120
+      ]
+    },
+    {
+      "slot": 226,
+      "alternate": true,
+      "atlas_index": 202,
+      "translation": [
+        1,
+        3
+      ],
+      "matching_error": 29.802,
+      "sha256": "327ade71264249b0326114a5582745ba3720158ab7625af07bc4bc9e69af9468",
+      "alpha_bounds": [
+        19,
+        36,
+        72,
+        120
+      ]
+    },
+    {
+      "slot": 227,
+      "alternate": true,
+      "atlas_index": 203,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 23.248,
+      "sha256": "d291fb0f71623ab7f05043ae53ea6ef3da0699b1fa941280717474eed7c0d362",
+      "alpha_bounds": [
+        19,
+        35,
+        72,
+        118
+      ]
+    },
+    {
+      "slot": 228,
+      "alternate": true,
+      "atlas_index": 204,
+      "translation": [
+        1,
+        3
+      ],
+      "matching_error": 28.67,
+      "sha256": "da661460e7a3e7412952b0445f56c3dca1c2d222aa526a9cfd3480b45e47a25b",
+      "alpha_bounds": [
+        19,
+        34,
+        80,
+        119
+      ]
+    },
+    {
+      "slot": 229,
+      "alternate": true,
+      "atlas_index": 205,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 19.536,
+      "sha256": "2ccd1ccfe2f8d263e72174bb52d2ba9657d0b61cc366f24af9ffd4d4414736da",
+      "alpha_bounds": [
+        23,
+        24,
+        76,
+        120
+      ]
+    },
+    {
+      "slot": 230,
+      "alternate": true,
+      "atlas_index": 206,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 20.572,
+      "sha256": "e94e998b4917b93bb394b9ae91502caf4ed5bcde0b48892e5930a12a409f77f8",
+      "alpha_bounds": [
+        20,
+        34,
+        71,
+        124
+      ]
+    },
+    {
+      "slot": 231,
+      "alternate": true,
+      "atlas_index": 207,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 27.489,
+      "sha256": "fcf38b965b8583f26e27cf367844c99dd1cf89ef92fa26bdafe49b5a579f3409",
+      "alpha_bounds": [
+        19,
+        34,
+        76,
+        121
+      ]
+    },
+    {
+      "slot": 232,
+      "alternate": false,
+      "atlas_index": 208,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 27.407,
+      "sha256": "217e8d1df2584c24c94e3ee82a458deb29ab67e4754a20b06ecd669f26ffce37",
+      "alpha_bounds": [
+        12,
+        31,
+        72,
+        119
+      ]
+    },
+    {
+      "slot": 233,
+      "alternate": false,
+      "atlas_index": 209,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 23.716,
+      "sha256": "c2bec5fa50360150a0b805aa5c4ffd4f067afa47895e7ec5e12acaa77b887fa7",
+      "alpha_bounds": [
+        18,
+        30,
+        73,
+        120
+      ]
+    },
+    {
+      "slot": 234,
+      "alternate": false,
+      "atlas_index": 210,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 27.83,
+      "sha256": "a3b77874f2d30d4e39e137874b3be30670be0689167bb486f34aad9719881fb7",
+      "alpha_bounds": [
+        21,
+        35,
+        73,
+        120
+      ]
+    },
+    {
+      "slot": 235,
+      "alternate": false,
+      "atlas_index": 211,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 21.5,
+      "sha256": "a00028327d2d8e26c27b141182842549a6e52e86dd3c397f5638ac9a7e55e25e",
+      "alpha_bounds": [
+        19,
+        35,
+        71,
+        118
+      ]
+    },
+    {
+      "slot": 236,
+      "alternate": false,
+      "atlas_index": 212,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 27.756,
+      "sha256": "8f264f7ed03cdf3f7f8629fb6b8ae169cfb8a3424929b1d1e63eb0f8eee7f17e",
+      "alpha_bounds": [
+        19,
+        34,
+        85,
+        120
+      ]
+    },
+    {
+      "slot": 237,
+      "alternate": false,
+      "atlas_index": 213,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 22.897,
+      "sha256": "a21fa253402208dce606e9e468825ec9d635f811f569a2cff075b66881c6b3a4",
+      "alpha_bounds": [
+        23,
+        34,
+        75,
+        119
+      ]
+    },
+    {
+      "slot": 238,
+      "alternate": false,
+      "atlas_index": 214,
+      "translation": [
+        0,
+        3
+      ],
+      "matching_error": 22.683,
+      "sha256": "f11cdd0f43204fbd8a9a03dfec3aaa0500a6ca8d64498e9f6a963070c6db41c4",
+      "alpha_bounds": [
+        20,
+        33,
+        71,
+        124
+      ]
+    },
+    {
+      "slot": 239,
+      "alternate": false,
+      "atlas_index": 215,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 25.567,
+      "sha256": "3b142c5314ef92bae418bf6028573d3a885e69b914075cbcd754579b2e9a7792",
+      "alpha_bounds": [
+        19,
+        33,
+        73,
+        121
+      ]
+    },
+    {
+      "slot": 232,
+      "alternate": true,
+      "atlas_index": 216,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 25.742,
+      "sha256": "9db0fe12cd993cbe43fd0b6a7205a0a35d6d15e5d69e22cbacb3c86d22dfe431",
+      "alpha_bounds": [
+        12,
+        34,
+        72,
+        120
+      ]
+    },
+    {
+      "slot": 233,
+      "alternate": true,
+      "atlas_index": 217,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 24.264,
+      "sha256": "b725996504d6121e540cf4f437a78c1421fe61c926b2a5192333846f8e83b331",
+      "alpha_bounds": [
+        18,
+        35,
+        69,
+        121
+      ]
+    },
+    {
+      "slot": 234,
+      "alternate": true,
+      "atlas_index": 218,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 25.439,
+      "sha256": "9ba5eb9355deb2287305ad6e2e87ac9820d0fd3d65f20fb62b1e9ca3f487be2e",
+      "alpha_bounds": [
+        19,
+        35,
+        72,
+        122
+      ]
+    },
+    {
+      "slot": 235,
+      "alternate": true,
+      "atlas_index": 219,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 21.171,
+      "sha256": "32b5ed38f9acbe500a9f809597a99d5714cb839e3b7ca23eb13590d969056bd6",
+      "alpha_bounds": [
+        18,
+        35,
+        72,
+        118
+      ]
+    },
+    {
+      "slot": 236,
+      "alternate": true,
+      "atlas_index": 220,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 24.86,
+      "sha256": "f2e23ab8bfdd83c1a60c0d012ca423db4a61234b8574b8a08f4a601306fb6b59",
+      "alpha_bounds": [
+        18,
+        34,
+        80,
+        122
+      ]
+    },
+    {
+      "slot": 237,
+      "alternate": true,
+      "atlas_index": 221,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 15.607,
+      "sha256": "5f5661e31f96100f3e664ea10091d1a6738d549912373ec40eae5dc30e6c052e",
+      "alpha_bounds": [
+        23,
+        31,
+        73,
+        119
+      ]
+    },
+    {
+      "slot": 238,
+      "alternate": true,
+      "atlas_index": 222,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 18.215,
+      "sha256": "74e1ad24d30a21c03b2ad9bde8200b1dbdd4ffa06788b3a93146bacd82ac7197",
+      "alpha_bounds": [
+        20,
+        32,
+        74,
+        125
+      ]
+    },
+    {
+      "slot": 239,
+      "alternate": true,
+      "atlas_index": 223,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 22.106,
+      "sha256": "6c6232697e5739fbb1504888b44e7228b59fd2e95f47299db36fa97f06aa00d6",
+      "alpha_bounds": [
+        20,
+        33,
+        74,
+        120
+      ]
+    },
+    {
+      "slot": 240,
+      "alternate": false,
+      "atlas_index": 224,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 25.387,
+      "sha256": "9216f2d1e708b767c4a09b02979928246b0fd1e060ffa5cd1b1e439eead36f12",
+      "alpha_bounds": [
+        11,
+        34,
+        72,
+        119
+      ]
+    },
+    {
+      "slot": 241,
+      "alternate": false,
+      "atlas_index": 225,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 24.462,
+      "sha256": "2276cf1f5de155fb0e05d60076930ebe78772d6cfceb55fac87c68cb9f39882c",
+      "alpha_bounds": [
+        22,
+        35,
+        69,
+        121
+      ]
+    },
+    {
+      "slot": 242,
+      "alternate": false,
+      "atlas_index": 226,
+      "translation": [
+        1,
+        2
+      ],
+      "matching_error": 24.284,
+      "sha256": "b643a749bd3b59368c5acf0b7beddeb931d3f71e6f31f7c82fe894ec177afb3b",
+      "alpha_bounds": [
+        20,
+        34,
+        73,
+        119
+      ]
+    },
+    {
+      "slot": 243,
+      "alternate": false,
+      "atlas_index": 227,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 19.358,
+      "sha256": "dd85ca5ae0a7088d1507d697447c3b7f46efc179cb0e4be99a0db4df22466732",
+      "alpha_bounds": [
+        18,
+        34,
+        78,
+        118
+      ]
+    },
+    {
+      "slot": 244,
+      "alternate": false,
+      "atlas_index": 228,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 24.319,
+      "sha256": "4d5a92717d5400206180960c7652f5dcd52aff851ee71b7529e9751ba7ea9e0f",
+      "alpha_bounds": [
+        20,
+        29,
+        81,
+        119
+      ]
+    },
+    {
+      "slot": 245,
+      "alternate": false,
+      "atlas_index": 229,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 14.928,
+      "sha256": "90d141c439cce9ca6f6661fc82ccd080befacc7ab431c6cd9221905507861e94",
+      "alpha_bounds": [
+        23,
+        33,
+        71,
+        119
+      ]
+    },
+    {
+      "slot": 246,
+      "alternate": false,
+      "atlas_index": 230,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 15.923,
+      "sha256": "4d3798ee69b73e6e480f042a453c63e6ebcabb58f4c7310742cf8daf719f586b",
+      "alpha_bounds": [
+        20,
+        29,
+        71,
+        125
+      ]
+    },
+    {
+      "slot": 247,
+      "alternate": false,
+      "atlas_index": 231,
+      "translation": [
+        0,
+        2
+      ],
+      "matching_error": 20.928,
+      "sha256": "b287b67940a9da15a281193b27ef6a2b5f658197a13806637949ac646b1236f3",
+      "alpha_bounds": [
+        20,
+        33,
+        74,
+        119
+      ]
+    },
+    {
+      "slot": 240,
+      "alternate": true,
+      "atlas_index": 232,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 18.584,
+      "sha256": "419d50929e9854421567a4d615b1ca672a04b2268d375f1cd2bd674d036983c0",
+      "alpha_bounds": [
+        11,
+        33,
+        73,
+        119
+      ]
+    },
+    {
+      "slot": 241,
+      "alternate": true,
+      "atlas_index": 233,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 20.293,
+      "sha256": "933c9378d939a7797944cf21340191cf9292f697db2a8f8d7236d071a0c3c88b",
+      "alpha_bounds": [
+        22,
+        32,
+        69,
+        121
+      ]
+    },
+    {
+      "slot": 242,
+      "alternate": true,
+      "atlas_index": 234,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 19.189,
+      "sha256": "5a7190c34b04ba166a386da3424fab2491cd0223b1de83d7358f1282ea826cde",
+      "alpha_bounds": [
+        19,
+        35,
+        72,
+        119
+      ]
+    },
+    {
+      "slot": 243,
+      "alternate": true,
+      "atlas_index": 235,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 16.484,
+      "sha256": "653c7d6699bd88e821d8862b1296a9c381fc29800ddcdca632f9136374805e8f",
+      "alpha_bounds": [
+        18,
+        29,
+        73,
+        120
+      ]
+    },
+    {
+      "slot": 244,
+      "alternate": true,
+      "atlas_index": 236,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 20.72,
+      "sha256": "06999b4f5a26d248e5111c99811caebf8f3f68b8aa2c6ff7aed36c98497e60c6",
+      "alpha_bounds": [
+        20,
+        33,
+        81,
+        119
+      ]
+    },
+    {
+      "slot": 245,
+      "alternate": true,
+      "atlas_index": 237,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 15.362,
+      "sha256": "ee6f842ad04bf3973d4228577ca7e60f5571d3dffda558de8bf5d4ed5dc0234e",
+      "alpha_bounds": [
+        17,
+        19,
+        72,
+        123
+      ]
+    },
+    {
+      "slot": 246,
+      "alternate": true,
+      "atlas_index": 238,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 14.807,
+      "sha256": "0ad6c3e8bfd2bde773faf651ba49c8ab21ecba657aca452eb28baa5b2c810ad8",
+      "alpha_bounds": [
+        9,
+        32,
+        71,
+        124
+      ]
+    },
+    {
+      "slot": 247,
+      "alternate": true,
+      "atlas_index": 239,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 16.21,
+      "sha256": "68a2096b84341ad7669fa7c62f9e01fb6a49acf47b3f6996f3ede754b325b213",
+      "alpha_bounds": [
+        19,
+        32,
+        78,
+        119
+      ]
+    },
+    {
+      "slot": 248,
+      "alternate": false,
+      "atlas_index": 240,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 16.286,
+      "sha256": "ffaa5e15f4a36196cd2d0c6d5058b9a6dcce520b63e35045de0a402c8b167e61",
+      "alpha_bounds": [
+        10,
+        33,
+        73,
+        120
+      ]
+    },
+    {
+      "slot": 249,
+      "alternate": false,
+      "atlas_index": 241,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 18.758,
+      "sha256": "ad5ca7caa7a141ad174a2e5a3ea770fed14a5ced979b14ad5b58fb1d11506ecb",
+      "alpha_bounds": [
+        20,
+        34,
+        70,
+        121
+      ]
+    },
+    {
+      "slot": 250,
+      "alternate": false,
+      "atlas_index": 242,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 16.003,
+      "sha256": "1b5f970b0caccd0c572bab6829568c61e94c5b78656da144cbeeebbb9ba16f8a",
+      "alpha_bounds": [
+        19,
+        34,
+        72,
+        119
+      ]
+    },
+    {
+      "slot": 251,
+      "alternate": false,
+      "atlas_index": 243,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 12.976,
+      "sha256": "4e701c7d0e17e18616655ce7034c08f663266a4f476bbcdfe191d38820982111",
+      "alpha_bounds": [
+        17,
+        34,
+        72,
+        119
+      ]
+    },
+    {
+      "slot": 252,
+      "alternate": false,
+      "atlas_index": 244,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 16.628,
+      "sha256": "28da2e6c7b221d5313186997251295449e809bdea80cab605c368b370ca4a06e",
+      "alpha_bounds": [
+        21,
+        33,
+        83,
+        119
+      ]
+    },
+    {
+      "slot": 253,
+      "alternate": false,
+      "atlas_index": 245,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 12.083,
+      "sha256": "5d5e495cc3a61f4d2bd9d5063c4e7339d1f8b67cb6fc0612101a9c1a3785a525",
+      "alpha_bounds": [
+        23,
+        32,
+        70,
+        120
+      ]
+    },
+    {
+      "slot": 254,
+      "alternate": false,
+      "atlas_index": 246,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 11.878,
+      "sha256": "098806b5748f6fe264f98797979f21e897555493f2d97e14cabe0cc90e244e71",
+      "alpha_bounds": [
+        20,
+        31,
+        75,
+        125
+      ]
+    },
+    {
+      "slot": 255,
+      "alternate": false,
+      "atlas_index": 247,
+      "translation": [
+        0,
+        1
+      ],
+      "matching_error": 13.308,
+      "sha256": "baa11e1955983df11424a929a3e676232c702e49ff0ae6293ef2b0379cd7a1b7",
+      "alpha_bounds": [
+        19,
+        32,
+        75,
+        119
+      ]
+    },
+    {
+      "slot": 248,
+      "alternate": true,
+      "atlas_index": 248,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 12.737,
+      "sha256": "68615a2d0efdb4abd0afd562acb2872bd9b3eb526c2521c91a7ed828d4778a0f",
+      "alpha_bounds": [
+        10,
+        33,
+        71,
+        121
+      ]
+    },
+    {
+      "slot": 249,
+      "alternate": true,
+      "atlas_index": 249,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 14.055,
+      "sha256": "2f848174e6e2ee054972e41dfc32865b4a7460fce2778d8b51e16fc8b51d7580",
+      "alpha_bounds": [
+        20,
+        28,
+        69,
+        121
+      ]
+    },
+    {
+      "slot": 250,
+      "alternate": true,
+      "atlas_index": 250,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 13.939,
+      "sha256": "6c05953adb55f77cd955c19647008bb38eadcf87cb1eeddb689545e07677b12b",
+      "alpha_bounds": [
+        19,
+        34,
+        73,
+        120
+      ]
+    },
+    {
+      "slot": 251,
+      "alternate": true,
+      "atlas_index": 251,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 12.564,
+      "sha256": "68b8f53fece70adac3074a0c071f82d94b644c99b2369a44ea5d8df9ac18d45b",
+      "alpha_bounds": [
+        17,
+        30,
+        74,
+        118
+      ]
+    },
+    {
+      "slot": 252,
+      "alternate": true,
+      "atlas_index": 252,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 16.923,
+      "sha256": "b3d61e28d96ff8bb337ec63c41dd66e58c62a05ac7a0bf641eb51589de3b74bd",
+      "alpha_bounds": [
+        19,
+        31,
+        102,
+        119
+      ]
+    },
+    {
+      "slot": 253,
+      "alternate": true,
+      "atlas_index": 253,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 16.291,
+      "sha256": "f862c67bea0233a4d68bc17bb3f15df0af6a1605899dfb83a636e9425d8d54b3",
+      "alpha_bounds": [
+        23,
+        26,
+        70,
+        120
+      ]
+    },
+    {
+      "slot": 254,
+      "alternate": true,
+      "atlas_index": 254,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 13.955,
+      "sha256": "01edbfa6e05d20731130a805505c1f2c71186074177e2d1ab51143eb8ffcc861",
+      "alpha_bounds": [
+        21,
+        31,
+        73,
+        125
+      ]
+    },
+    {
+      "slot": 255,
+      "alternate": true,
+      "atlas_index": 255,
+      "translation": [
+        0,
+        0
+      ],
+      "matching_error": 12.396,
+      "sha256": "525b603b7cc2237baf871a0d8f6e6eb1d43b54c6a91b28bef8249af7137c0f22",
+      "alpha_bounds": [
+        19,
+        31,
+        75,
+        119
+      ]
+    }
+  ],
+  "frame_count": 256,
+  "native_loop_ms": 1600,
+  "canvas": [
+    110,
+    146
+  ],
+  "pivot_pixels_top": [
+    46,
+    112
+  ],
+  "ppu": 64,
+  "atlas_size": [
+    1760,
+    2336
+  ],
+  "source_prop_revision": "approved carry R3",
+  "source_native_pose_edited": false,
+  "team_mask": "Original worker channels preserved outside replacement; steel team weight zero; native G ramp extended",
+  "shadow": "Coherent original native carry shadow retained; no additional ground shadow pasted",
+  "limitations": "2D pose-aware composition, not a geometric arm collision proof",
+  "coverage": "All eight directions, 16 primary and 16 intermediate frames per direction reviewed; repaired lower shield-removal gaps. All atlas cells/masks/pivots and clear canvas margins checked. No live rendering test.",
+  "atlas_sha256": "442cee78f88d28c2dceaf4fed44c079ec2c3fabd8e11cae4491140e66342f900",
+  "mask_sha256": "0233d5f27b36964490da983eef3022bce61e8aefa27970b81eb0a2d662d7dd90"
+}

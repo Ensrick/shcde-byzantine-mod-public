@@ -1,0 +1,81 @@
+{
+  "status": "Review candidate; no game or atlas changes",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour.blend",
+  "source_sha256": "cd989efeaa02505c8d46a3909f7a2f85dfe4257814af3900a295b18d99b92c96",
+  "r1_blend_sha256": "068046dcac2888cf9e28eed067a5873b05ff12d1a9b823a84ad4566780ee3df9",
+  "chest_mesh_uv_sha256_before_after": "1e02f0841c9af5de3f0c167c05ecb6a1dddf48451302054f3bb01bfd6b98d7f6",
+  "chest_unchanged": true,
+  "added_donor_components": [
+    3,
+    4
+  ],
+  "parts": [
+    {
+      "name": "Medium_Armour_Nordwar_Chest_Only",
+      "vertices": 627,
+      "faces": 1039
+    },
+    {
+      "name": "Medium_Armour_Shoulder_Right",
+      "vertices": 181,
+      "faces": 323
+    },
+    {
+      "name": "Medium_Armour_Shoulder_Left",
+      "vertices": 186,
+      "faces": 329
+    }
+  ],
+  "material_policy": "Original donor shaders and packed images, unchanged UVs; no recolor",
+  "carry_orientation": "Neck forward; original front panel outward at left hip; shoulder width vertical",
+  "carry_matrix": [
+    [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "anchor_source_xyz": [
+    0.0,
+    0.019999999552965164,
+    1.2000000476837158
+  ],
+  "facings": [
+    "right-back",
+    "right",
+    "right-front",
+    "front",
+    "left-front",
+    "left",
+    "left-back",
+    "back"
+  ],
+  "camera_azimuth_equivalents": [
+    -135,
+    -90,
+    -45,
+    0,
+    45,
+    90,
+    135,
+    180
+  ],
+  "camera_elevation_deg": 30,
+  "px_per_m": 57.37,
+  "lighting": "native-v7 from C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\sprites\\sprite_config.json",
+  "cycles_samples": 64,
+  "denoise": false,
+  "ground_shadow": "None on isolated prop",
+  "coverage": "3 upright fit views; 8 sideways detail views and 8 native-size views",
+  "not_yet_verified": "Author acceptance, animated carry fit, runtime atlas replacement"
+}
