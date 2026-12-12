@@ -8,7 +8,7 @@ namespace ByzantineOrdnance
 {
     [BepInPlugin("ByzantineOrdnance", "Byzantine Imperial Arsenal", "0.1.0")]
     [BepInDependency("000shcdese")]
-    [BepInDependency("ByzantineSdk")]
+    [BepInDependency("byzantine.sdk")]
     [BepInDependency("ByzantineUnits")]
     public sealed class OrdnancePlugin : BaseUnityPlugin
     {
