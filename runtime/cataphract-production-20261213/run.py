@@ -64,7 +64,7 @@ def make_job():
     # commit cap | kill on close | priority class | affinity
     limits.basic.flags = 0x200 | 0x2000 | 0x20 | 0x10
     limits.basic.priority = 0x4000
-    limits.basic.affinity = 0xF000 if os.cpu_count() >= 16 else 0x3
+    limits.basic.affinity = 0x5000 if os.cpu_count() >= 16 else 0x3
     limits.job_limit = JOB_BYTES
     if not job or not k32.SetInformationJobObject(job, 9, ctypes.byref(limits), ctypes.sizeof(limits)):
         raise ctypes.WinError(ctypes.get_last_error())
@@ -124,7 +124,7 @@ def attempt(action, ref, frames, extra):
     run.mkdir(parents=True)
     env = dict(os.environ, CAT_JOB_BYTES=str(JOB_BYTES), OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='2',
                PYTHONDONTWRITEBYTECODE='1', TEMP=str(run), TMP=str(run))
-    command = [BLENDER, '--background', '--factory-startup', '-t', '4', '--python-exit-code', '1',
+    command = [BLENDER, '--background', '--factory-startup', '-t', '2', '--python-exit-code', '1',
                '--python', str(HERE / 'worker.py'), '--', '--action', action, '--bank', str(BANK),
                '--run', str(run), '--source-ref', ref, '--max-frames', str(frames), *extra]
     job = make_job()
