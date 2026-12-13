@@ -18,6 +18,7 @@ def main():
     parser.add_argument('--only', action='append', metavar='ARMOUR_WEAPON_ACTION')
     parser.add_argument('--team-aov', action='store_true', help='Use the qualified same-render mask path.')
     parser.add_argument('--core', action='store_true', help='Render the lightweight scale kit with both weapons at the core frame schedule.')
+    parser.add_argument('--lamellar', action='store_true', help='With --core, also render the lamellar kit (the second armour variant).')
     parser.add_argument('--max-new', type=int, help='Stop after packing this many missing tracks.')
     args = parser.parse_args()
     work = args.work.resolve(strict=True)
@@ -28,7 +29,7 @@ def main():
     folder = work / 'art'
     folder.mkdir(exist_ok=True)
     selected = set(args.only or ())
-    catalogue = tracks(args.core)
+    catalogue = tracks(args.core, args.lamellar)
     if selected - {'_'.join(row) for row in catalogue}:
         parser.error('Unknown target track.')
     if args.max_new is not None and args.max_new < 1:

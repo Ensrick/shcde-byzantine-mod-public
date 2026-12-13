@@ -18,11 +18,11 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def tracks(core=False):
+def tracks(core=False, lamellar=False):
     actions = ('idle', 'attentive', 'walk', 'gallop', 'melee', 'death', 'arrow_death')
     actions += tuple(f'{mode}_{aim}_upper' for mode in ('standing', 'riding') for aim in range(8))
     actions += ('standing_0_lower', 'riding_0_lower')
-    return [(armour, weapon, action) for armour in (('scale',) if core else ('scale', 'lamellar'))
+    return [(armour, weapon, action) for armour in (('scale',) if core and not lamellar else ('scale', 'lamellar'))
             for weapon in ('saber', 'lance') for action in actions]
 
 

@@ -8,11 +8,11 @@ from pathlib import Path
 from pack_sprites import digest, tracks, verified_track
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--repo',required=True);p.add_argument('--audio-repo',required=True);p.add_argument('--game',required=True);p.add_argument('--out',required=True);p.add_argument('--ref',required=True);p.add_argument('--art',required=True);p.add_argument('--dotnet',default='dotnet');p.add_argument('--core',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--repo',required=True);p.add_argument('--audio-repo',required=True);p.add_argument('--game',required=True);p.add_argument('--out',required=True);p.add_argument('--ref',required=True);p.add_argument('--art',required=True);p.add_argument('--dotnet',default='dotnet');p.add_argument('--core',action='store_true');p.add_argument('--lamellar',action='store_true');a=p.parse_args()
     repo=Path(a.repo).resolve();audio=Path(a.audio_repo).resolve();game=Path(a.game).resolve();out=Path(a.out).resolve()
     art_inputs=Path(a.art).resolve()
     source_tracks = {}
-    for armour, weapon, action in tracks(a.core):
+    for armour, weapon, action in tracks(a.core, a.lamellar):
         track = f'{armour}_{weapon}_{action}'
         src = art_inputs / track
         if not (src / 'receipt.json').is_file():

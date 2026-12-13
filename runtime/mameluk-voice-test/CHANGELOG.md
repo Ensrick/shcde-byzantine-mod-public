@@ -1,3 +1,13 @@
+## 0.2.2 (2026-12-13)
+
+- Map Editor: the Mameluk is now a tile on the Arabian troop tab, right of the
+  stock Arabian units, with his portrait and the stock tile style. The separate
+  "Place Mameluk" button is gone. Placement and saved identities are unchanged.
+- Add the lamellar armour as the second visual variant. Until now only the scale
+  kit was exported, so every rider who rolled lamellar was drawn in scale.
+  `export_bank.py --core --lamellar` and `release.py --core --lamellar` render
+  and ship both kits.
+
 ## 0.2.1 (2026-12-09)
 
 - Fit the Mameluk and the seven ordinary recruits into an eight-bay Arabian

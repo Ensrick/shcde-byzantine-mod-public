@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace MamelukVoiceTest
 {
-    [BepInPlugin("MamelukVoiceTest","Mameluk cavalry","0.2.1")]
+    [BepInPlugin("MamelukVoiceTest","Mameluk cavalry","0.2.2")]
     [BepInDependency("000shcdese","2.14.3")]
     [BepInDependency("byzantine.sdk")]
     [BepInDependency("APIShared_Serp","0.73.4")]
