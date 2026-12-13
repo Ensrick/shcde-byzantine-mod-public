@@ -54,6 +54,14 @@ def acquire():
     return True
 
 
+def remove_tree(path):
+    # Git writes its objects read-only, and Windows refuses to delete read-only files.
+    def writable(function, item, _error):
+        os.chmod(item, 0o700)
+        function(item)
+    shutil.rmtree(path, onexc=writable)
+
+
 def console_python():
     # pyw.exe runs pythonw.exe; its sibling python.exe started with CREATE_NO_WINDOW
     # owns one hidden console, so no child process can open a window.
@@ -90,7 +98,7 @@ def remove_nightly(path, keep):
     store = (path / 'mirror.git' / 'objects').resolve()
     if any(target == store or target.is_relative_to(path) for target in linked_targets()) or has_links(path):
         return False
-    shutil.rmtree(path)
+    remove_tree(path)
     return True
 
 
@@ -146,7 +154,7 @@ def main():
         # previous nightly mirrors; older nightly ones go once nothing borrows from them.
         source = work.with_name(work.name + '-source.git')
         if source.is_dir() and not has_links(source):
-            shutil.rmtree(source)
+            remove_tree(source)
         current = json.loads(LATEST.read_text(encoding='utf-8'))['prepared']
         keep = {current, baseline.name}
         status['removed'] = [path.name for path in sorted(BASE.glob('*-nightly*')) if remove_nightly(path, keep)]
