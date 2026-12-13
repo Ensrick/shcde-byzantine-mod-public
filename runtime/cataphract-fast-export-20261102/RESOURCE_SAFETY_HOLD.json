@@ -1,137 +1,14 @@
 {
   "schema": "cat-export-resource-safety-hold/1",
-  "active": true,
-  "recordedUtc": "2026-11-06T17:12:12.244880+00:00",
-  "authoritySource": "9503da12024435e8665f4d08086d9527d7fa5ab8",
-  "runtimeSourceRef": "9503da12024435e8665f4d08086d9527d7fa5ab8",
-  "actorSourceRef": "9503da12024435e8665f4d08086d9527d7fa5ab8",
-  "reason": "MatchedpostDG repeat setup native170012 closed; fullQA170803 FAILED/CLOSED at existing numeric gates: origins/alpha/shadows exact, TEAM7halfULPs/depth7279codes<=1mm,972RGBbytesmax16/24maskbytesmax62. No renderer/compositor/gate correction promoted; only bounded CPU source/file diagnostics may continue. No installation/full45 credit.",
+  "active": false,
+  "recordedUtc": "2026-12-13T16:30:00+00:00",
+  "reason": "Author decision 2026-12-13: hold lifted; Claude takes the Cataphract export over from Codex and may render at any time, including while the PC is in use.",
+  "releasedScope": "runtime/cataphract-production-20261213/run.py only. One Blender at a time, start at 9.8 GiB free RAM, soft stop below 6 GiB or when a game opens, hard stop below 4.5 GiB, 10 GiB Job commit cap.",
+  "previousHold": {
+    "commit": "HEAD before this change",
+    "recordedUtc": "2026-11-06T17:12:12.244880+00:00",
+    "sha256": "099d19840ebb5b6b6cd23980d218a231be1462db90b318dcc9773573b0b55381"
+  },
   "incident": "incidents/20261104-desktop-freeze/README.md",
-  "actualPhase0BankDiagnostic": true,
-  "cpuQaMemory": {
-    "schema": "cat-bounded-cpu-qa-memory/1",
-    "enabled": true,
-    "policySha256": "3ef467ead2a95ed6561014148def6a1f8a9e76ee2ec29edc81245f1b0ce71eea"
-  },
-  "qualityCase": {
-    "recipeId": "lance-walk-phase0-bank",
-    "sha256": "6f8b515ee946ed05da37698f328a436f3d6948953c5eb07843907841a31a6cae"
-  },
-  "installed": false,
-  "workEnvelope": {
-    "schema": "cat-actor-composition-qa/1",
-    "stage": "actor-composition-qa",
-    "maxJobBytes": 536870912,
-    "maxResidentBytes": 536870912,
-    "maxTimeoutSeconds": 75,
-    "blenderThreads": 1,
-    "allowedWorkers": [
-      {
-        "path": "runtime/cataphract-fast-export-20261102/composition_quality_probe.py",
-        "sha256": "61f1e87c847a881bd51db886238a656c88e635005f00382044a909e4d31c551f"
-      }
-    ]
-  },
-  "evidence": {
-    "actorLaunch": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\adaptive_export_original_20261106T170012Z\\LAUNCH.json",
-      "bytes": 44570,
-      "sha256": "bb6c7d4187fb4e579041335cfe8a7121c97464c4125ffecf62c60e7caac9533b"
-    },
-    "actorOutcome": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\adaptive_export_original_20261106T170012Z\\OUTCOME.json",
-      "bytes": 75,
-      "sha256": "05f284ef2d4d43a257dce10e5ff499a58dd5cb7e14a839417aec19040cda6f92"
-    },
-    "actorQueue": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\adaptive_export_original_20261106T170012Z\\queue\\RESULT.json",
-      "bytes": 4463,
-      "sha256": "cb797c66c38728bb543d34a4951f51a5c5db7360229d1d0ffb3bb3d3fb1f43d8"
-    },
-    "actorProof": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\adaptive_export_original_20261106T170012Z\\queue\\attempt_0001\\CLOSED_FAST_CHECKPOINT.json",
-      "bytes": 15924,
-      "sha256": "db1271bb4029b9ee490ef4a723028f4fb1a039807f73aa024f37e9181dece814"
-    },
-    "actorSupervision": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\adaptive_export_original_20261106T170012Z\\queue\\attempt_0001\\SUPERVISION.json",
-      "bytes": 58509,
-      "sha256": "21b9cd88e6a1da87319fcdf6f5382df78bdfb03ba7b10b1d78699362b93fe41b"
-    },
-    "actorPolicy": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\adaptive_export_original_20261106T170012Z\\queue\\attempt_0001\\worker\\POLICY.json",
-      "bytes": 54741,
-      "sha256": "67488c7904d8709acfb719e017ba0c79117ce68c8ea7ffc60a9f184795f69ecd"
-    },
-    "actorEnd": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\adaptive_export_original_20261106T170012Z\\queue\\attempt_0001\\worker\\END.json",
-      "bytes": 102877,
-      "sha256": "1cff57cd6bc2a6767522ea7661c1adb6c6b4b29eaa4c3b666e948eacb4741ecc"
-    },
-    "qualityController": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\cpu_qa_memory_source\\run_composition_quality_cpu.py",
-      "bytes": 18426,
-      "sha256": "5d8f7ae72410ff22bdc861b963eccea8157902525193a3c9f3371ed89849d4a0"
-    },
-    "qualityAdapter": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\cataphract-fast-export-20261102\\actual_phase_quality.py",
-      "bytes": 34513,
-      "sha256": "f69374e62c8dd54fd436761661c068e322389d275868b3eaec687c3d07579a2d"
-    },
-    "productionComparator": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\cataphract-low-memory-pilot-20261029\\comparison\\bin\\Release\\net9.0\\Comparator.dll",
-      "bytes": 109568,
-      "sha256": "6d64b96ecfd58b6e46ba0ecb18df580b78fa0f1a57a76d3048f403351949c562"
-    },
-    "postDgPublication": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\POST_DG_SOURCE_PUBLICATION.json",
-      "bytes": 589,
-      "sha256": "10505d9d2c1ef17c14d9811c56cf92f4bf0890671c75a7f445a07b02edadef39"
-    },
-    "postDgCanonicalTests": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\POST_DG_CANONICAL_TESTS.json",
-      "bytes": 79258,
-      "sha256": "543bf3b3f79b5eadbae4acfe2b33091b660acc2c699f98b74731d0674271d341"
-    },
-    "original2miPublication": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\ORIGINAL_2MI_SOURCE_PUBLICATION.json",
-      "bytes": 2608,
-      "sha256": "6741e9dd0570e063efe205de76ab2dc512c1ac2abd830a372f4ac9e7f5d619ad"
-    },
-    "original2miCanonicalTests": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\root\\ORIGINAL_2MI_CANONICAL_TESTS.json",
-      "bytes": 80551,
-      "sha256": "9ae7f19bcb901116430a881ab3150ed2e3afba167e43bb10d5792e100e40885a"
-    },
-    "originalModeQualityPeer": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\actual_original_groups_quality_source\\peer_review\\SOURCE_REVIEW.json",
-      "bytes": 7350,
-      "sha256": "e398b56866166a3fc5a7454ee7bb8ccc56eccefe3bd0a70bdee7b40af79f0de3"
-    },
-    "qualityPreflight": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\original_setup_170012_quality_source\\PREFLIGHT.json",
-      "bytes": 43213,
-      "sha256": "03c5cfcce1a2c5ab728515a1e2222d98255facc3769747c1707c1053ea4979f1"
-    }
-  },
-  "limitations": [
-    "Finite freshphase0 quality only; no full17action/1504phase/under45minute/bank/game/install/author acceptance."
-  ],
-  "closedRunEvidence": {
-    "supervision": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T170803Z\\SUPERVISION.json",
-      "bytes": 14257,
-      "sha256": "15a16eef0b26cb22e8a601fe710f56e657b6e018439ed406c7d9e99f599cdb3a"
-    },
-    "comparison": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T170803Z\\numeric\\COMPARISON.json",
-      "bytes": 5785,
-      "sha256": "4996d3b4f8c4b801b2514cd9c99d1e51519411c9e0c6707cdba9eb2111a26394"
-    },
-    "right": {
-      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\cataphract-fast-export-20261102\\composition_quality_20261106T170803Z\\numeric\\right\\manifest.json",
-      "bytes": 166053,
-      "sha256": "2f31a1d24727b06c68be13bf41a057645f86b068b2521a858054d440f32f760d"
-    }
-  }
+  "installed": false
 }
