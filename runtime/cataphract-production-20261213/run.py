@@ -77,10 +77,10 @@ def peak(job):
     return limits.peak_job
 
 
-def running_game():
+def running(names):
     out = subprocess.run(['tasklist', '/fo', 'csv', '/nh'], capture_output=True, text=True, errors='replace',
                          creationflags=subprocess.CREATE_NO_WINDOW).stdout.lower()
-    return next((name for name in GAMES if '"' + name + '"' in out), None)
+    return next((name for name in names if '"' + name + '"' in out), None)
 
 
 def say(text):
@@ -107,8 +107,8 @@ def wait_for_room():
         if (BANK / 'STOP').exists():
             return False
         free, commit = memory()
-        game = running_game()
-        reason = ('game open: ' + game) if game else (
+        busy = running(sorted(GAMES) + ['blender.exe'])
+        reason = (busy + ' is open') if busy else (
             'waiting for memory' if free < START_FREE or commit < JOB_BYTES + COMMIT_FREE else None)
         if reason is None:
             return True
@@ -141,7 +141,7 @@ def attempt(action, ref, frames, extra):
                 lowest = min(lowest, free)
                 now = time.monotonic()
                 if now - checked > 5:
-                    checked, game = now, running_game()
+                    checked, game = now, running(GAMES)
                     status(state='RENDERING', action=action, run=run.name, free_bytes=free, lowest_bytes=lowest,
                            stopping=reason)
                 if free < HARD_FREE or commit < 4 * GIB:
