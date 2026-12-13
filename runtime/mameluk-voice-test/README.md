@@ -1,6 +1,7 @@
 # Mameluk cavalry
 
-Version 0.2.1 adds the Mameluk in the Arabian tent's eighth slot. See the
+Version 0.2.2 has the Mameluk in the Arabian tent's eighth slot and on the editor's
+Arabian troop tab, with saber or lance and scale or lamellar armour. See the
 [current installation and verification record](TENT_INTEGRATION.md).
 
 ## Earlier editor voice prototype

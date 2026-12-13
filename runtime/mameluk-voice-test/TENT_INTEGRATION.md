@@ -1,6 +1,25 @@
-# Arabian tent candidate, December 9, 2026
+# Arabian tent and editor integration
 
-**Core build 0.2.1 installed locally. Silent graphics startup passed.**
+**0.2.2 installed locally December 13, 2026. Silent startup and paid skirmish passed. Author check pending.**
+
+Each Mameluk draws a saber or lance and scale or lamellar armour. 0.2.1 shipped only
+the scale art, so every lamellar draw fell back to scale. 0.2.2 adds the 50 lamellar
+tracks (100 in total) and moves the editor button to a tile on the Arabian troop tab.
+
+- Source `1d6a274ac77b88c5c23814f39e5f319ceb12ea9d`, installed DLL
+  `3d15fad10dfc144fe8f6e5095086a34b0f253319a523442121bf0b3b582c9421`.
+- Offline qualification passed. Whole-install ABI: 34 assemblies, 34 existing warnings.
+- `live-022-graphics/run-20261213-083522`: graphics startup PASS, sprites loaded, tile attached.
+- `live-022-paid/run-20261213-083721`: S5 PASS on the full build, one 240-gold hire with
+  the exact recruit voice route. Batch mode, so no sprites were drawn.
+- Rollback receipt: `live-022-install/20261213-083409.json` under the Mameluk core work folder.
+
+Not yet shown: lamellar riders drawn in a match, the tile's position and placement by
+click, and audible speech.
+
+# Earlier record: 0.2.1, December 9, 2026
+
+Core build 0.2.1 was installed locally and passed silent graphics startup.
 
 The Steam install received the 50 verified animation tracks, eight-bay panel,
 portrait and runtime at 5:05 PM Central on December 9. The build uses the scale
