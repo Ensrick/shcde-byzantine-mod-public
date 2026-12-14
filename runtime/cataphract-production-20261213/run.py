@@ -219,9 +219,9 @@ def main():
                 return 0 if result['exit_code'] == 0 else 1
             if result['exit_code'] and result['reason'] is None:
                 failures = failures + 1 if done_frames(name) == before else 1
-                if failures >= 2:  # The same frame failed twice: needs a look, not a retry loop.
+                if failures >= 3:  # The same frame failed three times: needs a look, not a retry loop.
                     status(state='FAILED', action=name, run=result)
-                    say(f'{name} failed twice without progress; stopped')
+                    say(f'{name} failed three times without progress; stopped')
                     return 1
             else:
                 failures = 0
