@@ -1,7 +1,9 @@
 # Cataphract variant render, production runner
 
-Author decision 2026-12-13: the render hold is lifted, rendering may run while the
-PC is in use, and Claude owns this export (it was Codex's).
+Author decision 2026-12-13: the render hold is lifted and Claude owns this export (it was
+Codex's). Since the machine rule of 2026-12-14 (global CLAUDE.md, CPU and RAM limits) it runs
+only while the author is away from the PC (15 minutes without input), through
+`repos/.machine-limits/limits.py`, and ends within 40 seconds when they return.
 
 `run.py` renders the 17 actions of `art/cataphract/production/full_variants_20261028/inputs.json`
 (1,504 frames, 80 streams each) into `_work/cataphract-full-variants-20261028/production_20261213`.
