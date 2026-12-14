@@ -37,6 +37,27 @@ class DeathCanvas(dict):
         super().update(copy.deepcopy(DEATH_CANVAS))
 
 
+# Walk and canter show cloth-simulated copies of the two large horse armour pieces. The variant
+# code knows only the original names, so those copies stayed steel scale on every look.
+MOVING_ARMOUR = {'R50_Physics_' + name: name
+                 for name in ('Cataphract_R6_Front_Quarter_Armor', 'Cataphract_R7_Hind_Quarter_Armor')}
+
+
+def cover_moving_armour(loadout):
+    """Give the simulated pieces the same style and finish as the pieces they stand in for."""
+    start = loadout.Session.__init__
+
+    def init(self, *args, **kwargs):
+        start(self, *args, **kwargs)
+        present = [name for name in MOVING_ARMOUR if any(o.name == name for o in self.objects)]
+        need(bool(present) == (self.item['original_action'] in ('walk', 'lance_walk', 'canter')),
+             'Unexpected simulated armour in this scene')
+        for name in present:
+            self.horse_lamellar_materials[name] = self.horse_lamellar_materials[MOVING_ARMOUR[name]]
+    loadout.Session.__init__ = init
+    loadout.HORSE_ARMOR.extend(MOVING_ARMOUR)
+
+
 def need(ok, message):
     if not ok:
         raise RuntimeError(message)
@@ -172,6 +193,7 @@ def main():
             value['canvas'] = DeathCanvas(value['canvas'])
         return value
 
+    cover_moving_armour(loadout)
     with hashes():
         loadout.n.read = read_config
         try:
@@ -253,7 +275,7 @@ def main():
         banks = [writer.finish(total * 8) for writer in writers.values()]
         save(folder / 'receipt.json', dict(guard, status='CLOSED_NATIVE_PART_BANK_AUTHOR_GAME_REVIEW_PENDING',
              partial=False, producer=recipe, banks=banks, slots=total * 8, phases=total,
-             segments=progress['segments'], exporter='runtime/cataphract-production-20261213/worker.py',
+             segments=progress['segments'], moving_armour_styled=True, exporter='runtime/cataphract-production-20261213/worker.py',
              team_source='Native PBR shader-authored team AOV / native constant coverage; PBR opacity',
              shadow_source='Native posed triangles, first-test quantization, shared native raster service'))
         progress['complete'] = True
