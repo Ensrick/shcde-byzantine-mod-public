@@ -5,7 +5,8 @@ py -3 run.py --ref <commit> [--only ACTION] [--max-frames N] [--once]
 Author decision 2026-12-13: hold released, may render while the PC is in use.
 Desktop protection: below-normal priority on two cores, a commit cap on the Job,
 start only with 9.8 GiB physical RAM free, soft stop (finish the frame, close
-cleanly) below 6 GiB or when the game starts, immediate stop below 4.5 GiB.
+cleanly) below 6 GiB or when the game starts, immediate stop below 4.5 GiB. With a
+game open: immediate stop below 6 GiB, and 40 seconds at most for the soft stop.
 Create <bank>/STOP to stop by hand. Restarting resumes from the last saved frame.
 """
 import argparse, ctypes, json, os, subprocess, sys, time
@@ -22,6 +23,7 @@ GIB = 2**30
 START_FREE, SOFT_FREE, HARD_FREE, COMMIT_FREE = 9.8 * GIB, 6 * GIB, 4.5 * GIB, 8 * GIB
 JOB_BYTES = 10 * GIB
 QUIET_SECONDS = 180  # Games that open and close in a row would end each run while it loads.
+GAME_GRACE_SECONDS = 40  # Finished frames are already saved; closing Blender can hold its memory for longer.
 GAMES = {'stronghold crusader definitive edition.exe', 'skyrimse.exe', 'k2.exe'}
 k32 = ctypes.WinDLL('kernel32', use_last_error=True)
 
@@ -133,7 +135,7 @@ def attempt(action, ref, frames, extra):
                '--python', str(HERE / 'worker.py'), '--', '--action', action, '--bank', str(BANK),
                '--run', str(run), '--source-ref', ref, '--max-frames', str(frames), *extra]
     job = make_job()
-    started, reason, lowest, checked, game = time.monotonic(), None, 1 << 62, 0., None
+    started, reason, lowest, checked, game, opened = time.monotonic(), None, 1 << 62, 0., None, None
     with (run / 'worker.log').open('wb') as output:
         child = subprocess.Popen(command, cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=output,
                                  stderr=subprocess.STDOUT,
@@ -147,8 +149,13 @@ def attempt(action, ref, frames, extra):
                 now = time.monotonic()
                 if now - checked > 5:
                     checked, game = now, running(GAMES)
+                    opened = (opened or now) if game else None
                     status(state='RENDERING', action=action, run=run.name, free_bytes=free, lowest_bytes=lowest,
                            stopping=reason)
+                if opened and (free < SOFT_FREE or now - opened > GAME_GRACE_SECONDS):
+                    reason = 'game opened, ended at once'
+                    child.kill()
+                    break
                 if free < HARD_FREE or commit < 4 * GIB:
                     reason = 'hard memory stop'
                     child.kill()
