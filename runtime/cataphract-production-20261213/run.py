@@ -21,6 +21,7 @@ BLENDER = 'C:/Program Files/Blender Foundation/Blender 4.4/blender.exe'
 GIB = 2**30
 START_FREE, SOFT_FREE, HARD_FREE, COMMIT_FREE = 9.8 * GIB, 6 * GIB, 4.5 * GIB, 8 * GIB
 JOB_BYTES = 10 * GIB
+QUIET_SECONDS = 180  # Games that open and close in a row would end each run while it loads.
 GAMES = {'stronghold crusader definitive edition.exe', 'skyrimse.exe', 'k2.exe'}
 k32 = ctypes.WinDLL('kernel32', use_last_error=True)
 
@@ -102,7 +103,7 @@ def status(**value):
 
 
 def wait_for_room():
-    told = None
+    told, closed = None, None
     while True:
         if (BANK / 'STOP').exists():
             return False
@@ -110,6 +111,10 @@ def wait_for_room():
         busy = running(sorted(GAMES) + ['blender.exe'])
         reason = (busy + ' is open') if busy else (
             'waiting for memory' if free < START_FREE or commit < JOB_BYTES + COMMIT_FREE else None)
+        if busy in GAMES:
+            closed = time.monotonic()
+        elif reason is None and closed is not None and time.monotonic() - closed < QUIET_SECONDS:
+            reason = 'a game just closed, waiting three minutes'
         if reason is None:
             return True
         status(state='WAITING', reason=reason, free_bytes=free)
