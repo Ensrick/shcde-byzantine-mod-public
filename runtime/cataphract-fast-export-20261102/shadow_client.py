@@ -56,11 +56,11 @@ class ShadowClient:
     Inputs must remain unchanged until this synchronous method returns.
     """
 
-    def __init__(self, python, dll, build_manifest, workdir, *, max_dimension=512,
+    def __init__(self, python, dll, build_manifest, workdir, *, max_dimension=640,
                  max_job_bytes=MAX_JOB_BYTES, timeout=30):
         self.protocol = _protocol()
         self.runtime = self.protocol.runtime_spec()
-        self.max_dimension = _positive_integer(max_dimension, "max_dimension", 512)
+        self.max_dimension = _positive_integer(max_dimension, "max_dimension", 640)
         self.max_job_bytes = _positive_integer(max_job_bytes, "max_job_bytes", (1 << 63)-1)
         if (isinstance(timeout, bool) or not isinstance(timeout, (int, float))
                 or not math.isfinite(timeout) or not 0 < timeout <= 120):

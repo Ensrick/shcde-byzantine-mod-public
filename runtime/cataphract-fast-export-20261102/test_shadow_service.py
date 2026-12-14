@@ -54,7 +54,7 @@ class StreamTests(unittest.TestCase):
                 if self.tell()>=self.limit:self.fail_read=True;raise AssertionError("Body read before complete validation")
                 return super().readinto(view)
         headers=[(b"BAD!",1,0,1,16,16,1,36),(b"SHQ1",2,0,1,16,16,1,36),
-            (b"SHQ1",1,1,1,16,16,1,36),(b"SHQ1",1,0,1,513,16,1,36),
+            (b"SHQ1",1,1,1,16,16,1,36),(b"SHQ1",1,0,1,641,16,1,36),
             (b"SHQ1",1,0,1,16,16,1025,36),(b"SHQ1",1,0,1,16,16,1,2**63)]
         for header in headers:
             stream=Count(service.REQUEST.pack(*header));stream.limit=service.REQUEST.size

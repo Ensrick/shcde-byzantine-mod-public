@@ -2,7 +2,7 @@
 
 python compare.py ACTION FRAME [FRAME ...] --sheet out.png
 """
-import argparse, struct, sys
+import argparse, struct, sys, zlib
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -14,7 +14,10 @@ from native_packet_read import decode
 from run import BANK
 from seed import OLD
 
-CANVAS = 768  # Packets are stored at twice the 384 pixel sprite canvas.
+CANVAS = 768  # Packets are twice the 384 pixel sprite canvas; deaths use 1280.
+
+
+SHIFT = 0
 
 
 def packet(root, action, key, slot):
@@ -35,6 +38,8 @@ def layer(root, action, key, slot):
     header, raw = decode(packet(root, action, key, slot))
     _, w, h, x, y, _, _ = struct.unpack('<4s6H', header)
     pixels = np.frombuffer(raw, np.dtype([('fields', '<f2', (5,)), ('depth', '<u2')])).reshape(h, w)
+    if root == OLD:
+        x, y = x + SHIFT, y + SHIFT
     return x, y, np.dstack([pixels['fields'].astype(np.float32), pixels['depth'].astype(np.float32)])
 
 
@@ -71,13 +76,19 @@ def compose(root, action, keys, slot):
 
 
 def main():
+    global OLD, CANVAS, SHIFT
     parser = argparse.ArgumentParser()
     parser.add_argument('action')
     parser.add_argument('frames', type=int, nargs='+')
     parser.add_argument('--sheet', type=Path)
+    parser.add_argument('--old', type=Path, default=OLD, help='bank to compare with')
+    parser.add_argument('--shift', type=int, default=0, help='canvas offset of the new bank, in packet pixels')
     parser.add_argument('--new-only', action='store_true')
     parser.add_argument('--looks', default='core_scale_steel+horse_Black,core_lamellar_fire_gilded+horse_White')
     args = parser.parse_args()
+    OLD, SHIFT = args.old, args.shift
+    if 'death' in args.action:
+        CANVAS = 1280
     keys = sorted({p.name.split('.')[0] for p in (BANK / args.action).glob('*.bin*')})
     if not args.new_only:
         worst = dict(alpha=0., colour=0., team=0., depth=0.)
@@ -87,7 +98,10 @@ def main():
                 for face in range(8):
                     a, b = (packet(root, args.action, key, frame * 8 + face) for root in (OLD, BANK))
                     if key.startswith('shadow_'):
-                        assert a == b, ('shadow differs', key, frame, face)
+                        old, new = zlib.decompress(a[8:], -15), zlib.decompress(b[8:], -15)
+                        (wa, ha), (wb, hb) = (struct.unpack('<2H', v[4:8]) for v in (a, b))
+                        old = np.pad(np.frombuffer(old, np.uint8).reshape(ha, wa), SHIFT // 2)
+                        assert np.array_equal(old, np.frombuffer(new, np.uint8).reshape(hb, wb)), (key, frame, face)
                         continue
                     a, b = pair(args.action, key, frame * 8 + face)
                     gap = np.abs(a - b)

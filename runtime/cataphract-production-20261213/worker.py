@@ -26,6 +26,17 @@ ORACLE = WORK / 'image_key_oracle_20261103T064321Z/numeric/ORACLE.json'
 GUARD = 'original_geometry_UVs_skin_shader_graphs_actions_fists_and_source_unchanged'
 
 
+# A falling shield reaches the edge of the frozen 512 pixel death canvas. The larger one has the
+# same scale and ground point: 64 more pixels on every side. Each receipt records its canvas.
+DEATH_CANVAS = dict(width=640, height=640, pivot_px=[320, 272])
+
+
+class DeathCanvas(dict):
+    def update(self, **values):
+        need(values == dict(width=512, height=512, pivot_px=[256, 208]), 'Unexpected canvas change')
+        super().update(copy.deepcopy(DEATH_CANVAS))
+
+
 def need(ok, message):
     if not ok:
         raise RuntimeError(message)
@@ -153,9 +164,26 @@ def main():
     keys = (*inventory_cases(), *shadows)
     need(len(keys) == len(set(keys)) == 80, '80 streams expected')
 
+    native_read = loadout.n.read
+
+    def read_config(path):
+        value = native_read(path)
+        if Path(path).name == 'sprite_config.json':
+            value['canvas'] = DeathCanvas(value['canvas'])
+        return value
+
     with hashes():
-        capture = create_capture(json.loads(json.dumps(item)), args.run / 'scratch', full_inventory=True,
-                                 prepared=prepared, encoder=encode, **options)
+        loadout.n.read = read_config
+        try:
+            capture = create_capture(json.loads(json.dumps(item)), args.run / 'scratch', full_inventory=True,
+                                     prepared=prepared, encoder=encode, **options)
+        finally:
+            loadout.n.read = native_read
+    canvas = dict(capture.native_cfg['canvas'])
+    capture.native_cfg['canvas'] = canvas
+    if 'death' in args.action:
+        need({key: canvas[key] for key in DEATH_CANVAS} == DEATH_CANVAS, 'The death canvas was not applied')
+    need(not progress or progress.get('canvas', canvas) == canvas, 'Saved frames use another canvas')
 
     class Guarded:
         """Scoped source hashing, plus the unbound inner capture the readback asks for."""
@@ -204,7 +232,7 @@ def main():
         segment['end'] = done = phase + 1
         spool = exporter.last_spool_path
         save(progress_path, dict(schema='cat-production-progress/1', action=args.action, complete=False,
-             phases_done=done, phases_total=total, last_phase_seconds=time.monotonic() - step,
+             phases_done=done, phases_total=total, canvas=canvas, last_phase_seconds=time.monotonic() - step,
              saved_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), prefixes=prefixes,
              segments=segments + [segment]))
         if spool is not None and Path(spool).parent == args.run / 'spool':
