@@ -2,11 +2,13 @@
 
 py -3 run.py --ref <commit> [--only ACTION] [--max-frames N] [--once]
 
-Author decision 2026-12-13: hold released, may render while the PC is in use.
-Desktop protection: below-normal priority on two cores, a commit cap on the Job,
+Machine rule 2026-12-14 (global CLAUDE.md, CPU and RAM limits): a job this size runs
+only while the owner is away from the PC, through repos/.machine-limits/limits.py, and
+ends when the owner returns. This replaces "may render while the PC is in use".
+Desktop protection: below-normal priority, two render threads, a commit cap on the Job,
 start only with 9.8 GiB physical RAM free, soft stop (finish the frame, close
 cleanly) below 6 GiB or when the game starts, immediate stop below 4.5 GiB. With a
-game open: immediate stop below 6 GiB, and 40 seconds at most for the soft stop.
+game open or the owner back: immediate stop below 6 GiB, and 40 seconds at most for the soft stop.
 Create <bank>/STOP to stop by hand. Restarting resumes from the last saved frame.
 """
 import argparse, ctypes, json, os, subprocess, sys, time
@@ -18,10 +20,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 BANK = ROOT / '_work/cataphract-full-variants-20261028/production_20261213'
 FROZEN = ROOT / 'art/cataphract/production/full_variants_20261028'
+LIMITS = ROOT.parent / '.machine-limits/limits.py'
+sys.path.insert(0, str(LIMITS.parent))
+import limits  # noqa: E402
 BLENDER = 'C:/Program Files/Blender Foundation/Blender 4.4/blender.exe'
 GIB = 2**30
 START_FREE, SOFT_FREE, HARD_FREE, COMMIT_FREE = 9.8 * GIB, 6 * GIB, 4.5 * GIB, 8 * GIB
 JOB_BYTES = 10 * GIB
+PEAK_GB = 7  # Death scenes, measured 6.7 GiB for everything inside the Job.
 QUIET_SECONDS = 180  # Games that open and close in a row would end each run while it loads.
 GAME_GRACE_SECONDS = 40  # Finished frames are already saved; closing Blender can hold its memory for longer.
 GAMES = {'stronghold crusader definitive edition.exe', 'skyrimse.exe', 'k2.exe'}
@@ -63,21 +69,20 @@ def memory():
 def make_job():
     """Kill-on-close, so a dead supervisor never leaves a render behind."""
     job = k32.CreateJobObjectW(None, None)
-    limits = Extended()
-    # commit cap | kill on close | priority class | affinity
-    limits.basic.flags = 0x200 | 0x2000 | 0x20 | 0x10
-    limits.basic.priority = 0x4000
-    limits.basic.affinity = 0x5000 if os.cpu_count() >= 16 else 0x3
-    limits.job_limit = JOB_BYTES
-    if not job or not k32.SetInformationJobObject(job, 9, ctypes.byref(limits), ctypes.sizeof(limits)):
+    info = Extended()
+    # commit cap | kill on close | priority class. The launcher sets the cores.
+    info.basic.flags = 0x200 | 0x2000 | 0x20
+    info.basic.priority = 0x4000
+    info.job_limit = JOB_BYTES
+    if not job or not k32.SetInformationJobObject(job, 9, ctypes.byref(info), ctypes.sizeof(info)):
         raise ctypes.WinError(ctypes.get_last_error())
     return job
 
 
 def peak(job):
-    limits = Extended()
-    k32.QueryInformationJobObject(job, 9, ctypes.byref(limits), ctypes.sizeof(limits), None)
-    return limits.peak_job
+    info = Extended()
+    k32.QueryInformationJobObject(job, 9, ctypes.byref(info), ctypes.sizeof(info), None)
+    return info.peak_job
 
 
 def running(names):
@@ -118,11 +123,14 @@ def wait_for_room():
         elif reason is None and closed is not None and time.monotonic() - closed < QUIET_SECONDS:
             reason = 'a game just closed, waiting three minutes'
         if reason is None:
+            reason = '; '.join(limits.gate(PEAK_GB, away_only=True)[3]) or None
+        if reason is None:
             return True
         status(state='WAITING', reason=reason, free_bytes=free)
-        if reason != told:
+        kind = ''.join(c for c in reason if not c.isdigit())
+        if kind != told:
             say(f'{reason} ({free / GIB:.1f} GiB free)')
-            told = reason
+            told = kind
         time.sleep(20)
 
 
@@ -131,7 +139,7 @@ def attempt(action, ref, frames, extra):
     run.mkdir(parents=True)
     env = dict(os.environ, CAT_JOB_BYTES=str(JOB_BYTES), OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='2',
                PYTHONDONTWRITEBYTECODE='1', TEMP=str(run), TMP=str(run))
-    command = [BLENDER, '--background', '--factory-startup', '-t', '2', '--python-exit-code', '1',
+    command = [sys.executable, '-B', str(LIMITS), 'run', '--ram', str(PEAK_GB), '--away-only', '--', BLENDER, '--background', '--factory-startup', '-t', '2', '--python-exit-code', '1',
                '--python', str(HERE / 'worker.py'), '--', '--action', action, '--bank', str(BANK),
                '--run', str(run), '--source-ref', ref, '--max-frames', str(frames), *extra]
     job = make_job()
@@ -148,19 +156,20 @@ def attempt(action, ref, frames, extra):
                 lowest = min(lowest, free)
                 now = time.monotonic()
                 if now - checked > 5:
-                    checked, game = now, running(GAMES)
+                    checked = now
+                    game = 'game opened' if running(GAMES) else 'owner is back' if limits.owner() == 'here' else None
                     opened = (opened or now) if game else None
                     status(state='RENDERING', action=action, run=run.name, free_bytes=free, lowest_bytes=lowest,
                            stopping=reason)
                 if opened and (free < SOFT_FREE or now - opened > GAME_GRACE_SECONDS):
-                    reason = 'game opened, ended at once'
+                    reason = game + ', ended at once'
                     child.kill()
                     break
                 if free < HARD_FREE or commit < 4 * GIB:
                     reason = 'hard memory stop'
                     child.kill()
                     break
-                soft = ('game opened' if game else 'low memory' if free < SOFT_FREE else
+                soft = (game if game else 'low memory' if free < SOFT_FREE else
                         'STOP file' if (BANK / 'STOP').exists() else None)
                 if soft and reason is None:
                     reason = soft
@@ -171,6 +180,9 @@ def attempt(action, ref, frames, extra):
         finally:
             used = peak(job)
             k32.CloseHandle(job)  # Ends anything still inside the Job.
+    if child.returncode == 75 and reason is None:
+        reason = 'refused by the machine limits'
+        time.sleep(60)
     result = dict(action=action, exit_code=child.returncode, reason=reason, seconds=time.monotonic() - started,
                   peak_job_gib=used / GIB, lowest_free_gib=lowest / GIB)
     (run / 'RESULT.json').write_text(json.dumps(result, indent=1), encoding='utf-8')
