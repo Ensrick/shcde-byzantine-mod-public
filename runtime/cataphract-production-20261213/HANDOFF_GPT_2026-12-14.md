@@ -9,11 +9,13 @@ Get the full-variant Cataphract into the game for the author to test. Six coats,
 gilded, 23 shields, mace or lance; 17 actions, 1,504 frames, 80 streams, 8 facings. Installed now:
 `ByzantineCataphractTest` 0.1.1.12 (one look, DLL SHA-256 3db60705...). Candidate: 0.2.0. Nothing new is installed.
 
-## Where it stands (14:05, 2026-12-14)
+## Where it stands (19:30, 2026-12-14)
 
 - Bank: `_work/cataphract-full-variants-20261028/production_20261213` (run.log, STATUS.json, `runs/<stamp>_<action>/worker.log`).
-- 14 of 17 actions complete with `receipt.json`. Left: `mace_death` (27 of 97 frames saved), `mace_arrow_death`,
-  `lance_death`, `lance_arrow_death`. About 3.5 to 4 hours of rendering.
+- 15 of 17 actions complete with `receipt.json` (mace_death finished 18:44). Left: `mace_arrow_death` (22 of its
+  frames saved), `lance_death`, `lance_arrow_death`. About 2.5 to 3 hours of rendering while the author is away.
+- The away-only route is proven: it started at 18:11 after the author left and stopped at 18:55 with
+  "owner is back", frames intact.
 - A supervisor (started by Claude, last commit bccc2e664) is WAITING. Check `STATUS.json` field `supervisor` (PID)
   before starting another one. Status page: http://127.0.0.1:8737/ (`status_page.pyw`, frosted glass, already running).
 - Resume or start: `py -3 -B runtime/cataphract-production-20261213/run.py --ref HEAD --max-frames 64`.
