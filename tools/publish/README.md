@@ -31,7 +31,7 @@ Run from this checkout, through the machine limits launcher, into a NEW work fol
 
 ```
 py -3 -m pip install --target D:/ByzantinePublic-<date>/tools git-filter-repo
-py -3 C:/Users/danjo/source/repos/.machine-limits/limits.py run --ram 4 --wait 30 -- ^
+py -3 C:/Users/danjo/source/repos/.machine-limits/limits.py run --ram 2 --wait 30 -- ^
   py -3 tools/publish/publish_public.py --work D:/ByzantinePublic-<date> ^
   --filter-repo D:/ByzantinePublic-<date>/tools ^
   --remote https://github.com/Ensrick/shcde-byzantine-mod-public.git

@@ -19,7 +19,7 @@ commits and the pushes fast-forward. Changing public_exclude.txt or the rules re
 every later commit; that needs a deliberate force push and a new announcement.
 
 Heavy work: start it through the machine limits launcher, for example
-  py -3 C:/Users/danjo/source/repos/.machine-limits/limits.py run --ram 4 --wait 30 -- \
+  py -3 C:/Users/danjo/source/repos/.machine-limits/limits.py run --ram 2 --wait 30 -- \
      py -3 tools/publish/publish_public.py --work D:/ByzantinePublic-<date> \
      --filter-repo D:/ByzantinePublic-<date>/tools --remote https://github.com/Ensrick/shcde-byzantine-mod-public.git
 The work folder must be new (or hold only a previous run's mirror.git for --steps verify,push).
@@ -63,10 +63,16 @@ PERSONAL_PATH = re.compile(rb'(?i)C:(?:\\\\|\\|/)Users(?:\\\\|\\|/)danjo')
 def child_env() -> dict:
     env = dict(os.environ)
     # The work folder may be on exFAT, which records no owner; trust it for this child only.
+    # Repacks (filter-repo's own gc and ours) stay inside a ~2 GB budget: bounded delta
+    # window memory and cache, two threads (the machine limits allow a quarter of the cores).
     n = int(env.get('GIT_CONFIG_COUNT', '0'))
-    env[f'GIT_CONFIG_KEY_{n}'] = 'safe.directory'
-    env[f'GIT_CONFIG_VALUE_{n}'] = '*'
-    env['GIT_CONFIG_COUNT'] = str(n + 1)
+    for key, value in (('safe.directory', '*'), ('pack.windowMemory', '256m'),
+                       ('pack.deltaCacheSize', '128m'), ('pack.threads', '2'),
+                       ('core.bigFileThreshold', '32m')):
+        env[f'GIT_CONFIG_KEY_{n}'] = key
+        env[f'GIT_CONFIG_VALUE_{n}'] = value
+        n += 1
+    env['GIT_CONFIG_COUNT'] = str(n)
     return env
 
 
