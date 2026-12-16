@@ -1,0 +1,77 @@
+# Paths removed from ALL history of the public copy (tools/publish/publish_public.py).
+# Format: git filter-repo --paths-from-file. A plain line removes that file or folder;
+# "glob:" lines use fnmatch (a * also matches "/"); "regex:" lines are Python regexes.
+# One group per asset, with its licence and why it cannot be passed on. Built 2026-12-16 from
+# CREDITS.md, the gear .gitignore/NOTES files, the provenance receipts and a scan of every
+# historical .blend blob for the donor files it packs (den4ikk/recurve_bow/viking_shield/
+# ornate_mace/guard/shovel paths and names).
+# Editing this file rewrites every later public commit: see README.md before changing it.
+
+# --- 1. .blend scenes that pack CGTrader Royalty Free models -----------------------------------
+# den4ikk669 "Warrior" (CGTrader Royalty Free, No AI), formidabelt "Recurve Bow" (CGTrader Royalty
+# Free, No AI) and IChikiBrikiI "Viking Shield" (CGTrader Royalty Free; the Sentinel round shield
+# r8 textures) are packed in the Border Rider R153-R162 working scenes; the same _work folders hold
+# .npz captures of that gear's geometry. The RF licence allows renders, not the model itself.
+glob:art/border_rider/review/*/_work/*
+# neofigurelab "Ornate Fantasy Mace" (CGTrader Royalty Free) and the Viking Shield textures are
+# packed in the Mameluke R19-R21 working scenes (also over 95 MB).
+art/mameluke/design_r19/_work
+art/mameluke/design_r20/_work
+art/mameluke/design_r21/_work
+
+# --- 2. Downloaded model with no licence: "medieval-guard.zip" ---------------------------------
+# README: "No creator or license file was included ... attribution unresolved." The raw FBX, its
+# 30 textures, the import checkpoint and every scene that packs the donor mesh.
+art/hoplite/medieval_guard_candidate/source
+art/hoplite/medieval_guard_candidate/hoplite_guard_torso_r1.blend
+art/hoplite/medieval_guard_candidate/round2/hoplite_guard_refit_r2.blend
+art/hoplite/medieval_guard_candidate/round3/hoplite_guard_refit_r3.blend
+art/hoplite/medieval_guard_candidate/round4/hoplite_guard_no_shoulders_r4.blend
+art/hoplite/shoulder_cover_candidate/hoplite_shoulder_cover.blend
+art/hoplite/torso_restore_candidate/hoplite_original_torso_restored.blend
+
+# --- 3. Downloaded model with no recorded licence: "shovel-low-poly.zip" ----------------------
+# No CREDITS row or licence record. Raw FBX and textures, and the R43-R47 dig scenes that pack it.
+art/hoplite/actions/dig_dgrip_reset_r43/source
+art/hoplite/actions/dig_dgrip_reset_r43/out/fresh_end_grip_aj.blend
+art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion.blend
+art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion_a.blend
+art/hoplite/actions/dig_tgrip_motion_r44/out/level_start.blend
+art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend
+art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend
+art/hoplite/actions/dig_smooth_dump_r47/out/failed_dirt_drop.blend
+art/hoplite/actions/dig_smooth_dump_r47/out/hoplite_tgrip_motion.blend
+
+# --- 4. Firefly Studios game pixels (Stronghold Crusader DE) -----------------------------------
+# A cropped game screenshot, mock-ups composited onto game screenshots, the game's stockpile
+# tiles and its resource-bar UI around our rawhide icon. Firefly's assets may not be shipped
+# (DESIGN.md "No Firefly assets"). Our own hide renders and icons in the same folders stay.
+runtime/livestock/rawhide/review/worldpile/actual_shcde_stockpile_reference_20260924.png
+glob:runtime/livestock/rawhide/review/worldpile/stockpile_*
+glob:runtime/livestock/rawhide/review/stockpile_rawhide_*
+glob:runtime/livestock/rawhide/review/worldpile/quantity_progression/*game_mockup*
+
+# --- 5. Third-party photos and web images (no licence to redistribute) -------------------------
+# Visual references copied from Downloads: Shutterstock and world4.eu textile images, web page
+# screenshots, a product photo (Amazon file name 81qkcTIKEwL), a video frame of a stranger
+# digging, a web shield image (images4.jpg) and a web Chi-Rho image (Red_Chi_Rho_sign.png).
+art/mameluke/design_r17/textures/arabic_textile_reference.png
+art/mameluke/design_r20/textures/arabian_fabrics_reference.png
+glob:art/mameluke/design_r79/human_reference_*
+art/hoplite/actions/dig_dgrip_reset_r43/human_dgrip_reference.png
+art/hoplite/actions/dig_standing_hold_r41/user_marked_dig_reference.png
+art/vanguard/appearance_r126/references
+art/vanguard/appearance_r125/artwork/chi_rho_original.png
+# Scenes that reference/pack the web Chi-Rho image (the renders of them stay).
+art/hoplite/shield_icon_candidate/bright_gold_r6/chi_rho/hoplite_chi_rho.blend
+art/hoplite/shield_icon_candidate/round2/hoplite_chi_rho.blend
+# The author's chosen shield-and-spear picture, "copied unchanged from Downloads", origin not
+# recorded; its exact-pixel cutout and polished copy. (The 60x70 editor tab icons made from it,
+# runtime/units/assets/tab_*.png, ship in the mod and stay.)
+runtime/units/art_sources/user_byzantine_shield_original.jpg
+runtime/units/art_sources/user_byzantine_shield_cutout.png
+runtime/units/art_sources/user_byzantine_shield_polished.png
+
+# --- 6. Size (handled by --strip-blobs-bigger-than 95 MB, listed here for the record) ---------
+# Fire_Siphoner_Actions.blend, Vanguard_Actions.blend and the Mameluke R19-R21 scenes have
+# versions over 95 MB; GitHub refuses files over 100 MB, so those versions are stripped.
