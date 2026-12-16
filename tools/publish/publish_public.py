@@ -65,10 +65,11 @@ def child_env() -> dict:
     # The work folder may be on exFAT, which records no owner; trust it for this child only.
     # Repacks (filter-repo's own gc and ours) stay inside a ~2 GB budget: bounded delta
     # window memory and cache, two threads (the machine limits allow a quarter of the cores).
+    # Do not lower core.bigFileThreshold: fast-import then streams big blobs and, on Windows,
+    # cannot truncate its mapped pack when one is a duplicate (crash seen 2026-12-16).
     n = int(env.get('GIT_CONFIG_COUNT', '0'))
     for key, value in (('safe.directory', '*'), ('pack.windowMemory', '256m'),
-                       ('pack.deltaCacheSize', '128m'), ('pack.threads', '2'),
-                       ('core.bigFileThreshold', '32m')):
+                       ('pack.deltaCacheSize', '128m'), ('pack.threads', '2')):
         env[f'GIT_CONFIG_KEY_{n}'] = key
         env[f'GIT_CONFIG_VALUE_{n}'] = value
         n += 1
