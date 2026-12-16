@@ -46,12 +46,13 @@ OLD_NOREPLY = '55092548+Ensrick@users.noreply.github.com'
 MAX_BLOB = 95 * 1000 * 1000
 BATCH_BYTES = 1_200_000_000
 
+# Patterns start at a word boundary: 'helmet-mask-df1a...' is a Sketchfab URL, not an 'sk-' key.
 SECRET_PATTERNS = {
-    'github_token': rb'gh[pousr]_[A-Za-z0-9]{36,}',
+    'github_token': rb'(?<![A-Za-z0-9])gh[pousr]_[A-Za-z0-9]{36,}',
     'github_fine_grained': rb'github_pat_[A-Za-z0-9_]{60,}',
-    'gitlab_token': rb'glpat-[A-Za-z0-9_\-]{20,}',
-    'google_api_key': rb'AIza[0-9A-Za-z_\-]{35}',
-    'openai_or_anthropic_key': rb'sk-(?:ant-|proj-)?[A-Za-z0-9_\-]{32,}',
+    'gitlab_token': rb'(?<![A-Za-z0-9])glpat-[A-Za-z0-9_\-]{20,}',
+    'google_api_key': rb'(?<![A-Za-z0-9])AIza[0-9A-Za-z_\-]{35}',
+    'openai_or_anthropic_key': rb'(?<![A-Za-z0-9_\-])sk-(?:ant-|proj-)?[A-Za-z0-9_\-]{32,}',
     'aws_access_key': rb'AKIA[0-9A-Z]{16}',
     'private_key_block': rb'-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----',
     'nexus_apikey_assignment': rb'(?i)(?:nexus[_\- ]?api[_\- ]?key|apikey)["\']?\s*[:=]\s*["\'][A-Za-z0-9+/=\-]{40,}["\']',
