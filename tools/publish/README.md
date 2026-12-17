@@ -5,7 +5,8 @@ repo and a public one"):
 
 - **Private, complete:** this checkout, its GitLab remote `ensrick7/shcde-byzantine-mod` and the
   private GitHub copy `Ensrick/shcde-byzantine-mod`. Nothing here changes them.
-- **Public, filtered:** https://github.com/Ensrick/shcde-byzantine-mod-public. Same history,
+- **Public, filtered:** https://github.com/Ensrick/shcde-byzantine-mod-public and its GitLab
+  copy https://gitlab.com/ensrick7/shcde-byzantine-mod-public (push to both). Same history,
   branches and tags, minus every file we may not redistribute. It is MIT (root `LICENSE`);
   third-party art keeps its own licence per `CREDITS.md`.
 
@@ -42,6 +43,10 @@ Steps: `clone` (mirror clone, keep heads and tags) -> `filter` (git filter-repo 
 no private e-mail; personal paths only counted, in `verify_report.json`) -> `push` (batches
 under 1.2 GB on disk, main first along its first parent chain, then the other branches, then
 tags; plain pushes only). Use `--steps verify` or `--dry-run` to check without pushing.
+History still holds Git LFS pointers (Sentinel motion JSON, our own data); the push step copies
+their objects from this checkout's `.git/lfs/objects` and uploads them first, because GitLab
+refuses refs whose LFS objects are missing. Run the push step once per host (`--steps push
+--remote <url>` reuses the same work folder).
 
 The filter is deterministic: unchanged rules on newer history give the same old commit IDs,
 so the pushes fast-forward. **Editing `public_exclude.txt` or the e-mail rules rewrites every

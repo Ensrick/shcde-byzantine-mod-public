@@ -12,6 +12,9 @@ Steps (each can be run alone, see --steps):
   push    push to --remote in batches under --batch-bytes (GitHub refuses pushes over ~2 GB):
           main along its first-parent chain, then the other branches, then the tags.
           Plain pushes only: a non-fast-forward is an error, never forced.
+          Git LFS pointers left in history (our own motion JSON) get their objects copied
+          from the source's .git/lfs/objects and uploaded first (GitLab refuses refs whose
+          LFS objects are missing).
 
 Determinism: the same source history with the same public_exclude.txt, mail map and
 replacement rules gives the same commit IDs, so re-running on newer history only adds
@@ -212,6 +215,7 @@ def step_verify(a):
     report['tags'] = len(git(mirror, 'for-each-ref', 'refs/tags').stdout.splitlines())
     report['other_refs'] = [r for r in git(mirror, 'for-each-ref', '--format=%(refname)').stdout.decode().split()
                             if not r.startswith(('refs/heads/', 'refs/tags/'))]
+    report['lfs_pointers'] = len(lfs_oids(mirror))
     report['size_pack'] = git(mirror, 'count-objects', '-vH').stdout.decode()
     (a.work / 'verify_report.json').write_text(json.dumps(report, indent=1), encoding='utf-8')
     ok = not (report['excluded_paths_found'] or report['big_blobs'] or report['secrets']
@@ -266,10 +270,57 @@ def push_ref_in_chunks(a, mirror: Path, ref: str, have: list[str]):
     return pushed
 
 
+LFS_HEAD = b'version https://git-lfs.github.com/spec/v1'
+
+
+def lfs_oids(mirror: Path) -> dict:
+    """oid -> size of every Git LFS pointer reachable from branches and tags."""
+    lines = git(mirror, 'rev-list', '--objects', '--branches', '--tags').stdout.decode('utf-8', 'replace').splitlines()
+    shas = '\n'.join(l.split(' ', 1)[0] for l in lines).encode() + b'\n'
+    chk = git(mirror, 'cat-file', '--batch-check=%(objecttype) %(objectsize) %(objectname)', inp=shas).stdout.decode()
+    small = [l.split()[2] for l in chk.splitlines() if l.startswith('blob ') and int(l.split()[1]) < 1024]
+    out = {}
+    if not small:
+        return out
+    data = git(mirror, 'cat-file', '--batch', inp=('\n'.join(small) + '\n').encode()).stdout
+    for m in re.finditer(rb'version https://git-lfs\.github\.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize (\d+)', data):
+        out[m.group(1).decode()] = int(m.group(2))
+    return out
+
+
+def lfs_upload(a, mirror: Path):
+    oids = lfs_oids(mirror)
+    if not oids:
+        return
+    src = Path(run(['git', '-C', a.source, 'rev-parse', '--path-format=absolute', '--git-common-dir'],
+                   capture=True).stdout.decode().strip()) / 'lfs' / 'objects'
+    dst = mirror / 'lfs' / 'objects'
+    missing = []
+    for oid in oids:
+        rel = Path(oid[:2]) / oid[2:4] / oid
+        if (dst / rel).is_file():
+            continue
+        if not (src / rel).is_file():
+            missing.append(oid)
+            continue
+        (dst / rel).parent.mkdir(parents=True, exist_ok=True)
+        (dst / rel).write_bytes((src / rel).read_bytes())
+    if missing:
+        raise SystemExit(f'push: {len(missing)} LFS objects are not in {src}: {missing[:5]}')
+    print(f'lfs: {len(oids)} objects, {sum(oids.values())} bytes')
+    if a.dry_run:
+        print('DRY lfs push')
+        return
+    ids = sorted(oids)
+    for i in range(0, len(ids), 50):
+        run(['git', '-C', mirror, 'lfs', 'push', '--object-id', a.remote, *ids[i:i + 50]])
+
+
 def step_push(a):
     if not a.remote:
         raise SystemExit('push: --remote is required')
     mirror = a.work / 'mirror.git'
+    lfs_upload(a, mirror)
     rr = remote_refs(a)
     have = [s for s in set(rr.values())
             if git(mirror, 'cat-file', '-e', f'{s}^{{commit}}', check=False).returncode == 0]
